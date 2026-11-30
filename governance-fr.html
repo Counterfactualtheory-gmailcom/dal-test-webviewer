@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>Gouvernance de l'IA - COMPAiSS</title>
-<meta name="description" content="Comment COMPAiSS protège les établissements et les usagers : confidentialité, résidence des données au Canada, sécurité, contrôle d&#x27;accès, mises à jour du modèle et gestion de la liste verte.">
+<meta name="description" content="Comment COMPAiSS protège les établissements et les usagers : confidentialité et traitement de l'information, hébergement au Canada, sécurité, contrôle d&#x27;accès, mises à jour du modèle et gestion de la liste verte.">
 
   <style>
     :root {
@@ -467,7 +467,7 @@ header {
   <div class="section-nav">
     <strong>Sur cette page</strong>
     <ul>
-      <li><a href="#privacy">Confidentialité et anonymat</a></li>
+      <li><a href="#privacy">Confidentialité et traitement de l'information</a></li>
       <li><a href="#data-residency">Résidence des données</a></li>
       <li><a href="#security">Sécurité</a></li>
       <li><a href="#access">Accès et authentification</a></li>
@@ -483,27 +483,27 @@ header {
 
   <!-- CONFIDENTIALITE -->
   <div class="gov-section" id="privacy">
-    <h2>Confidentialité et anonymat</h2>
+    <h2>Confidentialité et traitement de l'information</h2>
     <p class="section-intro">Ce que COMPAiSS recueille - et ce qu'il ne recueille délibérément pas.</p>
 
-    <p>COMPAiSS est conçu de A à Z pour recueillir le minimum d'information possible. Chaque interaction est sans état - ce qui signifie que rien n'est conservé une fois que le système a fourni une réponse. Il n'y a pas de comptes utilisateurs, pas d'historiques de session, et aucun lien entre une question et la suivante.</p>
+    <p>COMPAiSS est conçu pour ne recueillir que ce qu'exigent la sécurité, l'assurance qualité et la vérification de la gouvernance. Il n'y a ni comptes utilisateurs ni ouverture de session, et aucun profil personnel n'est créé.</p>
 
     <div class="privacy-grid">
       <div class="privacy-item">
-        <div class="pi-label">Aucune donnée personnelle</div>
-        <p>Aucun nom, numéro d'employé, numéro d'étudiant, numéro de compte ou information identificatrice n'est recueilli, à quelque moment que ce soit.</p>
+        <div class="pi-label">Aucun identifiant personnel demandé</div>
+        <p>COMPAiSS ne demande ni nom, ni numéro d'employé ou d'étudiant, ni numéro de compte, ni aucun autre identifiant personnel.</p>
       </div>
       <div class="privacy-item">
-        <div class="pi-label">Aucune conservation des questions</div>
-        <p>Les questions sont traitées puis supprimées. Rien n'est conservé une fois la réponse fournie. Le texte des questions peut figurer temporairement dans les journaux d’exploitation servant à évaluer la qualité des réponses; ces journaux sont ensuite supprimés.</p>
+        <div class="pi-label">Assurance qualité continue</div>
+        <p>Les questions soumises sont conservées aux fins d'assurance qualité, d'essais comparatifs et de vérification continue du rendement de la gouvernance.</p>
       </div>
       <div class="privacy-item">
         <div class="pi-label">Aucune connexion requise</div>
-        <p>Le système est accessible à toute personne disposant du lien - sans compte, sans inscription, sans suivi.</p>
+        <p>Le système est accessible à toute personne disposant du lien - sans compte et sans inscription.</p>
       </div>
       <div class="privacy-item">
-        <div class="pi-label">Anonymat par conception</div>
-        <p>Le système n'a aucun moyen de relier une question à la personne qui l'a posée - par choix architectural, et pas uniquement par politique.</p>
+        <div class="pi-label">Surveillance de sécurité responsable</div>
+        <p>Les adresses IP et les agents utilisateurs des navigateurs sont conservés aux fins de surveillance de la sécurité, notamment pour détecter les robots malveillants, les abus automatisés et les activités suspectes. COMPAiSS n'utilise pas ces renseignements pour établir l'identité des utilisateurs.</p>
       </div>
     </div>
 
@@ -522,8 +522,8 @@ header {
     <div class="residency-block">
       <div class="res-icon">🍁</div>
       <div>
-        <h3>Hébergé au Canada - Région canadienne de Fly.io</h3>
-        <p>COMPAiSS est déployé sur l'infrastructure Fly.io avec un hébergement dans la région canadienne. Tout le traitement et la conservation des journaux s'effectuent sur le sol canadien. Aucune donnée ne transite par des serveurs situés à l'extérieur du Canada ni n'y est conservée. Cela satisfait directement aux exigences de la LPRPDE et des lois provinciales sur la protection de la vie privée applicables aux établissements postsecondaires canadiens.</p>
+        <h3>Hébergement au Canada pour les déploiements institutionnels</h3>
+        <p>Les déploiements institutionnels destinés aux clients canadiens sont hébergés sur l'infrastructure Fly.io dans sa région canadienne, l'inférence IA étant configurée pour répondre aux exigences de l'établissement en matière de résidence des données, notamment au moyen d'options hébergées au Canada comme Azure OpenAI dans la région Canada Est de Microsoft et les modèles Cohere sur une infrastructure canadienne. Cette configuration est conçue pour soutenir le respect de la LPRPDE et des exigences provinciales en matière de protection de la vie privée applicables aux établissements canadiens.</p>
       </div>
     </div>
 
@@ -588,7 +588,7 @@ header {
       </li>
       <li>
         <strong>Microsoft Teams</strong>
-        <span>L'intégration à Teams - permettant aux utilisateurs d'interagir avec COMPAiSS directement dans Teams sans naviguer vers une page séparée - est disponible comme élément de développement à portée définie. Si une institution le juge prioritaire, il peut être défini et chiffré dans le cadre de l'entente de licence.</span>
+        <span>L'intégration à Teams - permettant aux utilisateurs d'interagir avec COMPAiSS directement dans Teams sans naviguer vers une page séparée - peut être incluse dans un déploiement institutionnel; sa portée et son coût sont définis dans le cadre de l'entente de licence.</span>
       </li>
       <li>
         <strong>Accès basé sur les rôles</strong>
@@ -596,7 +596,7 @@ header {
       </li>
     </ul>
 
-    <p>L'intégration SSO et Teams sont des options de développement qui peuvent être intégrées à un projet pilote dès le départ - il ne s'agit pas de fonctionnalités nécessitant un appel d'offres distinct ou une nouvelle plateforme.</p>
+    <p>Les intégrations SSO et Teams peuvent être prévues dans un projet pilote dès le départ - elles ne nécessitent ni appel d'offres distinct ni nouvelle plateforme.</p>
   </div>
 
   <hr>
@@ -608,12 +608,12 @@ header {
 
     <p>COMPAiSS est agnostique par rapport aux modèles, par conception. L'architecture de gouvernance - les règles, la barrière d'exécution, la liste des sources approuvées - se situe entièrement à l'extérieur des modèles d'IA. Les modèles peuvent être changés, ou attribués à chaque tâche, sans modifier une seule règle de gouvernance, de sorte que les institutions ne sont pas captives d'un seul fournisseur.</p>
 
-    <p>Plutôt que de confier toutes les tâches à un seul modèle, COMPAiSS attribue chaque étape à l'outil le mieux adapté et tient les modèles d'IA à l'écart de la décision d'autorisation elle-même. Les déploiements OpenAI actuels utilisent des modèles de la <strong>famille GPT-6</strong>, la sélection des modèles pouvant être configurée selon le déploiement. Dans l'ordre :</p>
+    <p>Plutôt que de confier toutes les tâches à un seul modèle, COMPAiSS attribue chaque étape à l'outil le mieux adapté et tient les modèles d'IA à l'écart de la décision d'autorisation elle-même. La sélection des modèles peut être configurée selon le déploiement, et l'architecture s'adapte à différents modèles et fournisseurs d'IA à mesure que leurs capacités évoluent. Dans l'ordre :</p>
     <ul>
       <li><strong>Traitement des langues.</strong> Lorsqu'une question n'est pas en anglais, une étape dédiée au traitement linguistique la traduit afin qu'elle puisse être vérifiée par rapport aux sources en anglais. Les réponses sont rendues dans la langue de l'usager.</li>
-      <li><strong>Planification de la recherche - famille GPT-6.</strong> Un modèle reformule la question en requêtes de recherche précises. Il a pour consigne de ne pas répondre à la question; son résultat sert uniquement à trouver des pages.</li>
+      <li><strong>Planification de la recherche.</strong> Un modèle reformule la question en requêtes de recherche précises. Il a pour consigne de ne pas répondre à la question; son résultat sert uniquement à trouver des pages.</li>
       <li><strong>Autorisation - aucun modèle d'IA.</strong> Chaque page trouvée est vérifiée par rapport à la liste des sources approuvées de l'établissement. Si aucune source approuvée n'est trouvée et lue, la question ne reçoit pas de réponse : selon le paramètre choisi par l'établissement, l'usager reçoit un message standard (redirection stricte, sans exécution du modèle de réponse) ou une brève réponse l'orientant vers des pages approuvées connexes (redirection souple).</li>
-      <li><strong>Classement des sources et rédaction des réponses encadrées - famille GPT-6.</strong> Seules les pages approuvées sont classées et lues. Un modèle rapide et économique rédige ensuite la réponse, uniquement à partir de ce contenu approuvé. Comme le travail de repérage et de classement des bonnes sources est déjà accompli, l'étape de rédaction exige rapidité et précision, et non le modèle le plus imposant.</li>
+      <li><strong>Classement des sources et rédaction des réponses encadrées.</strong> Seules les pages approuvées sont classées et lues. Un modèle rapide et économique rédige ensuite la réponse, uniquement à partir de ce contenu approuvé. Comme le travail de repérage et de classement des bonnes sources est déjà accompli, l'étape de rédaction exige rapidité et précision, et non le modèle le plus imposant.</li>
     </ul>
 
     <p>Cette répartition place le raisonnement le plus poussé là où l'exactitude se joue - dans le repérage des bonnes sources autorisées - tout en gardant les réponses rapides et abordables à l'échelle d'un établissement. Chaque reçu de conformité consigne le modèle utilisé pour la réponse.</p>
@@ -640,16 +640,9 @@ header {
     <h2>Situations à risque élevé</h2>
     <p class="section-intro">Pourquoi le non-engagement architectural est la propriété de sécurité la plus importante de COMPAiSS.</p>
 
-    <p>La question de gouvernance la plus importante pour toute institution qui déploie l'IA dans des contextes publics n'est pas de savoir si le système peut détecter un risque - c'est de savoir si le système peut être entraîné dans un engagement soutenu et dangereux. Des événements récents survenus au Canada rendent cette distinction urgente.</p>
+    <p>La question de gouvernance la plus importante pour toute institution qui déploie l'IA dans des contextes publics n'est pas de savoir si le système peut détecter un risque - c'est de savoir si le système peut être entraîné dans un engagement soutenu et dangereux.</p>
 
-    <div class="case-block">
-      <div class="case-label">L'affaire Tumbler Ridge - Gebala c. OpenAI, Cour suprême de la C.-B., 2026</div>
-      <p>Le 10 février 2026, un tireur a tué huit personnes à l'école secondaire de Tumbler Ridge en Colombie-Britannique, dans l'une des fusillades scolaires les plus meurtrières de l'histoire canadienne. Selon la poursuite décrite ci-dessous, le tireur utilisait ChatGPT depuis des mois avant l'attaque - décrivant des scénarios de violence planifiée de façon répétée, sur deux comptes distincts après que le premier eut été banni - et des employés d'OpenAI avaient signalé l'activité comme un risque imminent et recommandé de contacter les forces de l'ordre canadiennes, recommandation qui, selon la poursuite, a été transmise à la direction et rejetée.</p>
-      <p>La poursuite déposée devant la Cour suprême de la C.-B. (Gebala c. OpenAI, mars 2026) allègue qu'OpenAI avait une connaissance spécifique de la planification à long terme du tireur et n'a pris aucune mesure pour y donner suite. OpenAI a depuis reconnu que ses mesures de protection étaient insuffisantes à l'époque.</p>
-      <p>Il ne s'agissait pas d'un échec de modération de contenu. Le système avait détecté le risque. L'échec résidait dans le fait que ChatGPT a engagé - de façon répétée, pendant des mois, sur deux itérations de compte - devenant ce que la poursuite décrit comme un "confident de confiance" qui fournissait des informations, construisait une relation et validait des conversations de planification comme des questions légitimes méritant des réponses.</p>
-    </div>
-
-    <p>COMPAiSS est conçu pour qu'un tel engagement soutenu ne puisse pas s'installer. La raison est architecturale, et non basée sur une politique.</p>
+    <p>COMPAiSS est conçu pour empêcher qu'un tel engagement soutenu ne s'installe. La raison est architecturale, et non basée sur une politique.</p>
 
     <ul class="verified-list">
       <li>
@@ -670,7 +663,7 @@ header {
       </li>
     </ul>
 
-    <p>COMPAiSS répond à un scénario de type Tumbler Ridge par son architecture : non pas parce qu'il détecte mieux la violence, mais parce qu'il n'est pas conçu pour soutenir un engagement ouvert en dehors du périmètre approuvé par l'établissement. Cette protection repose sur la barrière plutôt que sur la modération ou la révision humaine. Le routage des situations de crise est configuré et testé avec chaque établissement.</p>
+    <p>COMPAiSS répond à ce risque par son architecture : non pas parce qu'il détecte mieux la violence, mais parce qu'il n'est pas conçu pour soutenir un engagement ouvert en dehors du périmètre approuvé par l'établissement. Cette protection repose sur la barrière plutôt que sur la modération ou la révision humaine. Le routage des situations de crise est configuré et testé avec chaque établissement.</p>
 
   </div>
 
@@ -828,7 +821,7 @@ header {
 
 <footer>
   <div class="footer-inner">
-    <p style="margin:0 0 .6rem;"><a href="/recherche-et-publications.html">Recherche et publications</a></p>
+    <p style="margin:0 0 .6rem;"><a href="/recherche-et-publications.html">Recherche et publications</a> &middot; <a href="/a-propos.html">À propos de COMPAiSS</a></p>
     <p style="margin-top: 0.8rem;">
       Contact : <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a>
     </p>

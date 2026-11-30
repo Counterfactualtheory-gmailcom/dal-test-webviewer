@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>À propos de COMPAiSS | Autorité humaine. Intelligence élargie.</title>
+  <link rel="canonical" href="https://compaiss.ca/a-propos.html">
+  <link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/about.html">
+  <link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/a-propos.html">
+  <link rel="alternate" hreflang="x-default" href="https://compaiss.ca/about.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="COMPAiSS Inc. est nativement IA par conception et gouvernée par l'humain, par principe : pourquoi l'entreprise existe, les fondements de sa technologie axée sur l'autorisation, son mode de fonctionnement et ses réalisations." />
+
+  <style>
+    :root {
+      --wrap: 980px;
+      --pad: 32px;
+      --bg-page: #0c2d5a;
+      --bg-panel: #10386e;
+      --bg-panel-soft: rgba(16,56,110,0.55);
+      --bg-card: rgba(255,255,255,0.05);
+      --text-main: #c6cfdd;
+      --text-muted: #aeb9cc;
+      --text-heading: #ffffff;
+      --accent: #f0c44c;
+      --accent-soft: rgba(240,196,76,0.12);
+      --border-soft: rgba(255,255,255,0.08);
+      --border-accent: rgba(240,196,76,0.3);
+      --link: #9cc9ff;
+      --link-visited: #c8e0ff;
+      --radius: 10px;
+      --green: #4caf82;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font: 18px/1.65 'Georgia', 'Times New Roman', serif;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+    a:visited { color: var(--link-visited); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .skip-link { position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .skip-link:focus { left: 16px; top: 16px; width: auto; height: auto; background: #000; color: #fff; padding: 8px 12px; z-index: 1000; }
+
+header {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.nav {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 18px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav .brand-text {
+  flex: 0 0 auto;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-heading);
+  font-family: system-ui, -apple-system, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.nav li {
+  text-align: center;
+}
+
+.nav li a {
+  display: block;
+  text-decoration: none;
+  color: var(--text-muted);
+}
+
+.nav a:hover {
+  color: var(--text-heading);
+}
+
+.nav a.active {
+  color: var(--accent);
+}
+
+    main { max-width: var(--wrap); margin: 0 auto; padding: var(--pad); }
+
+    footer { border-top: 1px solid var(--border-soft); margin-top: 5rem; }
+    footer .footer-inner {
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 2.5rem var(--pad);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Page header */
+    .page-header {
+      text-align: center;
+      padding: 3.5rem 0 2.5rem;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 3rem;
+    }
+    .page-header .eyebrow {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .page-header h1 {
+      font-size: 2.6rem;
+      color: var(--text-heading);
+      margin: 0 0 1rem;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+    .page-header .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 60ch;
+      margin: 0 auto;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .page-header .tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.6rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .page-header .tags span {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border-accent);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+    }
+
+    /* Section nav */
+    .section-nav {
+      margin-bottom: 3rem;
+      padding: 1.4rem 1.6rem;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-soft);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .section-nav strong {
+      display: block;
+      margin-bottom: 0.9rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .section-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem 2rem;
+    }
+    .section-nav li { margin: 0; }
+    .section-nav a { text-decoration: none; color: var(--link); font-size: 0.92rem; }
+    .section-nav a:hover { color: var(--text-heading); }
+
+    /* Content sections */
+    .gov-section { margin-bottom: 4rem; padding-top: 1rem; }
+    .gov-section h2 {
+      font-size: 1.7rem;
+      color: var(--text-heading);
+      margin: 0 0 0.5rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border-accent);
+      letter-spacing: 0.01em;
+    }
+    .gov-section .section-intro {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin: 0 0 1.8rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-style: italic;
+    }
+    .gov-section p { max-width: 70ch; margin: 1em 0; font-size: 1rem; line-height: 1.7; }
+    .gov-section p strong { color: var(--text-heading); }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.6rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .card .card-icon { font-size: 1.4rem; margin-bottom: 0.7rem; }
+    .card h3 {
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.6rem;
+    }
+    .card p { font-size: 0.92rem; color: var(--text-main); margin: 0; line-height: 1.6; max-width: none; }
+
+    /* Founder block */
+    .founder-block {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 1.8rem 2rem;
+      margin: 1.5rem 0;
+    }
+    .founder-block .founder-name {
+      font-size: 1.35rem;
+      color: var(--text-heading);
+      margin: 0 0 0.2rem;
+    }
+    .founder-block .founder-role {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 1rem;
+    }
+    .founder-block p { max-width: none; }
+
+    /* Accent callout */
+    .case-block {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.4rem 1.6rem;
+      margin: 1.8rem 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .case-block .case-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .case-block p { margin: 0 0 0.6rem; font-size: 0.95rem; color: var(--text-main); max-width: none; }
+    .case-block p:last-child { margin-bottom: 0; }
+
+    /* Verified list */
+    .verified-list { list-style: none; margin: 1.5rem 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    .verified-list li {
+      padding: 0.85rem 1rem 0.85rem 3rem;
+      margin-bottom: 0.6rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      position: relative;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .verified-list li::before { content: "\2713"; position: absolute; left: 1rem; color: var(--green); font-weight: 700; }
+    .verified-list li strong { color: var(--text-heading); display: block; margin-bottom: 0.2rem; font-size: 0.92rem; }
+    .verified-list li span { color: var(--text-muted); font-size: 0.88rem; }
+
+    /* Signature diagram: the same principle, applied twice */
+    .twin {
+      margin: 2rem 0 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1fr;
+      grid-template-areas:
+        ".   head  ."
+        "in1 gate1 out1"
+        "in2 gate2 out2";
+      gap: 1rem 1.5rem;
+      align-items: stretch;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .twin .head  { grid-area: head; }
+    .twin .in-1  { grid-area: in1; }
+    .twin .in-2  { grid-area: in2; }
+    .twin .g-1   { grid-area: gate1; }
+    .twin .g-2   { grid-area: gate2; }
+    .twin .out-1 { grid-area: out1; }
+    .twin .out-2 { grid-area: out2; }
+    .twin .cell { position: relative; display: flex; flex-direction: column; }
+    .twin .lane-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+      min-height: 1.1rem;
+    }
+    .twin .node {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+    }
+    .twin .node h3 { margin: 0 0 0.35rem; font-size: 0.98rem; color: var(--text-heading); font-weight: 600; }
+    .twin .node p { margin: 0; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+    .twin .head {
+      text-align: center;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      align-self: end;
+    }
+    .twin .gate {
+      flex: 1;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .twin .gate h3 { margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--text-heading); font-family: 'Georgia', serif; font-weight: 400; }
+    .twin .gate p { margin: 0; font-size: 0.84rem; color: var(--text-main); line-height: 1.5; }
+    .twin .in-1::after, .twin .in-2::after,
+    .twin .out-1::before, .twin .out-2::before {
+      content: "\2192";
+      position: absolute;
+      top: calc(50% + 0.8rem);
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+    .twin .in-1::after, .twin .in-2::after { right: -1.2rem; }
+    .twin .out-1::before, .twin .out-2::before { left: -1.2rem; }
+    .gov-section p.twin-caption {
+      text-align: center;
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin: 1.4rem auto 0.4rem;
+      max-width: none;
+    }
+
+    /* Evidence cards */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.2rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .evidence-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    .evidence-card .ev-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .evidence-card h3 { font-size: 1.02rem; color: var(--text-heading); margin: 0 0 0.5rem; line-height: 1.35; }
+    .evidence-card p { font-size: 0.9rem; color: var(--text-main); margin: 0 0 0.9rem; line-height: 1.55; max-width: none; flex: 1; }
+    .evidence-card p.ev-links { font-size: 0.86rem; margin: 0; flex: 0; }
+    .evidence-card .ev-links a { margin-right: 1rem; white-space: nowrap; }
+    .gov-section p.fine-print {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Calls to action */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.8rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .cta-primary, .cta-secondary {
+      display: inline-block;
+      padding: 0.7rem 1.6rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-radius: 6px;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    .cta-primary, .cta-primary:visited { background: var(--accent); color: #0c2d5a; }
+    .cta-secondary, .cta-secondary:visited { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    .cta-primary:hover, .cta-secondary:hover { opacity: 0.9; }
+
+    /* Closing band */
+    .closing {
+      text-align: center;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius);
+      padding: 3rem 2rem;
+      margin: 2rem 0 1rem;
+    }
+    .closing .eyebrow {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .closing p.lead { font-size: 1.05rem; color: var(--text-main); max-width: 60ch; margin: 0 auto 1.4rem; }
+    .closing h2 {
+      font-size: 1.75rem;
+      color: var(--text-heading);
+      line-height: 1.3;
+      max-width: 34ch;
+      margin: 0 auto;
+      border: none;
+      padding: 0;
+    }
+
+    .page-header .tagline {
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin: 0 0 1.2rem;
+      letter-spacing: 0.01em;
+    }
+    .gov-section h3.sub {
+      font-size: 1.3rem;
+      color: var(--text-heading);
+      margin: 2.6rem 0 0.4rem;
+      font-weight: 400;
+    }
+    .card-grid.two { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+    @media (max-width: 760px) { .card-grid.two, .evidence-grid { grid-template-columns: 1fr; } }
+
+    .distinctions {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0 2.2rem;
+    }
+    .distinction {
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem 1.1rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .distinction .d-year {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .distinction h4 { font-size: 0.98rem; color: var(--text-heading); margin: 0 0 0.35rem; line-height: 1.35; font-weight: 600; }
+    .distinction p { font-size: 0.88rem; color: var(--text-main); margin: 0; line-height: 1.5; }
+
+    hr { border: none; border-top: 1px solid var(--border-soft); margin: 3rem 0; }
+
+    #backToTop {
+      position: fixed; bottom: 28px; right: 28px; width: 44px; height: 44px;
+      border-radius: 50%; border: none; background: var(--accent); color: #000;
+      font-size: 20px; cursor: pointer; display: none; z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+    #backToTop:hover { opacity: 0.9; }
+
+    @media (max-width: 760px) {
+      .page-header h1 { font-size: 1.9rem; }
+      .section-nav ul { grid-template-columns: 1fr; }
+      .twin {
+        grid-template-columns: 1fr;
+        grid-template-areas: "head" "in1" "gate1" "out1" "in2" "gate2" "out2";
+      }
+      .twin .in-1::after, .twin .in-2::after, .twin .out-1::before, .twin .out-2::before { content: none; }
+      .twin .g-1 .lane-label, .twin .g-2 .lane-label, .twin .out-1 .lane-label, .twin .out-2 .lane-label { display: none; }
+      .twin .in-2 { margin-top: 1rem; }
+      .twin .head { white-space: normal; }
+      .evidence-card .ev-links a { white-space: normal; display: inline-block; }
+      .closing h2 { font-size: 1.4rem; }
+    }
+  </style>
+<style id="nav-mobile-wrap">
+@media (max-width:760px){
+  .nav{flex-wrap:wrap;gap:.6rem 1rem;}
+  .nav ul{flex-wrap:wrap;justify-content:flex-start;gap:.45rem 1.1rem;}
+  .nav li{text-align:left;}
+}
+</style>
+</head>
+
+<body>
+
+<a href="#main" class="skip-link">Passer au contenu</a>
+
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a href="/index_french.html" class="brand-text">COMPAiSS</a>
+    <ul>
+      <li><a href="/pourquoi-lia-a-evolue-ainsi.html">Pourquoi l'IA a évolué ainsi</a></li>
+      <li><a href="/governance-fr.html">Gouvernance IA</a></li>
+      <li><a href="/evaluation-des-risques-ia.html">Évaluation des risques IA</a></li>
+      <li><a href="/gouvernance-en-action.html">Démonstrations et évaluations</a></li>
+      <li><a href="/deploiement-et-adequation-institutionnelle.html">Déploiement et adéquation</a></li>
+      <li><a href="/about.html" lang="en" hreflang="en">EN</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="page-header">
+    <div class="eyebrow">À propos de COMPAiSS Inc.</div>
+    <h1>Autorité humaine. Intelligence élargie.</h1>
+    <p class="tagline">Nativement IA par conception. Gouvernée par l'humain, par principe.</p>
+    <p class="subtitle">COMPAiSS repose sur une prémisse simple : l'intelligence peut être distribuée, mais l'autorité et la responsabilité doivent demeurer claires. Ce principe façonne à la fois la technologie que développe COMPAiSS et la façon dont l'entreprise fonctionne.</p>
+    <div class="tags"><span>Dirigée par l'humain</span><span>Nativement IA</span><span>Fondée sur les preuves</span></div>
+  </div>
+
+  <div class="section-nav">
+    <strong>Sur cette page</strong>
+    <ul>
+      <li><a href="#why">Pourquoi COMPAiSS existe</a></li>
+      <li><a href="#leadership">Le fondateur et les fondements intellectuels</a></li>
+      <li><a href="#model">Un modèle d'exploitation nativement IA</a></li>
+      <li><a href="#practices">Perspectives multiples. Une seule norme de preuve.</a></li>
+      <li><a href="#principle">Le même principe, appliqué deux fois</a></li>
+      <li><a href="#results">Du modèle d'exploitation aux résultats documentés</a></li>
+      <li><a href="#transparency">Responsabilité humaine et transparence</a></li>
+      <li><a href="#institutions">Travailler avec les établissements</a></li>
+    </ul>
+  </div>
+
+  <!-- 1. POURQUOI COMPAISS EXISTE -->
+  <div class="gov-section" id="why">
+    <h2>Pourquoi COMPAiSS existe</h2>
+    <p class="section-intro">Les réponses d'un établissement portent l'autorité de cet établissement.</p>
+
+    <p>Les établissements subissent une pression croissante pour tirer parti de l'intelligence artificielle tout en préservant l'autorité, l'exactitude et la responsabilité de l'information qu'ils fournissent. Une orientation erronée concernant les exigences scolaires, les obligations financières, les services de santé ou les programmes publics peut avoir des conséquences importantes pour les personnes et pour l'établissement lui-même.</p>
+
+    <p>COMPAiSS répond à ce défi au moyen d'une architecture de gouvernance qui place l'autorisation en premier et conditionne l'exécution, fondée sur l'<strong>autorisation préalable à l'inférence</strong> (<a href="/pourquoi-lia-a-evolue-ainsi.html#what-changes">pourquoi le point de contrôle est déterminant</a>). Trouver de l'information pertinente n'équivaut pas à être autorisé à répondre. Avant que la génération d'une réponse substantielle ne commence, COMPAiSS détermine s'il existe suffisamment de preuves institutionnelles autorisées pour la permettre.</p>
+
+    <p>Les systèmes d'IA avancés apportent des capacités. La direction humaine assure l'orientation, le jugement, l'autorisation et la responsabilité. Le même partage des responsabilités régit la technologie et l'entreprise.</p>
+  </div>
+
+  <hr>
+
+  <!-- 2. FONDATEUR ET FONDEMENTS INTELLECTUELS -->
+  <div class="gov-section" id="leadership">
+    <h2>Le fondateur et les fondements intellectuels de COMPAiSS</h2>
+    <p class="section-intro">Une expertise de recherche reconnue à l'échelle internationale, des travaux primés et une expérience de haute direction institutionnelle, appliqués à l'intelligence artificielle.</p>
+
+    <div class="founder-block">
+      <p class="founder-name">Frank P. Harvey</p>
+      <p class="founder-role">Fondateur et chef de la direction</p>
+      <p>Frank Harvey, Ph. D., est professeur de relations internationales à l'Université Dalhousie et un chercheur reconnu à l'échelle internationale dont la carrière s'étend sur plus de trois décennies de recherche, d'enseignement et de direction institutionnelle. Il est titulaire d'un doctorat de l'Université McGill, décerné avec la mention d'honneur du doyen (<em>summa cum laude</em>).</p>
+      <p>À Dalhousie, il a notamment occupé les fonctions de recteur et vice-chancelier par intérim (2023), de vice-recteur aux études (Provost and Vice-President Academic, 2020&ndash;2024), de doyen de la Faculté des arts et des sciences sociales (2016&ndash;2020), de directeur du Département de science politique, de vice-doyen à la recherche, de directeur du Centre for Foreign Policy Studies et de conseiller principal du recteur. Il a également été titulaire du poste de professeur-chercheur émérite en relations internationales (Distinguished Research Professor) et de la chaire commémorative Eric Dennis en gouvernement et politique.</p>
+    </div>
+
+    <h3 class="sub">Distinctions choisies en recherche et en direction</h3>
+    <div class="distinctions">
+      <div class="distinction">
+        <div class="d-year">2018</div>
+        <h4>Chaire de recherche Fulbright de distinction</h4>
+        <p>Université Yale. Recherche et enseignement sur la méthodologie contrefactuelle.</p>
+      </div>
+      <div class="distinction">
+        <div class="d-year">2013</div>
+        <h4>Prix du livre en relations internationales de l'ACSP</h4>
+        <p>Pour <em>Explaining the Iraq War: Counterfactual Theory, Logic and Evidence</em> (Cambridge University Press).</p>
+      </div>
+      <div class="distinction">
+        <div class="d-year">2013</div>
+        <h4>Prix John McMenemy</h4>
+        <p>Meilleur article publié dans la <em>Revue canadienne de science politique</em> en 2012.</p>
+      </div>
+      <div class="distinction">
+        <div class="d-year">2008&ndash;2009</div>
+        <h4>Président, comité d'évaluation du CRSH</h4>
+        <p>Comité national de science politique et d'administration publique; membre de 2006 à 2008.</p>
+      </div>
+      <div class="distinction">
+        <div class="d-year">2018&ndash;2019</div>
+        <h4>Président, Conseil canadien des doyens</h4>
+        <p>Canadian Council of Deans of Arts, Humanities and Social Sciences.</p>
+      </div>
+      <div class="distinction">
+        <div class="d-year">2007</div>
+        <h4>Chaire de recherche Fulbright invitée</h4>
+        <p>SUNY Plattsburgh.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Excellence en recherche et expertise méthodologique</h3>
+
+    <p>Les recherches de M. Harvey portent sur la méthodologie comparative, l'analyse quantitative et qualitative, le raisonnement contrefactuel, les conditions logiques de nécessité et de suffisance, la vérification d'hypothèses et l'évaluation systématique d'explications concurrentes à la lumière des preuves empiriques. Parmi ses publications choisies :</p>
+
+    <ul class="verified-list">
+      <li>
+        <strong><em>Explaining the Iraq War: Counterfactual Theory, Logic and Evidence</em></strong>
+        <span>Cambridge University Press, 2012. Analyse contrefactuelle comparative, inférence causale et évaluation rigoureuse d'explications concurrentes.</span>
+      </li>
+      <li>
+        <strong>&laquo;&nbsp;Rigor Mortis or Rigor, More Tests: Necessity, Sufficiency and Deterrence Logic&nbsp;&raquo;</strong>
+        <span><em>International Studies Quarterly</em>, 1998. La logique des conditions nécessaires et suffisantes dans la mise à l'épreuve des théories par les preuves.</span>
+      </li>
+      <li>
+        <strong>&laquo;&nbsp;Practicing Coercion: Revisiting Success and Failures Using Boolean Logic and Comparative Methods&nbsp;&raquo;</strong>
+        <span><em>Journal of Conflict Resolution</em>, 1999. La logique booléenne et les méthodes comparatives appliquées à l'évaluation systématique des succès et des échecs.</span>
+      </li>
+      <li>
+        <strong><em>Evaluating Methodology in International Studies</em></strong>
+        <span>University of Michigan Press, 2002, codirigé avec Michael Brecher. L'évaluation de la méthodologie de recherche elle-même.</span>
+      </li>
+      <li>
+        <strong>&laquo;&nbsp;&lsquo;What if&rsquo; History Matters: Comparative Counterfactual Analysis and Policy Relevance&nbsp;&raquo;</strong>
+        <span><em>Security Studies</em>, 2015. Une méthodologie comparative rigoureuse appliquée à la prise de décisions concrètes.</span>
+      </li>
+    </ul>
+
+    <p>Il a été invité à enseigner l'analyse contrefactuelle à l'Institut d'été sur la recherche qualitative et multiméthode de l'Université de Syracuse. Ses recherches ont été financées par cinq subventions du CRSH ainsi que par le ministère de la Défense nationale et le ministère des Affaires étrangères et du Commerce international, et il a été titulaire d'une bourse de recherche de l'OTAN. Il a témoigné à titre d'expert devant des comités permanents du Sénat et de la Chambre des communes, et son enseignement et sa supervision aux cycles supérieurs ont été récompensés par le prix d'excellence en enseignement de l'Association des diplômés de Dalhousie et par le prix du meilleur directeur aux cycles supérieurs de l'Université.</p>
+
+    <p>Conjuguées à ses fonctions de haute direction universitaire, ces responsabilités lui confèrent une vaste expérience de l'évaluation de la recherche, de la gouvernance institutionnelle, de la planification stratégique, de la gestion financière, de l'évaluation des risques et de la responsabilité organisationnelle.</p>
+
+    <h3 class="sub">De la méthodologie de recherche à la gouvernance de l'IA</h3>
+
+    <p>Les fondements intellectuels de COMPAiSS sont antérieurs à l'intelligence artificielle générative. Des décennies de recherche sur les conditions logiques de nécessité et de suffisance, la logique booléenne, la méthodologie comparative, l'analyse contrefactuelle et la vérification empirique éclairent l'approche de l'entreprise face à un défi fondamental de l'intelligence artificielle : déterminer les conditions dans lesquelles les preuves disponibles justifient une conclusion.</p>
+
+    <ul class="verified-list">
+      <li>
+        <strong>Dans l'architecture</strong>
+        <span>COMPAiSS distingue le fait de trouver de l'information pertinente du fait d'établir qu'il existe suffisamment de preuves autorisées pour permettre une réponse. L'autorisation est déterminée avant que la génération d'une réponse substantielle ne commence. Lorsque les conditions nécessaires ne sont pas remplies, le système refuse ou réoriente plutôt que de générer au-delà des preuves.</span>
+      </li>
+      <li>
+        <strong>Dans le programme d'évaluation</strong>
+        <span>COMPAiSS applique les principes établis de la conception de la recherche comparative : contrôle des variables, mise à l'épreuve de propositions concurrentes, critères d'évaluation transparents fixés à l'avance et évaluation systématique des résultats à la lumière des preuves.</span>
+      </li>
+      <li>
+        <strong>Dans le modèle d'exploitation</strong>
+        <span>Plusieurs systèmes d'IA avancés apportent une expertise complémentaire, remettent en question les recommandations concurrentes et examinent d'autres approches. Les preuves, la rigueur méthodologique et un jugement humain responsable déterminent quelles recommandations sont retenues et mises en œuvre.</span>
+      </li>
+    </ul>
+
+    <p>COMPAiSS réunit trois fondements complémentaires : une expertise de recherche reconnue à l'échelle internationale, une expérience de haute direction institutionnelle et l'intelligence artificielle avancée. Leur intégration éclaire la technologie de l'entreprise, son programme d'évaluation comparative et sa façon de fonctionner.</p>
+
+    <p class="fine-print">Les mentions des fonctions universitaires du fondateur sont de nature biographique et n'indiquent pas que l'Université Dalhousie appuie COMPAiSS.</p>
+  </div>
+
+  <hr>
+
+  <!-- 3. MODELE D'EXPLOITATION NATIVEMENT IA -->
+  <div class="gov-section" id="model">
+    <h2>Un modèle d'exploitation nativement IA</h2>
+    <p class="section-intro">Une direction humaine expérimentée, élargie par l'intelligence artificielle avancée.</p>
+
+    <p>COMPAiSS n'est pas une entreprise où l'intelligence artificielle remplace la direction, le jugement ou la responsabilité. C'est une entreprise où des systèmes d'IA avancés élargissent la portée d'une direction humaine expérimentée. Le fondateur apporte son expertise en recherche, en méthodologie, en direction institutionnelle, en stratégie et en gouvernance. Les systèmes d'IA apportent des capacités techniques, analytiques et organisationnelles complémentaires. Conjuguées à une supervision rigoureuse, ces capacités permettent d'appliquer l'expertise humaine à un éventail de fonctions plus large qu'il n'était auparavant possible dans une petite entreprise.</p>
+
+    <p>COMPAiSS organise ses ressources autour des capacités nécessaires pour développer, évaluer, déployer et soutenir sa technologie. La capacité organisationnelle devrait être évaluée selon la qualité du travail, la fiabilité des systèmes, les résultats documentés et une direction responsable, plutôt que selon la seule taille de l'effectif ou les titres de la direction.</p>
+
+    <div class="card-grid two">
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">&#9881;</div>
+        <h3>Ingénierie et architecture technique</h3>
+        <p>Développement logiciel, architecture des systèmes, débogage, intégration, infrastructure, recherche d'information, soutien au déploiement et essais techniques.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">&#128269;</div>
+        <h3>Recherche, développement et veille</h3>
+        <p>Conception expérimentale, évaluation comparative et nouvelles capacités de gouvernance, ainsi que veille technologique, études de marché et de la réglementation, analyse concurrentielle et vérification de preuves externes.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">&#128200;</div>
+        <h3>Stratégie et planification financière</h3>
+        <p>Positionnement commercial, évaluation de partenariats, occasions institutionnelles, stratégie de produit, tarification, analyse des coûts, modélisation financière et budgétisation.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">&#9878;</div>
+        <h3>Gouvernance, risques et relations institutionnelles</h3>
+        <p>Examen de l'architecture, détermination des risques, assurance qualité et exigences institutionnelles, ainsi que propositions, publications de recherche, développement du site Web et communications commerciales.</p>
+      </div>
+    </div>
+
+    <p>Le fondateur coordonne et supervise ces fonctions : il fixe les priorités, dirige le travail, évalue les recommandations concurrentes et autorise les décisions importantes. Les systèmes d'IA sont choisis en fonction de leurs capacités démontrées et des exigences de chaque tâche. Leurs contributions se recoupent et évoluent avec le temps, et aucun n'occupe un rôle organisationnel fixe. Les plateformes utilisées sont indiquées sous <a href="#transparency">Transparence</a>.</p>
+
+    <!-- PERSPECTIVES MULTIPLES (sous-section, ancre conservée) -->
+    <div id="practices">
+      <h3 class="sub">Perspectives multiples. Une seule norme de preuve.</h3>
+
+      <p>COMPAiSS ne se contente pas d'utiliser plusieurs systèmes d'IA. L'entreprise demande délibérément à différents systèmes d'examiner le même problème, de remettre en question les hypothèses, d'évaluer d'autres approches, de cerner les faiblesses et de soumettre le travail des autres à un examen critique. Cette pratique s'applique au génie logiciel, au dépannage technique, à la conception de la recherche, à la méthodologie d'évaluation, à la stratégie d'entreprise, à la veille concurrentielle, à la planification financière, à la stratégie de propriété intellectuelle et aux communications institutionnelles.</p>
+
+      <ul class="verified-list">
+        <li>
+          <strong>Proposer, puis contester.</strong>
+          <span>Des solutions de rechange sont élaborées, les hypothèses sont remises en question et les recommandations concurrentes sont examinées.</span>
+        </li>
+        <li>
+          <strong>Les preuves tranchent, pas le consensus.</strong>
+          <span>L'accord entre systèmes d'IA ne remplace pas la preuve. Les recommandations sont évaluées au regard d'informations faisant autorité, d'essais techniques, de résultats empiriques et du jugement humain.</span>
+        </li>
+        <li>
+          <strong>Une personne autorise.</strong>
+          <span>L'intelligence artificielle apporte des capacités et des recommandations. L'autorité sur les décisions importantes, les modifications en production et les engagements institutionnels demeure entre les mains d'une direction humaine responsable.</span>
+        </li>
+      </ul>
+
+      <div class="case-block">
+        <div class="case-label">La raison d'être du désaccord</div>
+        <p>Le but n'est pas l'accord entre systèmes d'IA. Le but, ce sont de meilleures décisions.</p>
+        <p>Le désaccord met au jour les hypothèses, révèle les faiblesses et incite à approfondir l'examen avant qu'une décision ne soit mise en œuvre. Le fondateur détermine quelles recommandations sont appuyées, lesquelles exigent une vérification supplémentaire et lesquelles doivent être rejetées. Pour les établissements, cela multiplie les occasions de déceler les faiblesses d'une architecture, d'une méthode d'évaluation ou d'une modification proposée avant qu'elles ne les touchent.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- 4. LE MEME PRINCIPE, APPLIQUE DEUX FOIS -->
+  <div class="gov-section" id="principle">
+    <h2>Le même principe, appliqué deux fois</h2>
+    <p class="section-intro">Deux processus distincts. Un seul principe de gouvernance.</p>
+
+    <div class="twin" role="img" aria-label="Diagramme : l'autorisation avant l'exécution, appliquée deux fois. Dans la technologie, les preuves institutionnelles approuvées passent par l'autorisation préalable à l'inférence, qui évalue les exigences d'autorisation, la suffisance des preuves et les règles applicables, avant que le système ne fournisse une réponse autorisée ou un refus ou une réorientation appropriés. Dans l'entreprise, les propositions élaborées par l'IA passent par l'autorisation de la direction humaine, après examen critique, vérification des preuves et essais, avant que les décisions ne soient approuvées et le travail diffusé.">
+      <div class="head">L'autorisation avant l'exécution</div>
+
+      <div class="cell in-1">
+        <div class="lane-label">Dans la technologie</div>
+        <div class="node">
+          <h3>Preuves institutionnelles approuvées</h3>
+          <p>Tirées uniquement des sources que l'établissement a autorisées.</p>
+        </div>
+      </div>
+      <div class="cell g-1">
+        <div class="lane-label">&nbsp;</div>
+        <div class="gate">
+          <h3>Autorisation préalable à l'inférence</h3>
+          <p>Les exigences d'autorisation, la suffisance des preuves et les règles applicables déterminent si la génération peut avoir lieu.</p>
+        </div>
+      </div>
+      <div class="cell out-1">
+        <div class="lane-label">&nbsp;</div>
+        <div class="node">
+          <h3>Réponse autorisée, ou refus ou réorientation appropriés</h3>
+          <p>Lorsque les exigences ne sont pas remplies, la génération n'a pas lieu.</p>
+        </div>
+      </div>
+
+      <div class="cell in-2">
+        <div class="lane-label">Dans l'entreprise</div>
+        <div class="node">
+          <h3>Propositions élaborées par l'IA</h3>
+          <p>Travail technique, recherche, analyse et recommandations.</p>
+        </div>
+      </div>
+      <div class="cell g-2">
+        <div class="lane-label">&nbsp;</div>
+        <div class="gate">
+          <h3>Autorisation de la direction humaine</h3>
+          <p>Après examen critique, vérification des preuves et essais.</p>
+        </div>
+      </div>
+      <div class="cell out-2">
+        <div class="lane-label">&nbsp;</div>
+        <div class="node">
+          <h3>Décisions approuvées et travail diffusé</h3>
+          <p>Décisions importantes autorisées par une direction responsable.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="twin-caption">L'intelligence peut être distribuée. L'autorité et la responsabilité doivent demeurer claires.</p>
+
+    <p><strong>Dans la technologie,</strong> l'information institutionnelle approuvée et les preuves trouvées sont évaluées au regard des exigences d'autorisation, de la suffisance des preuves et des règles applicables avant que la génération d'une réponse substantielle ne soit permise. Trouver de l'information ne constitue pas une autorisation de répondre. Lorsque les exigences ne sont pas remplies, la génération n'a pas lieu et un refus ou une réorientation appropriés, non générés par l'IA, sont fournis.</p>
+
+    <p><strong>Dans l'entreprise,</strong> les systèmes d'IA proposent des solutions, du travail technique, de la recherche et des recommandations. Ces contributions font l'objet d'un examen critique, d'une vérification des preuves et d'essais appropriés, et les décisions importantes exigent une autorisation humaine.</p>
+
+    <p>Les mécanismes diffèrent. L'un est appliqué par l'architecture logicielle; l'autre est exercé par une direction humaine responsable. Le principe est le même.</p>
+  </div>
+
+  <hr>
+
+  <!-- 5. RESULTATS DOCUMENTES -->
+  <div class="gov-section" id="results">
+    <h2>Du modèle d'exploitation aux résultats documentés</h2>
+    <p class="section-intro">COMPAiSS ne s'est pas contentée de proposer un modèle d'exploitation. Elle l'a utilisé pour développer, mettre à l'essai et mettre en œuvre une technologie fonctionnelle.</p>
+
+    <div class="evidence-grid">
+      <div class="evidence-card">
+        <div class="ev-label">Architecture</div>
+        <h3>Gouvernance de l'IA axée sur l'autorisation</h3>
+        <p>Une architecture à exécution conditionnelle dans laquelle l'autorisation préalable à l'inférence détermine si une réponse peut être générée. L'architecture fait l'objet de demandes de brevet déposées au Canada et aux États-Unis.</p>
+        <p class="ev-links"><a href="/assets/compaiss-white-paper-2026-v2.pdf" hreflang="en">Livre blanc (PDF, en anglais)</a> <a href="/beyond-hallucination-fr.html">Article de recherche</a></p>
+      </div>
+      <div class="evidence-card">
+        <div class="ev-label">Services publics</div>
+        <h3>Évaluation comparative de l'ARC</h3>
+        <p>Une comparaison structurée en 12 questions avec l'agent conversationnel d'IA générative public de l'Agence du revenu du Canada, mise à l'essai le 8 juin 2026 et notée selon huit critères. Autopubliée.</p>
+        <p class="ev-links"><a href="/assets/compaiss_cra_evaluation_report-fr.pdf">Rapport (PDF)</a> <a href="/gouvernance-en-action.html#benchmark">Analyse comparative</a></p>
+      </div>
+      <div class="evidence-card">
+        <div class="ev-label">Santé</div>
+        <h3>Étude de cas sur la gouvernance au CUSM</h3>
+        <p>Un exemple concret fondé sur le Centre universitaire de santé McGill, qui compare des assistants d'IA généraux, les outils de recherche et la FAQ de l'hôpital, et COMPAiSS sur des questions de patients, accompagné d'une note de synthèse de six pages.</p>
+        <p class="ev-links"><a href="/assets/compaiss_muhc_case_study_v22_FR.pdf">Étude de cas (PDF)</a> <a href="/assets/compaiss_muhc_executive_brief_FR.pdf">Note de synthèse (PDF)</a></p>
+      </div>
+      <div class="evidence-card">
+        <div class="ev-label">Enseignement supérieur</div>
+        <h3>Comparaison des déploiements universitaires</h3>
+        <p>Huit questions sur les règlements scolaires à Dalhousie, McGill, Calgary et Victoria, dans le cadre d'une comparaison de 12 questions menée le 20 novembre 2026 avec Dal Copilot et la version gratuite de ChatGPT. Aucune réponse de COMPAiSS n'a fait l'objet d'une déduction de gouvernance selon les critères d'évaluation. L'évaluation autopubliée a été réalisée par un seul évaluateur IA, sans insu.</p>
+        <p class="ev-links"><a href="/gouvernance-en-action.html#results-summary">Résultats et réponses complètes</a> <a href="/gouvernance-en-action.html#what-you-are-seeing">Méthode et limites</a></p>
+      </div>
+    </div>
+
+    <ul class="verified-list">
+      <li>
+        <strong>Une recherche d'information conçue pour la gouvernance</strong>
+        <span>Recherche, indexation, plongements, recherche sémantique, reclassement et traitement des preuves propres à chaque établissement, limités aux sources autorisées.</span>
+      </li>
+      <li>
+        <strong>Plusieurs modèles d'IA commerciaux dans une même architecture gouvernée</strong>
+        <span>Intégration et évaluation de plusieurs modèles d'IA commerciaux et technologies de recherche. La couche de gouvernance fonctionne indépendamment du modèle qui génère la réponse.</span>
+      </li>
+      <li>
+        <strong>Des environnements de démonstration fonctionnels</strong>
+        <span>Des environnements opérationnels pour l'enseignement supérieur, la santé et les services publics.</span>
+      </li>
+      <li>
+        <strong>Une évaluation comparative transparente</strong>
+        <span>Des méthodologies publiées et des résultats documentés, ainsi que des recherches sur la gouvernance de l'IA, le risque institutionnel et les architectures d'IA axées d'abord sur la génération.</span>
+      </li>
+      <li>
+        <strong>Des ressources bilingues</strong>
+        <span>Documents d'entreprise et institutionnels en français et en anglais.</span>
+      </li>
+    </ul>
+
+    <p class="fine-print">Les environnements de démonstration sont construits à partir d'information institutionnelle publique, au moyen de listes de sources établies par COMPAiSS aux fins de démonstration. Dans un déploiement institutionnel, la liste des sources est autorisée par l'établissement. L'inclusion dans une démonstration n'indique ni un appui de l'établissement concerné ni une entente avec celui-ci. <a href="/gouvernance-en-action.html#about-our-pilots">À propos de nos démonstrations</a>.</p>
+
+    <h3 class="sub">Pourquoi le modèle d'exploitation compte sur le plan commercial</h3>
+
+    <p>Le recours à l'IA avancée dans de multiples fonctions organisationnelles permet à COMPAiSS de maintenir des frais fixes relativement bas tout en disposant d'un large éventail de capacités techniques et analytiques. Cela permet de maintenir une tarification institutionnelle concurrentielle et prévisible, de consacrer les ressources au développement du produit et aux exigences des établissements, d'évaluer et d'intégrer les technologies émergentes, d'éviter une dépendance inutile envers un seul fournisseur d'IA et de s'adapter à l'évolution des exigences institutionnelles et des capacités disponibles.</p>
+
+    <p>L'offre commerciale elle-même est décrite dans les pages <a href="/deploiement-et-adequation-institutionnelle.html">Déploiement et adéquation institutionnelle</a> et <a href="/gouvernance-en-action.html">Démonstrations et évaluations</a>.</p>
+
+    <div class="cta-row">
+      <a class="cta-secondary" href="/gouvernance-en-action.html">Explorer les démonstrations &rarr;</a>
+      <a class="cta-secondary" href="/recherche-et-publications.html">Recherche et publications &rarr;</a>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- 6. RESPONSABILITE HUMAINE ET TRANSPARENCE -->
+  <div class="gov-section" id="transparency">
+    <h2>Responsabilité humaine et transparence</h2>
+    <p class="section-intro">Le modèle d'exploitation est nativement IA. La structure d'autorité est explicitement humaine.</p>
+
+    <p>Les systèmes d'IA qu'utilise COMPAiSS n'occupent aucune charge au sein de l'entreprise, n'exercent aucune autorité juridique ou contractuelle, n'autorisent pas de façon indépendante des modifications importantes en production et n'assument aucune responsabilité à l'égard des obligations institutionnelles. Ils ne remplacent pas la responsabilité du fondateur à l'égard des décisions de l'entreprise.</p>
+
+    <p>Le fondateur est responsable de la stratégie de l'entreprise, des relations avec les établissements, du développement technologique, de l'autorisation des déploiements, des obligations en matière de sécurité de l'information et de protection de la vie privée, des engagements financiers, de la propriété intellectuelle, de l'assurance qualité et du soutien aux établissements.</p>
+
+    <h3 class="sub">Continuité organisationnelle</h3>
+
+    <p>COMPAiSS conserve ses logiciels dans des dépôts sous contrôle de version, documente l'architecture de sa technologie et suit des protocoles écrits pour ses évaluations comparatives. Ces pratiques soutiennent la continuité organisationnelle et réduisent la dépendance envers des connaissances individuelles non documentées. Les besoins futurs en personnel et en soutien spécialisé externe seront déterminés par les exigences opérationnelles et institutionnelles réelles.</p>
+
+    <h3 class="sub">Fournisseurs d'IA, traitement de l'information et évaluation</h3>
+
+    <div class="card-grid two">
+      <div class="card">
+        <h3>Plateformes d'IA utilisées</h3>
+        <p>COMPAiSS utilise Claude (Anthropic), GPT (OpenAI), Perplexity (Perplexity AI) et Copilot (Microsoft) pour ses travaux de développement, de recherche et d'analyse d'entreprise. Leurs contributions sont fonctionnelles, souples et non exclusives. Ces systèmes n'occupent aucun poste de direction et n'exercent aucune autorité au sein de l'entreprise, et leur utilisation n'implique ni parrainage, ni appui, ni affiliation, ni relation commerciale officielle avec leurs développeurs.</p>
+      </div>
+      <div class="card">
+        <h3>Trois usages distincts</h3>
+        <p>Les systèmes d'IA utilisés pour le développement interne, la recherche et l'analyse d'entreprise sont distincts des services d'IA configurés dans les déploiements propres à chaque établissement, ainsi que des systèmes d'IA utilisés dans les évaluations de recherche comparatives. Les déploiements peuvent inclure des modèles des mêmes fournisseurs.</p>
+      </div>
+      <div class="card">
+        <h3>Traitement de l'information</h3>
+        <p>COMPAiSS conserve les adresses IP et les agents utilisateurs des navigateurs aux fins de surveillance de la sécurité, notamment pour détecter les robots malveillants, les abus automatisés et les activités suspectes. Les questions soumises sont conservées aux fins d'assurance qualité, d'essais comparatifs et de vérification continue du rendement de la gouvernance. COMPAiSS n'utilise pas ces renseignements pour établir l'identité des utilisateurs.</p>
+        <p style="margin-top:0.6rem;">Ces pratiques sont communiquées aux clients institutionnels potentiels avant le début des évaluations officielles ou des projets pilotes. Les modalités de traitement de l'information des déploiements institutionnels sont établies conformément aux exigences de l'établissement et aux obligations applicables en matière de protection de la vie privée.</p>
+      </div>
+      <div class="card">
+        <h3>Chevauchement des évaluateurs</h3>
+        <p>Certaines des plateformes d'IA qui contribuent au développement et à la recherche de COMPAiSS participent également à ses études d'évaluation. Leur participation ne constitue pas une validation externe indépendante et doit être prise en compte dans l'interprétation des résultats, au même titre que la méthodologie d'évaluation documentée, les mesures de protection et les limites.</p>
+      </div>
+    </div>
+
+    <p>Pour savoir comment COMPAiSS est elle-même gouvernée en déploiement, consultez <a href="/governance-fr.html#transparency">Transparence de la gouvernance en temps réel</a> et <a href="/evaluation-des-risques-ia.html#surveillance-humaine">Surveillance humaine</a>.</p>
+  </div>
+
+  <hr>
+
+  <!-- CONCLUSION : TRAVAILLER AVEC LES ETABLISSEMENTS -->
+  <div class="gov-section" id="institutions">
+    <h2>Travailler avec les établissements</h2>
+    <p class="section-intro">Conçue en fonction des exigences des établissements qu'elle sert.</p>
+
+    <p>COMPAiSS est conçue en fonction des exigences de gouvernance, d'exploitation et d'information des établissements qu'elle sert. Le soutien au déploiement, la consultation en gouvernance et l'amélioration continue après le déploiement font partie de l'offre institutionnelle décrite dans la page <a href="/deploiement-et-adequation-institutionnelle.html">Déploiement et adéquation institutionnelle</a>.</p>
+
+    <p>Pour l'examen lié à l'approvisionnement et à la conformité, consultez <a href="/evaluation-des-risques-ia.html#preparation-approvisionnement">Préparation à l'approvisionnement</a> et <a href="/evaluation-des-risques-ia.html#demande-documentation">Demande de documentation</a>.</p>
+
+    <p>Les dirigeants d'établissements, les clients potentiels, les partenaires technologiques, les chercheurs et les organismes de financement sont invités à découvrir la technologie, les démonstrations et les recherches publiées de l'entreprise.</p>
+
+    <div class="cta-row">
+      <a class="cta-primary" href="/gouvernance-en-action.html#institutional-evaluation">Demander une évaluation gratuite &rarr;</a>
+      <a class="cta-secondary" href="/deploiement-et-adequation-institutionnelle.html">Explorer l'adéquation institutionnelle &rarr;</a>
+      <a class="cta-secondary" href="mailto:frank.harvey@compaiss.ca?subject=Demande%20COMPAiSS">Communiquer avec COMPAiSS &rarr;</a>
+    </div>
+  </div>
+
+  <div class="closing">
+    <div class="eyebrow">Une seule philosophie de gouvernance</div>
+    <p class="lead">L'intelligence artificielle accroît la capacité d'élaborer des solutions, d'examiner les preuves, de remettre en question les hypothèses et de prendre des décisions éclairées. L'autorité et la responsabilité demeurent entre les mains des personnes et des établissements responsables de ces décisions. COMPAiSS applique ce principe à sa technologie comme à ses propres activités.</p>
+    <h2>Les organisations n'ont pas à céder leur autorité à l'intelligence artificielle pour bénéficier de son intelligence.</h2>
+  </div>
+
+</main>
+
+
+<footer>
+  <div class="footer-inner">
+    <p style="margin:0 0 .6rem;"><a href="/recherche-et-publications.html">Recherche et publications</a> &middot; <a href="/a-propos.html" aria-current="page">À propos de COMPAiSS</a></p>
+    <p style="margin-top: 0.8rem;">
+      Contact : <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a>
+    </p>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Retour en haut">&uarr;</button>
+
+<script>
+  const backBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backBtn.style.display = window.scrollY > 300 ? 'block' : 'none';
+  });
+  backBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
