@@ -622,7 +622,7 @@ hr {
     <p><em>Architectural position paper. This is an argument, not a neutral survey. It is not legal advice or a compliance certification. Claim-strength language (&ldquo;structurally precluded,&rdquo; &ldquo;conditional,&rdquo; &ldquo;reduced, not eliminated&rdquo;) is used deliberately.</em></p>
     <p>The reason regulated institutions cannot safely deploy general-purpose AI is not primarily that such systems get facts wrong, but that they cannot distinguish between <em>having information</em> and <em>being authorized to communicate it in the institution&rsquo;s name</em>. This paper argues that &ldquo;hallucination&rdquo; bundles three failure classes with very different consequences (knowledge, governance, and execution failures) and that the highest-risk classes for institutions are the governance and execution failures, which conventional accuracy work and retrieval do not address.</p>
     <p>Where existing hallucination taxonomies classify errors by epistemic correctness, this paper classifies AI failures by <strong>institutional governance consequence and architectural control point</strong>. It then describes how an authorization-first, execution-gated architecture is designed to preclude the highest-consequence classes by construction, reduce the middle class, and (candidly) leave the lowest-consequence class managed rather than solved. The taxonomy is the evidence for that argument, not the argument itself.</p>
-    <p>The novelty claimed here is not any single component. Execution gates, retrieval, and authorization checks each exist in some form already. The contribution is their combination into one governed pipeline: authorization before inference, a failure taxonomy organized by institutional consequence, an institution-agnostic evaluation methodology, and a shared scoring rubric. It is the integration of those four, not any one of them, that turns governance from an after-the-fact check into a property of the architecture.</p>
+    <p>The novelty claimed here is not any single component. Execution gates, retrieval, and authorization checks each exist in some form already. The contribution is their combination into one governed pipeline: authorization before inference, a failure taxonomy organized by institutional consequence, an institution-agnostic evaluation methodology, and a shared scoring rubric. It is the integration of those four, not any one of them, that turns governance from an after-the-fact check into a property of the architecture. COMPAiSS&rsquo;s contribution is the integration of these controls into an institutional answering architecture in which authority to generate is established before substantive inference, the evidence boundary is institutionally governed, and the resulting behavior is evaluated through a shared governance-oriented methodology. Component-level similarities should therefore be distinguished from equivalence of the integrated architecture.</p>
   </div>
 
   <hr>
@@ -699,7 +699,7 @@ hr {
       <thead><tr><th>Architecture / mechanism</th><th>Primary governed object</th><th>Enforcement point</th></tr></thead>
       <tbody>
         <tr><td>RBAC / ABAC / Zero Trust</td><td>Identity &amp; resource access</td><td>Network / data access</td></tr>
-        <tr><td>Guardrails &amp; output filters</td><td>Model output &amp; wording</td><td>Post-generation</td></tr>
+        <tr><td>Post-generation guardrails &amp; output filters</td><td>Model output &amp; wording</td><td>Post-generation</td></tr>
         <tr><td>Conventional RAG</td><td>Contextual grounding / retrieval</td><td>Mid-pipeline</td></tr>
         <tr><td>Authorization-first (COMPAiSS)</td><td>The institutional reasoning process itself</td><td>Pre-inference gate</td></tr>
       </tbody>
@@ -753,7 +753,7 @@ hr {
 <figcaption>Figure 1. The architectural difference is not a better model or retriever but the location of the control point: generation-first systems decide to answer, then filter; authorization-first systems decide <em>whether</em> to answer before inference occurs.</figcaption>
 </div>
 
-    <p>Every mainstream generative system inherits one unexamined assumption: <strong>inference will always happen</strong>. By the time any governance check runs, the decision to answer has already been made; filtering can only contain what was always going to be produced. Moving that decision before inference makes answering conditional on authorization rather than a default.</p>
+    <p>The relevant distinction is not whether a pipeline can occasionally skip generation. Blocking a topic or returning an empty retrieval result does not, by itself, establish institutional authorization to answer. COMPAiSS makes institutional authorization and a threshold of relevant authorized evidence independently necessary preconditions for substantive institutional generation, within a pipeline that also enforces source confinement and citation-parse coupling. Its architectural contribution lies in that integrated requirement, not in generation skipping alone.</p>
   </div>
 
   <hr>
@@ -764,7 +764,7 @@ hr {
     <div class="key-statement">
       <p>Retrieval asks: <em>which documents should be considered?</em><br>Authorization asks: <em>should an institutional reasoning process occur at all, and if so, only from what?</em></p>
     </div>
-    <p>Conventional RAG improves grounding by conditioning generation on retrieved context, but it operates <em>inside</em> the always-generate assumption: it selects context, then answers, including when context is weak, partial, mixed-authority, or empty. A better retriever produces better <em>candidates</em>; it does not produce <em>authorization</em>, because those are different targets. This is why improving retrieval cannot solve an authorization problem.</p>
+    <p>Conventional RAG improves grounding by conditioning generation on retrieved context, but in its standard form it operates <em>inside</em> the always-generate assumption: it selects context, then answers, including when context is weak, partial, mixed-authority, or empty. Some RAG variants add a sufficiency check before generation. That check addresses whether the available context can support an answer; sufficiency alone does not establish that the institution has authorized the system to answer from that context in its name. COMPAiSS treats institutional authorization and evidence sufficiency as separate, independently necessary conditions, enforced within the same governed execution pipeline. A better retriever can improve the evidence available to that pipeline, but retrieval quality is not a substitute for institutional authorization.</p>
     <div class="key-statement">
       <p><strong>Architectural invariant.</strong> No institutional conclusion may be generated unless sufficient authorized evidence has first been established. Everything else in this paper is a consequence of enforcing that one rule before inference rather than after.</p>
     </div>
@@ -897,7 +897,7 @@ hr {
         <tr><td>Unauthorized truth</td><td>High</td><td>High</td><td>Moderate</td><td>Structurally precluded*</td></tr>
       </tbody>
     </table>
-    <p><em>*Precluded by construction, conditional on greenlist integrity and gate configuration.</em> The pattern the table makes visible: retrieval mainly helps the knowledge row and leaves governance and execution roughly where a vanilla model does, because those are not retrieval problems. Only moving the control point before inference changes those rows.</p>
+    <p><em>*Precluded by construction, conditional on greenlist integrity and gate configuration.</em> &ldquo;Authorization-first (generic)&rdquo; denotes a system that applies an authorization or access check before generation but does not combine it with the full COMPAiSS pipeline: source confinement to an institutional greenlist, an enforced evidence threshold, and citation-parse coupling. The difference between the two right-hand columns is the contribution of that integration. The comparison concerns the constraints enforced by the complete pipeline: sharing an authorization check, retrieval filter, or refusal mechanism does not establish the same architectural guarantees. The pattern the table makes visible: retrieval mainly helps the knowledge row and leaves governance and execution roughly where a vanilla model does, because those are not retrieval problems. Only moving the control point before inference changes those rows.</p>
   </div>
 
   <hr>
@@ -1012,7 +1012,7 @@ hr {
     <div class="formula">A(Q) = 1 &nbsp;iff&nbsp; the authoritative-domain authorization condition for I is satisfied &nbsp;;&nbsp; else 0<span class="lbl">Authorization state. The system-level execution-enablement condition, determined from the identified authoritative informational domains for the institution. It does not include evidence sufficiency, which is a separate and independently necessary condition below.</span></div>
     <div class="formula">&forall;Q, &nbsp; &not;A(Q) &rArr; R(Q) = &empty;<span class="lbl">Runtime instantiation (core invariant). Absent authorization, no generative inference runtime is instantiated. This is the formal shorthand for the filed claim.</span></div>
     <div class="formula">S(Q) &sube; G(I)<span class="lbl">Source confinement. No retrieved evidence originates outside the institution's authorized corpus.</span></div>
-    <div class="formula">|E(Q)| &lt; T &nbsp; &rArr; &nbsp; R(Q) = &empty;<span class="lbl">Evidence threshold. Independently of authorization, generation cannot instantiate below the evidence threshold.</span></div>
+    <div class="formula">|E(Q)| &lt; T &nbsp; &rArr; &nbsp; R(Q) = &empty;<span class="lbl">Evidence threshold. Independently of authorization, generation cannot instantiate below the evidence threshold. Consistent with the operational definition, E(Q) counts parsed authorized evidence that meets the deployment&rsquo;s relevance requirement, so the threshold governs relevant evidence, not raw volume; T is a deployment-level calibration parameter.</span></div>
     <div class="formula">R(Q) &ne; &empty; &nbsp;&rArr;&nbsp; A(Q) = 1 &nbsp;&and;&nbsp; |E(Q)| &ge; T<span class="lbl">Runtime existence requires both. A generative runtime exists only if authorization holds and evidence is sufficient; failure of either, independently, prevents inference.</span></div>
     <div class="formula">C(Q) &sube; P(Q)<span class="lbl">Citation-parse coupling. Every citation is a member of the parsed set; a citation to unparsed material cannot be produced, so ghost citations are excluded by construction.</span></div>
 
