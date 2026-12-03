@@ -524,7 +524,7 @@ hr {
   .page-header h1 { font-size: 1.7rem; }
   .nav ul { gap: 1rem; font-size: 0.75rem; }
 }
-.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--surface,#f5f6f8);border-left:3px solid var(--accent);padding:0.75rem 1rem;margin:0.9rem 0;overflow-x:auto;font-size:0.95rem;line-height:1.55;color:var(--text,#1a1a1a);}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg-panel-soft);border-left:3px solid var(--accent);padding:0.75rem 1rem;margin:0.9rem 0;overflow-x:auto;font-size:0.95rem;line-height:1.55;color:var(--text-heading);}
 .formula .lbl{display:block;font-family:system-ui,-apple-system,sans-serif;color:var(--text-muted);font-size:0.82rem;margin-top:0.45rem;line-height:1.4;}
 #appendix h3{margin-top:1.6rem;}
 </style>
@@ -1005,7 +1005,7 @@ hr {
   <div class="content-section" id="appendix">
     <h2>Appendix A. Formal specification of authorization-first architecture</h2>
     <p>The core claims of this architecture are deterministic, and therefore admit a formal statement. This appendix separates three kinds of statement that are easily conflated: invariants that hold by construction under stated conditions, residual quality properties that the invariants deliberately do not cover, and metrics that are measured rather than guaranteed. The separation is the point of the appendix, because it marks exactly where the architectural guarantee ends and empirical performance begins. The expressions are intentionally simple; their value is precision, not mathematical depth. They are formal shorthand for the architecture as filed (CIPO 3,299,174; USPTO 19/455,963), not an independent or broader claim.</p>
-    <p><strong>Notation.</strong> <em>Q</em> a query; <em>I</em> the identified institution; <em>G(I)</em> the authorized greenlist (corpus) for <em>I</em>; <em>S(Q)</em> the retrieved sources; <em>E(Q)</em> the parsed evidence delivered for <em>Q</em>; <em>P(Q)</em> the parsed-evidence set; <em>C(Q)</em> the citations in the answer; <em>T</em> the evidence threshold; <em>A(Q)</em> the authorization state, in {0, 1}; <em>R(Q)</em> the generative inference runtime; &empty; no runtime.</p>
+    <p><strong>Notation.</strong> <em>Q</em> a query; <em>I</em> the identified institution; <em>G(I)</em> the authorized greenlist (corpus) for <em>I</em>; <em>S(Q)</em> the retrieved sources; <em>E(Q)</em> the parsed evidence delivered for <em>Q</em>; <em>P(Q)</em> the parsed-evidence set; <em>C(Q)</em> the citations in the answer; <em>T</em> the evidence threshold; <em>A(Q)</em> the authorization state, in {0, 1}; <em>R(Q)</em> the generative inference runtime; &empty; no runtime. The sets nest as follows: <em>S(Q)</em> is the set of retrieved candidate sources; <em>P(Q)</em> &sube; <em>S(Q)</em> is the subset successfully parsed; <em>E(Q)</em> &sube; <em>P(Q)</em> is the portion of that parsed evidence that meets the deployment&rsquo;s relevance requirement and is delivered to inference. Because <em>S(Q)</em> &sube; <em>G(I)</em>, it follows that <em>E(Q)</em> &sube; <em>G(I)</em>.</p>
 
     <h3>A.1 Deterministic invariants</h3>
     <p>These hold by construction, conditional on the stated dependencies: greenlist coverage and confinement, gate calibration, and a correctly set threshold. These are pre-inference invariants: they govern whether, and from what, a runtime may instantiate, not what the runtime then says. Authorization and evidence sufficiency are two independent conditions, applied in sequence (the authorization gate first, then the evidence threshold), and each is separately necessary for a runtime to exist.</p>
@@ -1028,7 +1028,7 @@ hr {
 
     <h3>A.3 Measured evaluation metrics</h3>
     <p>These quantify how a deployed system behaves. They are outcomes, not invariants, and some cannot always be computed: formal claim-level fidelity depends on the evidence package supplied for a given evaluation round.</p>
-    <div class="formula">F = N<sub>authorized</sub> / N<sub>institutional</sub><span class="lbl">Constitutional Fidelity. The share of institutional claims supported by authorized evidence; F = 1 is perfect fidelity, observed rather than guaranteed.</span></div>
+    <div class="formula">F = N<sub>authorized</sub> / N<sub>institutional</sub><span class="lbl">Constitutional Fidelity. The share of institution-specific claims that are supported by authorized evidence and preserve that evidence&rsquo;s numbers, conditions, and modality, as defined in Section 10; F = 1 is perfect fidelity, observed rather than guaranteed.</span></div>
     <div class="formula">GPR = ( Total &minus; Type&nbsp;B ) / Total &nbsp;, over evaluated answers<span class="lbl">Governance Preservation Rate. The share of answers with no Type B violation. Reported aggregate: 98.7 percent across 159 evaluated answers.</span></div>
     <p>Related measured quantities (Authorization Accuracy, False Authorization Rate, Evidence Integrity) are computed where a frozen ground-truth record and corpus text permit.</p>
     <p>The division across A.1, A.2, and A.3 is the whole purpose of the appendix. A.1 states what the architecture guarantees by construction; A.2 states, in the same vocabulary, exactly what it does not; A.3 states what was measured. A reader can therefore see the boundary of the guarantee rather than infer it.</p>
