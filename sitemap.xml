@@ -18,6 +18,22 @@
   </url>
 
   <url>
+    <loc>https://compaiss.ca/about.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/about.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/a-propos.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/about.html"/>
+  </url>
+
+  <url>
     <loc>https://compaiss.ca/governance.html</loc>
     <lastmod>2026-11-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/governance.html"/>
@@ -147,7 +163,7 @@
 
   <url>
     <loc>https://compaiss.ca/beyond-hallucination-final-v7.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/beyond-hallucination-final-v7.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/beyond-hallucination-fr.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/beyond-hallucination-final-v7.html"/>
@@ -155,7 +171,7 @@
 
   <url>
     <loc>https://compaiss.ca/beyond-hallucination-fr.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/beyond-hallucination-final-v7.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/beyond-hallucination-fr.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/beyond-hallucination-final-v7.html"/>
