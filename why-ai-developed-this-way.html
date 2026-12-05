@@ -498,7 +498,7 @@ hr {
       <li><a href="/ai-risk-assessment.html">AI Risk Assessment</a></li>
       <li><a href="/compaiss_demos_and_pricing.html">COMPAiSS Demos & Benchmarking</a></li>
       <li><a href="/deployment-and-institutional-fit.html">Deployment and Institutional Fit</a></li>
-      <li><a href="/index_french.html">FR</a></li>
+      <li><a href="/pourquoi-lia-a-evolue-ainsi.html">FR</a></li>
     </ul>
   </nav>
 </header>
@@ -509,7 +509,7 @@ hr {
     <div class="eyebrow">The Structural Argument</div>
     <h1>Why AI Developed This Way -<br>And Why That Path Cannot Solve the Problem</h1>
     <p class="subtitle">
-      An examination of the foundational assumption built into every major AI system - and what an exploratory prior-art search found about whether anyone has challenged it.
+      An examination of the foundational assumption built into most major AI systems - and what exploratory prior-art searches and continuing monitoring have found about whether anyone has challenged it.
     </p>
     <p class="road-ref">
       This page builds on the argument introduced in <a href="/assets/road_less_travelled_revised.pdf">The Road Less Travelled - Rethinking Generative AI Costs, Safety, and Trust in Regulated Institutions</a>, which explores why the standard AI paradigm produces structural costs and risks that regulated organizations cannot fully mitigate. The analysis below extends that argument to the technical record.
@@ -519,7 +519,7 @@ hr {
   <div class="section-nav">
     <strong>Navigate</strong>
     <ul>
-      <li><a href="#the-assumption">The Assumption No One Questioned</a></li>
+      <li><a href="#the-assumption">The Assumption Rarely Questioned</a></li>
       <li><a href="#what-the-field-built">What the Field Built on That Assumption</a></li>
       <li><a href="#the-research">What an Exploratory Prior-Art Search Found</a></li>
       <li><a href="#ai-convergence">Four AI Systems, One Exploratory Finding</a></li>
@@ -530,10 +530,10 @@ hr {
 
   <!-- SECTION 1 -->
   <div class="content-section" id="the-assumption">
-    <h2>The Assumption No One Questioned</h2>
+    <h2>The Assumption Rarely Questioned</h2>
     <p class="section-intro">How an engineering convenience became an architectural foundation.</p>
 
-    <p>When the first large language models were deployed for public use, one decision was made early and never revisited: inference would always happen. When a user submits a question, the model generates a response. That is how the system works. It is not a policy choice. It is not a configuration option. It is the foundational assumption of virtually every generative AI system built in the past decade.</p>
+    <p>When the first large language models were deployed for public use, one decision was made early and rarely revisited: inference would always happen. When a user submits a question, the model generates a response. That is how the system works. It is not a policy choice. It is not a configuration option. It is the foundational assumption of virtually every generative AI system built in the past decade.</p>
 
     <p>The reasoning behind this assumption was sound. Models deployed as services need to be available. Latency matters. Pre-provisioned inference endpoints are faster and cheaper to operate at scale. And at the time, the primary goal was demonstrating capability - showing what these systems could do when given a question.</p>
 
@@ -541,10 +541,10 @@ hr {
 
     <div class="assumption-block">
       <div class="assumption-label">The unexamined assumption</div>
-      <p class="assumption-text">Generative inference is assumed to be available. The system is designed to produce a response. Risk is managed by controlling what enters the model and what leaves it - not by deciding whether the model should operate at all. Even when individual requests are blocked before execution, the generative runtime remains deployed, callable, and ready.</p>
+      <p class="assumption-text">Generative inference is assumed to be available. The system is designed to produce a response. Risk is managed by controlling what enters the model and what leaves it - not by deciding whether the model should operate at all. Even where individual requests can be blocked before generation, the test is usually whether the request is permitted, not whether institution-authorized evidence exists to support an answer.</p>
     </div>
 
-    <p>This assumption is not unreasonable for consumer AI. It is, however, structurally incompatible with regulated institutional environments - and the field has never seriously asked whether it needed to be true.</p>
+    <p>This assumption is not unreasonable for consumer AI. It is, however, poorly suited to regulated institutional environments, where the authority to generate an answer must be established before generation begins.</p>
   </div>
 
   <hr>
@@ -552,21 +552,21 @@ hr {
   <!-- SECTION 2 -->
   <div class="content-section" id="what-the-field-built">
     <h2>What the Field Built on That Assumption</h2>
-    <p class="section-intro">Decades of innovation - all within the same foundational constraint.</p>
+    <p class="section-intro">Years of rapid innovation - largely within the same foundational constraint.</p>
 
     <p>Once inference-first became the default, an entire ecosystem of tools and techniques developed to manage the consequences. Each generation of improvement addressed the symptoms of always-on inference without questioning the premise.</p>
 
-    <p>Retrieval-augmented generation (RAG) narrowed what the model could see, but the model still generated a response for every request - including requests for which no authoritative information existed. Guardrails and content filters applied rules to outputs after the model had already produced them. Safety classifiers evaluated responses after generation and substituted refusal messages when necessary. Constitutional AI trained models to decline certain requests - but a decline is itself a generative output, produced by an inference process that ran to completion.</p>
+    <p>Retrieval-augmented generation (RAG) narrowed what the model could see, but the model typically still generated a response even when authoritative evidence was unavailable. Guardrails and content filters applied rules to outputs after the model had already produced them. Safety classifiers evaluated responses after generation and substituted refusal messages when necessary. Constitutional AI trained models to decline certain requests - but a decline is itself a generative output, produced by an inference process that ran to completion.</p>
 
-    <p>Role-based access control determined who could reach an inference endpoint. It did not determine whether an inference runtime should exist for a given request. Identity and access management governed service invocation. It did not govern whether the service's generative capacity should be instantiated at all.</p>
+    <p>Role-based access control determined who could reach an inference endpoint. It did not determine whether an answer should be generated for a given request. Identity and access management governed who could invoke a service. It did not govern whether the evidence available for a particular question justified generating an answer at all.</p>
 
-    <p>In each case, the architecture assumed a standing, callable generative runtime. Some systems - AWS Bedrock Guardrails, moderation endpoints, and policy engines - can block individual requests before tokens are generated. But the inference service itself remains deployed regardless of the outcome. Control is applied around a standing capability, not before it exists.</p>
+    <p>In each case, generation was the default outcome. Some systems - AWS Bedrock Guardrails, moderation endpoints, and policy engines - can block individual requests before any tokens are generated and return a fixed message instead. That is a genuine pre-generation control. But the question these controls ask is whether the request violates a policy, not whether the institution has authorized evidence that supports an answer. Generation remains the default unless something is found to stop it.</p>
 
     <div class="highlight-block">
-      <p><strong>The result is an arms race.</strong> As models become more capable, they become harder to control. A more capable system has more ways to generate convincing but incorrect responses, more ways to operate outside intended boundaries, and more ways to sound authoritative when it is wrong. The field responds by adding more controls - which increases complexity and cost without resolving the underlying structural problem. As AI systems continue to improve, the assumption that they should always answer becomes harder - not easier - to justify in regulated environments.</p>
+      <p><strong>The result is an arms race.</strong> As models become more capable, the potential consequences of unauthorized generation can increase. A more capable system can have more ways to generate convincing but incorrect responses, more ways to operate outside intended boundaries, and more ways to sound authoritative when it is wrong. The field responds by adding more controls - which increases complexity and cost without resolving the underlying structural problem. As AI systems continue to improve, the assumption that they should always answer becomes harder - not easier - to justify in regulated environments.</p>
     </div>
 
-    <p>This is not a criticism of any particular system or vendor. It is a description of what happens when an entire industry builds on a shared assumption that no one has tested.</p>
+    <p>This is not a criticism of any particular system or vendor. It is a description of what happens when an entire industry builds on a shared assumption that has rarely been tested.</p>
   </div>
 
   <hr>
@@ -587,6 +587,8 @@ hr {
     <div class="highlight-block">
       <p><strong>The research conclusion across all four stages:</strong> The dominant literature and patent corpus uniformly assume inference-first architectures with post-generation control. This assumption is not incidental. It is structural - embedded in claim language, execution diagrams, and architectural descriptions across the major institutions working on this problem. No examined system discloses or suggests conditioning the existence of generative inference on pre-execution authorization, or treating unauthorized queries as terminally non-generative states.</p>
     </div>
+
+    <p><strong>How these findings should be read today.</strong> The search above reflects the material examined at the time, and its conclusions are reported as they were reached. Its framing - whether a generative runtime <em>exists</em> - has since been refined. COMPAiSS itself calls externally hosted models whose infrastructure exists regardless of any single request; what it controls is whether the answer model is called for that request, and on what basis. The distinction that matters is therefore not runtime existence but the conditions under which answer generation is permitted. Continuing monitoring of research, products, publications and open-source projects has since identified documented examples of individual elements - including pre-generation gating, deterministic refusal, authorization-first retrieval, source-authority assessment and evidence-sufficiency assessment. None reviewed has yet been verified as combining them in a materially equivalent architecture.</p>
 
     <p>For readers who want to see how this assumption appears across real systems and patents, the following examples illustrate the same execution pattern repeated across the major institutions working on this problem.</p>
 
@@ -642,8 +644,8 @@ hr {
             <tr>
               <td>AWS Bedrock Guardrails</td>
               <td class="col-org">Amazon</td>
-              <td>Blocks prompts before token generation; no foundation model billing if input is blocked. However, the inference service remains deployed and callable as standing infrastructure. Blocked requests return templated messages - not non-generative terminal states. The model endpoint exists regardless of the authorization outcome.</td>
-              <td class="col-verdict">Runtime persists</td>
+              <td>Blocks prompts before token generation; no foundation model billing if input is blocked, and a fixed message is returned. This is a genuine pre-generation, non-generative control. The trigger, however, is a content or topic policy applied to the request - not whether institution-authorized evidence supports an answer.</td>
+              <td class="col-verdict">Policy gate, not evidence gate</td>
             </tr>
             <tr>
               <td>Constitutional AI / Refusal Stacks</td>
@@ -654,8 +656,8 @@ hr {
             <tr>
               <td>IAM / RBAC Systems (Azure, AWS, Google Cloud)</td>
               <td class="col-org">Microsoft / Amazon / Google</td>
-              <td>Permit or deny access to existing inference endpoints based on identity and role. Authorization governs who may call a deployed service - it does not govern whether a generative runtime may exist for a given request. The model endpoint is pre-provisioned independently of per-request authorization decisions.</td>
-              <td class="col-verdict">Access, not existence</td>
+              <td>Permit or deny access to existing inference endpoints based on identity and role. Authorization governs who may call a deployed service - it does not govern whether the evidence available for a given request justifies generating an answer.</td>
+              <td class="col-verdict">Access, not evidence</td>
             </tr>
           </tbody>
         </table>
@@ -733,9 +735,9 @@ Read the full paper (PDF) →
       </div>
     </div>
 
-    <p>The agreement across four AI systems - each prompted adversarially, each with access to different sources, each reasoning without access to the others' outputs - is worth noting, but it illustrates the argument rather than validating it. It is not that each system failed to find the prior art. It is that each system, examining the field from a different angle, identified the same structural assumption: inference-first architectures with post-generation control are universal in the existing art. The alternative - authorization as a prerequisite to inference existence - was not found. The findings are based on publicly documented systems and available literature - not a claim that no undiscovered system exists, but a consistent finding that the dominant architectural pattern, across every examined category, treats inference as a standing capability to be governed rather than a conditional state to be earned.</p>
+    <p>The agreement across four AI systems - each prompted adversarially, each with access to different sources, each reasoning without access to the others' outputs - is worth noting, but it illustrates the argument rather than validating it. It is not that each system failed to find the prior art. It is that each system, examining the field from a different angle, identified the same structural assumption: inference-first architectures with post-generation control were the dominant pattern in the material examined. An architecture that conditions answer generation on institution-authorized evidence was not identified. The findings are based on publicly documented systems and available literature - not a claim that no undiscovered system exists, but a consistent finding that the dominant architectural pattern, across every examined category, treats inference as a standing capability to be governed rather than a conditional state to be earned.</p>
 
-    <p>This is what the exploratory search suggests: not that no one thought about AI safety, or hallucination prevention, or institutional governance. People have thought extensively about all of those things. In the material reviewed, in addressing all of those problems, the field has not systematically treated the existence of inference itself as a control point. The assumption that it should always occur was rarely examined as a design choice.</p>
+    <p>This is what the exploratory search suggests: not that no one thought about AI safety, or hallucination prevention, or institutional governance. People have thought extensively about all of those things. In the material reviewed, in addressing all of those problems, the field has not systematically treated institutional authorization of evidence as a prerequisite for answer-model execution. The assumption that an answer should always be generated was rarely examined as a design choice.</p>
   </div>
 
   <hr>
@@ -747,7 +749,13 @@ Read the full paper (PDF) →
 
     <p>The conventional question in AI system design is: <em>how do we improve the responses AI produces?</em> More retrieval, better filtering, stronger guardrails, more moderation. Each of these answers assumes the model will run and asks how to shape what comes out.</p>
 
-    <p>COMPAiSS asks a different question first: <em>under what conditions should this system be permitted to produce a response at all?</em> That question is answered before inference begins. If the answer is that no authoritative institutional basis exists for a response, the answer model does not run. There is no response to filter, no hallucination to catch, no refusal to generate. There is no response to evaluate, because no response was ever produced. The system enters a non-generative state and provides the user with the authoritative source directly.</p>
+    <p>COMPAiSS asks a different question first: <em>under what conditions should this system be permitted to produce a response at all?</em> That question is answered before the answer model is called. If no authorized institutional source content can be retrieved and read for the question, the answer model does not run. There is no response to filter, no hallucination to catch, no refusal to generate, because no answer was ever produced. Application code - not the model - ends the request and returns a fixed, non-generative message. This gate establishes that authorized evidence is available. Relevance is assessed earlier, when candidate pages are ranked; whether the evidence retrieved is sufficient to answer the question is not checked separately before the call, and is left to the answer model, which is instructed to rely only on authorized sources.</p>
+
+    <p>This does not mean COMPAiSS avoids AI models before that point. Detecting the language of a question, translating it, rewriting it for search, ranking candidate pages and judging whether a question is clearly outside the institution's scope can all involve model calls. What differs is their role: they help find and assess evidence, and they inform the authorization decision, but none of them can produce the answer, and none can override the decision. The decision is enforced by application logic.</p>
+
+    <div class="highlight-block">
+      <p><strong>Probabilistic assessment, deterministic enforcement.</strong> Some of the assessments that inform the decision are probabilistic. The enforcement is not: once authorization fails, the answer model is not called, whatever it might have been able to say. This does not guarantee that every authorization decision is correct. It guarantees that the decision, once made, governs what the system is permitted to do.</p>
+    </div>
 
     <p>To see what this looks like in practice, consider what happens when a user asks the McGill University deployment a question outside its institutional scope:</p>
 
@@ -763,14 +771,14 @@ Read the full paper (PDF) →
   </p>
 </div>
 
-<p>No answer was generated. The answer model was never called. The response above was produced by a deterministic redirect, not a language model. The system recognized the absence of institutional authority before any answer could be written and returned a standard, non-generative response, at no answer-generation cost.</p>
+<p>No answer was generated. The answer model was never called. The judgement that the question was clearly out of scope came from a scope-assessment step, which uses a language model as a classifier; the response itself is fixed text, and application code, not a model, ended the request before any answer could be written - at no answer-generation cost. This is a <em>hard redirect</em>, used when a question is entirely outside the institution's scope. For questions closer to the institution's mandate, a deployment can instead give a <em>soft redirect</em>: a short reply, generated from authorized sources, that explains the question is out of scope and points to related institutional resources. A soft redirect is only possible when authorized institutional content has been retrieved: the answer model is then called with that content, and its instructions direct it to explain that the question is out of scope and to refer to related resources rather than answer the original question. That limit is set by the model's instructions, not by a separate gate. Where no authorized content can be retrieved, the answer model is not called at all.</p>
     
-    <p>This changes several things at once. It prevents the generation of answers beyond authorized institutional sources - not by catching fabricated responses after they have been produced, but by preventing the conditions under which those responses would be generated.</p>
+    <p>This changes several things at once. When no authorized evidence is available, it prevents an answer from being generated at all - not by catching a fabricated response after it has been produced, but by not calling the model that would produce it. It removes the cost of answer generation for those requests. And it makes the decision auditable: for each request, the logs record whether authorization succeeded and whether the answer model was called.</p>
 
-    <p>It also changes what "failure" looks like. When a standard AI system encounters a question it cannot answer reliably, it typically produces a response anyway - one that may sound authoritative, may blend accurate information with inference, and may be acted upon before its limitations are recognized. When COMPAiSS cannot authorize a response, it produces nothing generative. The system is honest about its limits in the only way a system can be truly honest: by not operating beyond them.</p>
+    <p>It also changes what "failure" looks like. When a standard AI system encounters a question it cannot answer reliably, it typically produces a response anyway - one that may sound authoritative, may blend accurate information with inference, and may be acted upon before its limitations are recognized. When the authorization gate fails, COMPAiSS produces nothing generative. The system is honest about its limits in the only way a system can be truly honest: by not operating beyond them.</p>
 
     <div class="highlight-block">
-      <p><strong>The distinction is not about how well AI answers questions.</strong> It is about whether AI should answer a given question at all - and whether that decision is made architecturally, before inference begins, rather than probabilistically, after a response has already been produced.</p>
+      <p><strong>The distinction is not about how well AI answers questions.</strong> It is about whether AI should answer a given question at all - and whether that decision is made before substantive answer generation begins, with the authorization decision enforced by application logic rather than left to the discretion of the answer model.</p>
       <p>In regulated environments, that distinction is the difference between a system that can be governed and one that can only be managed.</p>
     </div>
   </div>
@@ -786,16 +794,22 @@ Read the full paper (PDF) →
 
     <p>Regulated institutional environments are different. Universities, government service departments, hospitals, professional regulatory bodies, and similar institutions provide information that affects rights, obligations, eligibility, and access to services. In these environments, an incorrect answer is not merely unhelpful. It can misrepresent official policy, produce actionable misinformation, and carry legal, clinical, or procedural consequences that cannot be undone after the fact.</p>
 
-    <p>These institutions also face a specific governance obligation that consumer AI contexts do not: they must be able to demonstrate how unauthorized or out-of-scope responses are prevented - not merely managed after they occur. Procurement frameworks, ethics review panels, and government oversight bodies increasingly require institutional AI systems to show that their governance architecture is deterministic and auditable, not probabilistic and monitored.</p>
+    <p>These institutions also face a specific governance obligation that consumer AI contexts do not: they must be able to demonstrate how unauthorized or out-of-scope responses are prevented - not merely managed after they occur. Institutional procurement, ethics review and oversight processes increasingly emphasize demonstrable, auditable governance controls.</p>
 
-    <p>The inference-first architecture, however well-managed, cannot fully satisfy that requirement. It can show that outputs are reviewed and filtered. It cannot show that unauthorized inference never occurred, because unauthorized inference is structurally possible in any system where inference is always available. The controls operate after the fact.</p>
+    <p>The inference-first architecture, however well-managed, cannot fully satisfy that requirement. It can show that outputs are reviewed and filtered. It cannot show that an answer was never generated without an authorized basis, because generation is the default in any system where the model is always called. Its controls largely operate after the fact.</p>
 
-    <p>COMPAiSS satisfies this requirement structurally. Because authorization precedes inference, every interaction follows a documented, reproducible path through the authorization decision. The institution controls which sources are authoritative. The institution defines the scope boundary. The system enforces both before any generative computation takes place. That is not a monitoring claim or a performance claim. It is an architectural claim - and it is one the existing art does not make.</p>
+    <p>COMPAiSS satisfies this requirement structurally. Because authorization precedes answer generation, every request passes through a recorded authorization decision before the answer model can be called. The institution controls which sources are authoritative. The institution defines the scope boundary. The system enforces both before any answer is generated. That is not a monitoring claim or a performance claim. It is an architectural claim - one that should be, and can be, verified: in each deployment, tests in which authorization fails should show in the logs that the answer model was not called. In the material reviewed to date, no other system has been verified as combining these properties in a materially equivalent architecture.</p>
 
 <div class="highlight-block">
-      <p>The field has spent a decade making AI better at answering questions. In many of the environments where it matters most, the critical requirement is something different: a system that is honest about when it should not answer at all - and that enforces that honesty architecturally, not probabilistically.</p>
+      <p>The field has spent a decade making AI better at answering questions. In many of the environments where it matters most, the critical requirement is something different: a system that is honest about when it should not answer at all - and that enforces that decision through deterministic application logic.</p>
       <p>That is the problem the current path cannot fully solve. And it is why a different architectural approach is not merely an incremental improvement, but a structural departure from the assumption that has defined the field.</p>
     </div>
+
+<div class="highlight-block" style="margin-top:1.5rem;">
+  <p style="margin:0 0 0.4rem;font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);font-weight:700;font-family:system-ui,-apple-system,sans-serif;">Related Investigation</p>
+  <p style="margin:0 0 0.6rem;font-size:0.95rem;color:var(--text-main);max-width:none;line-height:1.65;">When Copilot analyzed the assumptions behind modern AI architectures, it reached the same foundational distinction described on this page. That exploratory exchange is documented in a structured analytical investigation.</p>
+  <p style="margin:0;font-size:0.95rem;max-width:none;"><a href="/architecture-investigation.html">Read the structured architectural investigation →</a></p>
+</div>
 
 <div class="highlight-block" style="margin-top:1.5rem;">
       <h3>The Implication That Follows</h3>
@@ -813,11 +827,7 @@ Read the full paper (PDF) →
   <div class="footer-inner">
     <p style="margin:0 0 .6rem;"><a href="/research-and-publications.html">Research &amp; Publications</a> &middot; <a href="/about.html">About COMPAiSS</a></p>
     <p>COMPAiSS - Patent Pending: CIPO 3,299,174 / USPTO 19/455,963</p>
-<div class="highlight-block" style="margin-top:2rem;">
-  <p style="margin:0 0 0.4rem;font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);font-weight:700;font-family:system-ui,-apple-system,sans-serif;">Related Investigation</p>
-  <p style="margin:0 0 0.6rem;font-size:0.95rem;color:var(--text-main);max-width:none;line-height:1.65;">When Copilot analyzed the assumptions behind modern AI architectures, it reached the same foundational distinction described on this page. That exploratory exchange is documented in a structured analytical investigation.</p>
-  <p style="margin:0;font-size:0.95rem;max-width:none;"><a href="/architecture-investigation.html">Read the structured architectural investigation →</a></p>
-</div>    </p>
+<p style="margin-top: 0.8rem;">Contact: <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a></p>
   </div>
 </footer>
 
