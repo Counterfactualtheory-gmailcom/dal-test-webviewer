@@ -1426,8 +1426,18 @@ hr {
 
     <p class="roi-note">Illustrative projections, not measured outcomes. A routine inquiry resolved without a staff contact is one that no longer reaches staff because a COMPAiSS session answered it; one session may cover several questions, and the priced deployment includes approximately 12,000 sessions a year. Freed time is a ceiling: staff oversight, follow-up questions and time spent supporting the system reduce it, and not every freed hour becomes an appointment. Actual figures should be measured during the institutional pilot.</p>
 
+<style>
+.fin-summary{list-style:none;display:flex;align-items:center;gap:0.7rem;box-shadow:0 0 0 0 rgba(76,175,130,0.5);transition:background 0.15s;}
+.fin-summary::-webkit-details-marker{display:none;}
+.fin-summary:hover{background:rgba(76,175,130,0.26)!important;}
+.fin-summary .fin-icon{flex:0 0 auto;width:1.8rem;height:1.8rem;border-radius:50%;background:#4caf82;color:#0c2d5a;display:flex;align-items:center;justify-content:center;font-weight:800;}
+.fin-summary .fin-hint{margin-left:auto;font-size:0.8rem;font-weight:600;color:#c6f2db;white-space:nowrap;}
+.fin-summary .fin-arrow{display:inline-block;transition:transform 0.2s;}
+details[open] > .fin-summary .fin-arrow{transform:rotate(90deg);}
+@media(max-width:600px){.fin-summary .fin-hint{display:none;}}
+</style>
     <details style="margin:1.8rem 0 0;font-family:system-ui,-apple-system,sans-serif;">
-      <summary style="cursor:pointer;padding:0.9rem 1.2rem;background:rgba(240,196,76,0.08);border:1px solid var(--border-accent);border-radius:var(--radius);font-size:0.95rem;color:var(--accent);font-weight:600;">Financial planning view: value of the capacity freed</summary>
+      <summary class="fin-summary" style="cursor:pointer;padding:1rem 1.3rem;background:rgba(76,175,130,0.16);border:2px solid #4caf82;border-radius:var(--radius);font-size:1rem;color:#6fe0a8;font-weight:700;"><span class="fin-icon">$</span><span>Financial planning view: value of the capacity freed</span><span class="fin-hint">Click to see the dollar value <span class="fin-arrow">&#9656;</span></span></summary>
       <div style="padding:1.4rem 0.2rem 0;">
         <p style="font-size:0.9rem;">For budget planning, the freed capacity can be expressed in dollars. This is the value of staff time redirected to other work, not a cash saving: it does not reduce payroll or release funds from the budget.</p>
         <div class="roi-slider-row">

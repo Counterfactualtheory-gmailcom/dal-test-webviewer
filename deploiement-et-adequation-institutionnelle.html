@@ -1433,8 +1433,18 @@ hr {
 
     <p class="roi-note">Projections illustratives, et non résultats mesurés. Une demande courante résolue sans contact avec le personnel est une demande qui ne parvient plus au personnel parce qu’une session COMPAiSS y a répondu; une session peut couvrir plusieurs questions, et le déploiement tarifé comprend environ 12 000 sessions par année. Le temps libéré est un maximum : la supervision par le personnel, les questions de suivi et le temps consacré au soutien du système le réduisent, et chaque heure libérée ne devient pas nécessairement un rendez-vous. Les chiffres réels devraient être mesurés pendant le projet pilote institutionnel.</p>
 
+<style>
+.fin-summary{list-style:none;display:flex;align-items:center;gap:0.7rem;box-shadow:0 0 0 0 rgba(76,175,130,0.5);transition:background 0.15s;}
+.fin-summary::-webkit-details-marker{display:none;}
+.fin-summary:hover{background:rgba(76,175,130,0.26)!important;}
+.fin-summary .fin-icon{flex:0 0 auto;width:1.8rem;height:1.8rem;border-radius:50%;background:#4caf82;color:#0c2d5a;display:flex;align-items:center;justify-content:center;font-weight:800;}
+.fin-summary .fin-hint{margin-left:auto;font-size:0.8rem;font-weight:600;color:#c6f2db;white-space:nowrap;}
+.fin-summary .fin-arrow{display:inline-block;transition:transform 0.2s;}
+details[open] > .fin-summary .fin-arrow{transform:rotate(90deg);}
+@media(max-width:600px){.fin-summary .fin-hint{display:none;}}
+</style>
     <details style="margin:1.8rem 0 0;font-family:system-ui,-apple-system,sans-serif;">
-      <summary style="cursor:pointer;padding:0.9rem 1.2rem;background:rgba(240,196,76,0.08);border:1px solid var(--border-accent);border-radius:var(--radius);font-size:0.95rem;color:var(--accent);font-weight:600;">Vue de planification financière : valeur de la capacité libérée</summary>
+      <summary class="fin-summary" style="cursor:pointer;padding:1rem 1.3rem;background:rgba(76,175,130,0.16);border:2px solid #4caf82;border-radius:var(--radius);font-size:1rem;color:#6fe0a8;font-weight:700;"><span class="fin-icon">$</span><span>Vue de planification financière : valeur de la capacité libérée</span><span class="fin-hint">Cliquez pour voir la valeur en dollars <span class="fin-arrow">&#9656;</span></span></summary>
       <div style="padding:1.4rem 0.2rem 0;">
         <p style="font-size:0.9rem;">Aux fins de la planification budgétaire, la capacité libérée peut être exprimée en dollars. Il s’agit de la valeur du temps du personnel réaffecté à d’autres tâches, et non d’une économie directe : elle ne réduit pas la masse salariale et ne libère pas de fonds dans le budget.</p>
         <div class="roi-slider-row">
