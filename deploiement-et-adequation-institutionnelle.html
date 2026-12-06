@@ -681,7 +681,7 @@ hr {
       <li><a href="#pricing">Tarification institutionnelle pour l'enseignement supérieur</a></li>
       <li><a href="#procurement-readiness">Approvisionnement et préparation en matière de sécurité</a></li>
       <li><a href="#competitor-comparison">Comparaison des modèles de déploiement</a></li>
-      <li><a href="#roi">Retour sur investissement</a></li>
+      <li><a href="#roi">Accroître la capacité de conseil aux étudiants</a></li>
       <li><a href="#healthcare">Santé et systèmes hospitaliers</a></li>   
       <!-- <li><a href="#callcentre-pricing">Tarification – centres d'appels et secteur public</a></li> -->
     </ul>
@@ -995,6 +995,11 @@ hr {
     </div>
 
     <div class="key-line">« Nous n'avons pas besoin de reconstruire ou de nous intégrer aux systèmes existants pour apporter de la valeur. COMPAiSS fonctionne en parallèle, réduisant les coûts, la complexité et le risque tout en améliorant immédiatement la qualité de l'information. »</div>
+
+    <h3 style="color:var(--text-heading);font-size:1.3rem;margin:2.5rem 0 0.8rem;">Établir la valeur institutionnelle avant l’approvisionnement</h3>
+    <p>Les évaluations institutionnelles gratuites permettent aux responsables opérationnels, aux gestionnaires de l’information, aux équipes TI et aux décideurs institutionnels d’évaluer un déploiement COMPAiSS fonctionnel avant de prendre un engagement financier.</p>
+    <p>Évaluez la performance en fonction de vos propres exigences institutionnelles et de vos solutions d’IA existantes, avec un cheminement clair vers un projet pilote officiel ou un déploiement institutionnel.</p>
+    <p><a href="/gouvernance-en-action.html#institutional-evaluation">Découvrir l’évaluation institutionnelle gratuite &rarr;</a></p>
  <hr>
 
 </div>
@@ -1014,7 +1019,7 @@ hr {
   <p>COMPAiSS est offert sous forme de licence de plateforme institutionnelle. L'infrastructure, le traitement IA, la surveillance de la gouvernance, le suivi et les rapports sont tous inclus dans les frais de licence annuels. Les institutions ne gèrent pas et ne paient pas séparément les composantes sous-jacentes.</p>
   <p>La tarification ci-dessous illustre un déploiement ciblé des Affaires étudiantes et des services dans une université de taille moyenne comptant environ 5 000 à 8 000 étudiants, avec un volume projeté d’environ 12 000 sessions annuelles. Il ne s’agit pas d’un déploiement à l’échelle de l’université. La tarification applicable aux autres établissements repose sur les unités de service participantes, la portée des sources autorisées, l’utilisation projetée et les exigences de gouvernance, plutôt que sur le seul effectif total de l’établissement.</p>
 <div class="cost-summary-grid">
-    <div class="cost-item"><div class="ci-label">Projet pilote institutionnel</div><div class="ci-value">2 000 $</div><div class="ci-sub">Configuré en 2 semaines et entièrement crédité sur l’année 1</div></div>
+    <div class="cost-item"><div class="ci-label">Projet pilote institutionnel</div><div class="ci-value">2 000 $</div><div class="ci-sub">Configuré en 2 semaines; entièrement crédité sur l’année 1 si l’établissement poursuit le déploiement</div></div>
     <div class="cost-item"><div class="ci-label">Licence annuelle (A1)</div><div class="ci-value">20 000 $</div><div class="ci-sub">Coût total de l’année 1, projet pilote et mise en œuvre compris</div></div>
     <div class="cost-item"><div class="ci-label">Licence annuelle (A2)</div><div class="ci-value">16 000 $</div><div class="ci-sub">Renouvellement annuel tout compris</div></div>
     <div class="cost-item"><div class="ci-label">Licence annuelle (A3)</div><div class="ci-value">18 000 $</div><div class="ci-sub">Renouvellement et capacité accrue pour la croissance projetée de la demande</div></div>
@@ -1237,8 +1242,13 @@ hr {
 <hr>
 <!-- ROI -->
 <div class="content-section" id="roi">
-  <h2>Retour sur investissement</h2>
-  <p class="section-intro">Ajustez les curseurs selon votre établissement et calculez votre rendement annuel estimé.</p>
+  <h2>Accroître la capacité de conseil aux étudiants</h2>
+  <p class="section-intro">Plus de temps pour les étudiants qui en ont le plus besoin.</p>
+
+  <p>Dans l’enseignement supérieur, la valeur de COMPAiSS ne se mesure pas d’abord en réductions de personnel, mais en capacité supplémentaire pour soutenir les étudiants.</p>
+  <p>En répondant aux questions récurrentes sur les politiques, les procédures et les services de l’établissement, COMPAiSS donne aux conseillers pédagogiques, aux agents d’admission, aux registraires et aux professionnels des services aux étudiants plus de temps pour les cas complexes, les étudiants qui font face à d’importantes difficultés scolaires ou personnelles, et les situations qui exigent un jugement professionnel et un accompagnement soutenu.</p>
+  <p>COMPAiSS soutient aussi directement les conseillers. Un déploiement destiné au personnel leur donne un accès immédiat aux politiques, aux procédures et aux directives internes autorisées de l’établissement, ce qui réduit le temps nécessaire pour rechercher les réponses aux questions complexes et améliore la cohérence de l’information transmise aux étudiants.</p>
+  <p>Le calculateur ci-dessous estime le temps de conseil qu’un établissement pourrait libérer avec son effectif actuel. L’objectif n’est pas de remplacer l’expertise professionnelle, mais de la rendre davantage accessible aux étudiants.</p>
 
   <style>
     .roi-calc { margin: 1.5rem 0; }
@@ -1380,48 +1390,81 @@ hr {
       <input type="range" min="5000" max="100000" step="5000" value="25000" oninput="roiCalcFr()" id="sl-queries-fr">
     </div>
     <div class="roi-slider-row">
-      <label>Coût entièrement chargé par demande (CAD) <span id="lbl-cost-fr">6 $</span></label>
-      <input type="range" min="3" max="20" step="1" value="6" oninput="roiCalcFr()" id="sl-cost-fr">
+      <label>Temps moyen du personnel par demande courante <span id="lbl-min-fr">6 min</span></label>
+      <input type="range" min="3" max="20" step="1" value="6" oninput="roiCalcFr()" id="sl-min-fr">
     </div>
     <div class="roi-slider-row">
-      <label>Taux de détournement réussi des demandes <span id="lbl-div-fr">30 %</span></label>
+      <label>Demandes courantes résolues sans contact avec le personnel <span id="lbl-div-fr">30 %</span></label>
       <input type="range" min="5" max="60" step="5" value="30" oninput="roiCalcFr()" id="sl-div-fr">
+    </div>
+    <div class="roi-slider-row">
+      <label>Durée d’un rendez-vous étudiant complexe <span id="lbl-appt-fr">30 min</span></label>
+      <input type="range" min="15" max="60" step="5" value="30" oninput="roiCalcFr()" id="sl-appt-fr">
     </div>
     <div class="roi-slider-row">
       <label>Coût annuel de la licence COMPAiSS (CAD) <span id="lbl-license-fr">20 000 $</span></label>
       <input type="range" min="10000" max="90000" step="5000" value="20000" oninput="roiCalcFr()" id="sl-license-fr">
     </div>
-    <div class="roi-slider-row">
-      <label>Coûts supplémentaires de surveillance institutionnelle, le cas échéant (CAD/an) <span id="lbl-internal-fr">0 $</span></label>
-      <input type="range" min="0" max="15000" step="1000" value="0" oninput="roiCalcFr()" id="sl-internal-fr">
-    </div>
 
     <div class="roi-results" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));">
       <div class="roi-card">
-        <div class="roi-card-label">Demandes détournées</div>
+        <div class="roi-card-label">Demandes courantes résolues sans contact avec le personnel</div>
         <div class="roi-card-value" id="r-diverted-fr">7 500</div>
         <div class="roi-card-sub">par année</div>
       </div>
-      <div class="roi-card">
-        <div class="roi-card-label">Capacité du personnel récupérée</div>
-        <div class="roi-card-value" id="r-saved-fr">45 000 $</div>
-        <div class="roi-card-sub">valeur annuelle estimée</div>
-      </div>
       <div class="roi-card roi-highlight">
-        <div class="roi-card-label">Valeur nette annuelle de la capacité</div>
-        <div class="roi-card-value" id="r-roi-fr">25 000 $</div>
-        <div class="roi-card-sub" id="r-multiple-fr">RCI net de 125 %; ratio avantages-coûts de 2,25x</div>
+        <div class="roi-card-label">Heures de conseil libérées</div>
+        <div class="roi-card-value" id="r-hours-fr">750</div>
+        <div class="roi-card-sub">par année</div>
       </div>
       <div class="roi-card">
-        <div class="roi-card-label">Seuil de rentabilité</div>
-        <div class="roi-card-value" id="r-breakeven-fr">13,3 %</div>
-        <div class="roi-card-sub" id="r-breakeven-sub-fr">3 334 demandes détournées par année</div>
+        <div class="roi-card-label">Rendez-vous étudiants complexes</div>
+        <div class="roi-card-value" id="r-appts-fr">jusqu’à 1 500</div>
+        <div class="roi-card-sub" id="r-appts-sub-fr">rendez-vous supplémentaires de 30 minutes par année</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-card-label">Coût de la licence par heure de conseil libérée</div>
+        <div class="roi-card-value" id="r-perhour-fr">26,67 $</div>
+        <div class="roi-card-sub">CAD</div>
       </div>
     </div>
 
-    <div class="key-line" id="r-be-line-fr">Selon ces hypothèses illustratives, détourner avec succès environ 13,3 % des demandes actuellement traitées par le personnel permet de récupérer une capacité équivalente en valeur à la licence annuelle de COMPAiSS.</div>
+    <div class="key-line" id="r-hours-line-fr">Selon ces hypothèses illustratives, COMPAiSS libère environ 750 heures de conseil par année pour les cas complexes et les étudiants qui ont besoin d’un soutien individuel.</div>
 
-    <p class="roi-note">Ajustez les hypothèses selon votre établissement. Une demande détournée est un contact avec le personnel qui n'a plus lieu parce qu'une session COMPAiSS a répondu à la question; une session peut couvrir plusieurs questions, et le déploiement tarifé comprend environ 12 000 sessions par année. La capacité du personnel récupérée représente du temps pouvant être réaffecté aux demandes complexes, plutôt qu'une économie directe.</p>
+    <p class="roi-note">Projections illustratives, et non résultats mesurés. Une demande courante résolue sans contact avec le personnel est une demande qui ne parvient plus au personnel parce qu’une session COMPAiSS y a répondu; une session peut couvrir plusieurs questions, et le déploiement tarifé comprend environ 12 000 sessions par année. Le temps libéré est un maximum : la supervision par le personnel, les questions de suivi et le temps consacré au soutien du système le réduisent, et chaque heure libérée ne devient pas nécessairement un rendez-vous. Les chiffres réels devraient être mesurés pendant le projet pilote institutionnel.</p>
+
+    <details style="margin:1.8rem 0 0;font-family:system-ui,-apple-system,sans-serif;">
+      <summary style="cursor:pointer;padding:0.9rem 1.2rem;background:rgba(240,196,76,0.08);border:1px solid var(--border-accent);border-radius:var(--radius);font-size:0.95rem;color:var(--accent);font-weight:600;">Vue de planification financière : valeur de la capacité libérée</summary>
+      <div style="padding:1.4rem 0.2rem 0;">
+        <p style="font-size:0.9rem;">Aux fins de la planification budgétaire, la capacité libérée peut être exprimée en dollars. Il s’agit de la valeur du temps du personnel réaffecté à d’autres tâches, et non d’une économie directe : elle ne réduit pas la masse salariale et ne libère pas de fonds dans le budget.</p>
+        <div class="roi-slider-row">
+          <label>Coût entièrement chargé du personnel par demande courante (CAD) <span id="lbl-cost-fr">6 $</span></label>
+          <input type="range" min="3" max="20" step="1" value="6" oninput="roiCalcFr()" id="sl-cost-fr">
+        </div>
+        <div class="roi-slider-row">
+          <label>Coûts supplémentaires de surveillance institutionnelle, le cas échéant (CAD/an) <span id="lbl-internal-fr">0 $</span></label>
+          <input type="range" min="0" max="15000" step="1000" value="0" oninput="roiCalcFr()" id="sl-internal-fr">
+        </div>
+        <div class="roi-results">
+          <div class="roi-card">
+            <div class="roi-card-label">Valeur de la capacité libérée</div>
+            <div class="roi-card-value" id="r-saved-fr">45 000 $</div>
+            <div class="roi-card-sub">valeur annuelle estimée</div>
+          </div>
+          <div class="roi-card">
+            <div class="roi-card-label">Valeur de la capacité, nette des coûts</div>
+            <div class="roi-card-value" id="r-roi-fr">25 000 $</div>
+            <div class="roi-card-sub" id="r-multiple-fr">ratio valeur-coûts de 2,25x</div>
+          </div>
+          <div class="roi-card">
+            <div class="roi-card-label">Taux de résolution au seuil de rentabilité</div>
+            <div class="roi-card-value" id="r-breakeven-fr">13,3 %</div>
+            <div class="roi-card-sub" id="r-breakeven-sub-fr">3 334 demandes par année</div>
+          </div>
+        </div>
+        <p class="roi-note" id="r-be-line-fr">Selon ces hypothèses illustratives, résoudre environ 13,3 % des demandes courantes du personnel libère un temps dont la valeur équivaut aux coûts de la licence et de la surveillance.</p>
+      </div>
+    </details>
 
 <div class="roi-benchmark">
   <h3>Données de référence — universités canadiennes</h3>
@@ -1451,41 +1494,54 @@ hr {
 <script>
 function roiCalcFr() {
   var queries  = parseInt(document.getElementById('sl-queries-fr').value);
-  var cost     = parseInt(document.getElementById('sl-cost-fr').value);
+  var mins     = parseInt(document.getElementById('sl-min-fr').value);
   var div      = parseInt(document.getElementById('sl-div-fr').value);
+  var appt     = parseInt(document.getElementById('sl-appt-fr').value);
   var license  = parseInt(document.getElementById('sl-license-fr').value);
+  var cost     = parseInt(document.getElementById('sl-cost-fr').value);
   var internal = parseInt(document.getElementById('sl-internal-fr').value);
+  function n(x){ return x.toLocaleString('fr-CA'); }
 
-  document.getElementById('lbl-queries-fr').textContent  = queries.toLocaleString('fr-CA');
-  document.getElementById('lbl-cost-fr').textContent     = cost.toLocaleString('fr-CA') + ' $';
+  document.getElementById('lbl-queries-fr').textContent  = n(queries);
+  document.getElementById('lbl-min-fr').textContent      = mins + ' min';
   document.getElementById('lbl-div-fr').textContent      = div + ' %';
-  document.getElementById('lbl-license-fr').textContent  = license.toLocaleString('fr-CA') + ' $';
-  document.getElementById('lbl-internal-fr').textContent = internal.toLocaleString('fr-CA') + ' $';
+  document.getElementById('lbl-appt-fr').textContent     = appt + ' min';
+  document.getElementById('lbl-license-fr').textContent  = n(license) + ' $';
+  document.getElementById('lbl-cost-fr').textContent     = n(cost) + ' $';
+  document.getElementById('lbl-internal-fr').textContent = n(internal) + ' $';
 
-  var diverted = Math.round(queries * div / 100);
-  var saved    = diverted * cost;
-  var total    = license + internal;
-  var net      = saved - total;
-  var bcr      = total > 0 ? (saved / total).toFixed(2).replace('.', ',') : null;
-  var netRoi   = total > 0 ? Math.round(net / total * 100) : null;
-  var bePct    = (queries * cost) > 0 ? total / (queries * cost) * 100 : null;
-  var beInq    = cost > 0 ? Math.ceil(total / cost) : null;
+  var resolved = Math.round(queries * div / 100);
+  var hours    = Math.round(resolved * mins / 60);
+  var appts    = Math.floor(resolved * mins / appt);
+  var perHour  = hours > 0 ? license / hours : null;
 
-  document.getElementById('r-diverted-fr').textContent = diverted.toLocaleString('fr-CA');
-  document.getElementById('r-saved-fr').textContent    = saved.toLocaleString('fr-CA') + ' $';
-  document.getElementById('r-roi-fr').textContent      = (net < 0 ? '-' : '') + Math.abs(Math.round(net)).toLocaleString('fr-CA') + ' $';
-  document.getElementById('r-roi-fr').style.color      = net >= 0 ? '#4caf82' : 'var(--text-muted)';
-  document.getElementById('r-multiple-fr').textContent = netRoi === null
-    ? 'RCI non défini pour un coût nul'
-    : 'RCI net de ' + netRoi + ' %; ratio avantages-coûts de ' + bcr + 'x';
+  document.getElementById('r-diverted-fr').textContent  = n(resolved);
+  document.getElementById('r-hours-fr').textContent     = n(hours);
+  document.getElementById('r-appts-fr').textContent     = 'jusqu’à ' + n(appts);
+  document.getElementById('r-appts-sub-fr').textContent = 'rendez-vous supplémentaires de ' + appt + ' minutes par année';
+  document.getElementById('r-perhour-fr').textContent   = perHour === null ? '-' : perHour.toFixed(2).replace('.', ',') + ' $';
+  document.getElementById('r-hours-line-fr').textContent =
+    'Selon ces hypothèses illustratives, COMPAiSS libère environ ' + n(hours) +
+    ' heures de conseil par année pour les cas complexes et les étudiants qui ont besoin d’un soutien individuel.';
+
+  var saved = resolved * cost;
+  var total = license + internal;
+  var net   = saved - total;
+  var bcr   = total > 0 ? (saved / total).toFixed(2).replace('.', ',') : null;
+  var bePct = (queries * cost) > 0 ? total / (queries * cost) * 100 : null;
+  var beInq = cost > 0 ? Math.ceil(total / cost) : null;
   var bePctTxt = bePct === null ? '' : bePct.toFixed(1).replace('.', ',') + ' %';
+
+  document.getElementById('r-saved-fr').textContent = n(saved) + ' $';
+  document.getElementById('r-roi-fr').textContent   = (net < 0 ? '-' : '') + n(Math.abs(Math.round(net))) + ' $';
+  document.getElementById('r-roi-fr').style.color   = net >= 0 ? '#4caf82' : 'var(--text-muted)';
+  document.getElementById('r-multiple-fr').textContent = bcr === null ? '' : 'ratio valeur-coûts de ' + bcr + 'x';
   document.getElementById('r-breakeven-fr').textContent = bePct === null ? '-' : (bePct > 100 ? '>100 %' : bePctTxt);
-  document.getElementById('r-breakeven-sub-fr').textContent = beInq === null ? '' :
-    beInq.toLocaleString('fr-CA') + ' demandes détournées par année';
+  document.getElementById('r-breakeven-sub-fr').textContent = beInq === null ? '' : n(beInq) + ' demandes par année';
   document.getElementById('r-be-line-fr').textContent = bePct === null ? '' : (bePct > 100
-    ? 'Selon ces hypothèses illustratives, la licence dépasse la valeur de toutes les demandes saisies.'
-    : 'Selon ces hypothèses illustratives, détourner avec succès environ ' + bePctTxt +
-      ' des demandes actuellement traitées par le personnel permet de récupérer une capacité équivalente en valeur à la licence annuelle de COMPAiSS.');
+    ? 'Selon ces hypothèses illustratives, les coûts de la licence et de la surveillance dépassent la valeur de toutes les demandes saisies.'
+    : 'Selon ces hypothèses illustratives, résoudre environ ' + bePctTxt +
+      ' des demandes courantes du personnel libère un temps dont la valeur équivaut aux coûts de la licence et de la surveillance.');
 }
 roiCalcFr();
 </script>
@@ -1703,7 +1759,7 @@ roiCalcFr();
       </div>
     </div>
 
-    <p class="roi-note">Ce calculateur estime l’impact opérationnel en fonction de l’activité du centre d’appel, et non du trafic du site Web. Un appel dévié est un appel qui aurait autrement été placé et qui est résolu par une réponse gouvernée; les visites du site Web qui ne seraient jamais devenues des appels ne sont pas comptées. Le traitement IA compris dans la plage d’utilisation contractuelle est inclus dans la licence, et l’utilisation au-delà de cette plage est révisée selon le Cadre d’utilisation et de croissance. Le montant de licence par défaut est illustratif, car les licences en santé sont établies par évaluation. Le trafic du site Web est un signal d’exposition en matière de gouvernance (voir Impact sur la gouvernance ci-dessus), et non un intrant direct de cette estimation en dollars. Tous les chiffres sont des estimations à des fins de planification; les chiffres finaux sont établis par une évaluation ciblée.</p>
+    <p class="roi-note">Ce calculateur estime l’impact opérationnel en fonction de l’activité du centre d’appel, et non du trafic du site Web. Un appel dévié est un appel qui aurait autrement été placé et qui est résolu par une réponse gouvernée; les visites du site Web qui ne seraient jamais devenues des appels ne sont pas comptées. Le traitement IA compris dans la plage d’utilisation contractuelle est inclus dans la licence, et l’utilisation au-delà de cette plage est révisée selon le Cadre d’utilisation et de croissance. Le montant de licence par défaut est illustratif, car les licences en santé sont établies par évaluation. Le trafic du site Web est un signal d’exposition en matière de gouvernance (voir Impact sur la gouvernance ci-dessus), et non un intrant direct de cette estimation en dollars. Ne comptez comme économies que les dépenses qui peuvent réellement être évitées, comme le traitement d’appels confié à l’externe, les heures supplémentaires ou les services contractuels; lorsque le personnel demeure en poste et prend d’autres appels, l’avantage est une capacité accrue et des files d’attente plus courtes plutôt qu’une économie directe. Tous les chiffres sont des estimations à des fins de planification; les chiffres finaux sont établis par une évaluation ciblée.</p>
   </div>
 </div>
 
@@ -2046,7 +2102,7 @@ hcCalc();
     </div>
   </div>
 
-<p class="cc-roi-note">Données Service Canada : environ 8 M d'appels annuels (AE, RPC, SV et autres programmes) à environ 8,33 $ par interaction traitée par un agent (chiffres 2023–24). Coût de traitement IA de COMPAiSS estimé à 0,02 $ par interaction. Les chiffres excluent la licence COMPAiSS, établie par évaluation pour les déploiements du secteur public; les économies nettes correspondent à ces chiffres moins la licence. Les projections d'économies supposent que COMPAiSS traite les appels qui auraient autrement été pris en charge par des agents — les cas complexes, les appels et les interactions sensibles demeurent avec le personnel qualifié. Tous les chiffres sont des estimations à des fins de planification.</p>
+<p class="cc-roi-note">Données Service Canada : environ 8 M d'appels annuels (AE, RPC, SV et autres programmes) à environ 8,33 $ par interaction traitée par un agent (chiffres 2023–24). Coût de traitement IA de COMPAiSS estimé à 0,02 $ par interaction. Les chiffres excluent la licence COMPAiSS, établie par évaluation pour les déploiements du secteur public; les économies nettes correspondent à ces chiffres moins la licence. Les projections d'économies supposent que COMPAiSS traite les appels qui auraient autrement été pris en charge par des agents — les cas complexes, les appels et les interactions sensibles demeurent avec le personnel qualifié. Les coûts des appels traités par des agents ne sont évités en argent que si les dépenses liées au volume diminuent, par exemple le traitement d’appels contractuel ou confié à l’externe, ou les heures supplémentaires; lorsque le personnel est réaffecté, l’avantage est une capacité accrue et des délais d’attente plus courts. Tous les chiffres sont des estimations à des fins de planification.</p>
 
 </div>
 

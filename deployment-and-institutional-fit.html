@@ -686,7 +686,7 @@ hr {
       <li><a href="#pricing">Higher Education Institutional Pricing</a></li>
       <li><a href="#procurement-readiness">Procurement &amp; Security Readiness</a></li>
       <li><a href="#competitor-comparison">Deployment Model Comparison</a></li>
-      <li><a href="#roi">Return on Investment</a></li>
+      <li><a href="#roi">Expanding Student Advising Capacity</a></li>
       <li><a href="#healthcare">Healthcare &amp; Hospital Systems</a></li>
      <!-- <li><a href="#callcentre-pricing">Call Centre &amp; Government Pricing</a></li> -->   
     </ul>
@@ -1000,6 +1000,11 @@ hr {
     </div>
 
     <div class="key-line">We don't need to rebuild or integrate into existing systems to deliver value. COMPAiSS sits alongside them, reducing cost, complexity, and risk while immediately improving information quality.</div>
+
+    <h3 style="color:var(--text-heading);font-size:1.3rem;margin:2.5rem 0 0.8rem;">Establish Institutional Value Before Procurement</h3>
+    <p>Complimentary institutional evaluations allow operational leaders, information stewards, IT teams and institutional decision-makers to assess a working COMPAiSS deployment before making a financial commitment.</p>
+    <p>Evaluate performance against your own institutional requirements and existing AI solutions, with a clear pathway to a formal pilot or institutional deployment.</p>
+    <p><a href="/compaiss_demos_and_pricing.html#institutional-evaluation">Explore the Complimentary Institutional Evaluation &rarr;</a></p>
  <hr>
 
 </div>
@@ -1019,7 +1024,7 @@ hr {
   <p>COMPAiSS is offered as an institutional platform license. All infrastructure, AI processing, governance oversight, monitoring, and reporting are included within the annual license fee. Institutions do not manage or pay for underlying components separately.</p>
   <p>The pricing below illustrates a focused Student Affairs &amp; Services deployment at a medium-size university of approximately 5,000-8,000 students, projected at approximately 12,000 annual sessions. It does not represent a university-wide deployment. Pricing for other institutions is based on the participating service areas, authorized source scope, projected usage, and governance requirements rather than total institutional enrolment alone.</p>
 <div class="cost-summary-grid">
-    <div class="cost-item"><div class="ci-label">Institutional Pilot</div><div class="ci-value">$2,000</div><div class="ci-sub">Configured within 2 weeks and fully credited toward Year 1</div></div>
+    <div class="cost-item"><div class="ci-label">Institutional Pilot</div><div class="ci-value">$2,000</div><div class="ci-sub">Configured within 2 weeks; fully credited toward Year 1 if the institution proceeds</div></div>
     <div class="cost-item"><div class="ci-label">Annual License (Y1)</div><div class="ci-value">$20,000</div><div class="ci-sub">Total Year 1 cost, including pilot and implementation</div></div>
     <div class="cost-item"><div class="ci-label">Annual License (Y2)</div><div class="ci-value">$16,000</div><div class="ci-sub">All-inclusive annual renewal</div></div>
     <div class="cost-item"><div class="ci-label">Annual License (Y3)</div><div class="ci-value">$18,000</div><div class="ci-sub">Renewal plus expanded capacity for projected demand growth</div></div>
@@ -1247,8 +1252,13 @@ hr {
 <!-- ============================================================ -->
 
 <div class="content-section" id="roi">
-  <h2>Return on Investment</h2>
-  <p class="section-intro">Adjust the sliders to match your institution and see your estimated annual return.</p>
+  <h2>Expanding Student Advising Capacity</h2>
+  <p class="section-intro">More time for the students who need it most.</p>
+
+  <p>The value of COMPAiSS in higher education is not measured primarily in staffing reductions, but in the additional capacity it creates for institutions to support their students.</p>
+  <p>By answering recurring questions about institutional policies, procedures and services, COMPAiSS gives academic advisors, admissions officers, registrars and student affairs professionals more time for complex cases, students facing significant academic or personal challenges, and situations that require professional judgment and sustained support.</p>
+  <p>COMPAiSS also supports advisors directly. A staff-facing deployment gives them immediate access to authorized institutional policies, procedures and internal guidance, reducing the time needed to research complex questions and improving the consistency of the information students receive.</p>
+  <p>The calculator below estimates how much advising time an institution could make available within its existing staffing complement. The objective is not to replace professional expertise, but to make more of it available to students.</p>
 
   <style>
     .roi-calc { margin: 1.5rem 0; }
@@ -1373,48 +1383,81 @@ hr {
       <input type="range" min="5000" max="100000" step="5000" value="25000" oninput="roiCalc()" id="sl-queries">
     </div>
     <div class="roi-slider-row">
-      <label>Fully loaded staff cost per inquiry (CAD) <span id="lbl-cost">$6</span></label>
-      <input type="range" min="3" max="20" step="1" value="6" oninput="roiCalc()" id="sl-cost">
+      <label>Average staff time per routine inquiry <span id="lbl-min">6 min</span></label>
+      <input type="range" min="3" max="20" step="1" value="6" oninput="roiCalc()" id="sl-min">
     </div>
     <div class="roi-slider-row">
-      <label>Successful inquiry diversion rate <span id="lbl-div">30%</span></label>
+      <label>Routine inquiries resolved without a staff contact <span id="lbl-div">30%</span></label>
       <input type="range" min="5" max="60" step="5" value="30" oninput="roiCalc()" id="sl-div">
+    </div>
+    <div class="roi-slider-row">
+      <label>Length of a complex student appointment <span id="lbl-appt">30 min</span></label>
+      <input type="range" min="15" max="60" step="5" value="30" oninput="roiCalc()" id="sl-appt">
     </div>
     <div class="roi-slider-row">
       <label>Annual COMPAiSS licence (CAD) <span id="lbl-license">$20,000</span></label>
       <input type="range" min="10000" max="90000" step="5000" value="20000" oninput="roiCalc()" id="sl-license">
     </div>
-    <div class="roi-slider-row">
-      <label>Additional institutional oversight costs, if applicable (CAD/yr) <span id="lbl-internal">$0</span></label>
-      <input type="range" min="0" max="15000" step="1000" value="0" oninput="roiCalc()" id="sl-internal">
-    </div>
 
     <div class="roi-results" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));">
       <div class="roi-card">
-        <div class="roi-card-label">Inquiries diverted</div>
+        <div class="roi-card-label">Routine inquiries resolved without a staff contact</div>
         <div class="roi-card-value" id="r-diverted">7,500</div>
         <div class="roi-card-sub">per year</div>
       </div>
-      <div class="roi-card">
-        <div class="roi-card-label">Staff capacity recovered</div>
-        <div class="roi-card-value" id="r-saved">$45,000</div>
-        <div class="roi-card-sub">estimated annual value</div>
-      </div>
       <div class="roi-card roi-highlight">
-        <div class="roi-card-label">Net annual capacity value</div>
-        <div class="roi-card-value" id="r-roi">$25,000</div>
-        <div class="roi-card-sub" id="r-multiple">125% net ROI; 2.25x benefit-to-cost ratio</div>
+        <div class="roi-card-label">Advisor hours freed</div>
+        <div class="roi-card-value" id="r-hours">750</div>
+        <div class="roi-card-sub">per year</div>
       </div>
       <div class="roi-card">
-        <div class="roi-card-label">Break-even diversion rate</div>
-        <div class="roi-card-value" id="r-breakeven">13.3%</div>
-        <div class="roi-card-sub" id="r-breakeven-sub">3,334 diverted inquiries a year</div>
+        <div class="roi-card-label">Complex student appointments</div>
+        <div class="roi-card-value" id="r-appts">up to 1,500</div>
+        <div class="roi-card-sub" id="r-appts-sub">additional 30-minute appointments a year</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-card-label">Licence cost per advisor hour freed</div>
+        <div class="roi-card-value" id="r-perhour">$26.67</div>
+        <div class="roi-card-sub">CAD</div>
       </div>
     </div>
 
-    <div class="key-line" id="r-be-line">Under these illustrative assumptions, successfully diverting approximately 13.3% of existing staff inquiries recovers staff capacity equivalent in value to the annual COMPAiSS licence.</div>
+    <div class="key-line" id="r-hours-line">Under these illustrative assumptions, COMPAiSS frees about 750 advisor hours a year for complex cases and students who need individual support.</div>
 
-    <p class="roi-note">Adjust the assumptions to reflect your institution. A diverted inquiry is a staff contact that no longer occurs because a COMPAiSS session answered the question; one session may cover several questions, and the priced deployment includes approximately 12,000 sessions a year. Recovered staff capacity represents time that can be redirected to complex inquiries rather than a direct cash saving.</p>
+    <p class="roi-note">Illustrative projections, not measured outcomes. A routine inquiry resolved without a staff contact is one that no longer reaches staff because a COMPAiSS session answered it; one session may cover several questions, and the priced deployment includes approximately 12,000 sessions a year. Freed time is a ceiling: staff oversight, follow-up questions and time spent supporting the system reduce it, and not every freed hour becomes an appointment. Actual figures should be measured during the institutional pilot.</p>
+
+    <details style="margin:1.8rem 0 0;font-family:system-ui,-apple-system,sans-serif;">
+      <summary style="cursor:pointer;padding:0.9rem 1.2rem;background:rgba(240,196,76,0.08);border:1px solid var(--border-accent);border-radius:var(--radius);font-size:0.95rem;color:var(--accent);font-weight:600;">Financial planning view: value of the capacity freed</summary>
+      <div style="padding:1.4rem 0.2rem 0;">
+        <p style="font-size:0.9rem;">For budget planning, the freed capacity can be expressed in dollars. This is the value of staff time redirected to other work, not a cash saving: it does not reduce payroll or release funds from the budget.</p>
+        <div class="roi-slider-row">
+          <label>Fully loaded staff cost per routine inquiry (CAD) <span id="lbl-cost">$6</span></label>
+          <input type="range" min="3" max="20" step="1" value="6" oninput="roiCalc()" id="sl-cost">
+        </div>
+        <div class="roi-slider-row">
+          <label>Additional institutional oversight costs, if applicable (CAD/yr) <span id="lbl-internal">$0</span></label>
+          <input type="range" min="0" max="15000" step="1000" value="0" oninput="roiCalc()" id="sl-internal">
+        </div>
+        <div class="roi-results">
+          <div class="roi-card">
+            <div class="roi-card-label">Value of capacity freed</div>
+            <div class="roi-card-value" id="r-saved">$45,000</div>
+            <div class="roi-card-sub">estimated annual value</div>
+          </div>
+          <div class="roi-card">
+            <div class="roi-card-label">Capacity value net of costs</div>
+            <div class="roi-card-value" id="r-roi">$25,000</div>
+            <div class="roi-card-sub" id="r-multiple">2.25x value-to-cost ratio</div>
+          </div>
+          <div class="roi-card">
+            <div class="roi-card-label">Break-even resolution rate</div>
+            <div class="roi-card-value" id="r-breakeven">13.3%</div>
+            <div class="roi-card-sub" id="r-breakeven-sub">3,334 inquiries a year</div>
+          </div>
+        </div>
+        <p class="roi-note" id="r-be-line">Under these illustrative assumptions, resolving approximately 13.3% of routine staff inquiries frees staff time equal in value to the licence and oversight costs.</p>
+      </div>
+    </details>
 
 <div class="roi-benchmark">
   <h3>Industry reference benchmarks — Canadian universities</h3>
@@ -1453,42 +1496,54 @@ hr {
 <script>
 function roiCalc() {
   var queries  = parseInt(document.getElementById('sl-queries').value);
-  var cost     = parseInt(document.getElementById('sl-cost').value);
+  var mins     = parseInt(document.getElementById('sl-min').value);
   var div      = parseInt(document.getElementById('sl-div').value);
+  var appt     = parseInt(document.getElementById('sl-appt').value);
   var license  = parseInt(document.getElementById('sl-license').value);
+  var cost     = parseInt(document.getElementById('sl-cost').value);
   var internal = parseInt(document.getElementById('sl-internal').value);
 
   document.getElementById('lbl-queries').textContent  = queries.toLocaleString('en-CA');
-  document.getElementById('lbl-cost').textContent     = '$' + cost;
+  document.getElementById('lbl-min').textContent      = mins + ' min';
   document.getElementById('lbl-div').textContent      = div + '%';
+  document.getElementById('lbl-appt').textContent     = appt + ' min';
   document.getElementById('lbl-license').textContent  = '$' + license.toLocaleString('en-CA');
+  document.getElementById('lbl-cost').textContent     = '$' + cost;
   document.getElementById('lbl-internal').textContent = '$' + internal.toLocaleString('en-CA');
 
-  var diverted = Math.round(queries * div / 100);
-  var saved    = diverted * cost;
-  var total    = license + internal;
-  var net      = saved - total;
-  var bcr      = total > 0 ? (saved / total).toFixed(2) : null;
-  var netRoi   = total > 0 ? Math.round(net / total * 100) : null;
-  var bePct    = (queries * cost) > 0 ? total / (queries * cost) * 100 : null;
-  var beInq    = cost > 0 ? Math.ceil(total / cost) : null;
+  var resolved = Math.round(queries * div / 100);
+  var hours    = Math.round(resolved * mins / 60);
+  var appts    = Math.floor(resolved * mins / appt);
+  var perHour  = hours > 0 ? license / hours : null;
 
-  document.getElementById('r-diverted').textContent = diverted.toLocaleString('en-CA');
-  document.getElementById('r-saved').textContent    = '$' + saved.toLocaleString('en-CA');
-  document.getElementById('r-roi').textContent      =
-    (net < 0 ? '-$' : '$') + Math.abs(Math.round(net)).toLocaleString('en-CA');
-  document.getElementById('r-roi').style.color      = net >= 0 ? '#4caf82' : 'var(--text-muted)';
-  document.getElementById('r-multiple').textContent = netRoi === null
-    ? 'ROI undefined for a zero cost'
-    : netRoi + '% net ROI; ' + bcr + 'x benefit-to-cost ratio';
+  document.getElementById('r-diverted').textContent = resolved.toLocaleString('en-CA');
+  document.getElementById('r-hours').textContent    = hours.toLocaleString('en-CA');
+  document.getElementById('r-appts').textContent    = 'up to ' + appts.toLocaleString('en-CA');
+  document.getElementById('r-appts-sub').textContent = 'additional ' + appt + '-minute appointments a year';
+  document.getElementById('r-perhour').textContent  = perHour === null ? '-' : '$' + perHour.toFixed(2);
+  document.getElementById('r-hours-line').textContent =
+    'Under these illustrative assumptions, COMPAiSS frees about ' + hours.toLocaleString('en-CA') +
+    ' advisor hours a year for complex cases and students who need individual support.';
+
+  var saved  = resolved * cost;
+  var total  = license + internal;
+  var net    = saved - total;
+  var bcr    = total > 0 ? (saved / total).toFixed(2) : null;
+  var bePct  = (queries * cost) > 0 ? total / (queries * cost) * 100 : null;
+  var beInq  = cost > 0 ? Math.ceil(total / cost) : null;
+
+  document.getElementById('r-saved').textContent = '$' + saved.toLocaleString('en-CA');
+  document.getElementById('r-roi').textContent   = (net < 0 ? '-$' : '$') + Math.abs(Math.round(net)).toLocaleString('en-CA');
+  document.getElementById('r-roi').style.color   = net >= 0 ? '#4caf82' : 'var(--text-muted)';
+  document.getElementById('r-multiple').textContent = bcr === null ? '' : bcr + 'x value-to-cost ratio';
   document.getElementById('r-breakeven').textContent = bePct === null ? '-' :
     (bePct > 100 ? '>100%' : bePct.toFixed(1) + '%');
   document.getElementById('r-breakeven-sub').textContent = beInq === null ? '' :
-    beInq.toLocaleString('en-CA') + ' diverted inquiries a year';
+    beInq.toLocaleString('en-CA') + ' inquiries a year';
   document.getElementById('r-be-line').textContent = bePct === null ? '' : (bePct > 100
-    ? 'Under these illustrative assumptions, the licence exceeds the value of all staff inquiries entered.'
-    : 'Under these illustrative assumptions, successfully diverting approximately ' + bePct.toFixed(1) +
-      '% of existing staff inquiries recovers staff capacity equivalent in value to the annual COMPAiSS licence.');
+    ? 'Under these illustrative assumptions, the licence and oversight costs exceed the value of all staff inquiries entered.'
+    : 'Under these illustrative assumptions, resolving approximately ' + bePct.toFixed(1) +
+      '% of routine staff inquiries frees staff time equal in value to the licence and oversight costs.');
 }
 roiCalc();
 </script>
@@ -1705,7 +1760,7 @@ roiCalc();
       </div>
     </div>
 
-    <p class="roi-note">This calculator estimates operational impact based on call-centre activity, not website traffic. A deflected call is one that would otherwise have been placed and is resolved by a governed answer instead; website visits that would never have become calls are not counted. AI processing within the contracted usage band is included in the licence, and usage above the band is reviewed as described in the Usage &amp; Growth Framework. The licence default is illustrative, because healthcare licences are scoped by assessment. Website traffic is a governance-exposure signal (see Governance Impact above), not a direct input to this dollar estimate. All figures are estimates for planning purposes; final figures are established through a scoped assessment.</p>
+    <p class="roi-note">This calculator estimates operational impact based on call-centre activity, not website traffic. A deflected call is one that would otherwise have been placed and is resolved by a governed answer instead; website visits that would never have become calls are not counted. AI processing within the contracted usage band is included in the licence, and usage above the band is reviewed as described in the Usage &amp; Growth Framework. The licence default is illustrative, because healthcare licences are scoped by assessment. Website traffic is a governance-exposure signal (see Governance Impact above), not a direct input to this dollar estimate. Count as savings only expenditure that can actually be avoided, such as outsourced call handling, overtime or contracted services; where staff remain in place and take other calls, the benefit is added capacity and shorter queues rather than a cash saving. All figures are estimates for planning purposes; final figures are established through a scoped assessment.</p>
   </div>
 </div>
 
@@ -2046,7 +2101,7 @@ hcCalc();
     </div>
   </div>
 
-<p class="cc-roi-note">Service Canada defaults: ~8M annual calls across EI, CPP, OAS and other programs at ~$8.33 per staffed interaction (2023–24 figures). COMPAiSS AI processing cost estimated at $0.02 per interaction. Figures exclude the COMPAiSS licence, which is scoped by assessment for public-sector deployments; net savings equal these figures minus the licence. Savings projections assume COMPAiSS handles calls that would otherwise be answered by staff — complex cases, appeals, and sensitive interactions remain with trained staff. All figures are estimates for planning purposes.</p>
+<p class="cc-roi-note">Service Canada defaults: ~8M annual calls across EI, CPP, OAS and other programs at ~$8.33 per staffed interaction (2023–24 figures). COMPAiSS AI processing cost estimated at $0.02 per interaction. Figures exclude the COMPAiSS licence, which is scoped by assessment for public-sector deployments; net savings equal these figures minus the licence. Savings projections assume COMPAiSS handles calls that would otherwise be answered by staff — complex cases, appeals, and sensitive interactions remain with trained staff. Staffed-call costs are avoided in cash only where volume-based spending falls, for example contracted or outsourced call handling or overtime; where staff are redeployed, the benefit is capacity and shorter wait times. All figures are estimates for planning purposes.</p>
 
 <div class="highlight-block" style="margin-top:2rem;">
   <h3>Government AI Evaluation: CRA GenAI Chatbot vs COMPAiSS</h3>
