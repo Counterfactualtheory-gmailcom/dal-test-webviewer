@@ -696,8 +696,8 @@ header {
         <span>COMPAiSS is an information navigation tool. It directs users to verified institutional sources. No eligibility determination, ranking, scoring, prioritization, or decision affecting rights, benefits, or entitlements is made by the system at any point. All decision authority remains with the institution and the user.</span>
       </li>
       <li>
-        <strong>No personal information is collected, stored, or processed</strong>
-        <span>Queries are stateless. The system receives text input only. No names, identification numbers, account information, or any personally identifiable information is collected or retained. Nothing persists after the transaction completes. A Privacy Impact Assessment is not required.</span>
+        <strong>No personal information is requested</strong>
+        <span>Queries are stateless. The system receives text input only. The system does not ask for names, identification numbers, account information or any other personal information, and users should not include personal or sensitive information in their questions. No conversation history is kept; query text may appear temporarily in operational logs for answer-quality review before the logs are deleted. Whether a Privacy Impact Assessment is required is determined for each institutional deployment.</span>
       </li>
       <li>
         <strong>All impacts are immediately and fully reversible</strong>
@@ -729,7 +729,7 @@ header {
       </div>
       <div class="data-item">
         <div class="di-label">Query Retention</div>
-        <p>None. Queries are processed transiently and discarded. Nothing is retained after the response is delivered.</p>
+        <p>No conversation history. Query text may appear temporarily in operational logs for answer-quality review before the logs are deleted.</p>
       </div>
       <div class="data-item">
         <div class="di-label">Security Classification</div>
@@ -737,7 +737,7 @@ header {
       </div>
       <div class="data-item">
         <div class="di-label">PIA Requirement</div>
-        <p>Not required. No personal information is collected or processed at any stage.</p>
+        <p>Determined for each institutional deployment.</p>
       </div>
       <div class="data-item">
         <div class="di-label">Training Data</div>
@@ -745,7 +745,7 @@ header {
       </div>
       <div class="data-item">
         <div class="di-label">Data Residency</div>
-        <p>All application hosting, AI inference processing, and operational logging are restricted to Canadian infrastructure. AI inference is performed exclusively through Azure OpenAI Service in the Canada East region, satisfying PIPEDA and provincial privacy law requirements. These residency commitments apply to deployments for Canadian clients; demonstration environments for prospective clients may be hosted on servers outside Canada.</p>
+        <p>Configurable for Canadian-region hosting by institutional agreement, designed to support PIPEDA and provincial privacy requirements. These residency commitments apply to deployments for Canadian clients; demonstration environments for prospective clients may be hosted on servers outside Canada.</p>
       </div>
     </div>
 
@@ -753,7 +753,7 @@ header {
 
     <div class="test-result">
       <div class="test-label">Data Governance Finding</div>
-      <p>COMPAiSS operates entirely outside the personal data space by architectural design. There is no personal data pipeline to govern, no data retention policy to administer, and no risk of data breach exposing user information - because no user information is collected.</p>
+      <p>COMPAiSS is designed so that no personal information is needed to use it: there are no accounts, user profiles or conversation histories. Query text may appear temporarily in operational logs, under the retention controls described in the Privacy Policy.</p>
     </div>
   </div>
 
@@ -905,7 +905,7 @@ header {
       <div class="card">
         <div class="card-icon">🔒</div>
         <h3>Privacy by Design</h3>
-        <p>Stateless queries, no personal data collection, no session storage, no user profiling. The system operates entirely outside the personal data space by architectural design.</p>
+        <p>Stateless queries, no personal information requested, no session storage, no user profiling. The system is designed so that no personal information is needed to use it.</p>
       </div>
       <div class="card">
         <div class="card-icon">⚖</div>
@@ -915,7 +915,7 @@ header {
       <div class="card">
         <div class="card-icon">🍁</div>
         <h3>Canadian Data Residency</h3>
-        <p>All application hosting (Fly.io Toronto, YYZ), AI inference processing (Azure OpenAI Canada East), and operational logging are restricted to Canadian infrastructure. No data leaves Canadian jurisdiction at any stage. These residency commitments apply to deployments for Canadian clients; demonstration environments for prospective clients may be hosted on servers outside Canada.</p>
+        <p>Hosting can be configured on Canadian-region infrastructure at signing, designed to support PIPEDA and provincial privacy requirements for Canadian institutions. In the Dalhousie deployment, application hosting (Fly.io Toronto, YYZ), AI inference (Azure OpenAI Canada East) and operational logging are all in Canada. These residency commitments apply to deployments for Canadian clients; demonstration environments for prospective clients may be hosted on servers outside Canada.</p>
       </div>
       <div class="card">
         <div class="card-icon">🌐</div>
@@ -1117,7 +1117,7 @@ header {
 
     <div class="test-result">
       <div class="test-label">Summary</div>
-      <p>COMPAiSS does not collect, store, or share any personal information. Queries are stateless and discarded immediately after a response is delivered. No user data is retained, logged, or used for any purpose beyond generating a single response.</p>
+      <p>COMPAiSS does not require users to provide personal information or create an account. Users should not include personal or sensitive information in their questions. Query text is processed to provide a response. Queries are stateless: no conversation history or user profile is kept. Query text may appear temporarily in operational logs for answer-quality review before the logs are deleted (see Operational Logs below); it is not used for any other purpose.</p>
     </div>
 
     <h3>What We Do Not Collect</h3>
@@ -1127,12 +1127,12 @@ header {
       <li>No device identifiers, IP addresses, or MAC addresses</li>
       <li>No location data, contacts, photos, microphone access, or device storage</li>
       <li>No cookies or web tracking technologies used by the COMPAiSS application itself</li>
-      <li>No query text or conversation history retained after a response is delivered</li>
+      <li>No conversation history retained; query text appears only temporarily in operational logs (see below)</li>
       <li>No third-party marketing tools or advertising frameworks within the COMPAiSS application</li>
     </ul>
 
     <h3>How Queries Are Processed</h3>
-    <p>When a user submits a query, it is validated against the institution's approved source list before any AI generation occurs. If the query falls within the authorized scope, it is transmitted securely via HTTPS to the AI inference layer for processing. The response is returned to the user and the query is discarded. Nothing is retained after the transaction completes.</p>
+    <p>When a user submits a query, it is validated against the institution's approved source list before any AI generation occurs. If the query falls within the authorized scope, it is transmitted securely via HTTPS to the AI inference layer for processing. The response is returned to the user. The query is not kept as conversation history; its text may appear temporarily in operational logs, as described below.</p>
 
     <div class="privacy-grid">
       <div class="privacy-card">
@@ -1145,7 +1145,7 @@ header {
       </div>
       <div class="privacy-card">
         <div class="pc-label">Canadian Data Residency</div>
-        <p>All components of the Dalhousie COMPAiSS deployment - application hosting, AI inference, and operational logging - are restricted to Canadian infrastructure, satisfying PIPEDA and Nova Scotia privacy law requirements.</p>
+        <p>All components of the Dalhousie COMPAiSS deployment - application hosting, AI inference, and operational logging - are restricted to Canadian infrastructure, supporting PIPEDA and Nova Scotia privacy law requirements.</p>
       </div>
       <div class="privacy-card">
         <div class="pc-label">No Model Training</div>
@@ -1169,7 +1169,7 @@ header {
     <p>No identifying information is shared with any third party. All third-party services operate under contractual data protection obligations consistent with Canadian privacy requirements.</p>
 
     <h3>Data Subject Rights</h3>
-    <p>Because COMPAiSS does not collect or retain personal information, there is no personal data associated with any individual user that could be accessed, corrected, or deleted on request. Users who have questions about what information, if any, may be held in connection with their use of the platform are encouraged to contact us directly.</p>
+    <p>Because COMPAiSS does not create accounts or user profiles, it holds no personal record associated with an individual user. Query text that appears temporarily in operational logs is not linked to user identifiers. Users who have questions about what information, if any, may be held in connection with their use of the platform are encouraged to contact us directly.</p>
 
     <h3>Security</h3>
     <p>All communications between users and the COMPAiSS platform are encrypted using HTTPS with TLS 1.2 or higher. Data at rest is protected using AES-256 encryption. Network-level protection is provided by Cloudflare infrastructure.</p>
