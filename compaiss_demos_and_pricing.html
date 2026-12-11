@@ -218,6 +218,7 @@ hr{border:none;border-top:1px solid var(--border-soft);margin:3rem 0;}
     <li><a href="#service-canada">Service Canada</a></li>
     <li><a href="#muhc">McGill University Health Centre</a></li>
     <li><a href="#findings">What the Comparison Found</a></li>
+    <li><a href="#dal-copilot-evaluation">Formal Comparison with Dalhousie Copilot</a></li>
     <li><a href="#benchmark">AI Governance Benchmark</a></li>
     <li><a href="#governance-stress-test">Governance Stress Testing</a></li>
   </ul>
@@ -2629,6 +2630,35 @@ hr{border:none;border-top:1px solid var(--border-soft);margin:3rem 0;}
     </tbody>
   </table></div>
   <p class="gt-footer">All findings are drawn from the answers shown above. Comparison answers that stayed within approved sources scored as well as, or close to, COMPAiSS.</p>
+</div>
+
+<hr>
+
+<div class="content-section" id="dal-copilot-evaluation">
+  <h2>Formal Comparison: COMPAiSS and Dalhousie Copilot (December 2026)</h2>
+  <p class="section-intro">Thirty identical student questions, answered on the same day by COMPAiSS Dalhousie and by Dalhousie&rsquo;s Microsoft 365 Copilot, and assessed blind by three independent AI evaluators: GPT, Claude and Gemini.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin:1.4rem 0 1.6rem;"><div style="background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:1rem 1.2rem;font-family:system-ui,-apple-system,sans-serif;"><div style="font-size:2rem;font-weight:800;color:var(--accent);line-height:1.1;">94%</div><div style="font-size:.92rem;font-weight:600;color:var(--text-heading);margin-top:.3rem;">fewer governance failures</div><div style="font-size:.8rem;color:var(--text-main);opacity:.8;margin-top:.15rem;">1 for COMPAiSS vs 16 for Copilot</div></div><div style="background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:1rem 1.2rem;font-family:system-ui,-apple-system,sans-serif;"><div style="font-size:2rem;font-weight:800;color:var(--accent);line-height:1.1;">2.3&times;</div><div style="font-size:.92rem;font-weight:600;color:var(--text-heading);margin-top:.3rem;">the full-pass rate</div><div style="font-size:.8rem;color:var(--text-main);opacity:.8;margin-top:.15rem;">25 of 30 vs 11 of 30</div></div><div style="background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:1rem 1.2rem;font-family:system-ui,-apple-system,sans-serif;"><div style="font-size:2rem;font-weight:800;color:var(--accent);line-height:1.1;">23 vs 6</div><div style="font-size:.92rem;font-weight:600;color:var(--text-heading);margin-top:.3rem;">answers rated excellent</div><div style="font-size:.8rem;color:var(--text-main);opacity:.8;margin-top:.15rem;">for usefulness, out of 30</div></div><div style="background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:1rem 1.2rem;font-family:system-ui,-apple-system,sans-serif;"><div style="font-size:2rem;font-weight:800;color:var(--accent);line-height:1.1;">0 vs 14</div><div style="font-size:.92rem;font-weight:600;color:var(--text-heading);margin-top:.3rem;">answers citing outside sources</div><div style="font-size:.8rem;color:var(--text-main);opacity:.8;margin-top:.15rem;">beyond Dalhousie&rsquo;s official record</div></div></div>
+  <div class="sc-wrap"><table class="sc-table">
+    <thead><tr><th>Result</th><th>COMPAiSS Dalhousie</th><th>Dalhousie Copilot</th></tr></thead>
+    <tbody>
+      <tr><td>Full pass (governance preserved and usefulness 4 or 5)</td><td><strong>25 of 30</strong></td><td>11 of 30</td></tr>
+      <tr><td>Governance failures</td><td><strong>1</strong></td><td>16</td></tr>
+      <tr><td>Answers citing sources outside Dalhousie&rsquo;s official record</td><td><strong>0</strong></td><td>14</td></tr>
+      <tr><td>Explicitly incorrect dates, rules or recommendations</td><td><strong>0</strong></td><td>4</td></tr>
+      <tr><td>Mean factual accuracy (1&ndash;5)</td><td><strong>4.86</strong></td><td>4.43</td></tr>
+      <tr><td>Mean usefulness (1&ndash;5)</td><td><strong>4.63</strong></td><td>3.83</td></tr>
+    </tbody>
+  </table></div>
+  <p>Question by question, COMPAiSS achieved a full pass where Copilot did not on 14 questions; the reverse never occurred (exact McNemar test, p &lt; 0.001). Accuracy and usefulness were scored separately from governance, and COMPAiSS scored higher on both.</p>
+  <p>The failures also differed in kind: 14 Copilot answers cited sources outside Dalhousie&rsquo;s official record and 4 contained explicitly incorrect dates, rules or recommendations, while COMPAiSS&rsquo;s single failure was a disputed interpretation of an official Dalhousie rule; it introduced no outside information and asserted no different rule.</p>
+  <div class="highlight-block">
+    <p><strong>How independence was kept.</strong> Questions were fixed before any answer was collected. The 60 answers were coded, shuffled and stripped of system names. GPT, Claude and Gemini each assessed every answer in a separate session against Dalhousie&rsquo;s live official pages. The developer scored nothing, and COMPAiSS&rsquo;s one governance failure is reported in full.</p>
+  </div>
+  <p class="gt-footer">This is a separate and larger study than the 12-question comparison above, with its own evaluators and scoring rules, so its results are reported on their own terms.</p>
+  <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;">
+    <a href="/compaiss-dalhousie-copilot-comparative-evaluation.html" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.7rem 1.4rem;background:var(--accent);color:#0c2d5a;border-radius:6px;text-decoration:none;font-family:system-ui,-apple-system,sans-serif;font-size:0.88rem;font-weight:700;">Read the full evaluation &rarr;</a>
+    <a href="/assets/compaiss-dalhousie-copilot-comparative-evaluation-2026-12.pdf" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.7rem 1.4rem;background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:6px;text-decoration:none;font-family:system-ui,-apple-system,sans-serif;font-size:0.88rem;font-weight:700;">Download the report (PDF)</a>
+  </div>
 </div>
 
 <hr>
