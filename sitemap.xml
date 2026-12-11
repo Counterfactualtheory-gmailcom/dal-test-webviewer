@@ -417,19 +417,4 @@
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/assets/compaiss_research_positioning_paper_execution-gated-inference_architecture-fr.pdf"/>
   </url>
 
-  <url>
-    <loc>https://compaiss.ca/compaiss-dalhousie-copilot-comparative-evaluation.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/compaiss-dalhousie-copilot-comparative-evaluation.html"/>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/evaluation-comparative-compaiss-copilot-dalhousie.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/compaiss-dalhousie-copilot-comparative-evaluation.html"/>
-  </url>
-
-  <url>
-    <loc>https://compaiss.ca/evaluation-comparative-compaiss-copilot-dalhousie.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/compaiss-dalhousie-copilot-comparative-evaluation.html"/>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/evaluation-comparative-compaiss-copilot-dalhousie.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/compaiss-dalhousie-copilot-comparative-evaluation.html"/>
-  </url>
 </urlset>
