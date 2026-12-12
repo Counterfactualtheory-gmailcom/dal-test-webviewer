@@ -20,7 +20,7 @@ gtag('config', 'G-JR7LJGK5PK');
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Deployment, Licensing &amp; Institutional Adoption - COMPAiSS</title>
-<meta name="description" content="How institutions evaluate, deploy, license and approve COMPAiSS: no integration required to start, greenlist control and auditing, pricing, procurement readiness and return on investment.">
+<meta name="description" content="Evaluate COMPAiSS at no cost using your institution's own published information. COMPAiSS prepares the entire deployment. Also covers greenlist control, pricing, procurement readiness and return on investment.">
 
 <style>
 :root {
@@ -634,6 +634,49 @@ hr {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Complimentary evaluation */
+.eval-hero {
+  margin: 0 0 3rem;
+  padding: 2.2rem 2.4rem;
+  background: linear-gradient(180deg, rgba(240,196,76,0.12), rgba(240,196,76,0.04));
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.eval-hero .eval-eyebrow {
+  font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 0.7rem;
+}
+.eval-hero h2 {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 1.75rem; line-height: 1.3; color: var(--text-heading); margin: 0 0 0.8rem;
+}
+.eval-hero .eval-lead { font-size: 1.05rem; color: var(--text-heading); margin: 0 0 1.4rem; max-width: 62ch; }
+.eval-hero p { font-size: 0.95rem; line-height: 1.65; max-width: 68ch; margin: 0 0 1rem; }
+.eval-checks {
+  list-style: none; margin: 0 0 1.8rem; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.55rem 1.6rem;
+}
+.eval-checks li { position: relative; padding-left: 1.6rem; font-size: 0.93rem; color: var(--text-main); line-height: 1.5; }
+.eval-checks li::before { content: '\2713'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+.eval-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.6rem 0; }
+.eval-step { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 1.1rem 1.3rem; }
+.eval-step .eval-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  background: var(--accent); color: #000; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.6rem;
+}
+.eval-step h3 { margin: 0 0 0.4rem; font-size: 0.95rem; color: var(--text-heading); }
+.eval-step p { margin: 0; font-size: 0.88rem; line-height: 1.55; }
+.eval-tagline { font-family: 'Georgia', serif; font-style: italic; font-size: 1.15rem; color: var(--text-heading); margin: 1.6rem 0 1.2rem; }
+.eval-actions { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; align-items: center; }
+.eval-actions a.cta-btn {
+  display: inline-block; padding: 0.75rem 1.6rem; background: var(--accent); color: #000;
+  font-weight: 600; font-size: 0.95rem; border-radius: 6px; text-decoration: none; letter-spacing: 0.03em;
+}
+.eval-actions .eval-secondary { font-size: 0.9rem; }
+@media (max-width: 600px) { .eval-hero { padding: 1.6rem 1.3rem; } .eval-hero h2 { font-size: 1.4rem; } }
 </style>
 <style id="nav-mobile-wrap">
 @media (max-width:760px){
@@ -671,9 +714,58 @@ hr {
     </p>
   </div>
 
+  <section class="eval-hero" id="free-evaluation" aria-labelledby="free-evaluation-title">
+    <div class="eval-eyebrow">Complimentary Institutional Evaluation</div>
+    <h2 id="free-evaluation-title">Evaluate COMPAiSS Using Your Own Institutional Information, at No Cost</h2>
+    <p class="eval-lead">We prepare the deployment. You evaluate the results.</p>
+
+    <ul class="eval-checks">
+      <li>No source collection by your staff</li>
+      <li>No greenlist preparation</li>
+      <li>No internal documents or student records</li>
+      <li>No IT integration or infrastructure</li>
+      <li>No financial commitment</li>
+      <li>No obligation to proceed</li>
+    </ul>
+
+    <p>COMPAiSS builds a working evaluation deployment from information your institution has already published: policies, procedures, academic calendars, admissions requirements and student services pages. We identify, collect, organize and validate those sources, build the initial greenlist, configure the system and give you access. Your staff do not need to prepare source lists, compile documents, allocate IT resources or change any system.</p>
+
+    <div class="eval-steps">
+      <div class="eval-step">
+        <div class="eval-num">1</div>
+        <h3>We prepare it</h3>
+        <p>COMPAiSS assembles your publicly available sources into an initial greenlist and configures a deployment for your institution.</p>
+      </div>
+      <div class="eval-step">
+        <div class="eval-num">2</div>
+        <h3>You test it</h3>
+        <p>Ask your own questions. Compare the answers with your website, with general-purpose AI such as ChatGPT or Copilot, and with any assistant you use or are considering.</p>
+      </div>
+      <div class="eval-step">
+        <div class="eval-num">3</div>
+        <h3>You decide</h3>
+        <p>Recommend sources to add or exclude as you test. Consider a formal pilot or adoption only once you have seen the value.</p>
+      </div>
+    </div>
+
+    <p>The information students need is already available across your institution's publicly accessible websites, academic calendars, policies and service pages. Yet finding and interpreting that information can be time-consuming, particularly when answers require consulting multiple sources.</p>
+
+    <p>As students increasingly bypass complex institutional websites in favour of general-purpose AI, institutions risk losing control over the accuracy and authority of the answers students receive. COMPAiSS offers a governed alternative, designed to deliver more accurate, comprehensive and institution-specific answers while preserving institutional authority over the information used.</p>
+
+    <p>Our complimentary evaluation allows you to test that advantage directly, using your own institutional information, without committing financial, technical or staff resources to preparing the deployment.</p>
+
+    <p class="eval-tagline">Your information. Our preparation. Your evaluation.</p>
+
+    <div class="eval-actions">
+      <a href="mailto:frank.harvey@compaiss.ca?subject=Complimentary%20COMPAiSS%20Evaluation" class="cta-btn">Request a Complimentary Evaluation &rarr;</a>
+      <a href="#evaluation-vs-pilot" class="eval-secondary">How the free evaluation differs from the formal pilot</a>
+    </div>
+  </section>
+
   <div class="section-nav">
     <strong>Navigate</strong>
     <ul>
+      <li><a href="#free-evaluation">Complimentary Institutional Evaluation</a></li>
       <li><a href="#no-integration">No Integration Required to Start</a></li>
       <li><a href="#crm-workflows">Compatible with Existing CRM Workflows</a></li>
       <li><a href="#no-burden">No Enterprise Integration Burden</a></li>
@@ -696,7 +788,7 @@ hr {
 
     <p>COMPAiSS does not require integration with internal systems, databases, or CRMs to operate. It uses publicly available institutional sources combined with a governed authorization layer to deliver accurate, policy-aligned responses from day one.</p>
 
-    <p>There is no integration project to build. COMPAiSS builds its own index of the approved sources automatically, from the greenlist alone, without staff involvement. No access to internal records is required. No IT project resourcing or system changes are needed before a deployment can begin.</p>
+    <p>There is no integration project to build and no source collection exercise for institutional staff. COMPAiSS identifies and collects the relevant publicly available institutional information, builds the initial greenlist, and builds its approved-source index automatically from it. For a complimentary evaluation, all of this preparatory work is done by COMPAiSS at no cost to the institution. No access to internal records, IT project resourcing or system changes are needed before an evaluation can begin.</p>
 
     <p>Deployment can be completed in days. An institution can evaluate COMPAiSS against its own live questions, using its own publicly available content, without any dependency on internal systems or a technology project.</p>
 
@@ -813,7 +905,7 @@ hr {
     </div>
 
     <div class="highlight-block">
-      <p><strong>What this means operationally:</strong> The institution controls exactly what the system knows and cites. During pilot deployments, a single authorized contact manages the list in coordination with COMPAiSS to ensure consistency and prevent errors. As the deployment matures, greenlist management transitions naturally to the institution's own designated staff.</p>
+      <p><strong>What this means operationally:</strong> COMPAiSS prepares and maintains the initial greenlist for a complimentary evaluation, so institutional staff do not need to identify, collect or organize sources before testing begins. During the evaluation, staff can recommend additions, exclusions or corrections based on what they see. If the institution proceeds to a formal pilot or adoption, it takes full authority over the approved source boundary, with greenlist management following its existing governance arrangements.</p>
       <p>This is not a background technical process - it is a visible, auditable governance control that procurement officers, IT reviewers, and senior administrators can inspect, verify, and rely on.</p>
     </div>
 
@@ -878,7 +970,8 @@ hr {
 <h4 style="color: var(--text-heading); font-size: 1rem; margin: 1.6rem 0 0.5rem;">What does source validation actually involve, and what happens if it fails on a given night?</h4>
 <p>Validation checks whether approved sources remain available and reachable, flagging broken links, redirects and outdated documents. Large university websites often exceed 10,000 pages in total. McGill's current authorized greenlist holds about 21,000 approved pages and documents. Even at that scale, a full audit cycle still completes in minutes, because each check is a lightweight URL status request, not a document re-read. That is a fraction of the time a human reviewer would need to manually verify the same list by hand. Separately, after greenlist changes, the approved-source index and meaning search are refreshed by an automated build pipeline. Each build is fingerprinted: if the meaning-search data does not match the current index, meaning search switches off rather than serving stale results. If a validation run is missed or delayed, the greenlist simply continues operating on its last-confirmed state until the next cycle completes. Detection of a newly broken link is delayed, not the system's ability to operate safely within its existing authorized boundary.</p>
     <h4 style="color: var(--text-heading); font-size: 1rem; margin: 1.6rem 0 0.5rem;">Who has authority to modify the greenlist, versus who can only view it?</h4>
-    <p>During pilot deployments, a single authorized institutional contact typically manages the greenlist directly, in coordination with COMPAiSS, while initial scope is established. This is a pilot-stage practice, not an architectural constraint. The underlying platform supports role separation for institutions that require it: staff who can add, remove, or approve sources, and reviewers, procurement officers, legal counsel, auditors, who need visibility into the current list and its complete change history without modification rights. As a deployment matures, greenlist authority transitions to whatever internal approval structure the institution already uses to publish official content.</p>
+    <p>During a complimentary evaluation, COMPAiSS builds and maintains the initial greenlist from the institution's publicly available authoritative information. No institutional staff member has to manage the greenlist as a condition of evaluation.</p>
+    <p>If the institution proceeds to a formal pilot or adoption, designated staff take authority over source approval and scope. The platform supports role separation: staff who can add, remove or approve sources, and reviewers, procurement officers, legal counsel and auditors who need to see the current list and its complete change history without being able to change it. Greenlist authority follows whatever approval structure the institution already uses to publish official content, rather than requiring a new one.</p>
 
     <div style="margin: 1.4rem 0; padding: 1.2rem 1.5rem; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;">
     <p style="margin: 0; font-size: 1rem; color: var(--text-heading); font-weight: 500; max-width: none;">COMPAiSS does not create a new governance hierarchy. It attaches an audit trail to the one that already exists.</p>
@@ -899,6 +992,10 @@ hr {
     <p class="section-intro">The shift from navigation to direct AI-mediated answers is already underway.</p>
 
     <p>Many universities and public institutions are currently undergoing significant web restructuring - moving away from large, decentralized site ecosystems toward smaller sets of high-value, authoritative content. At the same time, user behavior is shifting away from traditional site navigation toward direct, AI-mediated question answering.</p>
+
+    <p>The information students need is often already on institutional websites. The difficulty is finding it, working out which policies apply to their circumstances, and piecing together information spread across many pages, documents and offices.</p>
+
+    <p>When students turn to general-purpose AI instead, institutions lose control over which sources shape the answers they receive. COMPAiSS offers the same convenience of a direct answer while keeping the institution in control of the information behind it. It makes existing information easier to reach without requiring the institution to restructure its website or reproduce its content.</p>
 
     <p>This creates a specific challenge. During web migration periods, URLs change, content becomes fragmented, and some pages degrade or disappear. Institutions that have invested in retrieval-based AI systems tied to their existing web structure face a compounding problem: the content layer their AI depends on becomes unstable precisely when accurate answers matter most.</p>
 
@@ -993,7 +1090,7 @@ hr {
     <div class="key-line">We don't need to rebuild or integrate into existing systems to deliver value. COMPAiSS sits alongside them, reducing cost, complexity, and risk while immediately improving information quality.</div>
 
     <h3 style="color:var(--text-heading);font-size:1.3rem;margin:2.5rem 0 0.8rem;">Establish Institutional Value Before Procurement</h3>
-    <p>Complimentary institutional evaluations allow operational leaders, information stewards, IT teams and institutional decision-makers to assess a working COMPAiSS deployment before making a financial commitment.</p>
+    <p>Complimentary institutional evaluations allow operational leaders, information stewards, IT teams and institutional decision-makers to assess a working COMPAiSS deployment before making a financial commitment. COMPAiSS does the preparation; your team only needs to test the results (see <a href="#free-evaluation">Complimentary Institutional Evaluation</a>).</p>
     <p>Evaluate performance against your own institutional requirements and existing AI solutions, with a clear pathway to a formal pilot or institutional deployment.</p>
     <p><a href="/compaiss_demos_and_pricing.html#institutional-evaluation">Explore the Complimentary Institutional Evaluation &rarr;</a></p>
  <hr>
@@ -1013,6 +1110,20 @@ hr {
   <p class="section-intro">Transparent, all-inclusive licensing for a focused Student Affairs &amp; Services deployment. All prices are in Canadian dollars (CAD).</p>
   <p>COMPAiSS is offered as an institutional platform license. All infrastructure, AI processing, governance oversight, monitoring, and reporting are included within the annual license fee. Institutions do not manage or pay for underlying components separately.</p>
   <p>The pricing below illustrates a focused Student Affairs &amp; Services deployment at a medium-size university of approximately 5,000-8,000 students, projected at approximately 12,000 annual sessions. It does not represent a university-wide deployment. Pricing for other institutions is based on the participating service areas, authorized source scope, projected usage, and governance requirements rather than total institutional enrolment alone.</p>
+
+  <h3 id="evaluation-vs-pilot" style="color:var(--text-heading);font-size:1.15rem;margin:2.2rem 0 0.6rem;font-family:system-ui,-apple-system,sans-serif;">Complimentary Evaluation and Formal Pilot</h3>
+  <p>Institutions can test COMPAiSS before spending any money or committing staff time. The complimentary evaluation comes first; the $2,000 formal pilot is the step toward adoption.</p>
+  <table class="pricing-table" style="margin-top:1rem;">
+    <thead><tr><th></th><th>Complimentary evaluation</th><th>Formal institutional pilot</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Cost</strong></td><td><strong>$0</strong></td><td>$2,000, fully credited toward Year 1</td></tr>
+      <tr><td><strong>Initial greenlist</strong></td><td>Prepared by COMPAiSS</td><td>Carried over from the evaluation and refined with your staff</td></tr>
+      <tr><td><strong>Technical integration</strong></td><td>None</td><td>None required</td></tr>
+      <tr><td><strong>Institutional preparation</strong></td><td>None required</td><td>Agreed scope and governance arrangements</td></tr>
+      <tr><td><strong>Purpose</strong></td><td>Establish value</td><td>Prepare for institutional adoption</td></tr>
+      <tr><td><strong>Commitment</strong></td><td>None</td><td>No annual licence commitment required</td></tr>
+    </tbody>
+  </table>
 <div class="cost-summary-grid">
     <div class="cost-item"><div class="ci-label">Institutional Pilot</div><div class="ci-value">$2,000</div><div class="ci-sub">Configured within 2 weeks; fully credited toward Year 1 if the institution proceeds</div></div>
     <div class="cost-item"><div class="ci-label">Annual License (Y1)</div><div class="ci-value">$20,000</div><div class="ci-sub">Total Year 1 cost, including pilot and implementation</div></div>
@@ -2186,9 +2297,9 @@ ccCalc();
 </script>
              
     <div class="cta-block">
-      <div class="cta-label">Schedule an Institutional Demonstration</div>
-      <p>COMPAiSS is available for institutional evaluation. To schedule a demonstration, discuss a pilot deployment, or request governance documentation for procurement review:</p>
-      <a href="mailto:frank.harvey@compaiss.ca?subject=COMPAiSS%20Evaluation%20Request" class="cta-btn">Request a Demonstration &rarr;</a>
+      <div class="cta-label">Start with a Complimentary Evaluation</div>
+      <p>We prepare a working deployment from your institution's published information, at no cost and with no obligation. You test it against your own questions. To request an evaluation, schedule a demonstration, or request governance documentation for procurement review:</p>
+      <a href="mailto:frank.harvey@compaiss.ca?subject=Complimentary%20COMPAiSS%20Evaluation" class="cta-btn">Request a Complimentary Evaluation &rarr;</a>
     </div>
 
   </div>

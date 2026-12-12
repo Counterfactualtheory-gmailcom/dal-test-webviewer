@@ -20,7 +20,7 @@ gtag('config', 'G-JR7LJGK5PK');
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Déploiement, licences et adéquation institutionnelle - COMPAiSS</title>
-<meta name="description" content="Comment évaluer, déployer, acquérir et approuver COMPAiSS : aucune intégration requise, contrôle et audit de la liste verte, tarification, préparation à l&#x27;approvisionnement et rendement.">
+<meta name="description" content="Évaluez COMPAiSS sans frais à partir de l&#x27;information publiée par votre établissement. COMPAiSS prépare l&#x27;ensemble du déploiement. Aussi : contrôle de la liste verte, tarification, préparation à l&#x27;approvisionnement et rendement.">
 
 <style>
 :root {
@@ -629,6 +629,49 @@ hr {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Complimentary evaluation */
+.eval-hero {
+  margin: 0 0 3rem;
+  padding: 2.2rem 2.4rem;
+  background: linear-gradient(180deg, rgba(240,196,76,0.12), rgba(240,196,76,0.04));
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.eval-hero .eval-eyebrow {
+  font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin-bottom: 0.7rem;
+}
+.eval-hero h2 {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 1.75rem; line-height: 1.3; color: var(--text-heading); margin: 0 0 0.8rem;
+}
+.eval-hero .eval-lead { font-size: 1.05rem; color: var(--text-heading); margin: 0 0 1.4rem; max-width: 62ch; }
+.eval-hero p { font-size: 0.95rem; line-height: 1.65; max-width: 68ch; margin: 0 0 1rem; }
+.eval-checks {
+  list-style: none; margin: 0 0 1.8rem; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.55rem 1.6rem;
+}
+.eval-checks li { position: relative; padding-left: 1.6rem; font-size: 0.93rem; color: var(--text-main); line-height: 1.5; }
+.eval-checks li::before { content: '\2713'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+.eval-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.6rem 0; }
+.eval-step { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 1.1rem 1.3rem; }
+.eval-step .eval-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  background: var(--accent); color: #000; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.6rem;
+}
+.eval-step h3 { margin: 0 0 0.4rem; font-size: 0.95rem; color: var(--text-heading); }
+.eval-step p { margin: 0; font-size: 0.88rem; line-height: 1.55; }
+.eval-tagline { font-family: 'Georgia', serif; font-style: italic; font-size: 1.15rem; color: var(--text-heading); margin: 1.6rem 0 1.2rem; }
+.eval-actions { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; align-items: center; }
+.eval-actions a.cta-btn {
+  display: inline-block; padding: 0.75rem 1.6rem; background: var(--accent); color: #000;
+  font-weight: 600; font-size: 0.95rem; border-radius: 6px; text-decoration: none; letter-spacing: 0.03em;
+}
+.eval-actions .eval-secondary { font-size: 0.9rem; }
+@media (max-width: 600px) { .eval-hero { padding: 1.6rem 1.3rem; } .eval-hero h2 { font-size: 1.4rem; } }
 </style>
 <style id="nav-mobile-wrap">
 @media (max-width:760px){
@@ -666,9 +709,58 @@ hr {
     </p>
   </div>
 
+  <section class="eval-hero" id="free-evaluation" aria-labelledby="free-evaluation-title">
+    <div class="eval-eyebrow">Évaluation institutionnelle gratuite</div>
+    <h2 id="free-evaluation-title">Évaluez COMPAiSS à partir de l'information de votre établissement, sans frais</h2>
+    <p class="eval-lead">Nous préparons le déploiement. Vous évaluez les résultats.</p>
+
+    <ul class="eval-checks">
+      <li>Aucune collecte de sources par votre personnel</li>
+      <li>Aucune préparation de liste verte</li>
+      <li>Aucun document interne ni dossier étudiant</li>
+      <li>Aucune intégration TI ni infrastructure</li>
+      <li>Aucun engagement financier</li>
+      <li>Aucune obligation de poursuivre</li>
+    </ul>
+
+    <p>COMPAiSS met en place un déploiement d'évaluation fonctionnel à partir de l'information que votre établissement a déjà publiée : politiques, procédures, calendriers universitaires, conditions d'admission et pages des services aux étudiants. Nous repérons, recueillons, organisons et validons ces sources, constituons la liste verte initiale, configurons le système et vous en donnons l'accès. Votre personnel n'a pas à dresser de listes de sources, à rassembler des documents, à mobiliser des ressources TI ni à modifier quelque système que ce soit.</p>
+
+    <div class="eval-steps">
+      <div class="eval-step">
+        <div class="eval-num">1</div>
+        <h3>Nous le préparons</h3>
+        <p>COMPAiSS rassemble vos sources accessibles au public en une liste verte initiale et configure un déploiement pour votre établissement.</p>
+      </div>
+      <div class="eval-step">
+        <div class="eval-num">2</div>
+        <h3>Vous le testez</h3>
+        <p>Posez vos propres questions. Comparez les réponses à celles de votre site Web, d'outils d'IA à usage général comme ChatGPT ou Copilot, et de tout assistant que vous utilisez ou envisagez.</p>
+      </div>
+      <div class="eval-step">
+        <div class="eval-num">3</div>
+        <h3>Vous décidez</h3>
+        <p>Suggérez des sources à ajouter ou à exclure au fil des tests. N'envisagez un projet pilote officiel ou une adoption qu'une fois la valeur démontrée.</p>
+      </div>
+    </div>
+
+    <p>L'information dont vos étudiants ont besoin se trouve déjà sur les sites Web publics de votre établissement, dans ses calendriers universitaires, ses politiques et ses pages de services. Pourtant, trouver et interpréter cette information peut prendre du temps, surtout lorsqu'une réponse exige de consulter plusieurs sources.</p>
+
+    <p>À mesure que les étudiants délaissent les sites Web institutionnels complexes au profit de l'IA à usage général, les établissements risquent de perdre le contrôle de l'exactitude et de l'autorité des réponses que reçoivent leurs étudiants. COMPAiSS offre une solution de rechange gouvernée, conçue pour fournir des réponses plus exactes, plus complètes et propres à votre établissement, tout en préservant votre autorité sur l'information utilisée.</p>
+
+    <p>Notre évaluation gratuite vous permet de vérifier directement cet avantage, à partir de l'information de votre propre établissement, sans engager de ressources financières, techniques ou humaines dans la préparation du déploiement.</p>
+
+    <p class="eval-tagline">Votre information. Notre préparation. Votre évaluation.</p>
+
+    <div class="eval-actions">
+      <a href="mailto:frank.harvey@compaiss.ca?subject=%C3%89valuation%20gratuite%20COMPAiSS" class="cta-btn">Demander une évaluation gratuite &rarr;</a>
+      <a href="#evaluation-vs-pilot" class="eval-secondary">En quoi l'évaluation gratuite diffère du projet pilote officiel</a>
+    </div>
+  </section>
+
   <div class="section-nav">
     <strong>Navigation</strong>
     <ul>
+      <li><a href="#free-evaluation">Évaluation institutionnelle gratuite</a></li>
       <li><a href="#no-integration">Aucune intégration requise pour commencer</a></li>
       <li><a href="#crm-workflows">Compatible avec les flux de travail CRM existants</a></li>
       <li><a href="#no-burden">Aucun fardeau d'intégration en entreprise</a></li>
@@ -691,7 +783,7 @@ hr {
 
     <p>COMPAiSS ne nécessite aucune intégration avec les systèmes internes, les bases de données ou les CRM pour fonctionner. Il utilise des sources institutionnelles accessibles au public, combinées à une couche d'autorisation gouvernée, pour fournir des réponses exactes et conformes aux politiques dès le premier jour.</p>
 
-    <p>Il n'y a aucun projet d'intégration à réaliser. COMPAiSS construit automatiquement son propre index des sources approuvées, à partir de la seule liste verte, sans intervention du personnel. Aucun accès aux dossiers internes n'est requis. Aucune ressource en TI ni aucun changement de système n'est nécessaire avant qu'un déploiement puisse commencer.</p>
+    <p>Il n'y a aucun projet d'intégration à réaliser et aucune collecte de sources à effectuer par le personnel de l'établissement. COMPAiSS repère et recueille l'information institutionnelle pertinente accessible au public, constitue la liste verte initiale et construit automatiquement son index des sources approuvées à partir de celle-ci. Pour une évaluation gratuite, tout ce travail préparatoire est effectué par COMPAiSS, sans frais pour l'établissement. Aucun accès aux dossiers internes, aucune ressource TI et aucun changement de système ne sont nécessaires avant qu'une évaluation puisse commencer.</p>
 
     <p>Le déploiement peut être complété en quelques jours. Une institution peut évaluer COMPAiSS sur ses propres questions courantes, en utilisant son propre contenu accessible au public, sans aucune dépendance envers les systèmes internes ni projet technologique.</p>
 
@@ -808,7 +900,7 @@ hr {
     </div>
 
 <div class="highlight-block">
-      <p><strong>Ce que cela signifie en pratique :</strong> L'institution contrôle exactement ce que le système sait et cite. Lors des déploiements pilotes, une seule personne-ressource autorisée gère la liste en coordination avec COMPAiSS pour assurer la cohérence et prévenir les erreurs. À mesure que le déploiement évolue, la gestion de la liste verte est naturellement transférée au personnel désigné par l'institution.</p>
+      <p><strong>Ce que cela signifie en pratique :</strong> COMPAiSS prépare et tient à jour la liste verte initiale pour l'évaluation gratuite; le personnel de l'établissement n'a donc pas à repérer, recueillir ou organiser des sources avant le début des tests. Pendant l'évaluation, le personnel peut recommander des ajouts, des exclusions ou des corrections selon ce qu'il observe. Si l'établissement passe à un projet pilote officiel ou à l'adoption, il prend pleinement autorité sur le périmètre des sources approuvées, et la gestion de la liste verte suit ses mécanismes de gouvernance existants.</p>
       <p>Il ne s'agit pas d'un processus technique en arrière-plan - c'est un contrôle de gouvernance visible et vérifiable que les responsables des achats, les réviseurs informatiques et les administrateurs peuvent inspecter, vérifier et sur lequel ils peuvent s'appuyer.</p>
     </div>
 
@@ -873,7 +965,8 @@ hr {
 <h4 style="color: var(--text-heading); font-size: 1rem; margin: 1.6rem 0 0.5rem;">Que fait exactement la validation des sources, et que se passe-t-il si elle échoue une nuit donnée?</h4>
 <p>La validation vérifie si les sources approuvées demeurent disponibles et accessibles, en signalant les liens brisés, les redirections et les documents périmés. Les grands sites Web universitaires comptent souvent plus de 10 000 pages au total. La liste verte actuellement autorisée pour McGill compte environ 21 000 pages et documents approuvés. Même à cette échelle, un cycle d'audit complet se termine tout de même en quelques minutes, car chaque vérification consiste en une simple requête de statut d'URL, et non en une relecture de document. Il s'agit d'une fraction du temps qu'un réviseur humain nécessiterait pour vérifier manuellement la même liste. Par ailleurs, après des modifications de la liste verte, l'index des sources approuvées et la recherche par le sens sont actualisés par un pipeline de construction automatisé. Chaque construction porte une empreinte : si les données de recherche par le sens ne correspondent pas à l'index actuel, la recherche par le sens se désactive plutôt que de fournir des résultats périmés. Si un cycle de validation est manqué ou retardé, la liste verte continue simplement de fonctionner selon son dernier état confirmé jusqu'au prochain cycle. La détection d'un lien nouvellement brisé est retardée, pas la capacité du système à fonctionner en toute sécurité dans sa frontière autorisée existante.</p>
     <h4 style="color: var(--text-heading); font-size: 1rem; margin: 1.6rem 0 0.5rem;">Qui a le pouvoir de modifier la liste verte, par opposition à qui peut seulement la consulter?</h4>
-    <p>Lors des déploiements pilotes, une seule personne-ressource institutionnelle autorisée gère habituellement la liste verte directement, en coordination avec COMPAiSS, pendant que la portée initiale est établie. Il s'agit d'une pratique propre à la phase pilote, et non d'une contrainte architecturale. La plateforme sous-jacente prend en charge la séparation des rôles pour les institutions qui le requièrent : du personnel pouvant ajouter, retirer ou approuver des sources, et des réviseurs, responsables des achats, conseillers juridiques, auditeurs, qui n'ont besoin que de la visibilité sur la liste actuelle et son historique complet de modifications, sans droit de modification. À mesure qu'un déploiement mûrit, l'autorité sur la liste verte est transférée à la structure d'approbation interne que l'institution utilise déjà pour publier du contenu officiel.</p>
+    <p>Lors d'une évaluation gratuite, COMPAiSS constitue et tient à jour la liste verte initiale à partir de l'information institutionnelle faisant autorité et accessible au public. Aucun membre du personnel n'a à gérer la liste verte comme condition de l'évaluation.</p>
+    <p>Si l'établissement passe à un projet pilote officiel ou à l'adoption, le personnel désigné prend autorité sur l'approbation des sources et la portée. La plateforme prend en charge la séparation des rôles : du personnel pouvant ajouter, retirer ou approuver des sources, et des réviseurs, responsables des achats, conseillers juridiques et auditeurs qui doivent pouvoir consulter la liste actuelle et son historique complet de modifications sans pouvoir la modifier. L'autorité sur la liste verte suit la structure d'approbation que l'établissement utilise déjà pour publier du contenu officiel, plutôt que d'en exiger une nouvelle.</p>
 
     <div style="margin: 1.4rem 0; padding: 1.2rem 1.5rem; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;">
     <p style="margin: 0; font-size: 1rem; color: var(--text-heading); font-weight: 500; max-width: none;">COMPAiSS ne crée pas une nouvelle hiérarchie de gouvernance. Il rattache une piste d'audit à celle qui existe déjà.</p>
@@ -894,6 +987,10 @@ hr {
     <p class="section-intro">Le passage de la navigation aux réponses directes par IA est déjà en cours.</p>
 
     <p>De nombreuses universités et institutions publiques entreprennent actuellement une restructuration importante de leur présence Web - s'éloignant des grands écosystèmes de sites décentralisés vers des ensembles plus restreints de contenu de grande valeur et faisant autorité. Parallèlement, le comportement des utilisateurs s'éloigne de la navigation traditionnelle sur les sites Web pour adopter des réponses directes par l'intermédiaire de l'IA.</p>
+
+    <p>L'information dont les étudiants ont besoin se trouve souvent déjà sur les sites Web institutionnels. La difficulté consiste à la trouver, à déterminer quelles politiques s'appliquent à leur situation et à rassembler une information répartie sur de nombreuses pages, de nombreux documents et plusieurs services.</p>
+
+    <p>Lorsque les étudiants se tournent plutôt vers l'IA à usage général, les établissements perdent le contrôle des sources qui façonnent les réponses qu'ils reçoivent. COMPAiSS offre la même commodité d'une réponse directe tout en laissant à l'établissement le contrôle de l'information sur laquelle elle repose. Il rend l'information existante plus facile d'accès sans obliger l'établissement à restructurer son site Web ni à reproduire son contenu.</p>
 
     <p>Cela crée un défi particulier. Lors des périodes de migration Web, les URL changent, le contenu se fragmente et certaines pages se dégradent ou disparaissent. Les institutions qui ont investi dans des systèmes d'IA basés sur la récupération, liés à leur structure Web existante, font face à un problème qui se cumule : la couche de contenu dont dépend leur IA devient instable précisément au moment où les réponses exactes importent le plus.</p>
 
@@ -988,7 +1085,7 @@ hr {
     <div class="key-line">« Nous n'avons pas besoin de reconstruire ou de nous intégrer aux systèmes existants pour apporter de la valeur. COMPAiSS fonctionne en parallèle, réduisant les coûts, la complexité et le risque tout en améliorant immédiatement la qualité de l'information. »</div>
 
     <h3 style="color:var(--text-heading);font-size:1.3rem;margin:2.5rem 0 0.8rem;">Établir la valeur institutionnelle avant l’approvisionnement</h3>
-    <p>Les évaluations institutionnelles gratuites permettent aux responsables opérationnels, aux gestionnaires de l’information, aux équipes TI et aux décideurs institutionnels d’évaluer un déploiement COMPAiSS fonctionnel avant de prendre un engagement financier.</p>
+    <p>Les évaluations institutionnelles gratuites permettent aux responsables opérationnels, aux gestionnaires de l’information, aux équipes TI et aux décideurs institutionnels d’évaluer un déploiement COMPAiSS fonctionnel avant de prendre un engagement financier. COMPAiSS se charge de la préparation; votre équipe n’a qu’à évaluer les résultats (voir <a href="#free-evaluation">Évaluation institutionnelle gratuite</a>).</p>
     <p>Évaluez la performance en fonction de vos propres exigences institutionnelles et de vos solutions d’IA existantes, avec un cheminement clair vers un projet pilote officiel ou un déploiement institutionnel.</p>
     <p><a href="/gouvernance-en-action.html#institutional-evaluation">Découvrir l’évaluation institutionnelle gratuite &rarr;</a></p>
  <hr>
@@ -1008,6 +1105,20 @@ hr {
   <p class="section-intro">Licences transparentes et tout compris pour un déploiement ciblé des Affaires étudiantes et des services. Tous les prix sont en dollars canadiens (CAD).</p>
   <p>COMPAiSS est offert sous forme de licence de plateforme institutionnelle. L'infrastructure, le traitement IA, la surveillance de la gouvernance, le suivi et les rapports sont tous inclus dans les frais de licence annuels. Les institutions ne gèrent pas et ne paient pas séparément les composantes sous-jacentes.</p>
   <p>La tarification ci-dessous illustre un déploiement ciblé des Affaires étudiantes et des services dans une université de taille moyenne comptant environ 5 000 à 8 000 étudiants, avec un volume projeté d’environ 12 000 sessions annuelles. Il ne s’agit pas d’un déploiement à l’échelle de l’université. La tarification applicable aux autres établissements repose sur les unités de service participantes, la portée des sources autorisées, l’utilisation projetée et les exigences de gouvernance, plutôt que sur le seul effectif total de l’établissement.</p>
+
+  <h3 id="evaluation-vs-pilot" style="color:var(--text-heading);font-size:1.15rem;margin:2.2rem 0 0.6rem;font-family:system-ui,-apple-system,sans-serif;">Évaluation gratuite et projet pilote officiel</h3>
+  <p>Les établissements peuvent mettre COMPAiSS à l'essai avant de dépenser quoi que ce soit ou d'engager du temps de leur personnel. L'évaluation gratuite vient en premier; le projet pilote officiel de 2 000 $ constitue l'étape vers l'adoption.</p>
+  <table class="pricing-table" style="margin-top:1rem;">
+    <thead><tr><th></th><th>Évaluation gratuite</th><th>Projet pilote institutionnel officiel</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Coût</strong></td><td><strong>0 $</strong></td><td>2 000 $, entièrement crédités sur l'année 1</td></tr>
+      <tr><td><strong>Liste verte initiale</strong></td><td>Préparée par COMPAiSS</td><td>Reprise de l'évaluation et peaufinée avec votre personnel</td></tr>
+      <tr><td><strong>Intégration technique</strong></td><td>Aucune</td><td>Aucune requise</td></tr>
+      <tr><td><strong>Préparation par l'établissement</strong></td><td>Aucune requise</td><td>Portée et mécanismes de gouvernance convenus</td></tr>
+      <tr><td><strong>Objectif</strong></td><td>Établir la valeur</td><td>Préparer l'adoption institutionnelle</td></tr>
+      <tr><td><strong>Engagement</strong></td><td>Aucun</td><td>Aucun engagement de licence annuelle requis</td></tr>
+    </tbody>
+  </table>
 <div class="cost-summary-grid">
     <div class="cost-item"><div class="ci-label">Projet pilote institutionnel</div><div class="ci-value">2 000 $</div><div class="ci-sub">Configuré en 2 semaines; entièrement crédité sur l’année 1 si l’établissement poursuit le déploiement</div></div>
     <div class="cost-item"><div class="ci-label">Licence annuelle (A1)</div><div class="ci-value">20 000 $</div><div class="ci-sub">Coût total de l’année 1, projet pilote et mise en œuvre compris</div></div>
@@ -2194,9 +2305,9 @@ ccCalc();
 </script>
        
     <div class="cta-block">
-      <div class="cta-label">Demander une évaluation</div>
-      <p>COMPAiSS est disponible pour une évaluation institutionnelle. Pour planifier une démonstration, discuter d'un déploiement pilote ou demander la documentation de gouvernance aux fins d'examen de l'approvisionnement :</p>
-      <a href="mailto:frank.harvey@compaiss.ca?subject=Demande%20d%27%C3%A9valuation%20COMPAiSS" class="cta-btn">Demander une démonstration &rarr;</a>
+      <div class="cta-label">Commencer par une évaluation gratuite</div>
+      <p>Nous préparons un déploiement fonctionnel à partir de l'information publiée par votre établissement, sans frais et sans obligation. Vous le testez à l'aide de vos propres questions. Pour demander une évaluation, planifier une démonstration ou obtenir la documentation de gouvernance aux fins d'examen de l'approvisionnement :</p>
+      <a href="mailto:frank.harvey@compaiss.ca?subject=%C3%89valuation%20gratuite%20COMPAiSS" class="cta-btn">Demander une évaluation gratuite &rarr;</a>
     </div>
 
   </div>
