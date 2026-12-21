@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://compaiss.ca/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/index_french.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/"/>
@@ -11,7 +11,7 @@
 
   <url>
     <loc>https://compaiss.ca/index_french.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/index_french.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/"/>
@@ -195,7 +195,7 @@
 
   <url>
     <loc>https://compaiss.ca/research-and-publications.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/research-and-publications.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/recherche-et-publications.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/research-and-publications.html"/>
@@ -203,7 +203,7 @@
 
   <url>
     <loc>https://compaiss.ca/recherche-et-publications.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/research-and-publications.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/recherche-et-publications.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/research-and-publications.html"/>
@@ -257,12 +257,14 @@
 
   <url>
     <loc>https://compaiss.ca/assets/hallucination_rates_in_contemporary_ai_Systems-2023-2025.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/assets/hallucination_rates_in_contemporary_ai_Systems-2023-2025.pdf"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/assets/hallucination_rates-fr.pdf"/>
   </url>
 
   <url>
     <loc>https://compaiss.ca/assets/hallucination_rates-fr.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/assets/hallucination_rates_in_contemporary_ai_Systems-2023-2025.pdf"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/assets/hallucination_rates-fr.pdf"/>
   </url>
