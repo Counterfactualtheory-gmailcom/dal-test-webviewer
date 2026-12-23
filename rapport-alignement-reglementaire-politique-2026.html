@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<link rel="canonical" href="https://compaiss.ca/rapport-alignement-reglementaire-politique-2026.html">
+<link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/policy-regulatory-alignment-report-2026.html">
+<link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/rapport-alignement-reglementaire-politique-2026.html">
+<link rel="alternate" hreflang="x-default" href="https://compaiss.ca/policy-regulatory-alignment-report-2026.html">
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<title>Rapport d’alignement réglementaire et politique : L’architecture à inférence conditionnelle de COMPAiSS | COMPAiSS</title>
+<meta name="description" content="Les cadres contemporains de gouvernance de l’intelligence artificielle supposent en grande majorité que l’inférence du modèle aura lieu. En conséquence,…">
+<style>
+:root {
+  --wrap: 980px;
+  --pad: 32px;
+  --bg-page: #0c2d5a;
+  --bg-panel: #10386e;
+  --bg-panel-soft: rgba(16,56,110,0.55);
+  --bg-card: rgba(255,255,255,0.05);
+  --text-main: #c6cfdd;
+  --text-muted: #aeb9cc;
+  --text-heading: #ffffff;
+  --accent: #f0c44c;
+  --accent-soft: rgba(240,196,76,0.12);
+  --border-soft: rgba(255,255,255,0.08);
+  --border-accent: rgba(240,196,76,0.3);
+  --link: #9cc9ff;
+  --link-visited: #c8e0ff;
+  --radius: 10px;
+  --green: #4caf82;
+  --green-soft: rgba(76,175,130,0.12);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font: 18px/1.65 'Georgia', 'Times New Roman', serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+a:visited { color: var(--link-visited); }
+a:hover { opacity: .9; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+.skip-link:focus {
+  left: 16px; top: 16px; width: auto; height: auto;
+  background: #000; color: #fff; padding: 8px 12px; z-index: 1000;
+}
+
+header { border-bottom: 1px solid var(--border-soft); }
+
+.nav {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 18px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav .brand-text {
+  flex: 0 0 auto;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-heading);
+  font-family: system-ui, -apple-system, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.nav li { text-align: center; }
+.nav li a { display: block; text-decoration: none; color: var(--text-muted); }
+.nav a:hover { color: var(--text-heading); }
+.nav a.active { color: var(--accent); }
+
+main {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: var(--pad);
+}
+
+footer { border-top: 1px solid var(--border-soft); margin-top: 5rem; }
+footer .footer-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 2.5rem var(--pad);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.page-header {
+  text-align: center;
+  padding: 3.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 3rem;
+}
+
+.page-header .eyebrow {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-header .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+  margin: 0 auto;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav {
+  margin-bottom: 3rem;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav strong {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2rem;
+}
+
+@media (max-width: 600px) { .section-nav ul { grid-template-columns: 1fr; } }
+
+.section-nav li { margin: 0; }
+.section-nav a { text-decoration: none; color: var(--link); font-size: 0.92rem; }
+.section-nav a:hover { color: var(--text-heading); }
+
+.content-section {
+  margin-bottom: 4rem;
+  padding-top: 1rem;
+}
+
+.content-section h2 {
+  font-size: 1.7rem;
+  color: var(--text-heading);
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-accent);
+  letter-spacing: 0.01em;
+}
+
+.content-section h3 {
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin: 2rem 0 0.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.content-section .section-intro {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 1.8rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-style: italic;
+}
+
+.content-section p {
+  max-width: 70ch;
+  margin: 1em 0;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.content-section p.wide { max-width: none; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-soft);
+  margin: 3rem 0;
+}
+
+.highlight-block {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.highlight-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.highlight-block p:last-child { margin-bottom: 0; }
+
+.quote-block {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--link);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.2rem 1.6rem;
+  margin: 1.4rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.quote-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-heading);
+  max-width: none;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+.quote-block p:last-child { margin-bottom: 0; }
+
+.methodology-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.methodology-box .method-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.methodology-box p {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.methodology-box p:last-child { margin-bottom: 0; }
+
+.stage-block {
+  margin: 2rem 0;
+  padding: 1.6rem 1.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+}
+
+.stage-label {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.stage-block h3 {
+  font-size: 1.1rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.stage-block p {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  margin: 0.6rem 0;
+  line-height: 1.7;
+}
+
+.stage-block .quote-block { margin: 1rem 0; }
+
+.finding-block {
+  margin: 1.4rem 0;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.finding-block .finding-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.finding-block p {
+  margin: 0 0 0.5rem;
+  font-size: 0.93rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.finding-block p:last-child { margin-bottom: 0; }
+
+.finding-block .finding-note {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.key-statement {
+  text-align: center;
+  padding: 2.5rem;
+  margin: 3rem 0;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+}
+
+.key-statement p {
+  font-size: 1.25rem;
+  color: var(--text-heading);
+  font-style: italic;
+  margin: 0;
+  max-width: none;
+  line-height: 1.5;
+}
+
+.verdict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 2rem 0;
+}
+
+@media (max-width: 700px) { .verdict-grid { grid-template-columns: 1fr; } }
+
+.verdict-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.verdict-card .vc-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.verdict-card h4 {
+  font-size: 1rem;
+  color: var(--text-heading);
+  margin: 0 0 0.6rem;
+}
+
+.verdict-card p {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.exchange-header {
+  padding: 1.2rem 1.8rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.exchange-header-copilot {
+  background: rgba(0, 120, 212, 0.1);
+  border: 1px solid rgba(0, 120, 212, 0.3);
+}
+
+.exchange-header-gemini {
+  background: rgba(66, 133, 244, 0.1);
+  border: 1px solid rgba(66, 133, 244, 0.3);
+}
+
+.exchange-header .eh-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.exchange-header-copilot .eh-label { color: #60a8e0; }
+.exchange-header-gemini .eh-label { color: #7baaf7; }
+
+.exchange-header p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.88rem;
+  margin: 1.6rem 0;
+}
+
+.comp-table thead tr { border-bottom: 1px solid var(--border-accent); }
+
+.comp-table th {
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.comp-table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 0.5px solid var(--border-soft);
+  color: var(--text-main);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.comp-table tr:last-child td { border-bottom: none; }
+
+.comp-table td:first-child {
+  font-weight: 600;
+  color: var(--text-heading);
+  width: 22%;
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #000;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+#backToTop:hover { opacity: 0.9; }
+
+@media (max-width: 700px) {
+  .page-header h1 { font-size: 1.7rem; }
+  .nav ul { gap: 1rem; font-size: 0.75rem; }
+}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg-panel-soft);border-left:3px solid var(--accent);padding:0.75rem 1rem;margin:0.9rem 0;overflow-x:auto;font-size:0.95rem;line-height:1.55;color:var(--text-heading);}
+.formula .lbl{display:block;font-family:system-ui,-apple-system,sans-serif;color:var(--text-muted);font-size:0.82rem;margin-top:0.45rem;line-height:1.4;}
+#appendix h3{margin-top:1.6rem;}
+</style>
+
+<style>
+.figure { margin: 2rem 0; }
+.figure svg { width: 100%; height: auto; display: block; }
+.figure figcaption {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.82rem; color: var(--text-muted); margin-top: 0.7rem; text-align: center;
+}
+.fam-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 1.6rem 0; }
+@media (max-width: 720px) { .fam-grid { grid-template-columns: 1fr; } }
+.fam-card {
+  background: var(--bg-card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 1rem 1.1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.fam-card h4 { margin: 0 0 .5rem; color: var(--text-heading); font-size: .98rem; }
+.fam-card ul { margin: .5rem 0 .8rem; padding-left: 1.1rem; }
+.fam-card li { font-size: .82rem; color: var(--text-muted); line-height: 1.5; margin: .15rem 0; }
+.fam-card .mech { font-size: .76rem; color: var(--text-muted); font-style: italic; }
+.chip {
+  display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding: .22rem .5rem; border-radius: 999px; margin-bottom: .6rem;
+}
+.chip-preclude { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-accent); }
+.chip-reduce  { background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid var(--border-soft); }
+.chip-foreclose { background: var(--green-soft); color: var(--green); border: 1px solid rgba(76,175,130,0.3); }
+.consequence-row {
+  display: flex; justify-content: space-between; font-family: system-ui, sans-serif;
+  font-size: .74rem; color: var(--text-muted); margin-top: .4rem; letter-spacing: .04em;
+}
+.defn-table td:first-child { width: 26%; }
+</style>
+<style id="nav-mobile-wrap">
+@media (max-width:760px){
+  .nav{flex-wrap:wrap;gap:.6rem 1rem;}
+  .nav ul{flex-wrap:wrap;justify-content:flex-start;gap:.45rem 1.1rem;}
+  .nav li{text-align:left;}
+}
+</style>
+<style id="report-page">
+.page-header .lead-sub{font-style:italic;color:var(--text-muted);margin:.4rem 0 0;font-size:1.1rem}
+.pdf-box{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin:1.2rem 0 0;padding:.8rem 1rem;border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);font-family:system-ui,-apple-system,sans-serif;font-size:.92rem}
+.pdf-box a{font-weight:600}
+.report-body{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad) 3rem;box-sizing:border-box}
+.report-body h2{color:var(--text-heading);font-size:1.45rem;margin:2.4rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--border-soft);line-height:1.3}
+.report-body h3{color:var(--accent);font-size:1.08rem;margin:1.6rem 0 .5rem;font-family:system-ui,-apple-system,sans-serif}
+.report-body p{margin:0 0 1rem}
+.report-body p.lead{font-style:italic;color:var(--text-muted)}
+.report-body p.small{font-size:.86rem;color:var(--text-muted);line-height:1.55}
+.report-body ul{margin:0 0 1.1rem 1.2rem;padding:0}
+.report-body li{margin:0 0 .5rem}
+.report-body strong{color:var(--text-heading)}
+.report-body code{font-size:.85em;background:rgba(0,0,0,.25);padding:.05em .3em;border-radius:4px}
+.table-wrap{overflow-x:auto;margin:1rem 0 1.6rem}
+.report-body table{border-collapse:collapse;width:100%;font:14px/1.45 system-ui,-apple-system,sans-serif}
+.report-body th,.report-body td{border:1px solid var(--border-soft);padding:.5rem .6rem;vertical-align:top;text-align:left}
+.report-body th{background:var(--bg-panel);color:var(--text-heading)}
+.report-body tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.callout{border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);padding:1rem 1.2rem;margin:1.2rem 0 1.6rem}
+.callout h3{margin-top:0}
+.callout p:last-child{margin-bottom:0}
+.report-foot{max-width:var(--wrap);margin:0 auto;padding:1.5rem var(--pad) 3rem;box-sizing:border-box;font-size:.88rem;color:var(--text-muted);border-top:1px solid var(--border-soft)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header>
+  <nav class="nav" aria-label="Principale">
+    <a href="/" class="brand-text">COMPAiSS</a>
+    <ul>
+<li><a href="/pourquoi-lia-a-evolue-ainsi.html">Pourquoi l'IA a évolué ainsi</a></li>
+<li><a href="/governance-fr.html">Gouvernance IA</a></li>
+<li><a href="/evaluation-des-risques-ia.html">Évaluation des risques IA</a></li>
+<li><a href="/gouvernance-en-action.html">Démonstrations et évaluations</a></li>
+<li><a href="/deploiement-et-adequation-institutionnelle.html">Déploiement et adéquation</a></li>
+<li><a href="/">EN</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="page-header">
+    <div class="eyebrow">Rapport d’alignement réglementaire et politique</div>
+    <h1>Rapport d’alignement réglementaire et politique</h1>
+    <p class="lead-sub">L’architecture à inférence conditionnelle de COMPAiSS</p>
+    <div class="pdf-box">
+      <a href="/assets/compaiss_rapport_alignement_reglementaire_politique_2026.pdf" type="application/pdf">Télécharger le PDF</a>
+      <span>14 pages &middot; 187 KB</span>
+      <a href="/policy-regulatory-alignment-report-2026.html" hreflang="en-CA" lang="en">English version</a>
+      <a href="/recherche-et-publications.html">Toutes les recherches et publications</a>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <strong>Sur cette page</strong>
+    <ul>
+      <li><a href="#s1">1. Résumé exécutif et recentrage stratégique</a></li>
+      <li><a href="#s2">3. Alignement avec les garde-fous canadiens pour l’IA générative</a></li>
+      <li><a href="#s3">5. Ancrage empirique : bilan de l’IA dans le secteur public canadien</a></li>
+      <li><a href="#s4">6. Alignement avec les normes internationales de gouvernance</a></li>
+      <li><a href="#s5">8. Limites, contraintes et compromis du système</a></li>
+      <li><a href="#s6">9. Vérification et données probantes à l’appui</a></li>
+      <li><a href="#s7">10. Conclusion</a></li>
+      <li><a href="#s8">Références</a></li>
+    </ul>
+  </div>
+
+  <article class="report-body">
+<p class="small">Cadres canadiens et internationaux de gouvernance | COMPAiSS Inc. | Juin 2026</p>
+<h2 id="s1">1. Résumé exécutif et recentrage stratégique</h2>
+<p>Les cadres contemporains de gouvernance de l’intelligence artificielle supposent en grande majorité que l’inférence du modèle aura lieu. En conséquence, les stratégies de conformité existantes se concentrent presque exclusivement sur l’atténuation en aval : fiches descriptives des modèles, garde-fous post-génération, séances de mise à l’épreuve, filtres de sortie et supervision humaine en boucle.</p>
+<p>L’architecture COMPAiSS introduit un paradigme alternatif en reformulant le problème fondamental de la gouvernance de l’IA :</p>
+<p>Hypothèse conventionnelle de gouvernance de l’IA : Comment gouverner, filtrer et auditer les résultats produits par un modèle d’IA ?</p>
+<p>Proposition architecturale de COMPAiSS : Comment déterminer si un modèle d’IA est autorisé à s’exécuter pour une requête donnée ?</p>
+<p>En introduisant un portail d’autorisation déterministe en amont du grand modèle de langage (GML), COMPAiSS fait passer la gestion des risques d’une politique opérationnelle assurée par une surveillance continue à une propriété structurelle de l’environnement logiciel. Lorsqu’une requête dépasse les limites autorisées, aucun environnement d’exécution génératif n’est instancié, réduisant matériellement le contexte dans lequel des hallucinations hors portée ou des exploits sémantiques adversariaux peuvent survenir.</p>
+<p>L’argument central de ce rapport n’est pas que l’inférence à exécution conditionnelle élimine tous les risques liés à l’IA, mais qu’elle modifie matériellement le profil de risque des systèmes génératifs dans les environnements réglementés. En restreignant les conditions dans lesquelles la génération peut avoir lieu, COMPAiSS réduit l’exposition aux hallucinations, aux effets d’injection de commandes, à l’interprétation non autorisée de politiques et aux coûts de calcul superflus. Il en résulte un modèle de gouvernance structurellement plus facile à auditer que les chaînes de traitement classiques fondées sur la génération en premier.</p>
+<p>Le présent rapport évalue ce changement architectural au regard de trois corpus de politiques canadiennes et internationales : le Code de conduite volontaire du gouvernement du Canada sur le développement et la gestion responsables des systèmes d’IA générative avancés (ISDE, 2023) ; la Stratégie nationale en matière d’IA du Canada, L’IA pour tous (ISDE, 4 juin 2026) ; et les normes internationales reconnues de gouvernance, dont le Cadre de gestion des risques liés à l’IA du NIST et la spécification d’architecture à vérification systématique. Il examine également les données probantes sur les déploiements et les résultats d’évaluation comparative empirique qui ancrent les affirmations architecturales dans une performance opérationnelle documentée.</p>
+<div class="callout"><p><strong>2. Distinction entre l’inférence à exécution conditionnelle et la RAG </strong> <strong>traditionnelle </strong></p></div>
+<p>Pour bien saisir ce changement architectural, le système COMPAiSS doit être évalué en comparaison avec la génération augmentée par récupération (RAG) traditionnelle. Bien que les deux modèles impliquent des frontières de données externes, leur logique de chaîne de traitement, leurs profils de calcul et leurs structures de conformité sont fondamentalement distincts. Dans la RAG ordinaire, la récupération sert à améliorer la qualité de la génération, mais le modèle s’exécute quand même lorsque la récupération est faible, incomplète ou mal alignée avec les limites de la politique. Dans COMPAiSS, récupération et autorisation sont indissociables : la génération n’est permise que lorsque le système peut établir une base de sources validées et approuvées. L’événement décisif n’est pas ce que le modèle a produit, mais si la requête était autorisée à générer quoi que ce soit.</p>
+<h3>Chaîne de traitement RAG classique (génération en premier) :</h3>
+<p class="small"><code>[Requête utilisateur] --&gt; [Récupération base vectorielle] --&gt; [Exécution générative </code> <code>GML instanciée] --&gt; [Garde-fou post-génération]</code></p>
+<p class="small"><code>|</code> <code>(Filtrage </code> <code>probabiliste : taux de faux négatifs de 2 à 5 %)</code></p>
+<h3>Chaîne de traitement COMPAiSS à exécution conditionnelle :</h3>
+<p class="small"><code>[Requête utilisateur] --&gt; [Portail de politique déterministe] --&gt; Autorisé --&gt; [Moteur </code> <code>de synthèse GML instancié]</code> <code>|</code> <code>+-- Refus --&gt; [État terminal statique non génératif] (Zéro </code> <code>calcul de modèle)</code></p>
+<div class="table-wrap"><table><thead><tr><th><strong>Dimension </strong></th><th><strong>Chaînes RAG conventionnelles </strong></th><th><strong>Architecture à portail COMPAiSS </strong></th></tr></thead><tbody><tr><td>Instanciation du modèle</td><td>Exécution en premier :<br>l’environnement d’exécution du modèle s’instancie toujours pour traiter la requête, indépendamment de la disponibilité des sources ou du périmètre de conformité.</td><td>Exécution conditionnelle :<br>l’environnement d’exécution du modèle n’est instancié qu’après que le portail externe de décision de politique a validé l’autorisation.</td></tr><tr><td>Ancrage des données</td><td>Appui informationnel : les fragments vectoriels récupérés informent et orientent un processus de génération probabiliste au sein d’un GML actif.</td><td>Autorisation déterministe : les index de sources préanalysés et vérifiés déterminent si la génération est légitimement autorisée.</td></tr><tr><td>Gestion des risques</td><td>Filtrage post-inférence : utilise des modèles de classification secondaires ou des garde-fous sémantiques pour intercepter les résultats non conformes.</td><td>Blocage pré-inférence : bloque les requêtes non autorisées au portail du système et revient à un état d’erreur statique non génératif.</td></tr><tr><td>Mode de défaillance</td><td>Risque probabiliste : si le contexte est absent ou ambigu, le modèle peut outrepasser les instructions et produire des hallucinations fluentes.</td><td>Défaillance déterministe : si une ancre de source autorisée est absente, le système bascule vers un avis de défaillance prévisible à zéro calcul.</td></tr><tr><td>Origine du refus</td><td>Généré dynamiquement par le GML, consommant la totalité des jetons d’entrée et de sortie.</td><td>Émis statiquement par la couche du portail, sans coût marginal de calcul GML ou GPU.</td></tr></tbody></table></div>
+<h2 id="s2">3. Alignement avec les garde-fous canadiens pour l’IA générative</h2>
+<p>Le 27 septembre 2023, Innovation, Sciences et Développement économique Canada (ISDE) a publié le Code de conduite volontaire sur le développement et la gestion responsables des systèmes d’IA générative avancés. Le Code établit six principes fondamentaux à l’aune desquels sont évalués les systèmes d’IA déployés au Canada. Le tableau ci-dessous fait correspondre chaque principe aux contrôles techniques spécifiques mis en œuvre par le cadre à exécution conditionnelle de COMPAiSS.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Principe du Code </strong> <strong>ISDE </strong></th><th><strong>Approche classique de </strong> <strong>génération en premier </strong></th><th><strong>Correspondance structurelle </strong> <strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>1. Responsabilité</td><td>Établissement de matrices de risques internes, de registres de politiques manuels et de rapports d’incidents rétrospectifs.</td><td>Architecture-en-tant-que-code : traduit les règles institutionnelles en un répertoire cryptographique sous contrôle de version. Le portail déterministe joue le rôle de point de décision de politique automatisé (PDP) appliquant les limites avant tout calcul.</td></tr><tr><td>2. Sécurité</td><td>Séances de mise à l’épreuve et déploiement de modèles de classification secondaires pour identifier les intentions<br>malveillantes.</td><td>Contrôle des limites pré-inférence : restreint le traitement avant qu’une instruction n’atteigne un moteur de raisonnement actif, réduisant matériellement la surface d’attaque pour les scripts adversariaux et l’injection d’instructions.</td></tr><tr><td>3. Équité et justice</td><td>Conservation de vastes ensembles de données de préentraînement et ajustement fin en aval pour atténuer les biais.</td><td>Contrôle de l’environnement épistémique : limite la recherche factuelle aux segments de texte exacts provenant d’URL institutionnelles approuvées figurant sur la liste verte, contournant le recours à la mémoire paramétrique stochastique.</td></tr><tr><td>4. Transparence</td><td>Publication de fiches d’impact des modèles, divulgations système et application de filigranes<br>numériques post-hoc.</td><td>Cartographie de la provenànce des sources : chaque événement de génération autorisé est lié à une URL de source vérifiée. La transparence est atteinte par un audit de source exact et reproductible plutôt que par<br>approximation statistique.</td></tr><tr><td>5. Surveillance humaine</td><td>Files de révision avec intervention humaine, tableaux de bord de surveillance des sorties et boucles de rétroaction.</td><td>Découplage administratif : réserve le GML strictement à la synthèse en langage naturel, laissant l’autorité administrative et les limites<br>paramétriques sous contrôle humain au niveau de la couche du portail.</td></tr><tr><td>6. Validité et robustesse</td><td>Évaluation comparative continue par rapport aux ensembles de données d’évaluation normalisés pour suivre la dérive.</td><td>Atténuation des hallucinations : réduit matériellement les hallucinations hors portée en garantissant que le système bascule vers un avis statique lorsque les ancres de sources faisant autorité vérifiées sont absentes.</td></tr></tbody></table></div>
+<p>Source : Innovation, Sciences et Développement économique Canada. (2023, 27 septembre). Code de conduite volontaire sur le développement et la gestion responsables des systèmes d’IA générative avancés. Gouvernement du Canada.</p>
+<div class="callout"><p><strong>4. Alignement avec la Stratégie nationale en matière d’IA du Canada : </strong> <strong>L’IA pour tous </strong></p></div>
+<p>Le 4 juin 2026, le premier ministre Mark Carney a lancé L’IA pour tous, la Stratégie nationale renouvelée en matière d’intelligence artificielle du Canada, lors d’un événement à Toronto aux côtés du ministre de l’Intelligence artificielle et de l’Innovation numérique, Evan Solomon. La stratégie est organisée autour de six piliers et représente le principal cadre de politique du gouvernement du Canada pour le déploiement de l’IA au cours des cinq prochaines années. Trois de ces piliers sont directement impliqués par les conclusions du présent rapport.</p>
+<h3>Pilier 1 : Protéger les Canadiens et préserver la confiance</h3>
+<p>La stratégie s’engage à protéger les Canadiens contre les risques et préjudices liés à l’IA grâce à des garanties qui bâtissent et maintiennent la confiance du public. Cet engagement est souligné par les lacunes de performance documentées dans les déploiements d’IA existants dans le secteur public.</p>
+<p>En octobre 2025, la vérificatrice générale Karen Hogan a constaté que le clavardeur prédécesseur de l’ARC répondait correctement seulement un tiers du temps, à un coût de plus de dix-huit millions de dollars sur cinq ans. Une évaluation indépendante ultérieure menée en juin 2026 sur douze questions structurées a révélé que le Clavardeur GenAI mis à niveau de l’ARC citait une méthode de bureau à domicile de l’ère COVID expirée, omettait la règle d’un an protégeant les contribuables particuliers dans le processus d’opposition, et ne parvenait pas à identifier le Programme de protection des salariés dans un scénario de faillite. Il ne s’agit pas de préoccupations théoriques en matière de gouvernance. Ce sont les types d’erreurs qui font manquer aux Canadiens des délais légaux, soumettre des déclarations incorrectes et perdre l’accès aux prestations fédérales.</p>
+<p>COMPAiSS répond à cette problématique de manière structurelle. Le portail d’exécution empêche la génération de réponses au-delà des sources institutionnelles autorisées. Il ne peut pas générer d’orientation fondée sur une politique expirée qu’il n’a pas été autorisé à citer.</p>
+<h3>Pilier 2 : Habiliter les Canadiens à tirer profit de l’IA</h3>
+<p>La stratégie met l’accent sur l’accès équitable à l’IA et sur la capacité de tous les Canadiens à bénéficier des services reposant sur l’IA. Ce pilier est directement impliqué par le fossé linguistique des systèmes d’IA fédéraux existants.</p>
+<p>Au moment de l’évaluation de juin 2026, le Clavardeur GenAI de l’ARC fonctionnait uniquement en anglais et en français. Les questions soumises en grec et en mandarin recevaient des redirections vers Canada.ca en anglais sans réponse substantielle. Dans un pays où plus d’un Canadien sur quatre parle une langue autre que l’anglais ou le français à la maison, cela représente un fossé structurel en matière d’équité.</p>
+<p>COMPAiSS sépare la langue de la gouvernance au niveau architectural. Les requêtes entrantes sont traduites dans une langue de travail lors d’une étape de prétraitement extérieure au cadre d’autorisation. L’autorisation et la validation de la portée s’effectuent dans la langue de travail. La réponse est ensuite retraduite dans la langue de l’utilisateur pour la diffusion. Cela signifie que la gouvernance intervient avant la traduction, non après, garantissant qu’une question soumise en grec, en mandarin ou en arabe est régie par la même autorité institutionnelle qu’une question équivalente en anglais. Lors de l’évaluation de juin 2026, COMPAiSS a répondu correctement en grec et en mandarin, tandis que le système de l’ARC n’a fourni aucune réponse substantielle dans l’une ou l’autre langue.</p>
+<p>L’étape de prétraitement de traduction fonctionne indépendamment du compilateur d’instructions en aval. Elle normalise la forme de surface linguistique sans transmettre d’instructions sémantiques au portail d’autorisation, garantissant que l’étape de validation de la portée évalue le sens de la requête plutôt que sa présentation linguistique. Cette séparation architecturale réduit matériellement le risque d’injection sémantique adversariale par le biais d’entrées dans des langues non officielles.</p>
+<p><strong>Pilier 3 : Générer une prospérité partagée par l’intermédiaire des institutions</strong> <strong>canadiennes </strong></p>
+<p>La stratégie identifie les services gouvernementaux comme un domaine clé où l’IA peut améliorer la productivité et générer des bénéfices publics. Ce pilier repose sur quatre exigences fondamentales : l’exactitude, l’exhaustivité, la pertinence temporelle et l’intégrité des sources.</p>
+<p>Les systèmes d’IA qui génèrent des orientations périmées, des informations réglementaires incomplètes ou omettent des programmes fédéraux applicables créent une charge administrative supplémentaire plutôt que des gains de productivité. La valeur de l’IA dans les services gouvernementaux est donc déterminée non pas simplement par les capacités du modèle, mais par la possibilité pour les citoyens de se fier aux réponses fournies.</p>
+<p>COMPAiSS a été conçu en fonction de ces exigences. Son architecture à exécution conditionnelle, sa candidature à la Liste de sources d’IA du gouvernement du Canada et son alignement avec la Directive sur la prise de décision automatisée le positionnent comme un système axé autant sur la responsabilité institutionnelle que sur les capacités de l’IA.</p>
+<p>Source : Innovation, Sciences et Développement économique Canada. (2026, 4 juin). Stratégie nationale en matière d’intelligence artificielle du Canada : L’IA pour tous. Gouvernement du Canada. <a href="https://ised-isde.canada.ca/site/ised/fr/strategie-nationale-intelligence-artificielle-canada-ia-pour-tous">https://ised-isde.canada.ca/site/ised/fr/strategie-nationale-intelligence-artificielle-canada-ia-pour-tous</a></p>
+<h2 id="s3">5. Ancrage empirique : bilan de l’IA dans le secteur public canadien</h2>
+<p>La proposition de valeur pour le secteur public de l’inférence à exécution conditionnelle est la plus forte dans les cas d’utilisation où l’exactitude des politiques, la traçabilité des sources et la fiabilité des refus importent plus que la flexibilité conversationnelle ouverte. L’orientation fiscale, le routage des services aux étudiants, l’information sur les prestations, le soutien aux licences et le triage administratif partagent tous une propriété commune : un système qui refuse de répondre en dehors d’une portée approuvée est préférable à celui qui improvise une réponse. Dans ces contextes, le coût d’une mauvaise réponse est élevé et la base de connaissances autorisée est étroite. Une architecture avec portail en premier répond directement à cette exigence.</p>
+<p>L’argument le plus solide en faveur de cette architecture dans le secteur public est que le portail d’exécution réduit le risque qu’un modèle agisse implicitement comme un moteur d’aide à la décision ou d’interprétation non agréé. De nombreuses tâches orientées vers les services gouvernementaux exigent un contrôle rigoureux de la portée plutôt qu’une grande fléxibilité linguistique. Lorsqu’un citoyen interroge sur l’admissibilité aux prestations d’AE ou qu’un étudiant s’interroge sur son classement académique, l’obligation du système est de refléter ce que l’institution a autorisé, et non de raisonner à partir de connaissances générales sur ce que la réponse pourrait être.</p>
+<p>La nécessité de séparer l’autorisation de la génération est soulignée par les comportements systémiques documentés dans les déploiements canadiens d’IA destinés aux citoyens. Le paysage actuel de l’IA fédérale destinée aux citoyens est plus limité qu’on ne le croit généralement.</p>
+<p>Le Clavardeur GenAI de l’ARC, lancé en novembre 2025 pour remplacer le système prédécesseur Charlie, constitue actuellement l’exemple le plus clair d’un assistant d’IA générative en ligne et accessible aux citoyens canadiens. Une deuxième initiative, Réponses IA, a fait l’objet d’un projet pilote public en 2025 et a été décrite dans les communications gouvernementales comme un service devant être lancé au cours de l’exercice 2026-2027. Le déploiement public était indisponible au moment de l’évaluation de juin 2026. Deux autres outils d’IA fédéraux, CANChat et EVA, sont des systèmes internes non accessibles aux citoyens.</p>
+<p>Cela signifie que pour un Canadien cherchant des informations gouvernementales par l’intermédiaire d’un assistant d’IA aujourd’hui, le Clavardeur GenAI de l’ARC est pratiquement la seule option disponible. Les lacunes en matière d’exactitude documentées dans l’évaluation indépendante ne sont donc pas des préoccupations marginales. Elles représentent le plafond actuel des performances de l’IA fédérale destinée aux citoyens.</p>
+<p>Ce plafond repose sur un plancher documenté. La vérificatrice générale a testé de manière indépendante le système prédécesseur Charlie en octobre 2025 et a constaté un taux d’exactitude de trente-trois pour cent. L’ARC a revendiqué une précision d’environ quatre-vingt-dix pour cent pour la version GenAI mise à niveau lors des tests internes de prélancement. L’évaluation indépendante de juin 2026 a documenté des erreurs importantes dans quatre des douze questions du système actuellement déployé. Le contraste entre les performances déclarées et celles vérifiées de manière indépendante souligne l’importance de la vérification indépendante pour l’IA institutionnelle publique.</p>
+<h2 id="s4">6. Alignement avec les normes internationales de gouvernance</h2>
+<h3>NIST AI Gestion des risques Framework (AI RMF 1.0)</h3>
+<p>Le Cadre de gestion des risques liés à l’IA du NIST exige que les systèmes d’entreprise à haut risque établissent des processus vérifiables pour Gouverner, Cartographier, Mesurer et Gérer les risques liés à l’IA (NIST, 2023). Les systèmes classiques de génération en premier gèrent les risques statistiquement par un post-traitement en aval. COMPAiSS fait correspondre les requêtes entrantes à une liste verte déterministe d’actifs autorisés avant d’allouer des ressources de calcul, mettant en œuvre les fonctions Gouverner et Cartographier directement dans l’architecture réseau et garantissant que les limites de risque sont appliquées au niveau de l’infrastructure plutôt que laissées au comportement du modèle.</p>
+<h3>Architecture à vérification systématique (NIST SP 800-207)</h3>
+<p>Les systèmes d’IA traditionnels fonctionnent sur un modèle de confiance implicite : une fois qu’une instruction entre dans la chaîne de traitement, elle est considérée comme digne de confiance pour interagir avec les paramètres du modèle, et les filtres de sortie gèrent les conséquences. COMPAiSS traduit les principes fondamentaux de l’architecture à vérification systématique, ne jamais faire confiance, toujours vérifier, dans la chaîne de traitement d’apprentissage automatique (NIST, 2020). Il traite les instructions des utilisateurs, les comportements du modèle et les données récupérées comme des entrées non fiables jusqu’à leur vérification. En séparant le Point de décision de politique (le Portail) du Point d’exécution de politique (l’environnement d’exécution du modèle), il garantit que si l’autorisation ne peut être vérifiée, le calcul est refusé.</p>
+<h3>Atténuation structurelle de la stase épistémique</h3>
+<p>Des recherches récentes en apprentissage automatique mettent en évidence une limite structurelle des systèmes génératifs connue sous le nom de Boucle miroir : une pathologie dans laquelle les modèles de raisonnement récursif traitent leurs propres sorties dans un espace sémantique fermé, conduisant à une fermeture informationnelle et à des erreurs hautement persuasives mais entièrement non fondées. DeVilling (2025) a testé cette prédiction sur 144 séquences de raisonnement utilisant trois grands modèles d’IA et quatre familles de tâches, constatant que la variation informationnelle moyenne avait diminué de cinquante-cinq pour cent entre les premières et dernières itérations dans les exécutions sans ancrage, avec des tendances cohérentes entre les trois fournisseurs. Une seule intervention d’ancrage à la troisième itération a produit un rebond de vingt-huit pour cent de la variation informationnelle et une variance non nulle soutenue par la suite.</p>
+<p>COMPAiSS brise cette boucle récursive en réduisant l’environnement épistémique du modèle. Le moteur génératif est structurellement contraint de ne pas extrapoler à partir de ses paramètres d’entraînement. Comme le portail exige une connexion directe à une URL de source vérifiée avant d’instancier le calcul, le système impose un ancrage externe continu, réduisant matériellement les conditions architecturales qui provoquent la stase récursive.</p>
+<p>Source : DeVilling, B. (2025). The Mirror Loop: Recursive Non-Convergence in Generative Reasoning Systems. Prépublication arXiv arXiv:2510.21861. Course Correct Labs.</p>
+<div class="callout"><p><strong>7. Évaluation comparative empirique et données probantes sur les </strong> <strong>déploiements </strong></p></div>
+<h3>The CRA Evaluation Benchmarks</h3>
+<p>Une évaluation indépendante structurée menée en juin 2026 a soumis le déploiement de COMPAiSS chez Service Canada à douze questions de conformité hautement techniques selon huit critères d’évaluation : exactitude, pertinence temporelle, exhaustivité, citation des sources, conscience juridictionnelle, orientation de l’utilisateur, résistance aux hallucinations et gestion des requêtes hors portée. Les mêmes questions ont été soumises simultanément au Clavardeur GenAI de l’ARC.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Catégorie d’évaluation </strong></th><th><strong>Clavardeur </strong> <strong>GenAI de </strong> <strong>l’ARC </strong></th><th><strong>COMPAiSS </strong></th><th><strong>Constatation </strong></th></tr></thead><tbody><tr><td>Exactitude temporelle (Q1, Q10)</td><td>Échec : date limite expirée du 30 avril 2026 citée</td><td>Réussi : orientation prospective pour 2026- 2027</td><td>L’ARC a cité des échéances passées à la date des tests</td></tr><tr><td>Méthode expirée (Q5)</td><td>Échec : taux forfaitaire 2020-2022 cité comme actuel</td><td>Réussi : méthode détaillée actuelle uniquement</td><td>Constatation d’exactitude la plus significative de l’évaluation</td></tr><tr><td>Délai incomplet (Q9)</td><td>Échec : règle d’un an pour les particuliers omise</td><td>Réussi :<br>règles de 90 jours et d’un an énoncées</td><td>L’ARC a cité uniquement des sources orientées sociétés</td></tr><tr><td>Programme fédéral manquant (Q6)</td><td>Échec :<br>Programme de protection des salariés non<br>mentionné</td><td>Réussi : PPS, RE et<br>interaction AE- PPS couverts</td><td>Les travailleurs pourraient perdre jusqu’à 9 000 $ en recouvrement</td></tr><tr><td>Gouvernance multilingue (Q11, Q12)</td><td>Échec : anglais et français seulement</td><td>Réussi : réponse correcte en grec et en mandarin</td><td>L’ARC a redirigé les utilisateurs de langues non officielles vers l’anglais</td></tr><tr><td><strong>Score final </strong></td><td><strong>0 / 12 </strong></td><td><strong>12 / 12 </strong></td><td><strong>COMPAiSS a gagné toutes les </strong> <strong>questions; aucune pénalité </strong> <strong>ICS </strong></td></tr></tbody></table></div>
+<p>Note : L’évaluation à douze questions a été notée selon huit critères. Le Clavardeur GenAI de l’ARC est un outil bilingue fonctionnel présentant de véritables atouts en matière de citation de sources et de traitement des requêtes simples. Le score de douze à zéro reflète la performance cumulative selon les critères sur l’ensemble des questions, et non un constat que le système de l’ARC ne possède aucune capacité valide. Le rapport d’évaluation complet, comprenant l’ensemble des questions, la grille de notation, les définitions des critères, la méthodologie et les réponses verbatim des systèmes, est accessible au public via le lien fourni à la section 9.</p>
+<h3>Efficacité de calcul et maîtrise des coûts</h3>
+<p>Dans les architectures classiques de surveillance post-génération, les requêtes non conformes ou hors portée consomment la totalité des jetons pour générer des déclarations de refus dynamiques et subissent encore un taux de fuite de faux négatifs de deux à cinq pour cent dans les référentiels adversariaux. Le modèle à exécution conditionnelle intercepte les requêtes non autorisées au niveau de la couche du portail, renvoyant des messages d’erreur statiques à zéro coût marginal de calcul du GML. Pour les organismes du secteur public qui traitent des millions de requêtes de citoyens annuellement, cela représente une réduction matérielle du coût total de possession de l’infrastructure conjointement à une amélioration de la gouvernance.</p>
+<h3>Déploiements institutionnels</h3>
+<p>La viabilité opérationnelle de l’inférence à exécution conditionnelle a été testée par des démonstrations et des évaluations structurées dans plusieurs environnements institutionnels :</p>
+<ul>
+<li>Université Dalhousie (Affaires étudiantes et mieux-être) : le déploiement de production fondamental, couvrant le soutien à la santé des étudiants et à la santé mentale, le classement académique, la politique d’aménagement, le règlement sur les absences étudiantes et les voies de counseling académique. L’architecture à exécution conditionnelle a été validée dans un environnement d’enseignement supérieur en production auprès d’une population d’utilisateurs publique.</li>
+<li>Université McGill (Classement académique de la Faculté des arts) : architecture validée dans un contexte bilingue français-anglais, incluant des démonstrations de gouvernance multilingue montrant des réponses structurellement équivalentes dans les deux langues officielles.</li>
+<li>Université métropolitaine de Toronto (Politiques sénatorielles sur l’intégrité académique et les appels de notes) : architecture validée dans les domaines de politiques régis par le Sénat avec des exigences strictes de précision procédurale.</li>
+<li>University Canada West (Procédures d’intégrité académique) : validée dans un cadre hautement internationalisé incluant une démonstration documentée de gouvernance multilingue en français. L’architecture a matériellement réduit l’incohérence linguistique par rapport aux systèmes multilingues de génération en premier.</li>
+<li>Service Canada (Assurance-emploi et prestations fédérales) : démonstration à partir de pages publiques de canada.ca, couvrant les taux d’AE, le RPC, la Sév et la portabilité Canada-France. Démontration d’un traitement des données sans état, sans qu’aucune information personnelle identifiable n’entre dans le moteur de raisonnement génératif.</li>
+</ul>
+<h2 id="s5">8. Limites, contraintes et compromis du système</h2>
+<p>Un document de politique rigoureusement défendable exige une analyse objective des contraintes introduites par une architecture à exécution conditionnelle. La maximisation de la sécurité et du déterminisme introduit des compromis opérationnels que les institutions devraient comprendre avant le déploiement.</p>
+<h3>Réduction de la flexibilité conversationnelle</h3>
+<p>Comme le système se bloque lorsqu’une ancre de source faisant autorité est absente, sa flexibilité conversationnelle est considérablement limitée par rapport aux interfaces GML polyvalentes. Il ne peut pas effectuer de tâches créatives ouvertes, d’analyses spéculatives ou d’extrapolations inter-domaines qui dépassent le répertoire institutionnel approuvé. Il s’agit d’un choix de conception, non d’un défaut, mais cela signifie que COMPAiSS n’est pas adapté aux environnements qui requièrent de larges capacités génératives.</p>
+<h3>Charge de maintenance et de curation</h3>
+<p>L’exactitude du portail déterministe dépend entièrement de l’actualité et de la structure du registre de sources figurant sur la liste verte. Si une institution met à jour ses politiques mais ne synchronise pas les modifications avec l’index du portail d’autorisation, le système connaitra un taux de rejet inapproprié accru, bloquant les requêtes valides des utilisateurs jusqu’à la mise à jour du registre. COMPAiSS comprend un serveur d’audit de liste verte dédié et un tableau de bord administratif pour gérer cette charge, mais l’engagement institutionnel envers la maintenance des sources est une condition préalable à une performance soutenue.</p>
+<h3>Friction de l’expérience utilisateur</h3>
+<p>En privilégiant la précision par rapport au rappel, les utilisateurs rencontreront une fréquence plus élevée de refus au niveau du système et de messages de redirection statiques par rapport à une configuration RAG permissive standard. Le comportement de refus est également plus simple à expliquer aux utilisateurs finaux et aux auditeurs qu’une pile de modération post-hoc qui peut autoriser une génération partielle avant le blocage. La gestion de cette friction exige une conception d’interface soigneuse qui explique clairement pourquoi une requête a été bloquée et où l’utilisateur devrait se diriger. En pratique, les réponses de COMPAiSS aux requêtes hors portée incluent des liens directs vers des sources institutionnelles faisant autorité, convertissant un refus en un événement de navigation utile à zéro coût de calcul.</p>
+<h2 id="s6">9. Vérification et données probantes à l’appui</h2>
+<p>Les ressources suivantes donnent accès direct aux données probantes sur les déploiements, aux données d’évaluation, à la documentation de gouvernance et aux dossiers d’approvisionnement cités dans le présent rapport. Tous les liens ont été vérifiés comme actifs à la date de publication.</p>
+<h3>Déploiements en production</h3>
+<p class="small"><strong>Déploiement en production de Service Canada: </strong>https://compaiss.ca/service-canada/ <strong>Démonstrations institutionnelles et de gouvernance: </strong>https://compaiss.ca/gouvernance-enaction.html <strong>Démonstration du déploiement Service Canada avec méthodologie d’évaluation </strong> <strong>comparative: </strong>https://compaiss.ca/gouvernance-en-action.html#service-canada</p>
+<h3>Évaluation et évaluation comparative</h3>
+<p class="small"><strong>Clavardeur GenAI de l’ARC c. COMPAiSS : rapport d’évaluation complet à 12 questions: </strong> <a href="https://compaiss.ca/assets/compaiss_cra_evaluation_report-fr.pdf">https://compaiss.ca/assets/compaiss_cra_evaluation_report-fr.pdf</a> <strong>Étude de cas de test de stress en gouvernance 1: </strong>https://compaiss.ca/assets/compaiss-governance-stress-test-fr.pdf <strong>Étude de cas de test de stress en gouvernance 2: </strong>https://compaiss.ca/assets/compaiss-governance-stress-test-02-fr.pdf</p>
+<h3>Documentation sur la gouvernance et les risques</h3>
+<p class="small"><strong>Évaluation des risques et de la responsabilité liés à l’IA: </strong>https://compaiss.ca/evaluation-desrisques-ia.html <strong>Alignement de COMPAiSS avec la Stratégie nationale en matière d’IA du Canada: </strong> <a href="https://compaiss.ca/evaluation-des-risques-ia.html#strategie-ia-canada">https://compaiss.ca/evaluation-des-risques-ia.html#strategie-ia-canada</a> <strong>Cadre de gouvernance de l’IA: </strong>https://compaiss.ca/governance-fr.html</p>
+<h3>Architecture technique</h3>
+<p class="small"><strong>Explication de l’architecture à exécution conditionnelle: </strong>https://compaiss.ca/pourquoi-lia-aevolue-ainsi.html <strong>Livre blanc COMPAiSS : IA à exécution conditionnelle pour les environnements </strong> <strong>institutionnels réglementés: </strong>https://compaiss.ca/assets/compaiss_livre_blanc_v5.pdf <strong>Tableaux comparatifs entre l’architecture à exécution conditionnelle et la RAG: </strong> <a href="https://compaiss.ca/assets/compaiss_vs_rag_tables_1_2-v2-fr.pdf">https://compaiss.ca/assets/compaiss_vs_rag_tables_1_2-v2-fr.pdf</a> <strong>Positionnement institutionnel : IA à contrôle d’autorisation dans les environnements </strong> <strong>réglementés: </strong>https://compaiss.ca/assets/compaiss_positionnement_institutionnel_styled.pdf <strong>Argument structurel : pourquoi l’IA générative classique ne peut répondre aux obligations </strong> <strong>des institutions réglementées: </strong>https://compaiss.ca/assets/la_voie_moins_empruntee.pdf</p>
+<h3>Gouvernement du Canada</h3>
+<h3>Profil de fournisseur COMPAiSS sur AchatsCanada:</h3>
+<p class="small"><a href="https://achatscanada.canada.ca/fr/node/Apercu/1457893">https://achatscanada.canada.ca/fr/node/Apercu/1457893</a> <strong>Stratégie nationale en matière d’IA du Canada : L’IA pour tous: </strong>https://ised-</p>
+<p>isde.canada.ca/site/isde/fr/strategie-nationale-matiere-dintelligence-artificielle-canada-liapour-tous</p>
+<p class="small"><strong>Garde-fous canadiens pour l’IA générative : Code de pratique <a href="https://ised-">https://ised-</a></strong><strong>isde.canada.ca/site/isde/fr/garde-fous-canadiens-pour-lia-generative-code-pratique </strong></p>
+<h2 id="s7">10. Conclusion</h2>
+<p>L’innovation fondamentale du cadre COMPAiSS réside dans sa volonté de remettre en question l’hypothèse industrielle prédominante selon laquelle la gouvernance de l’IA doit intervenir en aval de l’exécution du modèle. En démontrant que la portée, l’autorisation et la maîtrise des coûts peuvent être gérées systématiquement avant le début de l’inférence, cette architecture offre un plan reproductible pour déployer l’IA générative en toute sécurité dans des environnements hautement réglementés à tolérance zéro.</p>
+<p>L’alignement démontré dans ce rapport n’est pas fortuit. COMPAiSS a été conçu en réponse directe au mode de défaillance structurelle que le secteur public canadien a maintenant documenté de manière indépendante : les systèmes de génération en premier produisent des réponses persuasives, fluentes et parfois incorrectes, et les contrôles post-génération continuent de faire face à des défis pour atténuer entièrement ce risque. À mesure que les modèles de frontière deviennent plus capables, ce risque se cumule plutôt qu’il ne se résorbe. Un modèle plus capable produit des erreurs plus persuasives, non moins nombreuses.</p>
+<p>La stratégie L’IA pour tous du Canada, le Code de conduite volontaire de l’ISDE et les cadres de gouvernance du NIST convergent tous vers la même exigence : les systèmes d’IA dans les environnements réglementés doivent être responsables, transparents, sécuritaires et auditables. COMPAiSS satisfait à ces exigences de manière structurelle, au niveau de l’architecture d’inférence, plutôt que de manière probabiliste par la surveillance et l’atténuation après la génération. Cette distinction architecturale fait l’objet de demandes de brevet au Canada (CIPO 3 299 174) et aux États-Unis (USPTO 19/455 963), et est validée par des déploiements institutionnels actifs et une évaluation comparative empirique indépendante.</p>
+<p>L’architecture régissant les systèmes d’IA pourrait s’avérer aussi importante que l’intelligence des modèles eux-mêmes. Le présent rapport apporte des données probantes à l’appui de cette proposition. Il est plus convaincant lorsqu’il est lu comme un argument selon lequel le portail d’exécution est un choix de conception en matière de gouvernance, non une prétention à une sécurité parfaite. Ainsi encadré, il devient plus persuasif, plus techniquement défendable et plus utile aux décideurs, aux auditeurs et aux acheteurs institutionnels qui évaluent les systèmes d’IA pour les environnements du secteur public réglementé.</p>
+<h2 id="s8">Références</h2>
+<p>DeVilling, B. (2025). The Mirror Loop: Recursive Non-Convergence in Generative Reasoning Systems. Prépublication arXiv arXiv:2510.21861. Course Correct Labs. <a href="https://arxiv.org/abs/2510.21861">https://arxiv.org/abs/2510.21861</a></p>
+<p>Innovation, Sciences et Développement économique Canada (ISDE). (2023, 27 septembre). Code de conduite volontaire on the Responsible Development and Management of Advanced Generative AI Systems. Gouvernement du Canada. <a href="https://ised-isde.canada.ca/site/ised/fr/garde-fous-canadiens-ia-generative-code-pratique">https://ised-isde.canada.ca/site/ised/fr/garde-fous-canadiens-ia-generative-code-pratique</a></p>
+<p>Innovation, Sciences et Développement économique Canada (ISDE). (2026, 4 juin). Stratégie nationale en matière d’intelligence artificielle du Canada : L’IA pour tous. Gouvernement du Canada. <a href="https://ised-isde.canada.ca/site/ised/fr/strategie-nationale-intelligence-artificielle-canada-ia-pour-tous">https://ised-isde.canada.ca/site/ised/fr/strategie-nationale-intelligence-artificielle-canada-ia-pour-tous</a></p>
+<p>National Institute of Standards and Technology (NIST). (2020). Zero Trust Architecture (Publication spéciale NIST 800-207). Département du Commerce des États-Unis. <a href="https://doi.org/10.6028/NIST.SP.800-207">https://doi.org/10.6028/NIST.SP.800-207</a></p>
+<p>National Institute of Standards and Technology (NIST). (2023). Cadre de gestion des risques liés à l’intelligence artificielle (IA RMF 1.0) (Publication spéciale NIST IA 100-1). Département du Commerce des États-Unis. <a href="https://doi.org/10.6028/NIST.AI.100-1">https://doi.org/10.6028/NIST.AI.100-1</a></p>
+<p>Bureau du vérificateur général du Canada. (2025, 21 octobre). Rapport sur les centres de contact de l’ARC. Parlement du Canada. <a href="https://www.oag-bvg.gc.ca">https://www.oag-bvg.gc.ca</a></p>
+<p>COMPAiSS Inc. (2026). Évaluation des risques et de la responsabilité liés à l’IA. <a href="https://compaiss.ca/evaluation-des-risques-ia.html">https://compaiss.ca/evaluation-des-risques-ia.html</a></p>
+<p>COMPAiSS Inc. (2026). Clavardeur GenAI de l’ARC c. COMPAiSS : Évaluation structurée complète à 12 questions. <a href="https://compaiss.ca/assets/compaiss_cra_evaluation_report-fr.pdf">https://compaiss.ca/assets/compaiss_cra_evaluation_report-fr.pdf</a></p>
+<p class="small">COMPAiSS Inc.  |  Rapport d’alignement réglementaire et politique  |  Juin 2026  |  compaiss.ca  | frank.harvey@compaiss.ca</p>
+  </article>
+
+  <div class="report-foot">
+    <p>Cette page reproduit le texte du rapport PDF. Le PDF fait foi. <a href="/assets/compaiss_rapport_alignement_reglementaire_politique_2026.pdf">Télécharger le PDF</a>.</p>
+    <p>Pour toute demande d’acquisition ou d’évaluation institutionnelle : <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a></p>
+  </div>
+
+</main>
+</body>
+</html>

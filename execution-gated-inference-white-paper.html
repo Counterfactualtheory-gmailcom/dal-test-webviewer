@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<link rel="canonical" href="https://compaiss.ca/execution-gated-inference-white-paper.html">
+<link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/execution-gated-inference-white-paper.html">
+<link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/livre-blanc-inference-a-execution-conditionnelle.html">
+<link rel="alternate" hreflang="x-default" href="https://compaiss.ca/execution-gated-inference-white-paper.html">
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<title>Execution-Gated Inference: A Structural Solution to AI Hallucination in Regulated Institutional Environments | COMPAiSS</title>
+<meta name="description" content="Abstract AI hallucination is universally acknowledged as a structural limitation of generative AI systems, not an incidental defect. Existing mitigation…">
+<style>
+:root {
+  --wrap: 980px;
+  --pad: 32px;
+  --bg-page: #0c2d5a;
+  --bg-panel: #10386e;
+  --bg-panel-soft: rgba(16,56,110,0.55);
+  --bg-card: rgba(255,255,255,0.05);
+  --text-main: #c6cfdd;
+  --text-muted: #aeb9cc;
+  --text-heading: #ffffff;
+  --accent: #f0c44c;
+  --accent-soft: rgba(240,196,76,0.12);
+  --border-soft: rgba(255,255,255,0.08);
+  --border-accent: rgba(240,196,76,0.3);
+  --link: #9cc9ff;
+  --link-visited: #c8e0ff;
+  --radius: 10px;
+  --green: #4caf82;
+  --green-soft: rgba(76,175,130,0.12);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font: 18px/1.65 'Georgia', 'Times New Roman', serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+a:visited { color: var(--link-visited); }
+a:hover { opacity: .9; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+.skip-link:focus {
+  left: 16px; top: 16px; width: auto; height: auto;
+  background: #000; color: #fff; padding: 8px 12px; z-index: 1000;
+}
+
+header { border-bottom: 1px solid var(--border-soft); }
+
+.nav {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 18px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav .brand-text {
+  flex: 0 0 auto;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-heading);
+  font-family: system-ui, -apple-system, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.nav li { text-align: center; }
+.nav li a { display: block; text-decoration: none; color: var(--text-muted); }
+.nav a:hover { color: var(--text-heading); }
+.nav a.active { color: var(--accent); }
+
+main {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: var(--pad);
+}
+
+footer { border-top: 1px solid var(--border-soft); margin-top: 5rem; }
+footer .footer-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 2.5rem var(--pad);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.page-header {
+  text-align: center;
+  padding: 3.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 3rem;
+}
+
+.page-header .eyebrow {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-header .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+  margin: 0 auto;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav {
+  margin-bottom: 3rem;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav strong {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2rem;
+}
+
+@media (max-width: 600px) { .section-nav ul { grid-template-columns: 1fr; } }
+
+.section-nav li { margin: 0; }
+.section-nav a { text-decoration: none; color: var(--link); font-size: 0.92rem; }
+.section-nav a:hover { color: var(--text-heading); }
+
+.content-section {
+  margin-bottom: 4rem;
+  padding-top: 1rem;
+}
+
+.content-section h2 {
+  font-size: 1.7rem;
+  color: var(--text-heading);
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-accent);
+  letter-spacing: 0.01em;
+}
+
+.content-section h3 {
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin: 2rem 0 0.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.content-section .section-intro {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 1.8rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-style: italic;
+}
+
+.content-section p {
+  max-width: 70ch;
+  margin: 1em 0;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.content-section p.wide { max-width: none; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-soft);
+  margin: 3rem 0;
+}
+
+.highlight-block {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.highlight-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.highlight-block p:last-child { margin-bottom: 0; }
+
+.quote-block {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--link);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.2rem 1.6rem;
+  margin: 1.4rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.quote-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-heading);
+  max-width: none;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+.quote-block p:last-child { margin-bottom: 0; }
+
+.methodology-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.methodology-box .method-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.methodology-box p {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.methodology-box p:last-child { margin-bottom: 0; }
+
+.stage-block {
+  margin: 2rem 0;
+  padding: 1.6rem 1.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+}
+
+.stage-label {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.stage-block h3 {
+  font-size: 1.1rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.stage-block p {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  margin: 0.6rem 0;
+  line-height: 1.7;
+}
+
+.stage-block .quote-block { margin: 1rem 0; }
+
+.finding-block {
+  margin: 1.4rem 0;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.finding-block .finding-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.finding-block p {
+  margin: 0 0 0.5rem;
+  font-size: 0.93rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.finding-block p:last-child { margin-bottom: 0; }
+
+.finding-block .finding-note {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.key-statement {
+  text-align: center;
+  padding: 2.5rem;
+  margin: 3rem 0;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+}
+
+.key-statement p {
+  font-size: 1.25rem;
+  color: var(--text-heading);
+  font-style: italic;
+  margin: 0;
+  max-width: none;
+  line-height: 1.5;
+}
+
+.verdict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 2rem 0;
+}
+
+@media (max-width: 700px) { .verdict-grid { grid-template-columns: 1fr; } }
+
+.verdict-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.verdict-card .vc-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.verdict-card h4 {
+  font-size: 1rem;
+  color: var(--text-heading);
+  margin: 0 0 0.6rem;
+}
+
+.verdict-card p {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.exchange-header {
+  padding: 1.2rem 1.8rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.exchange-header-copilot {
+  background: rgba(0, 120, 212, 0.1);
+  border: 1px solid rgba(0, 120, 212, 0.3);
+}
+
+.exchange-header-gemini {
+  background: rgba(66, 133, 244, 0.1);
+  border: 1px solid rgba(66, 133, 244, 0.3);
+}
+
+.exchange-header .eh-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.exchange-header-copilot .eh-label { color: #60a8e0; }
+.exchange-header-gemini .eh-label { color: #7baaf7; }
+
+.exchange-header p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.88rem;
+  margin: 1.6rem 0;
+}
+
+.comp-table thead tr { border-bottom: 1px solid var(--border-accent); }
+
+.comp-table th {
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.comp-table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 0.5px solid var(--border-soft);
+  color: var(--text-main);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.comp-table tr:last-child td { border-bottom: none; }
+
+.comp-table td:first-child {
+  font-weight: 600;
+  color: var(--text-heading);
+  width: 22%;
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #000;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+#backToTop:hover { opacity: 0.9; }
+
+@media (max-width: 700px) {
+  .page-header h1 { font-size: 1.7rem; }
+  .nav ul { gap: 1rem; font-size: 0.75rem; }
+}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg-panel-soft);border-left:3px solid var(--accent);padding:0.75rem 1rem;margin:0.9rem 0;overflow-x:auto;font-size:0.95rem;line-height:1.55;color:var(--text-heading);}
+.formula .lbl{display:block;font-family:system-ui,-apple-system,sans-serif;color:var(--text-muted);font-size:0.82rem;margin-top:0.45rem;line-height:1.4;}
+#appendix h3{margin-top:1.6rem;}
+</style>
+
+<style>
+.figure { margin: 2rem 0; }
+.figure svg { width: 100%; height: auto; display: block; }
+.figure figcaption {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.82rem; color: var(--text-muted); margin-top: 0.7rem; text-align: center;
+}
+.fam-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 1.6rem 0; }
+@media (max-width: 720px) { .fam-grid { grid-template-columns: 1fr; } }
+.fam-card {
+  background: var(--bg-card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 1rem 1.1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.fam-card h4 { margin: 0 0 .5rem; color: var(--text-heading); font-size: .98rem; }
+.fam-card ul { margin: .5rem 0 .8rem; padding-left: 1.1rem; }
+.fam-card li { font-size: .82rem; color: var(--text-muted); line-height: 1.5; margin: .15rem 0; }
+.fam-card .mech { font-size: .76rem; color: var(--text-muted); font-style: italic; }
+.chip {
+  display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding: .22rem .5rem; border-radius: 999px; margin-bottom: .6rem;
+}
+.chip-preclude { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-accent); }
+.chip-reduce  { background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid var(--border-soft); }
+.chip-foreclose { background: var(--green-soft); color: var(--green); border: 1px solid rgba(76,175,130,0.3); }
+.consequence-row {
+  display: flex; justify-content: space-between; font-family: system-ui, sans-serif;
+  font-size: .74rem; color: var(--text-muted); margin-top: .4rem; letter-spacing: .04em;
+}
+.defn-table td:first-child { width: 26%; }
+</style>
+<style id="nav-mobile-wrap">
+@media (max-width:760px){
+  .nav{flex-wrap:wrap;gap:.6rem 1rem;}
+  .nav ul{flex-wrap:wrap;justify-content:flex-start;gap:.45rem 1.1rem;}
+  .nav li{text-align:left;}
+}
+</style>
+<style id="report-page">
+.page-header .lead-sub{font-style:italic;color:var(--text-muted);margin:.4rem 0 0;font-size:1.1rem}
+.pdf-box{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin:1.2rem 0 0;padding:.8rem 1rem;border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);font-family:system-ui,-apple-system,sans-serif;font-size:.92rem}
+.pdf-box a{font-weight:600}
+.report-body{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad) 3rem;box-sizing:border-box}
+.report-body h2{color:var(--text-heading);font-size:1.45rem;margin:2.4rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--border-soft);line-height:1.3}
+.report-body h3{color:var(--accent);font-size:1.08rem;margin:1.6rem 0 .5rem;font-family:system-ui,-apple-system,sans-serif}
+.report-body p{margin:0 0 1rem}
+.report-body p.lead{font-style:italic;color:var(--text-muted)}
+.report-body p.small{font-size:.86rem;color:var(--text-muted);line-height:1.55}
+.report-body ul{margin:0 0 1.1rem 1.2rem;padding:0}
+.report-body li{margin:0 0 .5rem}
+.report-body strong{color:var(--text-heading)}
+.report-body code{font-size:.85em;background:rgba(0,0,0,.25);padding:.05em .3em;border-radius:4px}
+.table-wrap{overflow-x:auto;margin:1rem 0 1.6rem}
+.report-body table{border-collapse:collapse;width:100%;font:14px/1.45 system-ui,-apple-system,sans-serif}
+.report-body th,.report-body td{border:1px solid var(--border-soft);padding:.5rem .6rem;vertical-align:top;text-align:left}
+.report-body th{background:var(--bg-panel);color:var(--text-heading)}
+.report-body tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.callout{border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);padding:1rem 1.2rem;margin:1.2rem 0 1.6rem}
+.callout h3{margin-top:0}
+.callout p:last-child{margin-bottom:0}
+.report-foot{max-width:var(--wrap);margin:0 auto;padding:1.5rem var(--pad) 3rem;box-sizing:border-box;font-size:.88rem;color:var(--text-muted);border-top:1px solid var(--border-soft)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <nav class="nav" aria-label="Primary">
+    <a href="/" class="brand-text">COMPAiSS</a>
+    <ul>
+      <li><a href="/why-ai-developed-this-way.html">Why AI Developed This Way</a></li>
+      <li><a href="/governance.html">AI Governance</a></li>
+      <li><a href="/ai-risk-assessment.html">AI Risk Assessment</a></li>
+      <li><a href="/compaiss_demos_and_pricing.html">Demos and Pricing</a></li>
+      <li><a href="/deployment-and-institutional-fit.html">Deployment and Fit</a></li>
+      <li><a href="/index_french.html">FR</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="page-header">
+    <div class="eyebrow">White Paper</div>
+    <h1>Execution-Gated Inference</h1>
+    <p class="lead-sub">A Structural Solution to AI Hallucination in Regulated Institutional Environments</p>
+    <div class="pdf-box">
+      <a href="/assets/compaiss-white-paper-2026-v2.pdf" type="application/pdf">Download the PDF</a>
+      <span>17 pages &middot; 228 KB</span>
+      <a href="/livre-blanc-inference-a-execution-conditionnelle.html" hreflang="fr-CA" lang="fr">Version française</a>
+      <a href="/research-and-publications.html">All research and publications</a>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <strong>On this page</strong>
+    <ul>
+      <li><a href="#s1">1.  The Hallucination Problem Is Structural, Not Incidental</a></li>
+      <li><a href="#s2">2.  The Limits of Generation-First Architecture</a></li>
+      <li><a href="#s5">3.  Execution-Gated Inference: The Architectural Alternative</a></li>
+      <li><a href="#s8">4.  Architectural Distinction: Prior Art and Execution- Lifecycle Analysis</a></li>
+      <li><a href="#s9">5.  Empirical Performance: The Service Canada Demonstration</a></li>
+      <li><a href="#s16">6.  The Case for Regulated Institutional Environments</a></li>
+      <li><a href="#s18">7.  Tradeoffs, Limitations, and Design Choices</a></li>
+      <li><a href="#s24">8.  Comparison with Existing Approaches</a></li>
+      <li><a href="#s25">9.  Conclusion</a></li>
+      <li><a href="#s26">References</a></li>
+    </ul>
+  </div>
+
+  <article class="report-body">
+<p class="small">Frank P. Harvey, PhD &middot; Senior Advisor, Dalhousie University &middot; Founder, CEO and Chief Architect, COMPAiSS Inc. &middot; May 2026<br><strong>Patent Pending:</strong> CIPO 3,299,174 (Canada) / USPTO 19/455,963 (United States) &middot; Contact: frank.harvey@dal.ca &middot; compaiss.ca</p>
+<div class="callout"><p><strong>Abstract </strong><br>AI hallucination is universally acknowledged as a structural limitation of generative AI systems, not an incidental defect. Existing mitigation strategies - including Retrieval-Augmented Generation (RAG), post-generation filtering, confidence scoring, and human oversight - reduce hallucination rates but cannot eliminate them. Peer-reviewed empirical research confirms that even the most sophisticated RAG-based enterprise systems hallucinate between 17% and 33% of the time in high-stakes regulated environments. This paper argues that the persistence of hallucination under all current mitigation approaches is a direct consequence of a shared architectural assumption: that generative inference is always instantiated, and that safety is enforced afterward. COMPAiSS introduces an alternative architectural principle execution-gated inference - in which a generative inference runtime is instantiated only when a pre-execution authorization gate confirms that verified institutional sources exist to support a response. When authorization fails, no answer is generated. There is no unauthorized answer from which hallucinations can arise. This paper describes the architecture, its theoretical basis, its empirical performance, its distinction from prior art, and its application to regulated institutional environments including government service delivery, healthcare, legal services, and higher education. The COMPAiSS architecture is the subject of patent applications currently under examination in Canada and the United States.</p></div>
+<h2 id="s1">1.  The Hallucination Problem Is Structural, Not Incidental</h2>
+<p>Large language models (LLMs) generate text by predicting statistically likely continuations of input sequences. They are not truth machines. They produce plausible-sounding outputs calibrated to approximate the distribution of human language, not to represent verified facts. This architectural reality  -  training on next-token prediction without explicit negative labels  -  is the root cause of AI hallucination. This is not a defect of any particular model or product. It is a property of the class of systems. OpenAI's own research explicitly describes hallucinations as "a fundamental challenge for all large language models," noting that "accuracy will never reach 100%" because some questions are inherently unanswerable or ambiguous, and because standard accuracy-based evaluations "reward guessing over acknowledging uncertainty." The research consensus is unambiguous: hallucinations are an inherent and persistent limitation of current LLM architectures. A 2024-2025 comprehensive survey concludes that state-of-the-art detection and mitigation methods "fall short of fully eliminating hallucinations," characterizing this as "a key open challenge" and framing hallucinations as an ongoing research problem, not a solved issue. NIST's AI Risk Management Framework explicitly instructs organizations to document residual risk  -  the risk that remains after all mitigation measures have been applied  -  recognizing that "not all incidents and failures can be eliminated."</p>
+<div class="callout"><p><strong><em>"Commercially-available RAG-based legal research tools still hallucinate. </em></strong> <strong><em>Nearly 1 in 5 of our queries caused the tools we tested to respond with </em></strong> <strong><em>misleading or false information."  -  Magesh et al. (Stanford / Yale), Journal </em></strong> <strong><em>of Empirical Legal Studies, 2025 </em></strong></p></div>
+<p>The practical consequences of this residual risk depend entirely on the deployment context. For general-purpose consumer AI, occasional hallucinations are an accepted tradeoff for broad utility. For regulated institutional environments  -  government benefit programs, healthcare, legal services, higher education  -  the consequences are categorically different. A citizen who receives hallucinated information about their Employment Insurance eligibility, their Old Age Security entitlement, or their legal rights may act on that information with serious and irreversible consequences. The field's response to this problem has been to invest in mitigation. RAG, guardrails, post-generation filtering, confidence scoring, human review workflows, and multi-layer moderation systems have all been developed, deployed, and refined. Each approach reduces hallucination rates. None eliminates them. This paper argues that the reason is architectural: all current mitigation approaches share the assumption that generative inference runs first, and that safety is enforced afterward. That assumption is the problem.</p>
+<h2 id="s2">2.  The Limits of Generation-First Architecture</h2>
+<p>Every major approach to AI hallucination mitigation in current deployment  -  RAG, guardrails, moderation, filtering, human review  -  operates on outputs that a generative model has already produced. The standard execution model is:</p>
+<div class="callout"><p><strong>Standard AI Execution Lifecycle (all current systems) </strong><br>Request received → Inference runtime instantiated → Generative model executes → Output produced → Safety / filtering / moderation applied → Response delivered</p></div>
+<p>Authorization and safety mechanisms in this paradigm are admission controls and post-generation filters. They govern access to an already-instantiated inference service, or they evaluate outputs after the model has run. The generative computation  -  the stochastic process that can produce hallucinations  -  has already occurred regardless of whether any particular output ultimately reaches the user. This is not an oversight. It reflects a deliberate and rational architectural decision for general-purpose systems. The generative runtime is persistent infrastructure. Safety is layered on top. This architecture is optimized for breadth, availability, and responsiveness. But this same architecture carries a structural limitation that no amount of downstream safety investment can fully resolve: if the model generates hallucinated content, that content must be detected and filtered before delivery. Detection is incomplete. Even the best-resourced and most carefully designed detection systems  -  operating in narrow, well-controlled domains with curated data  -  produce detection F1 scores in the range of 60-65%, meaning a significant fraction of hallucinated content is not caught.</p>
+<h2 id="s3">2.1  RAG Does Not Solve the Problem</h2>
+<p>Retrieval-Augmented Generation is the dominant industry response to hallucination. By connecting a generative model to an external knowledge base and requiring it to ground responses in retrieved documents, RAG substantially reduces hallucination rates relative to ungrounded generation  -  often by 30-50% relative to a baseline. This improvement is real and valuable. But it is not sufficient for regulated institutional environments. The Stanford University and Yale Law School study that empirically tested the leading RAG-based legal AI platforms  -  Thomson Reuters (Westlaw) and LexisNexis  -  found hallucination rates of 17-33% in real-world legal research tasks. These are enterprise systems with substantial engineering investment, narrow domain scope, and curated legal corpora. They still hallucinate more than one time in six, and in the case of Thomson Reuters, more than one time in three. RAG fails for multiple structural reasons that no tuning or configuration can fully address:</p>
+<ul>
+<li>Retrieval failure  -  the retriever may miss critical documents or retrieve partial evidence, causing the model to extrapolate from parametric memory.</li>
+<li>Noisy retrieval  -  retrieved passages may be only loosely related, causing models to synthesize plausible but incorrect claims.</li>
+<li>Context misuse  -  even with correct passages present, models sometimes produce content that is unsupported by or contradicts the retrieved references.</li>
+<li>Reasoning errors  -  even under perfect retrieval, models make logical mistakes: miscounting, misaggregating, or misinterpreting evidence.</li>
+</ul>
+<div class="callout"><p><strong>The RAG limitation in one sentence </strong><br>RAG substantially reduces 'I didn't know that' hallucinations while leaving intact hallucinations caused by reasoning, misinterpretation, or failure to faithfully track retrieved evidence.</p></div>
+<h2 id="s4">2.2  Post-Generation Controls Cannot Prevent What Has Already Happened</h2>
+<p>Guardrails, moderation layers, output filtering, and human review are controls applied after the generative model has executed. They can catch a fraction of hallucinated outputs before delivery. They cannot un-generate content that has already been produced, and they cannot catch everything. The mathematical formalization of safety in the prior art is revealing. Safety frameworks are defined as functions applied to model outputs:</p>
+<p><em>y' = G(M(y|x)) </em></p>
+<p>Where M is the model, x is the input, y is the generated output, and G is the safety function. This formulation requires that M executes  -  that inference has already occurred  -  in order for G to have anything to operate on. Safety, in this paradigm, is definitionally post-generation. This includes refusal. When a guarded system refuses to answer a question, that refusal is itself an output of generative inference. The model ran. It produced a refusal. This is architecturally different from a system in which the model never ran. Cold-start literature further reinforces this paradigm's dominance. Inference runtimes across all major cloud platforms  -  AWS SageMaker, Google GKE, Azure ML  -  are provisioned as persistent or auto-scaled infrastructure whose existence is independent of individual authorization decisions. Per-request instantiation is treated as a performance anti-pattern to be minimized, not a safety mechanism to be embraced. High availability is an operational requirement. Non-existence of a runtime is an error condition, not a designed terminal state.</p>
+<h2 id="s5">3.  Execution-Gated Inference: The Architectural Alternative</h2>
+<p>COMPAiSS introduces a categorically different architectural principle. Rather than generating first and filtering after, COMPAiSS evaluates authorization before any generative inference is permitted to occur.</p>
+<div class="callout"><p><strong>COMPAiSS Execution Lifecycle </strong><br>Request received → Authorization gate evaluates institutional sources → IF authorized: Inference runtime instantiated → Response generated and delivered → IF not authorized: No inference runtime instantiated. No answer generated. Safe failure response delivered at no answer-generation cost.</p></div>
+<p>The pre-inference execution gate is not a guardrail, a filter, a moderation layer, or an access control applied to a running inference service. It is a condition that determines whether an inference runtime may exist at all for a given request. When authorization fails, no answer is generated. There is no answer to hallucinate from. This distinction is not semantic. It reflects a fundamentally different placement of authority within the execution lifecycle:</p>
+<ul>
+<li>In generation-first systems: the model exists → authorization governs what it produces.</li>
+<li>In execution-gated systems: authorization determines whether the model exists → the model only exists when authorized sources confirm it may.</li>
+</ul>
+<div class="callout"><p><strong><em>"COMPAiSS eliminates scope-violation hallucinations by design, and </em></strong> <strong><em>materially reduces  -  though does not eliminate  -  generation-quality risks </em></strong> <strong><em>within authorized scope through structured parsing and tightly bounded </em></strong> <strong><em>inference contexts."  -  COMPAiSS Technical Documentation </em></strong></p></div>
+<p>The diagram below illustrates the architectural distinction. Both execution paths begin with a client query. In generation-first systems, the model is always instantiated and safety is applied afterward. In execution-gated systems, the authorization gate determines whether the model exists at all for that request.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Generation-First Architecture </strong> Client Query<br>↓<br><strong>Inference Runtime Instantiated </strong> ↓<br>Generative Model Executes ↓<br>Output Produced ↓<br>Safety / Filtering / Moderation ↓<br>Response Delivered <em>Hallucination risk: structural and residual </em></th><th><strong>COMPAiSS: Execution-Gated Architecture </strong> Client Query<br>↓<br><strong>Authorization Gate </strong><br><em>Greenlist evaluation  -  does an authorized source exist? </em> ↙  FAIL          PASS  ↘ No inference runtime          Inference Runtime No answer generated     Instantiated ↓ Bounded Inference <em>(authorized sources only) </em> ↓                                          ↓ Safe Failure Response        Response Delivered <em>(links to official sources)   (grounded in authorized content) </em> ↓                                          ↓ Audit Record                  Audit Record <em>Unauthorized inference: structurally prevented </em></th></tr></thead><tbody></tbody></table></div>
+<p class="small"><em>Figure 1: Architectural comparison of generation-first systems (left) and COMPAiSS execution-gated inference </em> <em>(right). In generation-first systems, a generative model always executes and safety is applied to its outputs. In </em> <em>the COMPAiSS architecture, the authorization gate determines whether a generative inference runtime may </em> <em>exist at all for a given request. </em></p>
+<h2 id="s6">3.1  What the Gate Evaluates</h2>
+<p>The pre-inference execution gate performs automated discovery against an institution-approved source list  -  the greenlist  -  to determine whether authoritative institutional materials exist to support a response to the received query. Three conditions must be satisfied before inference is permitted:</p>
+<ul>
+<li>The query falls within the institution's defined scope.</li>
+<li>Authoritative, institution-approved materials exist to support an answer.</li>
+<li>Producing an answer would be defensible within the institution's governance framework.</li>
+</ul>
+<p>If any condition is not met, the system enters a non-generative operational state that is terminal with respect to generative inference. No answer model is loaded. No inference execution context is allocated. No stochastic generative computation is performed. The client receives a structured safe-failure response - direct links to authoritative institutional sources - at no answer-generation cost.</p>
+<p>If all conditions are met, a generative inference runtime is instantiated with a bounded epistemic environment: content sourced exclusively from the pre-authorized institutional pages. The model does not reason over a broad, unstructured corpus. It reasons over institution-approved materials only.</p>
+<h2 id="s7">3.2  Defense in Depth</h2>
+<p>COMPAiSS does not claim that execution gating alone eliminates all possible generation errors. It claims something more precise: that execution gating eliminates hallucinations arising from unauthorized inference execution, and materially reduces generation-quality risks within authorized scope through the tight bounding of the inference context. Within authorized scope, COMPAiSS employs a defense-in-depth architecture:</p>
+<ul>
+<li>Authorization gating prevents unauthorized primary model execution  -  eliminating hallucinations that arise from unauthorized inference execution on out-of-scope queries.</li>
+<li>Instruction-based constraints guide model behavior during authorized inference  reducing the probability of generation errors within scope.</li>
+<li>Post-generation URL validation ensures that all links in responses point to authorized institutional sources  -  preventing citation of unauthorized content.</li>
+</ul>
+<p>This is not a sequence of filters applied after a generation-first model. It is a layered governance architecture in which the most fundamental constraint  -  whether the model runs at all  -  is the first and structurally most important control.</p>
+<h2 id="s8">4.  Architectural Distinction: Prior Art and Execution- Lifecycle Analysis</h2>
+<p>Four exploratory prior-art t research probes  -  conducted using Perplexity, Claude, and Gemini across USPTO, WIPO/PCT, and Google Patents, supplemented by peer-reviewed systems literature  -  converged on a consistent finding. Across the surveyed record, we identified no prior-art reference within the surveyed literature and patent corpus that conditions the existence of a generative inference runtime on pre-execution authorization as an architectural design principle. This is an evidentiary finding within the scope of sources examined, not a claim of universal absence. The dominant architecture in the entire prior-art corpus assumes inference as a persistent or auto-scaled service whose existence is independent of authorization or safety policy. Authorization determines whether a principal may invoke an already-running service. Safety determines what outputs may be delivered. Neither determines whether the service exists. This assumption is not incidental. It is structurally embedded in the mathematics of safety frameworks, the design of cloud ML infrastructure, and the optimization goals of LLM serving systems. The prior-art record shows multiple forms of teaching away from execution-gated architecture:</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Teaching-Away </strong> <strong>Type </strong></th><th><strong>Description </strong></th></tr></thead><tbody><tr><td><strong>Mathematical </strong></td><td>Safety frameworks define safety as y' = G(M(x))  -  a function applied to model outputs. This requires M to execute, making non-execution incompatible with the standard safety model.</td></tr><tr><td><strong>Architectural </strong></td><td>Cloud ML platforms (SageMaker, GKE, Azure ML) provision inference as persistent or auto-scaled infrastructure. Authorization governs access; it does not control runtime existence.</td></tr><tr><td><strong>Operational </strong></td><td>Cold-start literature treats per-request instantiation as a performance anti-pattern. High availability is an SLA requirement. Non-existence of a runtime is an error condition, not a designed state.</td></tr><tr><td><strong>Conceptual </strong></td><td>Cloud platforms intentionally decouple authorization logic from infrastructure lifecycle control. This separation is a foundational design principle, not an accidental omission.</td></tr><tr><td><strong>Systemic </strong></td><td>Refusal frameworks  -  Constitutional AI, Learn-to-Refuse, Bedrock Guardrails  -  define refusal as an output of generative execution, not as nonexecution. Safety requires the model to run.</td></tr></tbody></table></div>
+<p>Exploratory checks with Claude, Gemini, and GPT-4, prompted by COMPAiSS, reached the same findings; these are AI model outputs, not independent expert review. Within our review, no examined reference conditions inference existence on authorization as a designed property, or describes non-instantiation as a terminal designed state. The combination of IAM/RBAC, autoscaling, and moderation  -  the most plausible combination from surveyed art  -  does not in the prior-art record lead to execution-gated inference, and is in several respects actively discouraged by the art's stated optimization goals. The COMPAiSS architecture is the subject of patent applications under examination in Canada (CIPO 3,299,174) and the United States (USPTO 19/455,963). The independent claims describe a system in which a generative inference runtime is instantiated only when an authorization state exists, and in which when the authorization state does not exist, no generative inference runtime is instantiated, no executable inference context exists, and no stochastic generative computation is performed.</p>
+<h2 id="s9">5.  Empirical Performance: The Service Canada Demonstration</h2>
+<p>The Service Canada AI Information Assistant (SCAI)  -  a demonstration built from public Service Canada web pages, hosted at compaiss.ca/service-canada/ and tested by Service Canada  -  is the first implementation of the COMPAiSS execution-gated inference architecture for a federal service delivery context. It answers natural language questions about Service Canada programs including Employment Insurance, Canada Pension Plan, Old Age Security, Guaranteed Income Supplement, Social Insurance Number, and related services. Empirical testing conducted May 26, 2026 produced the following results:</p>
+<h2 id="s10">5.1  Bilingual Performance</h2>
+<p>A French-language query about Old Age Security eligibility and benefit amounts returned a complete, accurate response in French, grounded exclusively in French-language Government of Canada sources. Seven distinct /fr/ URLs were cited across the response, covering:</p>
+<ul>
+<li>securite-vieillesse (OAS main page)</li>
+<li>securite-vieillesse/admissibilite (eligibility)</li>
+<li>supplement-revenu-garanti (GIS)</li>
+<li>supplement-revenu-garanti/montant-prestation (GIS amounts)</li>
+<li>securite-vieillesse/demande (application)</li>
+<li>securite-vieillesse/paiements (payment schedule)</li>
+</ul>
+<p>Quoted source material was drawn directly from French-language Government of Canada pages  -  not translated from English. This confirms that the system is not translating English responses into French, but is grounding French-language queries in French-language authoritative sources. This directly satisfies the Official Languages Act requirement for equivalent service quality.</p>
+<h2 id="s11">5.2  Response Quality</h2>
+<p>Responses demonstrate structured, plain-language delivery appropriate for Service Canada's diverse client population, including:</p>
+<ul>
+<li>Clear program eligibility conditions drawn directly from authoritative source pages</li>
+<li>Explicit citation of Government of Canada source URLs in all responses</li>
+<li>TTY telephone numbers (for deaf and hard-of-hearing clients) included in every response containing contact information</li>
+<li>Actionable next steps and a follow-up input for personalized guidance</li>
+<li>Appropriate escalation to Service Canada staff for complex or sensitive queries</li>
+</ul>
+<h2 id="s12">5.3  Phase 1 WCAG 2.1 AA Accessibility Audit  -  Completed</h2>
+<p>An automated accessibility audit (axe-core via Playwright headless Chromium) was run directly against the live interface source code. Seven violations were identified across two audit phases and all have been remediated:</p>
+<ul>
+<li>Submit button colour contrast  -  resolved by changing font-weight from 600 to 700, lowering the applicable WCAG threshold to 3.0:1. Service Canada brand red (#ff0000) preserved unchanged.</li>
+<li>Missing &lt;main&gt; landmark, missing H1, and content outside landmarks  -  resolved by two HTML tag changes.</li>
+<li>Placeholder text contrast  -  resolved by adding a ::placeholder CSS rule (colour #595959, ratio 6.89:1).</li>
+<li>ARIA live region added to response container  -  screen readers now announce loading state and response arrival.</li>
+<li>Decorative emoji in response output wrapped in aria-hidden spans  -  screen readers no longer announce emoji descriptions before headings.</li>
+<li>AI disclosure text added: 'This is an AI assistant. It provides information only and does not make decisions about your benefits.'</li>
+</ul>
+<p>Fourteen accessibility rules passed in the original audit, including all form labelling, language attribution, zoom scaling, and keyboard accessibility checks. Phase 2 manual review  -  live keyboard navigation, NVDA/VoiceOver screen reader testing, and mobile touch target verification  -  is the next scheduled accessibility milestone.</p>
+<h2 id="s13">5.4  Multilingual Performance</h2>
+<p>Beyond official languages bilingual routing, the SCAI interface was tested with a natural-language query submitted in Tagalog  -  the language of over 900,000 Filipino Canadians, one of the fastest-growing immigrant communities in Canada and a significant Service Canada client population. The query 'Paano ako mag-apply para sa Employment Insurance kung nawalan ako ng trabaho?' (How do I apply for Employment Insurance if I lost my job?) returned a complete, accurate response in Tagalog. The response included:</p>
+<ul>
+<li>Correct 2026 EI rates ($68,900 maximum insurable earnings, $729/week maximum benefit)</li>
+<li>Correct 55% calculation formula with worked examples</li>
+<li>Correct regional unemployment rate examples with actual hours requirements</li>
+<li>Correct waiting period waiver information (March 30 through April 11, 2026)</li>
+<li>Step-by-step application process in natural Tagalog</li>
+<li>TTY number (1-800-529-3742) for deaf and hard-of-hearing clients</li>
+<li>Links to Government of Canada source pages (English-language, as no Tagalog-language GOC pages exist)</li>
+</ul>
+<p>The response demonstrates the multilingual translation pathway  -  distinct from the bilingual source-routing pathway used for French queries. For languages other than French, SCAI translates the query for governance evaluation, retrieves from English-language authorized sources, and delivers the response in the client's original language. The governance gate operates identically regardless of query language.</p>
+<div class="callout"><p><strong>Multilingual governance significance </strong><br>A Filipino-Canadian worker who loses their job and seeks EI guidance can receive accurate, current, source-grounded information in Tagalog at any hour without a 41-minute hold time. The system cannot hallucinate EI rates it has retrieved from the official 2026 rate card. The governance architecture makes no distinction between a query in English and a query in Tagalog  -  authorization is evaluated in English against verified sources, and the response is delivered in whichever language the client used.</p></div>
+<h2 id="s14">5.5  What a COMPAiSS Deployment Feels Like Operationally</h2>
+<p>The architecture described in previous sections is most easily understood through the lens of how it operates from the perspectives of the three parties who interact with it: clients, institutional administrators, and the governance record.</p>
+<h3>The Client Experience</h3>
+<p>A client opens the SCAI demonstration and sees the query interface. They type a question in plain language  -  in any language. If their question falls within the greenlist scope, they receive a structured, plain-language response grounded exclusively in Government of Canada source pages, with direct links to those sources and, where relevant, contact information including TTY numbers for clients who are deaf or hard of hearing. The experience is immediate, available around the clock, and requires no specialized knowledge of program names or policy terminology. If their question falls outside scope  -  because no authorized source addresses it, or because it concerns a program not on the greenlist  -  they receive a clear, plain-language message directing them to Service Canada staff through existing channels. There is no ambiguous partial answer, no hallucinated content, and no confusing non-response. The failure mode is transparent and immediately actionable.</p>
+<h3>Greenlist Management: Institutional Control in Practice</h3>
+<p>The greenlist  -  the institution-approved source list that defines the system's authorized scope  is managed through a browser-based Greenlist Dashboard accessible to designated Service Canada administrators. Through the dashboard, administrators can add or remove authorized source URLs immediately, review the complete change history, and roll back to any previous version. Changes take effect within seconds. No developer involvement is required for routine scope updates. When Government of Canada program pages are updated  -  new policy published, benefit rates revised, eligibility criteria changed  -  Service Canada administrators flag the change through the feedback process. The greenlist is updated accordingly. Because SCAI retrieves content dynamically from current Government of Canada web pages rather than maintaining a cached corpus, updated pages are reflected in responses immediately after the greenlist is confirmed current. If a source page is removed or its URL changes, the gate will fail to retrieve it and will not generate a response from that source: the client is directed to Service Canada staff rather than receiving stale information.</p>
+<h3>Governance and the Audit Trail</h3>
+<p>Every interaction generates a structured governance record capturing: the query received, the gate decision (authorized or denied), which sources were retrieved and parsed, which model version was used, and whether a response was delivered. This record is available to Service Canada administrators and provides a complete, auditable chain of accountability for every AImediated interaction. For denied queries  -  approximately 40% in a typical institutional deployment  -  the record documents the gate failure reason and the safe-failure response delivered. For authorized queries, the record traces the response to the specific source pages consulted. At any point, an institutional administrator can review exactly what the system said and why. This is not a probabilistic or approximate audit capability. It is a deterministic record of every decision the system made.</p>
+<h3>Escalation and Human Oversight</h3>
+<p>SCAI is a supplementary channel, not a replacement for human service delivery. Every response directs clients to Service Canada staff for further assistance. Planned enhancements include a client-initiated connect-me-to-an-agent option and an automatic human handoff prompt after multiple consecutive exchanges, ensuring that clients who need human support are actively routed to it. A client who receives an incorrect or insufficient response  -  which is possible within authorized scope, as Section 6 discusses  -  can contact Service Canada staff immediately through existing channels, where staff can review the interaction using the audit record.</p>
+<h2 id="s15">5.6  Additional Institutional Implementations</h2>
+<p>Beyond the Service Canada demonstration, COMPAiSS is being deployed at Dalhousie University, and a pilot is under review at McGill University:</p>
+<ul>
+<li>Dalhousie University  -  student affairs and academic policy queries. Dalhousie conducted a formal institutional evaluation and selected COMPAiSS following a competitive assessment. The deployment covers student wellness and mental health support, academic standing, grade appeals, accommodation procedures, and related high-stakes student services queries.</li>
+<li>McGill University  -  undergraduate admissions and academic standing queries. The McGill demonstration handles complex admissions deadline queries, faculty-specific academic probation conditions, transfer applicant requirements, and Ontario and Quebec high school applicant cutoff information. Testing confirmed that when authorized sources contain the answer, COMPAiSS cites them precisely; when they do not, the system explicitly acknowledges the gap and directs the student to the appropriate office  -  without hallucinating a plausible answer.</li>
+</ul>
+<p>These implementations indicate that the execution-gated architecture carries across institutional contexts. The governance gate, greenlist management, audit trail, and safe-failure behavior operate the same way whether the system serves federal benefit program questions, graduate students navigating academic misconduct procedures, or undergraduate applicants with time-sensitive admissions questions.</p>
+<div class="callout"><p><strong>The McGill boundary behaviour test </strong><br>When asked for the supporting documents deadline for transfer applicants from universities outside Canada for Fall 2026, the McGill demonstration gave a precise answer where the authorized source confirmed one  -  April 30, 2026, cited directly from the official McGill Ontario Admissions Cutoffs page with the institution's own caveat that these are historical reference points, not guaranteed minimums. When asked a related question where the authorized source did not specify a deadline, the system said so explicitly and directed the student to the Applicant Portal and Admissions office. No date was fabricated. The boundary between what is authorized and what is not is enforced structurally, not probabilistically.</p></div>
+<h2 id="s16">6.  The Case for Regulated Institutional Environments</h2>
+<p>The standard industry argument for managed hallucination risk  -  that RAG plus guardrails plus human oversight is sufficient  -  rests on a tolerable-error assumption: that some residual rate of incorrect outputs is acceptable given the benefits of deployment. This assumption is defensible for consumer-facing general-purpose AI. It is not defensible for regulated institutional environments where the outputs of AI systems affect citizens' access to benefits, legal rights, healthcare entitlements, or educational standing. The Government of Quebec's own regulatory guidance illustrates the stakes: citizens who rely on AI-generated information to make financial or healthcare decisions may face serious consequences when that information is incorrect. French courts issued formal judicial warnings in late 2025 about AI-hallucinated legal content reaching judicial proceedings. The US GAO documented that agencies' AI use cases have increased ninefold from 2023 to 2024, with more than 85% of high-impact deployed use cases lacking required risk mitigation documentation.</p>
+<p>This argument is not a dismissal of RAG or generation-first architectures. For general-purpose AI  -  enterprise knowledge search, content generation, broad research tools, customer support across open domains  -  those architectures serve their intended purposes well. Engineers who have built careful, well-governed RAG systems have done genuinely useful work. The question is not whether those systems are good at what they are designed for. The question is whether they meet the specific governance obligations that regulated institutional contexts impose: obligations to provide authoritative, traceable, and bounded information to citizens whose entitlements, health, or legal standing may depend on what they are told. In this context, the managed-risk approach to hallucination creates institutional and legal exposure that the institutions themselves cannot easily bear. A government agency that deploys a RAG-based AI system and documents a 17-33% residual hallucination rate  -  the rate empirically confirmed for the leading enterprise legal AI systems  -  cannot represent that system as providing accurate and authoritative information to the public. Execution-gated inference changes this calculus. By eliminating the structural condition under which hallucinations from unauthorized inference occur, COMPAiSS allows institutions to represent their AI systems as bounded, auditable, and governable in ways that generation-first systems cannot match:</p>
+<ul>
+<li>Every response is traceable to specific authorized institutional sources.</li>
+<li>Unauthorized queries produce no AI-generated content  -  only links to official sources.</li>
+<li>The governance architecture is deterministic and documentable: the institution controls which sources are authoritative, defines the scope boundary, and the system enforces both structurally.</li>
+<li>The audit trail captures every query, every gate decision, and every source consulted.</li>
+<li>No personal data is collected, processed, or retained.</li>
+</ul>
+<h2 id="s17">6.1  Addressing Within-Scope Generation Errors</h2>
+<p>A sophisticated reviewer will correctly observe that execution gating in COMPAiSS prevents out-of-scope hallucinations but does not eliminate all generation errors within the authorized scope. This observation is accurate. However, the nature of within-scope errors is categorically different from the hallucination risk in ungated systems, and the relevant comparison is not between COMPAiSS and a perfect information system. Within the authorized scope, every COMPAiSS response is drawn exclusively from verified Government of Canada institutional source pages. The pre-inference execution gate prevents any response from being generated unless at least one verified source is available. As a result, the system cannot fabricate unauthorized sources or invent program details. Within-scope errors are therefore primarily navigational or interpretive, not fabricational or decisional. In the worst case, a client may be directed to a less relevant authorized Government of Canada page rather than the most directly applicable one. Such errors are low-impact and readily correctable: clients can refine their query, follow alternative linked sources, or contact Service Canada staff through existing channels. Importantly, SCAI has no decision authority: it does not determine eligibility, calculate benefit amounts, or adjudicate claims, and its outputs do not create or alter client rights.</p>
+<div class="callout"><p><strong><em>The worst-case outcome of an incorrect SCAI response is navigational or </em></strong> <strong><em>interpretive, not fabricational or decisional: a client may be directed to a </em></strong></p></div>
+<div class="callout"><p><strong><em>less relevant authorized Government of Canada page. The worst-case </em></strong> <strong><em>outcome of an ungated AI response is a confident, specific, wrong answer  -  </em></strong> <strong><em>a hallucinated dollar amount, eligibility rule, or deadline  -  that a vulnerable </em></strong> <strong><em>client acts on without knowing it was false. </em></strong></p></div>
+<p>This worst-case profile must be evaluated against the realistic alternative  -  what occurs routinely when clients cannot obtain immediate answers from Service Canada and turn to general-purpose AI systems such as ChatGPT, Gemini, or Copilot. These systems are not constrained to verified Government of Canada sources. They are empirically and architecturally documented to hallucinate program-specific details, including eligibility rules, benefit amounts, and application deadlines, producing confident and specific but incorrect answers that vulnerable clients may act upon without knowing the information is false. This is not a theoretical worst case. It is a routine consequence of ungated inference applied to institutional questions. The comparison is therefore not between COMPAiSS and perfection. It is between two distinct failure profiles:</p>
+<ul>
+<li>A system whose worst case is a less relevant authorized link  -  immediately or readily correctable, carrying no decision authority and introducing no new decision risk; and</li>
+<li>A system whose worst case is a hallucinated dollar amount, eligibility rule, or deadline that a citizen uses to make a consequential financial or administrative decision.</li>
+</ul>
+<p>A third consideration reinforces this asymmetry. By resolving routine informational queries accurately and immediately, SCAI frees Service Canada agents and advisors to focus on complex cases, sensitive client situations, and appeals  -  the interactions where human judgment is not merely preferable but essential. This reallocation increases the probability of correct outcomes across the entire Service Canada client population, not only for clients who use SCAI. The governance benefit of execution-gated inference thus extends beyond the interactions it handles directly to the interactions it enables human staff to handle more effectively.</p>
+<h2 id="s18">7.  Tradeoffs, Limitations, and Design Choices</h2>
+<p>Execution-gated inference is an architecture optimized for a specific set of constraints. Like all architectural choices, it involves tradeoffs. Understanding what it sacrifices  -  and why those sacrifices are acceptable in the target deployment context  -  is essential to evaluating whether it is the right choice for a given institution.</p>
+<h2 id="s19">7.1  Scope Boundary Decisions Require Ongoing Institutional Judgment</h2>
+<p>The greenlist is the mechanism through which an institution defines what the system may answer. This is a governance strength  -  the institution retains complete control over scope  but it is also an ongoing operational responsibility. Greenlists must be actively maintained as programs evolve, policies change, and new services are added. A query that falls outside the current greenlist scope will not receive an AI-generated response, even if the answer is available on a Government of Canada page that has not yet been added.</p>
+<p>Institutions that deploy COMPAiSS must designate administrators responsible for greenlist maintenance and build processes for flagging scope gaps as they emerge. The Greenlist Dashboard makes this operationally straightforward, but the institutional judgment about what belongs in scope  -  and what does not  -  remains a human responsibility that cannot be delegated to the system itself.</p>
+<h2 id="s20">7.2  Within-Scope Generation Quality Is Not Guaranteed</h2>
+<p>Execution gating eliminates scope-violation hallucinations. It does not eliminate generation-quality risks within authorized scope. When the gate passes a query and the system generates a response from authorized source content, the underlying generative model can still misinterpret evidence, misaggregating information from multiple sources, or produce responses that are technically grounded but practically misleading. This is why COMPAiSS employs a defense-in-depth architecture within authorized scope: instruction-based constraints, structured source parsing, and post-generation URL validation all reduce  -  but do not eliminate  -  within-scope generation risk. Institutions that deploy COMPAiSS should maintain a human escalation path, monitor response quality through the audit record, and update greenlist configurations and prompt architecture when systematic quality issues are identified. The system is designed to support this governance loop, not to replace it.</p>
+<h2 id="s21">7.3  Bounded Scope Is a Feature, Not a Limitation</h2>
+<p>The most common objection to execution-gated inference is that it cannot answer questions outside its authorized scope. This is correct. It is also the point. COMPAiSS is not designed to answer any question. It is designed to answer questions that an institution has authorized it to answer, from sources the institution has approved, in ways the institution can audit and defend. For institutions whose AI governance obligations require exactly that bounded, auditable behavior - and where the consequences of unauthorized answers are borne by citizens - this is not a limitation. It is the design specification. The 40% of queries that are denied answer generation do not represent system failures. They represent the governance gate working as intended: routing clients to human channels for questions that fall outside the institution's approved information scope.</p>
+<h2 id="s22">7.4  Latency Considerations</h2>
+<p>The pre-inference authorization step adds a small amount of latency relative to unguarded inference. In the Service Canada demonstration, this includes a greenlist scoring pass against authorized source URLs and a Google Custom Search Engine query to identify relevant source pages. In practice, the total response time for authorized queries is comparable to other AI assistant deployments because the authorization and retrieval steps occur in parallel with user-perceived processing time. Denied queries return faster than authorized queries, because no answer is generated.</p>
+<p>For applications requiring sub-second response times at very high volume, the architecture remains applicable, but deployment configuration  -  greenlist size, retrieval scope, caching strategy  -  should be optimized accordingly. This is a configuration question, not an architectural constraint.</p>
+<h2 id="s23">7.5  The Core Tradeoff</h2>
+<div class="callout"><p><strong>Why the tradeoff is worthwhile for regulated institutional contexts </strong></p></div>
+<div class="callout"><p>Execution-gated inference sacrifices open-domain breadth in exchange for bounded, auditable, governable behavior. For general-purpose AI, that is the wrong tradeoff. For regulated institutional environments where citizens rely on AI-mediated information to make decisions about their benefits, health, legal standing, or educational entitlements, it is the only tradeoff that meets the institution's governance obligations.</p></div>
+<h2 id="s24">8.  Comparison with Existing Approaches</h2>
+<div class="table-wrap"><table><thead><tr><th><strong>Criterion </strong></th><th><strong>General-</strong> <strong>Purpose </strong> <strong>LLM </strong></th><th><strong>RAG System </strong></th><th><strong>Guardrails / </strong> <strong>Filtering </strong></th><th><strong>COMPAiSS (Exec-</strong> <strong>Gated) </strong></th></tr></thead><tbody><tr><td><strong>Hallucination </strong> <strong>prevention </strong></td><td>None  generates freely</td><td>Reduces by 30-50%</td><td>Detects/filters post-gen</td><td><strong>Eliminates </strong><br><strong>hallucinations from </strong> <strong>unauthorized </strong><br><strong>inference </strong></td></tr><tr><td><strong>Residual </strong><br><strong>hallucination </strong> <strong>rate </strong></td><td>High</td><td>17-33% (enterprise)</td><td>Depends on detector quality</td><td><strong>Zero for out-of-scope </strong></td></tr><tr><td><strong>Governance </strong> <strong>auditability </strong></td><td>Low</td><td>Moderate</td><td>Moderate</td><td><strong>High  -  every </strong> <strong>decision logged </strong></td></tr><tr><td><strong>Infrastructure </strong> <strong>cost </strong></td><td>Lowmoderate</td><td>$80K-$185K/yr (100K<br>queries)1</td><td>Adds to RAG cost</td><td><strong>$12K-$33K/yr (100K </strong> <strong>queries)1 </strong></td></tr><tr><td><strong>Institutional </strong> <strong>control </strong></td><td>None</td><td>Partial</td><td>Partial</td><td><strong>Complete  -  greenlist </strong> <strong>owned by institution </strong></td></tr><tr><td><strong>Official </strong> <strong>languages </strong></td><td>Translation only</td><td>Varies</td><td>Varies</td><td><strong>Verified bilingual </strong> <strong>source routing </strong></td></tr><tr><td><strong>Privacy  -  </strong> <strong>personal data </strong></td><td>Often retained</td><td>Often retained</td><td>Depends on system</td><td><strong>Stateless  -  nothing </strong> <strong>retained </strong></td></tr><tr><td><strong>Patent status </strong></td><td>N/A</td><td>N/A</td><td>N/A</td><td><strong>CIPO 3,299,174 / </strong> <strong>USPTO 19/455,963 </strong></td></tr></tbody></table></div>
+<p class="small"><em>1 Estimates, not measured costs, assuming about 100,000 AI-assisted queries a year. Conventional RAG</em> <em>figures include inference compute, persistent vector database infrastructure, and compensatory governance</em> <em>tooling, based on published enterprise RAG benchmarks. COMPAiSS figures include inference API costs at</em> <em>current model pricing, greenlist retrieval, and platform hosting, with about 40% of queries denied answer</em> <em>generation. Because COMPAiSS supplies parsed source text to the model for authorized answers, its token</em> <em>use may be higher than assumed. Indicative and directional, not contractual.</em></p>
+<h2 id="s25">9.  Conclusion</h2>
+<p>The most important insight in this paper is not that hallucination rates can be reduced. It is that the existence of a generative inference runtime itself can become governance-controlled. That shift  -  from managing what a model produces to governing whether a model runs  -  is the foundational distinction between hallucination mitigation and hallucination prevention by architectural design. The persistence of AI hallucination across all current mitigation approaches is not a failure of engineering effort. It is a consequence of a shared architectural assumption: that generative inference runs first, and safety is enforced afterward. Every RAG system, every guardrail, every moderation layer, every human review workflow operates on outputs that the generative model has already produced. Hallucinations arising from unauthorized inference execution are structurally unavoidable under this paradigm. Detection and filtering catch a fraction of them. Execution-gated inference addresses this at the architectural level. By conditioning the existence of a generative inference runtime on the prior confirmation of authorized institutional sources, COMPAiSS prevents the structural condition under which hallucinations from unauthorized inference execution occur. Within authorized scope, generation-quality risks remain and are managed through defense-in-depth controls. That is the honest and precise claim. This approach has no prior-art reference identified in the surveyed literature and patent corpus that discloses an equivalent execution-lifecycle architecture. It is under patent examination in Canada and the United States. It has been tested in a federal service delivery demonstration in both official languages and in university configurations for high-stakes student services and admissions questions. It is being deployed at Dalhousie University, and its application to the Government of Canada Artificial Intelligence Source List (CanadaBuys) is under review.</p>
+<p>For regulated institutional environments  -  governments, hospitals, legal services, universities  where the consequences of AI-generated misinformation are borne by citizens rather than by systems, the question is not whether execution-gated inference is preferable. The question is whether the governance obligations of those institutions can be met without it.</p>
+<h2 id="s26">References</h2>
+<p>Magesh, V., Surani, F., Dahl, M., Suzgun, M., Manning, C. D., &amp; Ho, D. E. (2025). Hallucination- Free? Assessing the Reliability of Leading AI Legal Research Tools. Journal of Empirical Legal Studies. doi:10.1111/jels.12413 OpenAI. (2024). Why language models hallucinate. openai.com/index/why-language-models-hallucinate/ National Institute of Standards and Technology. (2023). AI Risk Management Framework (AI RMF 1.0). NIST AI 100-1. Huang, L., et al. (2024). A Survey on Hallucination in Large Language Models. ACM Computing Surveys. Shuster, K., et al. (2023). Retrieval Augmentation Reduces Hallucination in Conversation. arXiv:2104.07567. Harvey, F. (2026). COMPAiSS: Execution-Gated Inference Architecture. Patent applications: CIPO 3,299,174 (Canada); USPTO 19/455,963 (United States).</p>
+<p>Gouvernement du Québec. (2025). Risques liés à l'intelligence artificielle. quebec.ca. US Government Accountability Office. (2025). Artificial Intelligence: Generative AI Use and Management at Federal Agencies. GAO-25-107653. Prevail AI. (2024). Stanford Study Reveals Challenges of RAG in Legal AI Tools. blog.prevail.ai. Treasury Board of Canada Secretariat. (2019, amended 2023). Directive on Automated Decision-Making. Canada.ca.</p>
+<p class="small"><em>commercial academic, government, and institutional purposes with attribution. Patent Pending: CIPO 3,299,174 / </em> <em>USPTO 19/455,963. compaiss.ca </em></p>
+  </article>
+
+  <div class="report-foot">
+    <p>This page reproduces the text of the PDF report. The PDF is the reference version. <a href="/assets/compaiss-white-paper-2026-v2.pdf">Download the PDF</a>.</p>
+    <p>For procurement inquiries or institutional evaluation: <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a></p>
+  </div>
+
+</main>
+</body>
+</html>

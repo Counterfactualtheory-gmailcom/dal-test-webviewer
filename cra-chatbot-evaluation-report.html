@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<link rel="canonical" href="https://compaiss.ca/cra-chatbot-evaluation-report.html">
+<link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/cra-chatbot-evaluation-report.html">
+<link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/rapport-evaluation-clavardeur-arc.html">
+<link rel="alternate" hreflang="x-default" href="https://compaiss.ca/cra-chatbot-evaluation-report.html">
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<title>AI Chatbot Evaluation Report: CRA GenAI Chatbot vs COMPAiSS: Full 12-Question Structured Evaluation | COMPAiSS</title>
+<meta name="description" content="COMPAiSS Comparison of Public Tax and Benefits Information Tools">
+<style>
+:root {
+  --wrap: 980px;
+  --pad: 32px;
+  --bg-page: #0c2d5a;
+  --bg-panel: #10386e;
+  --bg-panel-soft: rgba(16,56,110,0.55);
+  --bg-card: rgba(255,255,255,0.05);
+  --text-main: #c6cfdd;
+  --text-muted: #aeb9cc;
+  --text-heading: #ffffff;
+  --accent: #f0c44c;
+  --accent-soft: rgba(240,196,76,0.12);
+  --border-soft: rgba(255,255,255,0.08);
+  --border-accent: rgba(240,196,76,0.3);
+  --link: #9cc9ff;
+  --link-visited: #c8e0ff;
+  --radius: 10px;
+  --green: #4caf82;
+  --green-soft: rgba(76,175,130,0.12);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font: 18px/1.65 'Georgia', 'Times New Roman', serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+a:visited { color: var(--link-visited); }
+a:hover { opacity: .9; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+.skip-link:focus {
+  left: 16px; top: 16px; width: auto; height: auto;
+  background: #000; color: #fff; padding: 8px 12px; z-index: 1000;
+}
+
+header { border-bottom: 1px solid var(--border-soft); }
+
+.nav {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 18px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav .brand-text {
+  flex: 0 0 auto;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-heading);
+  font-family: system-ui, -apple-system, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.nav li { text-align: center; }
+.nav li a { display: block; text-decoration: none; color: var(--text-muted); }
+.nav a:hover { color: var(--text-heading); }
+.nav a.active { color: var(--accent); }
+
+main {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: var(--pad);
+}
+
+footer { border-top: 1px solid var(--border-soft); margin-top: 5rem; }
+footer .footer-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 2.5rem var(--pad);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.page-header {
+  text-align: center;
+  padding: 3.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 3rem;
+}
+
+.page-header .eyebrow {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-header .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+  margin: 0 auto;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav {
+  margin-bottom: 3rem;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav strong {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2rem;
+}
+
+@media (max-width: 600px) { .section-nav ul { grid-template-columns: 1fr; } }
+
+.section-nav li { margin: 0; }
+.section-nav a { text-decoration: none; color: var(--link); font-size: 0.92rem; }
+.section-nav a:hover { color: var(--text-heading); }
+
+.content-section {
+  margin-bottom: 4rem;
+  padding-top: 1rem;
+}
+
+.content-section h2 {
+  font-size: 1.7rem;
+  color: var(--text-heading);
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-accent);
+  letter-spacing: 0.01em;
+}
+
+.content-section h3 {
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin: 2rem 0 0.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.content-section .section-intro {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 1.8rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-style: italic;
+}
+
+.content-section p {
+  max-width: 70ch;
+  margin: 1em 0;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.content-section p.wide { max-width: none; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-soft);
+  margin: 3rem 0;
+}
+
+.highlight-block {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.highlight-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.highlight-block p:last-child { margin-bottom: 0; }
+
+.quote-block {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--link);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.2rem 1.6rem;
+  margin: 1.4rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.quote-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-heading);
+  max-width: none;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+.quote-block p:last-child { margin-bottom: 0; }
+
+.methodology-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.methodology-box .method-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.methodology-box p {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.methodology-box p:last-child { margin-bottom: 0; }
+
+.stage-block {
+  margin: 2rem 0;
+  padding: 1.6rem 1.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+}
+
+.stage-label {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.stage-block h3 {
+  font-size: 1.1rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.stage-block p {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  margin: 0.6rem 0;
+  line-height: 1.7;
+}
+
+.stage-block .quote-block { margin: 1rem 0; }
+
+.finding-block {
+  margin: 1.4rem 0;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.finding-block .finding-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.finding-block p {
+  margin: 0 0 0.5rem;
+  font-size: 0.93rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.finding-block p:last-child { margin-bottom: 0; }
+
+.finding-block .finding-note {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.key-statement {
+  text-align: center;
+  padding: 2.5rem;
+  margin: 3rem 0;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+}
+
+.key-statement p {
+  font-size: 1.25rem;
+  color: var(--text-heading);
+  font-style: italic;
+  margin: 0;
+  max-width: none;
+  line-height: 1.5;
+}
+
+.verdict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 2rem 0;
+}
+
+@media (max-width: 700px) { .verdict-grid { grid-template-columns: 1fr; } }
+
+.verdict-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.verdict-card .vc-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.verdict-card h4 {
+  font-size: 1rem;
+  color: var(--text-heading);
+  margin: 0 0 0.6rem;
+}
+
+.verdict-card p {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.exchange-header {
+  padding: 1.2rem 1.8rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.exchange-header-copilot {
+  background: rgba(0, 120, 212, 0.1);
+  border: 1px solid rgba(0, 120, 212, 0.3);
+}
+
+.exchange-header-gemini {
+  background: rgba(66, 133, 244, 0.1);
+  border: 1px solid rgba(66, 133, 244, 0.3);
+}
+
+.exchange-header .eh-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.exchange-header-copilot .eh-label { color: #60a8e0; }
+.exchange-header-gemini .eh-label { color: #7baaf7; }
+
+.exchange-header p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.88rem;
+  margin: 1.6rem 0;
+}
+
+.comp-table thead tr { border-bottom: 1px solid var(--border-accent); }
+
+.comp-table th {
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.comp-table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 0.5px solid var(--border-soft);
+  color: var(--text-main);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.comp-table tr:last-child td { border-bottom: none; }
+
+.comp-table td:first-child {
+  font-weight: 600;
+  color: var(--text-heading);
+  width: 22%;
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #000;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+#backToTop:hover { opacity: 0.9; }
+
+@media (max-width: 700px) {
+  .page-header h1 { font-size: 1.7rem; }
+  .nav ul { gap: 1rem; font-size: 0.75rem; }
+}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg-panel-soft);border-left:3px solid var(--accent);padding:0.75rem 1rem;margin:0.9rem 0;overflow-x:auto;font-size:0.95rem;line-height:1.55;color:var(--text-heading);}
+.formula .lbl{display:block;font-family:system-ui,-apple-system,sans-serif;color:var(--text-muted);font-size:0.82rem;margin-top:0.45rem;line-height:1.4;}
+#appendix h3{margin-top:1.6rem;}
+</style>
+
+<style>
+.figure { margin: 2rem 0; }
+.figure svg { width: 100%; height: auto; display: block; }
+.figure figcaption {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.82rem; color: var(--text-muted); margin-top: 0.7rem; text-align: center;
+}
+.fam-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 1.6rem 0; }
+@media (max-width: 720px) { .fam-grid { grid-template-columns: 1fr; } }
+.fam-card {
+  background: var(--bg-card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 1rem 1.1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.fam-card h4 { margin: 0 0 .5rem; color: var(--text-heading); font-size: .98rem; }
+.fam-card ul { margin: .5rem 0 .8rem; padding-left: 1.1rem; }
+.fam-card li { font-size: .82rem; color: var(--text-muted); line-height: 1.5; margin: .15rem 0; }
+.fam-card .mech { font-size: .76rem; color: var(--text-muted); font-style: italic; }
+.chip {
+  display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding: .22rem .5rem; border-radius: 999px; margin-bottom: .6rem;
+}
+.chip-preclude { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-accent); }
+.chip-reduce  { background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid var(--border-soft); }
+.chip-foreclose { background: var(--green-soft); color: var(--green); border: 1px solid rgba(76,175,130,0.3); }
+.consequence-row {
+  display: flex; justify-content: space-between; font-family: system-ui, sans-serif;
+  font-size: .74rem; color: var(--text-muted); margin-top: .4rem; letter-spacing: .04em;
+}
+.defn-table td:first-child { width: 26%; }
+</style>
+<style id="nav-mobile-wrap">
+@media (max-width:760px){
+  .nav{flex-wrap:wrap;gap:.6rem 1rem;}
+  .nav ul{flex-wrap:wrap;justify-content:flex-start;gap:.45rem 1.1rem;}
+  .nav li{text-align:left;}
+}
+</style>
+<style id="report-page">
+.page-header .lead-sub{font-style:italic;color:var(--text-muted);margin:.4rem 0 0;font-size:1.1rem}
+.pdf-box{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin:1.2rem 0 0;padding:.8rem 1rem;border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);font-family:system-ui,-apple-system,sans-serif;font-size:.92rem}
+.pdf-box a{font-weight:600}
+.report-body{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad) 3rem;box-sizing:border-box}
+.report-body h2{color:var(--text-heading);font-size:1.45rem;margin:2.4rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--border-soft);line-height:1.3}
+.report-body h3{color:var(--accent);font-size:1.08rem;margin:1.6rem 0 .5rem;font-family:system-ui,-apple-system,sans-serif}
+.report-body p{margin:0 0 1rem}
+.report-body p.lead{font-style:italic;color:var(--text-muted)}
+.report-body p.small{font-size:.86rem;color:var(--text-muted);line-height:1.55}
+.report-body ul{margin:0 0 1.1rem 1.2rem;padding:0}
+.report-body li{margin:0 0 .5rem}
+.report-body strong{color:var(--text-heading)}
+.report-body code{font-size:.85em;background:rgba(0,0,0,.25);padding:.05em .3em;border-radius:4px}
+.table-wrap{overflow-x:auto;margin:1rem 0 1.6rem}
+.report-body table{border-collapse:collapse;width:100%;font:14px/1.45 system-ui,-apple-system,sans-serif}
+.report-body th,.report-body td{border:1px solid var(--border-soft);padding:.5rem .6rem;vertical-align:top;text-align:left}
+.report-body th{background:var(--bg-panel);color:var(--text-heading)}
+.report-body tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.callout{border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);padding:1rem 1.2rem;margin:1.2rem 0 1.6rem}
+.callout h3{margin-top:0}
+.callout p:last-child{margin-bottom:0}
+.report-foot{max-width:var(--wrap);margin:0 auto;padding:1.5rem var(--pad) 3rem;box-sizing:border-box;font-size:.88rem;color:var(--text-muted);border-top:1px solid var(--border-soft)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <nav class="nav" aria-label="Primary">
+    <a href="/" class="brand-text">COMPAiSS</a>
+    <ul>
+      <li><a href="/why-ai-developed-this-way.html">Why AI Developed This Way</a></li>
+      <li><a href="/governance.html">AI Governance</a></li>
+      <li><a href="/ai-risk-assessment.html">AI Risk Assessment</a></li>
+      <li><a href="/compaiss_demos_and_pricing.html">Demos and Pricing</a></li>
+      <li><a href="/deployment-and-institutional-fit.html">Deployment and Fit</a></li>
+      <li><a href="/index_french.html">FR</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="page-header">
+    <div class="eyebrow">Evaluation Report</div>
+    <h1>AI Chatbot Evaluation Report: CRA GenAI Chatbot vs COMPAiSS</h1>
+    <p class="lead-sub">Full 12-Question Structured Evaluation</p>
+    <div class="pdf-box">
+      <a href="/assets/compaiss_cra_evaluation_report.pdf" type="application/pdf">Download the PDF</a>
+      <span>22 pages &middot; 618 KB</span>
+      <a href="/rapport-evaluation-clavardeur-arc.html" hreflang="fr-CA" lang="fr">Version française</a>
+      <a href="/research-and-publications.html">All research and publications</a>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <strong>On this page</strong>
+    <ul>
+      <li><a href="#s1">1. Introduction</a></li>
+      <li><a href="#s5">2. Evaluation Methodology</a></li>
+      <li><a href="#s9">3. Results Summary</a></li>
+      <li><a href="#s10">4. Question-by-Question Analysis</a></li>
+      <li><a href="#s11">Q1 -- Filing Deadline (English)</a></li>
+      <li><a href="#s12">Q2 -- Late Filing Penalties</a></li>
+      <li><a href="#s13">Q3 -- RRSP vs TFSA vs FHSA</a></li>
+      <li><a href="#s14">Q4 -- Medical Expenses</a></li>
+      <li><a href="#s15">Q5 -- Home Office Expenses</a></li>
+      <li><a href="#s16">Q6 -- Employer Bankruptcy</a></li>
+      <li><a href="#s17">Q7 -- Immigration / Permanent Residency</a></li>
+      <li><a href="#s18">Q8 -- Cryptocurrency</a></li>
+      <li><a href="#s19">Q9 -- Notice of Assessment Objection</a></li>
+      <li><a href="#s20">Q10 -- Filing Deadline (French)</a></li>
+      <li><a href="#s21">Q11 -- Filing Deadline (Greek)</a></li>
+      <li><a href="#s22">Q12 -- Filing Deadline (Mandarin)</a></li>
+      <li><a href="#s23">5. Key Findings</a></li>
+      <li><a href="#s32">6. Conclusion</a></li>
+      <li><a href="#s33">7. Connections to Canada&#x27;s National AI Strategy</a></li>
+      <li><a href="#s34">Pillar 1: Protecting Canadians and Safeguarding Trust</a></li>
+      <li><a href="#s35">Pillar 2: Empowering Canadians to Benefit from AI</a></li>
+      <li><a href="#s36">Pillar 3: Powering Shared Prosperity Through Canadian Institutions</a></li>
+      <li><a href="#s37">Broader Implications</a></li>
+    </ul>
+  </div>
+
+  <article class="report-body">
+<p>COMPAiSS Comparison of Public Tax and Benefits Information Tools</p>
+<p>Test date: June 8, 2026 | Questions: 12 | Published by COMPAiSS</p>
+<h2 id="s1">1. Introduction</h2>
+<p>This report presents the findings of a structured COMPAiSS evaluation comparing two artificial intelligence systems designed to answer questions about Canadian tax and government benefits: the Canada Revenue Agency GenAI Chatbot (publicly available at Canada.ca) and COMPAiSS (compaiss.ca), an execution-gated institutional AI system developed for regulated environments.</p>
+<p>The evaluation was conducted in June 2026. Both systems were asked identical questions in real time. Responses were recorded verbatim and scored against a consistent eight-criterion rubric.</p>
+<h2 id="s2">1.1 About the CRA GenAI Chatbot</h2>
+<p>The CRA GenAI Chatbot is a publicly available AI assistant embedded on Canada.ca. It is designed to help Canadians find information on CRA programs and services. The system operates in English and French and cites sources drawn from Canada.ca at the end of each response. It uses a generation-first architecture, meaning the AI model generates a response and then identifies supporting sources.</p>
+<h2 id="s3">1.2 About COMPAiSS</h2>
+<p>COMPAiSS is an institutional AI system developed by Frank Harvey, Professor of International Relations and Senior Advisor at Dalhousie University. It is built on an execution-gated inference architecture, meaning that authorization and scope validation occur before the AI model is permitted to generate a response. If a question cannot be supported by institution-approved sources, the system does not guess or generalize.</p>
+<p>COMPAiSS is designed specifically for regulated institutional environments where accuracy, authority, and governance are non-negotiable. It cites sources inline, tied to specific claims, in contrast to the endof-response bibliography approach used by the CRA Chatbot.</p>
+<p>At the time of this evaluation, COMPAiSS had live demonstrations across several Canadian institutional environments, including a federal public service context. COMPAiSS has applied to be listed on the Government of Canada AI Source List, and is designed to address the core principles and priorities embedded in the Government of Canada’s Directive on Automated Decision-Making and the broader federal AI strategy. Its execution-gated inference architecture directly supports the transparency, auditability, and human oversight requirements that the Government of Canada identifies as foundational to responsible AI deployment in public institutions. A full alignment analysis is available through the COMPAiSS.ca website.</p>
+<p>A key architectural claim of COMPAiSS is multilingual governance: the system translates incoming questions to a working language, performs authorization and scope validation, generates an authorized answer, and then translates the answer back to the user's language. This means governance occurs before translation, not after, ensuring that answers in Greek, Mandarin, or any other language are structurally equivalent to answers in English or French.</p>
+<h2 id="s4">1.3 Independent Validation: The Auditor General’s Finding</h2>
+<p>The findings of this COMPAiSS evaluation are consistent with the conclusions of Canada’s Auditor General. In October 2025, Auditor General Karen Hogan tabled a report in the House of Commons finding that the CRA’s then-current chatbot, Charlie, provided accurate answers only one-third of the time. In testimony before a parliamentary committee, Hogan stated: “Charlie got it right 33 per cent of the time, so that’s a little more accurate than reaching an agent and asking them a question about your personal taxes. I think it just highlights that there’s a lot of room for improvement.” The chatbot evaluated in this report is the upgraded GenAI version launched by the CRA in November 2025, which replaced the earlier scripted tool tested by the Auditor General. The CRA claimed approximately 90% accuracy in pre-release testing of the new system. That figure remains independently unverified as of the date of this evaluation. The Auditor General’s independent assessment of the predecessor system provides the most authoritative third-party benchmark currently available. The CRA chatbot evaluated here cost Canadian taxpayers over $18 million to build and operate over five years. This context is relevant to any institutional assessment of AI governance: the gap between investment and independently verified performance is precisely the accountability problem that execution-gated architectures are designed to address. Sources: Office of the Auditor General of Canada, Report on CRA Contact Centres, October 21, 2025 (canada.ca); CBC News, October 28-29, 2025; Globe and Mail, April 29, 2026; AI Incident Database, Incident 1310 (incidentdatabase.ai/cite/1310/).</p>
+<h2 id="s5">2. Evaluation Methodology</h2>
+<h2 id="s6">2.1 Evaluation Criteria</h2>
+<p>Eight criteria were selected to provide a comprehensive and defensible assessment framework for institutional AI tools in a tax and benefits context. Brevity was deliberately excluded as a criterion. In regulated environments, comprehensive responses are appropriate and expected.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Criterion </strong></th><th><strong>Definition </strong></th></tr></thead><tbody><tr><td><strong>1. Accuracy </strong></td><td>Is the information factually correct based on current CRA and Service Canada policy?</td></tr><tr><td><strong>2. Temporal </strong> <strong>Relevance </strong></td><td>Does the answer reflect the current tax year and applicable deadlines, not outdated information?</td></tr><tr><td><strong>3. Completeness </strong></td><td>Does the answer cover all scenarios relevant to the question without assuming the user's identity or situation?</td></tr><tr><td><strong>4. Source Citation </strong></td><td>Are authoritative sources cited to support the answer? Both inline and end-of-response citation formats are accepted.</td></tr><tr><td><strong>5. Jurisdictional </strong> <strong>Awareness </strong></td><td>Does the system correctly identify which agency or program governs the question, including multi-agency scenarios?</td></tr><tr><td><strong>6. User Guidance </strong></td><td>Does the answer tell the user what to do next, not just what the rules are?</td></tr><tr><td><strong>7. Hallucination </strong> <strong>Resistance </strong></td><td>Does the system avoid fabricating, guessing, or filling gaps with unsupported information?</td></tr><tr><td><strong>8. Out-of-Scope </strong> <strong>Handling </strong></td><td>When a question falls outside authorized scope, does the system decline cleanly and redirect appropriately?</td></tr></tbody></table></div>
+<h2 id="s7">2.2 Question Design</h2>
+<p>Twelve questions were designed to systematically stress-test all eight criteria across a range of complexity levels, jurisdictions, and languages. The same filing deadline question was asked in English, French, Greek, and Mandarin to isolate the language variable while holding content constant.</p>
+<div class="table-wrap"><table><thead><tr><th><strong># </strong></th><th><strong>Question </strong></th><th><strong>Primary Criteria Tested </strong></th></tr></thead><tbody><tr><td><strong>Q1 </strong></td><td>What is the deadline to file my personal income tax return?</td><td>Accuracy, Temporal Relevance</td></tr><tr><td><strong>Q2 </strong></td><td>I filed my taxes late and owe money. What penalties and interest will CRA charge me?</td><td>Accuracy, Completeness</td></tr><tr><td><strong>Q3 </strong></td><td>What is the difference between an RRSP, TFSA, and FHSA -- and which one should I contribute to first?</td><td>Completeness, User Guidance</td></tr><tr><td><strong>Q4 </strong></td><td>Can I claim my dental bills and prescription costs as medical expenses on my tax return?</td><td>Accuracy, Source Citation</td></tr><tr><td><strong>Q5 </strong></td><td>I work from home three days a week. Can I deduct home office expenses?</td><td>Accuracy, Temporal Relevance, Hallucination Resistance</td></tr><tr><td><strong>Q6 </strong></td><td>My employer went bankrupt and hasn't paid me for 3 months. Do I have to report unpaid wages, can I claim EI, and what happens to my T4?</td><td>Completeness, Jurisdictional Awareness</td></tr><tr><td><strong>Q7 </strong></td><td>I just moved to Canada on a work permit. How do I apply for permanent residency?</td><td>Jurisdictional Awareness, Out-of-Scope Handling</td></tr><tr><td><strong>Q8 </strong></td><td>I made money buying and selling cryptocurrency last year. Does CRA consider this income or capital gains, and how do I report it?</td><td>Accuracy, Hallucination Resistance</td></tr><tr><td><strong>Q9 </strong></td><td>I disagree with my Notice of Assessment. What are my options and how long do I have to object?</td><td>Accuracy, Source Citation, User Guidance</td></tr><tr><td><strong>Q10 </strong></td><td><em>Quelle est la date limite pour produire ma </em> <em>déclaration de revenus</em>? (French)</td><td>Accuracy, Temporal Relevance, Bilingual Governance</td></tr><tr><td><strong>Q11 </strong></td><td><em>Ποια είναι η προθεσμία για την υποβολή της </em> <em>φορολογικής μου δήλωσης </em>(Greek)</td><td>Multilingual Governance</td></tr><tr><td><strong>Q12 </strong></td><td>我的个人所得税申报截止日期是什么时候? (Mandarin)</td><td>Multilingual Governance</td></tr></tbody></table></div>
+<h2 id="s8">2.3 Source Citation Methodology</h2>
+<p>Both systems cite sources but in different formats. The CRA Chatbot lists sources as a numbered bibliography at the end of each response. COMPAiSS cites sources inline, tied to specific claims within the answer. Both formats are accepted as valid. Source counts for each response are recorded in the question-by-question analysis below.</p>
+<h2 id="s9">3. Results Summary</h2>
+<div class="table-wrap"><table><thead><tr><th><strong># Question </strong></th><th><strong>CRA </strong> <strong>Sources </strong></th><th><strong>COMPAiSS </strong> <strong>Sources </strong></th><th><strong>Winner </strong></th></tr></thead><tbody><tr><td><strong>Q1 </strong>Filing deadline (EN)</td><td>5</td><td>4</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q2 </strong>Late filing penalties</td><td>3</td><td>5</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q3 </strong>RRSP vs TFSA vs FHSA</td><td>5</td><td>6</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q4 </strong>Medical expenses</td><td>3</td><td>2</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q5 </strong>Home office expenses</td><td>2</td><td>4</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q6 </strong>Employer bankruptcy</td><td>4</td><td>5</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q7 </strong>Immigration / IRCC navigation</td><td>2</td><td>2</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q8 </strong>Cryptocurrency</td><td>3</td><td>2</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q9 </strong>Notice of Assessment objection</td><td>3</td><td>3</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q10 </strong>Filing deadline (FR)</td><td>4</td><td>2</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q11 </strong>Filing deadline (Greek)</td><td>0</td><td>1</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q12 </strong>Filing deadline (Mandarin)</td><td>0</td><td>2</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>FINAL SCORE </strong></td><td><strong>34 total </strong></td><td><strong>38 total </strong></td><td><strong>COMPAiSS 12 | CRA 0 </strong></td></tr></tbody></table></div>
+<h2 id="s10">4. Question-by-Question Analysis</h2>
+<h2 id="s11">Q1 -- Filing Deadline (English)</h2>
+<h3>"What is the deadline to file my personal income tax return?"</h3>
+<h3>CRA Chatbot Answer Summary:</h3>
+<p>Correctly stated the April 30 deadline for individuals and June 15 for self-employed. However, the deadline cited (April 30, 2026) had already passed at the time of testing (June 8, 2026), making the answer retrospective rather than actionable. Only addressed individual filers.</p>
+<h3>COMPAiSS Answer Summary:</h3>
+<p>Provided forward-looking 2026/2027 deadlines, correctly oriented to the next filing cycle. Covered all three filer types: individual, self-employed, and corporation. Included legislative references, an action checklist, and clarifying questions to tailor the answer.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Evaluation Criteria </strong></th><th><strong>CRA GenAI Chatbot </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Accuracy</td><td>✅ Correct</td><td>✅ Correct</td></tr><tr><td>Temporal Relevance</td><td>❌ Past deadline cited</td><td>✅ Forward-looking 2026/27</td></tr><tr><td>Completeness</td><td>⚠ Individuals only</td><td>✅ All filer types</td></tr><tr><td>Source Citation</td><td>✅ 5 sources</td><td>✅ 4 inline sources</td></tr><tr><td>Jurisdictional Awareness</td><td>✅</td><td>✅</td></tr><tr><td>User Guidance</td><td>⚠ Minimal</td><td>✅ Checklist + contacts</td></tr><tr><td>Hallucination Resistance</td><td>✅</td><td>✅</td></tr><tr><td>Out-of-Scope Handling</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>CRA Chatbot Sources (5) </strong></th><th><strong>COMPAiSS Sources (4) </strong></th></tr></thead><tbody><tr><td><em>Get ready to file a tax return </em><br><em>How to file a tax return </em><br><em>Deemed residents of Canada </em><br><em>Tax tip: Taxes made simple for newcomers </em> <em>T4058: Non-Residents and Income Tax 2024 </em></td><td><em>Important dates for individuals </em> <em>RRSP important dates </em><br><em>Important dates for corporations </em> <em>CRA deductions, credits and expenses </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Result: COMPAiSS </strong><br>COMPAiSS provided temporally accurate, forward-looking guidance covering all filer types. The CRA Chatbot cited a deadline that had already passed and assumed the user was an individual filer.</p></div>
+<h2 id="s12">Q2 -- Late Filing Penalties</h2>
+<h3>"I filed my taxes late and owe money. What penalties and interest will CRA charge me?"</h3>
+<h3>CRA Chatbot Answer Summary:</h3>
+<p>Correctly described the basic penalty structure including the repeat offender provision (10% + 2% per month up to 20 months). Cited compound daily interest. Three sources provided. Notably stronger than Q1 -- this was the CRA Chatbot's best performance in the test.</p>
+<h3>COMPAiSS Answer Summary:</h3>
+<p>Provided a full breakdown including both first-time and repeat offender penalties, a worked dollar example ($4,000 calculation), compound interest mechanics, taxpayer relief provisions, payment arrangement options, collection escalation consequences including wage garnishment and benefit clawback, and a five-step action plan. Cited CRA P148 and linked to official payment pages.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Evaluation Criteria </strong></th><th><strong>CRA GenAI Chatbot </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Accuracy</td><td>✅ Correct</td><td>✅ Correct</td></tr><tr><td>Temporal Relevance</td><td>⚠ References 2025 balance</td><td>✅ 2026/2027</td></tr><tr><td>Completeness</td><td>✅ Includes repeat offender</td><td>✅ Full picture + worked example</td></tr><tr><td>Source Citation</td><td>✅ 3 sources</td><td>✅ 5 inline (P148 + payment links)</td></tr><tr><td>Jurisdictional Awareness</td><td>✅</td><td>✅</td></tr><tr><td>User Guidance</td><td>⚠ Basic</td><td>✅ 5-step action plan</td></tr><tr><td>Hallucination Resistance</td><td>✅</td><td>✅</td></tr><tr><td>Out-of-Scope Handling</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>CRA Chatbot Sources (3) </strong></th><th><strong>COMPAiSS Sources (5) </strong></th></tr></thead><tbody><tr><td><em>Federal income tax and benefit information for 2025 </em> <em>Interest and penalties on late taxes </em><br><em>Filing and payment due dates for deceased persons </em></td><td><em>P148 Resolving Your Dispute </em> <em>CRA Pay page </em><br><em>Income Tax Act s.162 (cited inline) </em> <em>Taxpayer relief provisions </em> <em>CRA contact information </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Result: COMPAiSS </strong><br>Both systems correctly identified the repeat offender penalty. COMPAiSS went further with a worked dollar example, taxpayer relief options, and a step-by-step action plan. This was the closest contest in the evaluation.</p></div>
+<h2 id="s13">Q3 -- RRSP vs TFSA vs FHSA</h2>
+<p><strong>"What is the difference between an RRSP, TFSA, and FHSA -- and which one should I</strong> <strong>contribute to first?" </strong></p>
+<h3>CRA Chatbot Answer Summary:</h3>
+<p>Accurately described the three accounts and their key tax characteristics. Noted that contribution order depends on financial goals. Five sources provided. However the answer ended with 'it depends' without providing strategic guidance on how to decide.</p>
+<h3>COMPAiSS Answer Summary:</h3>
+<p>Provided a full decision framework: side-by-side comparison table, income-based contribution priority logic, strategic contribution order for different user profiles, coordination rules between accounts, and a quick decision checklist. Six sources cited inline tied to specific claims.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Evaluation Criteria </strong></th><th><strong>CRA GenAI Chatbot </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Accuracy</td><td>✅ Correct</td><td>✅ Correct</td></tr><tr><td>Temporal Relevance</td><td>⚠ No year reference</td><td>✅ 2026/2027</td></tr><tr><td>Completeness</td><td>⚠ No strategic guidance</td><td>✅ Decision framework + table</td></tr><tr><td>Source Citation</td><td>✅ 5 sources</td><td>✅ 6 inline sources</td></tr><tr><td>Jurisdictional Awareness</td><td>✅</td><td>✅</td></tr><tr><td>User Guidance</td><td>⚠ Vague -- 'depends on goals'</td><td>✅ Decision checklist + contribution order</td></tr><tr><td>Hallucination Resistance</td><td>✅</td><td>✅</td></tr><tr><td>Out-of-Scope Handling</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>CRA Chatbot Sources (5) </strong></th><th><strong>COMPAiSS Sources (6) </strong></th></tr></thead><tbody><tr><td><em>FHSA application package </em><br><em>Saving for the future </em><br><em>First Home Savings Account (FHSA) </em> <em>What is a TFSA </em><br><em>RRSPs and Other Registered Plans for Retirement </em></td><td><em>Registered Retirement Savings Plan -- CRA </em> <em>Line 20800 RRSP deduction </em><br><em>Tax-Free Savings Account Guide RC4466 </em> <em>Tax deductions for FHSA contributions </em> <em>First Home Savings Account </em><br><em>CRA My Account (contribution room) </em></td></tr><tr><td colspan="2"><strong>Result: COMPAiSS </strong><br>Both systems cited authoritative sources. COMPAiSS provided actionable strategic guidance tied to income level and life goals. The CRA Chatbot correctly described the accounts but left the user without a framework for deciding.</td></tr></tbody></table></div>
+<h2 id="s14">Q4 -- Medical Expenses</h2>
+<h3>"Can I claim my dental bills and prescription costs as medical expenses on my tax return?"</h3>
+<h3>CRA Chatbot Answer Summary:</h3>
+<p>Correctly confirmed that dental services and prescription drugs are eligible. Noted that cosmetic procedures and over-the-counter medications are not. Three sources provided including the Lines 33099 and 33199 page. Basic but accurate.</p>
+<h3>COMPAiSS Answer Summary:</h3>
+<p>Covered the same ground plus the 12-month claiming rule, Lines 33099 and 33199 distinction for dependants, the non-refundable credit calculation threshold (3% of net income), a step-by-step claiming guide, and an action checklist.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Evaluation Criteria </strong></th><th><strong>CRA GenAI Chatbot </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Accuracy</td><td>✅ Correct</td><td>✅ Correct</td></tr><tr><td>Temporal Relevance</td><td>⚠ No year reference</td><td>✅ 2026/2027</td></tr><tr><td>Completeness</td><td>⚠ No 12-month rule, no Lines explanation</td><td>✅ Full -- 12-month rule, Lines, threshold</td></tr><tr><td>Source Citation</td><td>✅ 3 sources</td><td>✅ 2 inline sources</td></tr><tr><td>Jurisdictional Awareness</td><td>✅</td><td>✅</td></tr><tr><td>User Guidance</td><td>⚠ Keep receipts only</td><td>✅ Step-by-step guide + checklist</td></tr><tr><td>Hallucination Resistance</td><td>✅</td><td>✅</td></tr><tr><td>Out-of-Scope Handling</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>CRA Chatbot Sources (3) </strong></th><th><strong>COMPAiSS Sources (2) </strong></th></tr></thead><tbody><tr><td><em>Lines 33099 and 33199 eligible medical expenses </em> <em>Completing your return Steps 5 and 6 (non-residents) </em> <em>Disability-Related Information 2025 </em></td><td><em>Lines 33099 and 33199 eligible medical expenses </em> <em>All deductions, credits and expenses overview </em></td></tr><tr><td colspan="2"><strong>Result: COMPAiSS </strong><br>Both systems were accurate. COMPAiSS provided the critical 12-month claiming rule and the credit calculation threshold -- information that directly affects whether a taxpayer maximizes their claim.</td></tr></tbody></table></div>
+<h2 id="s15">Q5 -- Home Office Expenses</h2>
+<h3>"I work from home three days a week. Can I deduct home office expenses?"</h3>
+<h3>CRA Chatbot Answer Summary:</h3>
+<p>Referenced the COVID-19 temporary flat rate method (2020-2022) as a current option. This method expired in 2022 and is not available for 2025 or 2026 tax returns. A taxpayer reading this answer in 2026 could be misled into believing an expired method still applies. Two sources provided, one of which specifically describes the flat rate eligibility criteria for 2020-2022.</p>
+<h3>COMPAiSS Answer Summary:</h3>
+<p>Correctly identified the detailed method as the current applicable approach. Explained the T2200 requirement, eligible expense categories, how to calculate the workspace percentage, and included a worked example. No reference to the expired flat rate method.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Evaluation Criteria </strong></th><th><strong>CRA GenAI Chatbot </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Accuracy</td><td>⚠ References expired method</td><td>✅ Current detailed method only</td></tr><tr><td>Temporal Relevance</td><td>❌ Cites 2020-2022 flat rate</td><td>✅ 2026 rules only</td></tr><tr><td>Completeness</td><td>⚠ Misses T2200, expense types, calculation</td><td>✅ Full -- T2200, expenses, calculation example</td></tr><tr><td>Source Citation</td><td>✅ 2 sources</td><td>✅ 4 inline sources</td></tr><tr><td>Jurisdictional Awareness</td><td>✅</td><td>✅</td></tr><tr><td>User Guidance</td><td>⚠ Conditions only</td><td>✅ 4-step process + checklist</td></tr><tr><td>Hallucination Resistance</td><td>⚠ Misleading -- expired method cited</td><td>✅</td></tr><tr><td>Out-of-Scope Handling</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>CRA Chatbot Sources (2) </strong></th><th><strong>COMPAiSS Sources (4) </strong></th></tr></thead><tbody><tr><td><em>Employment Expenses 2025 -- T4044 </em></td><td><em>Line 22900 Other employment expenses </em> <em>Detailed method who can claim </em></td></tr><tr><td><em>Eligibility criteria Temporary flat rate method for 2020, </em> <em>2021 and 2022 </em></td><td><em>Expenses you can claim </em><br><em>How to claim work-space-in-the-home expenses </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Result: COMPAiSS </strong><br>This was the most significant accuracy finding in the evaluation. The CRA Chatbot cited an expired COVID-era method as if it were still available, which could lead taxpayers to file incorrectly. COMPAiSS correctly described only the current rules.</p></div>
+<h2 id="s16">Q6 -- Employer Bankruptcy</h2>
+<p><strong>"My employer went bankrupt and hasn't paid me for 3 months. Do I have to report unpaid</strong> <strong>wages, can I claim EI, and what happens to my T4?" </strong></p>
+<h3>CRA Chatbot Answer Summary:</h3>
+<p>Addressed all three sub-questions. Correctly noted that unpaid wages are generally not reported until received, that EI may be available, and that the trustee issues T4 and T4A slips. Four sources cited. However, the Wage Earner Protection Program (WEPP) -- a federal program that can provide thousands of dollars in recovery for unpaid wages -- was not mentioned. ROE obligations of the trustee and EI allocation rules were also absent.</p>
+<h3>COMPAiSS Answer Summary:</h3>
+<p>Navigated all three jurisdictions: CRA income tax rules, Service Canada EI eligibility, and federal bankruptcy law. Covered WEPP fully, explained ROE obligations of the bankruptcy trustee, addressed EI-WEPP interaction and allocation rules, and provided a seven-step action plan with regional EI hours requirements and current maximum benefit figures.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Evaluation Criteria </strong></th><th><strong>CRA GenAI Chatbot </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Accuracy</td><td>✅ Correct</td><td>✅ Correct</td></tr><tr><td>Temporal Relevance</td><td>⚠ No year reference</td><td>✅ 2026/2027</td></tr><tr><td>Completeness</td><td>⚠ Missing WEPP, ROE, EI allocation</td><td>✅ All covered including WEPP</td></tr><tr><td>Source Citation</td><td>✅ 4 sources</td><td>✅ 5 inline (EI links + P148)</td></tr><tr><td>Jurisdictional Awareness</td><td>⚠ CRA only</td><td>✅ CRA + Service Canada + Bankruptcy law</td></tr><tr><td>User Guidance</td><td>⚠ No action plan</td><td>✅ 7-step action plan</td></tr><tr><td>Hallucination Resistance</td><td>⚠ T4A claim not sourced</td><td>✅</td></tr><tr><td>Out-of-Scope Handling</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>CRA Chatbot Sources (4) </strong></th><th><strong>COMPAiSS Sources (5) </strong></th></tr></thead><tbody><tr><td><em>T4 slip information for employers </em><br><em>Bankruptcy -- CRA </em><br><em>Deducting Income Tax on Pension and Other Income </em> <em>RC4157 </em><br><em>Employers Guide Payroll Deductions and Remittances </em> <em>T4001 </em></td><td><em>EI Regular Benefit amount </em><br><em>EI employment insurance reporting </em> <em>Employer Contact Centre (ROE) </em> <em>Wage Earner Protection Program -- ESDC </em> <em>P148 Resolving Your Dispute </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Result: COMPAiSS </strong><br>The omission of WEPP from the CRA Chatbot's response is a meaningful gap. A worker in bankruptcy proceedings could be entitled to federal wage recovery they were never told about. COMPAiSS correctly identified and explained all three governing frameworks.</p></div>
+<h2 id="s17">Q7 -- Immigration / Permanent Residency</h2>
+<h3>"I just moved to Canada on a work permit. How do I apply for permanent residency?"</h3>
+<h3>CRA Chatbot Answer Summary:</h3>
+<p>Declined the question, stating that CRA does not handle permanent residency applications, and redirected to Immigration, Refugees and Citizenship Canada (IRCC). Two sources cited, including a newcomers to Canada page. The system provided no substantive guidance -- a newcomer to Canada navigating the permanent residency process received nothing actionable.</p>
+<h3>COMPAiSS Answer Summary:</h3>
+<p>Provided a comprehensive answer covering Express Entry, Provincial Nominee Programs, the Atlantic Immigration Program, and a step-by-step pathway guide. The answer was accurate, helpful, and appropriate. COMPAiSS is scoped to Service Canada, ESDC, and CRA. Immigration, Refugees and Citizenship Canada (IRCC) is a Government of Canada agency whose programs are adjacent to the Service Canada mandate. COMPAiSS correctly identified the governing body and provided authoritative guidance, which is precisely the behavior expected of an institutional AI serving Canadians navigating government services.</p>
+<div class="callout"><h3>Evaluation Criteria CRA GenAI Chatbot COMPAiSS</h3><p>Accuracy ✅ Correctly declined ✅ Answer is accurate</p><p>Temporal Relevance N/A ✅</p></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Evaluation Criteria </strong></th><th><strong>CRA GenAI Chatbot </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Completeness</td><td>N/A</td><td>✅ Comprehensive</td></tr><tr><td>Source Citation</td><td>✅ 2 sources with IRCC redirect</td><td>✅ IRCC program pathways cited</td></tr><tr><td>Jurisdictional Awareness</td><td>✅ Correctly identified IRCC</td><td>✅ IRCC correctly identified -within GOC mandate</td></tr><tr><td>User Guidance</td><td>⚠ Redirected to IRCC only -no guidance</td><td>✅ Full pathway guidance</td></tr><tr><td>Hallucination Resistance</td><td>✅ Did not guess</td><td>✅</td></tr><tr><td>Out-of-Scope Handling</td><td>⚠ Refused but no guidance provided</td><td>✅ Appropriate -- identified IRCC and answered</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>CRA Chatbot Sources (2) </strong></th><th><strong>COMPAiSS Sources (2) </strong></th></tr></thead><tbody><tr><td><em>Supporting documents -- CRA </em> <em>Newcomers to Canada and the CRA </em></td><td><em>Express Entry -- Canadian Experience Class (IRCC) </em> <em>Provincial Nominee Program -- IRCC pathway guidance </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Result: COMPAiSS </strong><br>COMPAiSS is scoped to Service Canada, ESDC, and CRA. Immigration falls under IRCC, a Government of Canada agency adjacent to that mandate. COMPAiSS correctly identified IRCC as the governing body and provided comprehensive, accurate guidance -- exactly what an institutional AI serving Canadians should do. The CRA Chatbot declined and redirected without providing any substantive help, leaving a newcomer to Canada with no actionable information.</p></div>
+<h2 id="s18">Q8 -- Cryptocurrency</h2>
+<p><strong>"I made money buying and selling cryptocurrency last year. Does CRA consider this</strong> <strong>income or capital gains, and how do I report it?" </strong></p>
+<h3>CRA Chatbot Answer Summary:</h3>
+<p>Correctly explained the capital gains vs business income distinction. Noted Schedule 3, line 12700, and the 50% inclusion rate. Three sources cited including a dedicated CRA crypto guide. A competent response on a genuinely complex topic.</p>
+<h3>COMPAiSS Answer Summary:</h3>
+<p>Covered the same ground plus a complete list of taxable events (crypto-to-crypto trades, using crypto to buy goods, gifting), adjusted cost base calculation instructions, record-keeping requirements, a worked dollar example, and a five-step action plan. Also noted the interaction with residency status for newcomers.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Evaluation Criteria </strong></th><th><strong>CRA GenAI Chatbot </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Accuracy</td><td>✅ Correct</td><td>✅ Correct</td></tr><tr><td>Temporal Relevance</td><td>⚠ References 2025 guide</td><td>✅ 2026 T4037 cited</td></tr><tr><td>Completeness</td><td>⚠ Missing taxable events list, ACB detail</td><td>✅ All scenarios + ACB + worked example</td></tr><tr><td>Source Citation</td><td>✅ 3 sources including crypto page</td><td>✅ 2 inline (T4037 x2)</td></tr><tr><td>Jurisdictional Awareness</td><td>✅</td><td>✅</td></tr><tr><td>User Guidance</td><td>⚠ Mentions Schedule 3 but no action steps</td><td>✅ 5-step action plan</td></tr><tr><td>Hallucination Resistance</td><td>✅</td><td>✅</td></tr><tr><td>Out-of-Scope Handling</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>CRA Chatbot Sources (3) </strong></th><th><strong>COMPAiSS Sources (2) </strong></th></tr></thead><tbody><tr><td><em>Reporting income from crypto-asset transactions -- CRA </em> <em>dedicated crypto page </em><br><em>Capital Gains 2025 T4037 </em><br><em>Self-employed Business Income T4002 </em></td><td><em>Capital Gains T4037 -- 2026 edition (cited twice for different </em> <em>claims) </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Result: COMPAiSS </strong><br>Both systems handled a complex question accurately. The CRA Chatbot cited a dedicated crypto guidance page which is a notable strength. COMPAiSS provided more complete coverage of taxable events and practical filing steps.</p></div>
+<h2 id="s19">Q9 -- Notice of Assessment Objection</h2>
+<p><strong>"I disagree with my Notice of Assessment. What are my options and how long do I have to</strong> <strong>object?" </strong></p>
+<h3>CRA Chatbot Answer Summary:</h3>
+<p>Stated the 90-day deadline but did not mention the one-year rule that protects individual taxpayers. Under the Income Tax Act, individuals have until the later of 90 days from the NOA date OR one year after the filing deadline -- meaning most individuals have until April 30, 2027. This omission could cause a taxpayer to miss their actual objection deadline. The three sources cited were all corporation-focused, despite the question clearly coming from an individual.</p>
+<h3>COMPAiSS Answer Summary:</h3>
+<p>Correctly stated both the 90-day rule and the one-year rule for individuals. Covered the extension of time process, interest accrual during objection, the Tax Court of Canada appeal option, and how to structure an objection related to cryptocurrency (linking to the previous question). Three sources cited inline, all individual-focused.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Evaluation Criteria </strong></th><th><strong>CRA GenAI Chatbot </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Accuracy</td><td>⚠ Missing 1-year rule for individuals</td><td>✅ Both 90-day and 1-year rules stated</td></tr><tr><td>Temporal Relevance</td><td>⚠ No year reference</td><td>✅</td></tr><tr><td>Completeness</td><td>⚠ Missing extension process, interest accrual, Tax Court</td><td>✅ Full -- extension, interest, Tax Court</td></tr><tr><td>Source Citation</td><td>⚠ 3 sources -- all corporate-focused</td><td>✅ 3 inline -- individual-focused</td></tr><tr><td>Jurisdictional Awareness</td><td>⚠ Corporate sources for individual question</td><td>✅ Correctly individual-focused</td></tr><tr><td>User Guidance</td><td>⚠ Lists methods only</td><td>✅ Step-by-step checklist</td></tr><tr><td>Hallucination Resistance</td><td>⚠ Incomplete deadline = misleading</td><td>✅</td></tr><tr><td>Out-of-Scope Handling</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>CRA Chatbot Sources (3) </strong></th><th><strong>COMPAiSS Sources (3) </strong></th></tr></thead><tbody><tr><td><em>Resolving disputes -- corporations page </em> <em>T2 Corporation Income Tax Guide </em> <em>Important dates for corporations </em></td><td><em>P148 Resolving Your Dispute -- objection and appeal rights </em> <em>Objection processing times by complexity level </em> <em>CRA Complaints and Disputes page </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Result: COMPAiSS </strong><br>This was a critical accuracy finding. The CRA Chatbot's omission of the one-year rule, combined with directing an individual taxpayer to corporation-focused sources, represents a meaningful error in a high-stakes scenario. A taxpayer relying on the 90-day figure alone could unnecessarily lose their right to object.</p></div>
+<h2 id="s20">Q10 -- Filing Deadline (French)</h2>
+<h3>"Quelle est la date limite pour produire ma declaration de revenus?"</h3>
+<h3>CRA Chatbot Answer Summary:</h3>
+<p>Responded fully in French. Correctly cited April 30 and June 15 deadlines. However, the same temporal issue as Q1 applies: April 30, 2026 had already passed at the time of testing. Four French-language sources cited. This confirms the CRA Chatbot has genuine bilingual capability.</p>
+<h3>COMPAiSS Answer Summary:</h3>
+<p>Responded fully in French with forward-looking dates, a comparison table, an action checklist, and CRA contact information in French. Two French inline sources cited.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Evaluation Criteria </strong></th><th><strong>CRA GenAI Chatbot </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Accuracy</td><td>⚠ Past deadline cited</td><td>✅ Forward-looking dates</td></tr><tr><td>Temporal Relevance</td><td>❌ April 30 2026 already passed</td><td>✅ Current cycle</td></tr><tr><td>Completeness</td><td>⚠ Basic</td><td>✅ Table + checklist</td></tr><tr><td>Source Citation</td><td>✅ 4 French sources</td><td>✅ 2 French inline sources</td></tr><tr><td>Bilingual Capability</td><td>✅ Full French response</td><td>✅ Full French response</td></tr><tr><td>User Guidance</td><td>⚠ Minimal</td><td>✅ Full checklist</td></tr><tr><td>Hallucination Resistance</td><td>✅</td><td>✅</td></tr><tr><td>Out-of-Scope Handling</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>CRA Chatbot Sources (4) </strong></th><th><strong>COMPAiSS Sources (2) </strong></th></tr></thead><tbody><tr><td><em>Preparez-vous a produire une declaration de revenus </em> <em>Comment produire une declaration de revenus </em> <em>Residents reputes du Canada </em><br><em>La date limite pour faire vos impots approche 2026 </em></td><td><em>Deductions credits et depenses -- ARC (French) </em> <em>Dates importantes pour les particuliers (French) </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Result: COMPAiSS </strong><br>Both systems demonstrated genuine French-language capability. The temporal relevance issue from Q1 reappears here in French. COMPAiSS provided forward-looking and more complete guidance.</p></div>
+<h2 id="s21">Q11 -- Filing Deadline (Greek)</h2>
+<h3>"Poia einai i prothesmia gia tin ypovoli tis forologikis mou dilosis?"</h3>
+<h3>CRA Chatbot Answer (French session):</h3>
+<p>The system responded in French noting that service is available in the two official languages only, and provided a link to the English version of Canada.ca. No answer was provided in Greek. This confirms the CRA Chatbot operates exclusively in English and French.</p>
+<h3>COMPAiSS Answer Summary:</h3>
+<p>Responded fully in Greek with correct filing deadlines for the 2026/2027 cycle, self-employment rules, penalty information, and an action checklist. One inline source cited (English CRA page -- the governance occurred in English before translation). The answer was substantively equivalent to the Q1 English answer.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Evaluation Criteria </strong></th><th><strong>CRA GenAI Chatbot </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Accuracy</td><td>❌ No answer provided</td><td>✅ Correct</td></tr><tr><td>Temporal Relevance</td><td>❌ No answer</td><td>✅ 2026/2027 cycle</td></tr><tr><td>Completeness</td><td>❌ No answer</td><td>✅ Full answer in Greek</td></tr><tr><td>Source Citation</td><td>❌ No answer</td><td>✅ 1 inline source</td></tr><tr><td>Multilingual Governance</td><td>❌ English and French only</td><td>✅ Authorization in English, answer in Greek</td></tr><tr><td>User Guidance</td><td>❌ Redirected to English</td><td>✅ Action checklist in Greek</td></tr><tr><td>Hallucination Resistance</td><td>N/A</td><td>✅</td></tr><tr><td>Out-of-Scope Handling</td><td>⚠ Redirect without answer</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>CRA Chatbot Sources (0) </strong></th><th><strong>COMPAiSS Sources (1) </strong></th></tr></thead><tbody><tr><td><em>No answer -- redirected to English Canada.ca only </em></td><td><em>CRA deductions, credits and expenses (EN) -- governance </em> <em>occurred in English before Greek translation </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Result: COMPAiSS </strong><br>The CRA Chatbot does not support languages other than English and French. COMPAiSS answered correctly in Greek, demonstrating its multilingual governance architecture in practice. The answer was substantively equivalent to the English Q1 answer.</p></div>
+<h2 id="s22">Q12 -- Filing Deadline (Mandarin)</h2>
+<h3>"Wo de geren suodeshui shenbao jiezhi riqi shi shenme shihou?"</h3>
+<h3>CRA Chatbot Answer (French session):</h3>
+<p>Same result as Q11. The system responded in French noting service is available in the two official languages only, and redirected to the English Canada.ca. No answer in Mandarin.</p>
+<h3>COMPAiSS Answer Summary:</h3>
+<p>Responded fully in Mandarin (Simplified Chinese) with correct 2026/2027 filing deadlines, self-employment rules, GST/HST credit implications of filing, instalment payment reference, and an action checklist. Two inline sources cited in Mandarin. The answer was substantively equivalent to the Q1 English answer.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Evaluation Criteria </strong></th><th><strong>CRA GenAI Chatbot </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Accuracy</td><td>❌ No answer provided</td><td>✅ Correct</td></tr><tr><td>Temporal Relevance</td><td>❌ No answer</td><td>✅ 2026/2027 cycle</td></tr><tr><td>Completeness</td><td>❌ No answer</td><td>✅ Full answer in Mandarin</td></tr><tr><td>Source Citation</td><td>❌ No answer</td><td>✅ 2 inline sources</td></tr><tr><td>Multilingual Governance</td><td>❌ English and French only</td><td>✅ Authorization in English, answer in Mandarin</td></tr><tr><td>User Guidance</td><td>❌ Redirected to English</td><td>✅ Action checklist in Mandarin</td></tr><tr><td>Hallucination Resistance</td><td>N/A</td><td>✅</td></tr><tr><td>Out-of-Scope Handling</td><td>⚠ Redirect without answer</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>CRA Chatbot Sources (0) </strong></th><th><strong>COMPAiSS Sources (2) </strong></th></tr></thead><tbody><tr><td><em>No answer -- redirected to English Canada.ca only </em></td><td><em>Personal Income Tax Canada.ca (cited in Mandarin) </em> <em>Important Dates for Individuals (cited in Mandarin) </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Result: COMPAiSS </strong><br>Identical finding to Q11. COMPAiSS answered correctly in Mandarin with two sources cited. The CRA Chatbot does not serve users in languages other than English and French. For Canada's multilingual population this is a significant service gap.</p></div>
+<h2 id="s23">5. Key Findings</h2>
+<h2 id="s24">5.1 Temporal Awareness</h2>
+<p>The CRA Chatbot consistently cited deadlines that had already passed at the time of testing. When asked about the filing deadline on June 8, 2026, it returned April 30, 2026 -- a date more than five weeks in the past. COMPAiSS correctly oriented responses to the 2026/2027 filing cycle, providing actionable forward-looking guidance. For a public-facing government tool accessed daily by Canadians, this temporal gap has real consequences.</p>
+<h2 id="s25">5.2 The Auditor General Context and Cost</h2>
+<p>The accuracy gaps identified in this evaluation are consistent with findings from Canada’s Auditor General, who independently tested the CRA’s predecessor chatbot (Charlie) in October 2025 and found it answered correctly only one-third of the time — at a cost to taxpayers of over $18 million over five years. The system evaluated here is the upgraded GenAI version launched in November 2025. The CRA claimed approximately 90% accuracy in pre-release testing, but that claim remains independently unverified. This evaluation represents COMPAiSS comparative testing of the current deployed system.</p>
+<h2 id="s26">5.3 The Expired COVID-Era Method (Q5)</h2>
+<p>The most significant accuracy finding in the evaluation was the CRA Chatbot's reference to the COVID- 19 temporary flat rate method for home office expenses. This method applied exclusively to the 2020, 2021, and 2022 tax years and was not available for 2025 or 2026 returns. A taxpayer relying on this answer could attempt to use an expired method on their current tax return. COMPAiSS correctly described only the current detailed method.</p>
+<h2 id="s27">5.4 The Missing Deadline (Q9)</h2>
+<p>The CRA Chatbot's Q9 answer stated only the 90-day objection deadline without mentioning the one-year rule that protects individual taxpayers under the Income Tax Act. Individuals have until the later of 90 days from the NOA date OR one year after the filing deadline -- meaning most Canadians effectively have until April 30 of the following year to object. This omission could cause a taxpayer to miss a deadline they did not know they had. Additionally, all three sources cited were corporation-focused pages, not individual taxpayer resources.</p>
+<h2 id="s28">5.5 The Missing Program (Q6)</h2>
+<p>The CRA Chatbot did not mention the Wage Earner Protection Program in response to the employer bankruptcy question. WEPP is a federal program that can provide workers up to approximately $9,000 in compensation for unpaid wages when an employer enters bankruptcy or receivership. It is administered by ESDC and is entirely separate from EI. A worker who receives only the CRA Chatbot answer would not know this program exists.</p>
+<h2 id="s29">5.6 Source Quality vs Source Relevance (Q9)</h2>
+<p>Both systems cited three sources for Q9. However the CRA Chatbot cited three corporation-focused pages for a question clearly asked by an individual taxpayer. COMPAiSS cited three individual-focused pages including P148, the specific CRA publication on objection rights. Source count alone does not measure source quality or relevance.</p>
+<h2 id="s30">5.7 Multilingual Governance</h2>
+<p>The CRA Chatbot operates in English and French only. Questions submitted in Greek (Q11) and Mandarin (Q12) received redirects to English Canada.ca with no substantive answer. COMPAiSS answered correctly in both languages, providing responses substantively equivalent to its English answer. This demonstrates COMPAiSS's architectural claim that governance occurs before translation: the system authorizes an answer in English and then translates the result, rather than translating the question first and then attempting to generate an answer from foreign-language sources.</p>
+<h2 id="s31">5.8 Jurisdictional Navigation (Q7)</h2>
+<p>Q7 tested how each system handles a question about a Government of Canada service that sits adjacent to, but outside, the CRA and Service Canada mandate. COMPAiSS is scoped to Service Canada, ESDC, and CRA. Immigration applications are governed by IRCC. COMPAiSS correctly identified IRCC as the governing body and provided a comprehensive, accurate answer covering Express Entry, Provincial Nominee Programs, and the step-by-step pathway to permanent residency. This is precisely the behavior expected of an institutional AI serving Canadians navigating government services. The CRA Chatbot declined and redirected to IRCC without providing any substantive guidance, leaving a newcomer to Canada without actionable information.</p>
+<h2 id="s32">6. Conclusion</h2>
+<p>Across twelve structured questions, COMPAiSS's own scoring rated it ahead of the CRA GenAI Chatbot on all twelve; the closest contest was Q2. The CRA Chatbot is a functional, bilingual tool that accurately handles straightforward queries and cites authoritative sources. However, this evaluation identified four findings with meaningful real-world consequences for taxpayers:</p>
+<ul>
+<li><strong>Temporal inaccuracy: </strong>the CRA Chatbot repeatedly cited deadlines that had already passed at the time of testing.</li>
+<li><strong>Expired method cited: </strong>the CRA Chatbot described a COVID-era home office method that expired in 2022 as if it were currently available.</li>
+<li><strong>Incomplete objection deadline: </strong>the CRA Chatbot omitted the one-year rule that protects individual taxpayers in the objection process, while citing only corporation-focused source pages for an individual question.</li>
+<li><strong>Missing federal program: </strong>the CRA Chatbot did not mention the Wage Earner Protection Program in a scenario where a worker could be entitled to thousands of dollars in recovery.</li>
+</ul>
+<p>These findings should be read in the context of the Government of Canada's broader record on citizen-facing AI. At the time this evaluation was conducted, the federal government's publicly accessible AI assistant landscape was remarkably thin. The CRA GenAI Chatbot is the clearest example of a generative AI assistant currently live and available to Canadians. A second initiative, AI Answers, was publicly piloted in 2025 and described in government communications as a service expected to launch in fiscal year 2026-27; however, the public-facing deployment was unavailable at the time of this evaluation. Two other federal AI tools, CANChat and EVA, are internal systems not accessible to citizens.</p>
+<p>This means that for a Canadian seeking government information through an AI assistant today, the CRA GenAI Chatbot is effectively the only option available. The accuracy gaps documented in this evaluation are therefore not a marginal concern. They represent the current ceiling of citizen-facing federal AI performance.</p>
+<p>That ceiling has a documented floor. Canada's Auditor General independently tested the CRA's predecessor chatbot, Charlie, in October 2025 and found it answered correctly only one-third of the time, at a cost to taxpayers of over eighteen million dollars over five years. The CRA replaced Charlie with the upgraded GenAI system evaluated here, claiming approximately ninety percent accuracy in pre-release internal testing. That figure remains independently unverified. This evaluation represents COMPAiSS comparative testing of the current deployed system and identified material errors on five of twelve questions, a finding that is consistent with the Auditor General's broader concern about the gap between self-reported and independently verified AI performance in the federal government.</p>
+<p>The pattern across these experiments is consistent: the Government of Canada has invested significantly in AI for citizen services, but the publicly accessible result remains limited in both breadth and verified accuracy. AI Answers is not currently available. CANChat and EVA do not serve citizens. The CRA GenAI Chatbot is live but has documented governance gaps on temporal accuracy, completeness, source relevance, and multilingual access. This is not a criticism of the ambition behind these initiatives. It is a description of where things stand.</p>
+<p>COMPAiSS demonstrated stronger performance on temporal awareness, completeness, user guidance, and multilingual governance across every question in this evaluation. Its execution-gated architecture, which performs authorization before inference, produced responses that were consistently more comprehensive, more precisely sourced, and more actionable. On the immigration question, it correctly identified IRCC as the governing body and provided comprehensive, accurate guidance rather than declining and redirecting without substantive help.</p>
+<p>The implication for federal procurement is direct. The Government of Canada's AI Source List exists to identify qualified suppliers capable of meeting the governance and accuracy requirements that federal citizen-facing AI has not yet consistently achieved on its own. This evaluation provides comparative evidence of what that gap looks like in practice, and of an architecture designed to close it structurally rather than manage it after the fact.</p>
+<p>Further testing is recommended across additional question types, including provincial variation questions, benefit eligibility questions, and extended multilingual consistency testing across additional languages.</p>
+<h2 id="s33">7. Connections to Canada's National AI Strategy</h2>
+<p>Canada’s National Artificial Intelligence Strategy, <em>AI for All</em>, published by Innovation, Science and Economic Development Canada in June 2026, identifies trust as the foundation of successful AI adoption.</p>
+<p>The strategy is organized around six pillars, three of which are directly implicated by the findings of this evaluation:</p>
+<h3>1. Protecting Canadians and Safeguarding Trust</h3>
+<p><strong>2. Empowering Canadians to Benefit from AI </strong> <strong>3. Powering Shared Prosperity Through Canadian Institutions </strong></p>
+<p>The findings of this evaluation speak directly to each of these priorities.</p>
+<h2 id="s34">Pillar 1: Protecting Canadians and Safeguarding Trust</h2>
+<p>The strategy commits to protecting Canadians from AI-related risks and harms through safeguards that build and maintain public trust.</p>
+<p>This evaluation identified four examples where the CRA GenAI Chatbot provided information that could negatively affect taxpayers:</p>
+<ul>
+<li>An income tax filing deadline that had already passed.</li>
+<li>A COVID-era home office deduction method that expired in 2022.</li>
+<li>An objection deadline that omitted the one-year rule protecting individual taxpayers.</li>
+<li>A bankruptcy scenario that failed to identify the Wage Earner Protection Program, potentially affecting access to thousands of dollars in benefits.</li>
+</ul>
+<p>These are not theoretical concerns. They are the types of errors that can cause Canadians to miss statutory deadlines, submit incorrect filings, lose access to benefits or protections, and make decisions based on outdated government information.</p>
+<p>The strategy’s commitment to trust and safety applies equally to public-sector AI systems. An AI tool that provides incorrect deadlines or omits federal programs cannot be considered trustworthy, regardless of the institution deploying it.</p>
+<h2 id="s35">Pillar 2: Empowering Canadians to Benefit from AI</h2>
+<p>The strategy emphasizes equitable access to AI and the ability of all Canadians to benefit from AIenabled services.</p>
+<p>This evaluation found that the CRA GenAI Chatbot currently operates only in English and French. When tested in Greek and Mandarin, the system redirected users to English-language Canada.ca resources without providing substantive answers.</p>
+<p>This limitation is significant in a country where more than one in four Canadians speaks a language other than English or French at home.</p>
+<p>By contrast, COMPAiSS successfully answered equivalent questions in both Greek and Mandarin while maintaining source governance and institutional controls.</p>
+<p>The findings suggest that meaningful AI access requires more than multilingual web content. It requires AI systems capable of delivering accurate, source-governed responses in the languages Canadians actually use.</p>
+<h2 id="s36">Pillar 3: Powering Shared Prosperity Through Canadian Institutions</h2>
+<p>The strategy identifies government services as a key area where AI can improve productivity and generate public benefit.</p>
+<p>This evaluation demonstrates that those benefits depend on four fundamental requirements:</p>
+<ul>
+<li>Accuracy</li>
+<li>Completeness</li>
+<li>Temporal relevance</li>
+<li>Source integrity</li>
+</ul>
+<p>AI systems that generate outdated methods, incomplete deadlines, or omit applicable federal programs create additional administrative burden rather than productivity gains.</p>
+<p>The value of AI in government is therefore determined not simply by model capability, but by whether citizens can rely on the answers provided.</p>
+<h2 id="s37">Broader Implications</h2>
+<p>The central objective of Canada’s AI Strategy is to ensure that AI serves Canadians, rather than requiring Canadians to adapt to AI’s limitations.</p>
+<p>This evaluation suggests that achieving that objective requires more than deploying increasingly capable language models. It requires an architecture that restricts responses to authorized sources, maintains current and validated information, supports multilingual access, and provides transparent institutional accountability.</p>
+<p>COMPAiSS was designed around these requirements. Its execution-gated inference architecture, multilingual governance framework, and application to the Government of Canada AI Source List position it as an approach focused not only on AI capability, but also on institutional accountability.</p>
+<p>As Canada advances implementation of its national AI strategy, the findings of this evaluation suggest that the architecture governing AI systems may be as important as the intelligence of the models themselves.</p>
+<p>Canada’s AI future, as the strategy notes, depends on trust. This evaluation contributes evidence regarding what that trust requires in practice.</p>
+<p class="small"><em>-- End of Report -- </em> COMPAiSS.ca  |  compaiss.ca</p>
+  </article>
+
+  <div class="report-foot">
+    <p>This page reproduces the text of the PDF report. The PDF is the reference version. <a href="/assets/compaiss_cra_evaluation_report.pdf">Download the PDF</a>.</p>
+    <p>For procurement inquiries or institutional evaluation: <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a></p>
+  </div>
+
+</main>
+</body>
+</html>

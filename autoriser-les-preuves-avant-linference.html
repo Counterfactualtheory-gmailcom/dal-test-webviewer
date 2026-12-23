@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<link rel="canonical" href="https://compaiss.ca/autoriser-les-preuves-avant-linference.html">
+<link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/authorizing-evidence-before-inference.html">
+<link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/autoriser-les-preuves-avant-linference.html">
+<link rel="alternate" hreflang="x-default" href="https://compaiss.ca/authorizing-evidence-before-inference.html">
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<title>Autoriser les données probantes avant l’inférence | COMPAiSS</title>
+<meta name="description" content="Les établissements font face à un problème structurel croissant : le public pose à des systèmes d’intelligence artificielle des questions à leur sujet, et…">
+<style>
+:root {
+  --wrap: 980px;
+  --pad: 32px;
+  --bg-page: #0c2d5a;
+  --bg-panel: #10386e;
+  --bg-panel-soft: rgba(16,56,110,0.55);
+  --bg-card: rgba(255,255,255,0.05);
+  --text-main: #c6cfdd;
+  --text-muted: #aeb9cc;
+  --text-heading: #ffffff;
+  --accent: #f0c44c;
+  --accent-soft: rgba(240,196,76,0.12);
+  --border-soft: rgba(255,255,255,0.08);
+  --border-accent: rgba(240,196,76,0.3);
+  --link: #9cc9ff;
+  --link-visited: #c8e0ff;
+  --radius: 10px;
+  --green: #4caf82;
+  --green-soft: rgba(76,175,130,0.12);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font: 18px/1.65 'Georgia', 'Times New Roman', serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+a:visited { color: var(--link-visited); }
+a:hover { opacity: .9; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+.skip-link:focus {
+  left: 16px; top: 16px; width: auto; height: auto;
+  background: #000; color: #fff; padding: 8px 12px; z-index: 1000;
+}
+
+header { border-bottom: 1px solid var(--border-soft); }
+
+.nav {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 18px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav .brand-text {
+  flex: 0 0 auto;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-heading);
+  font-family: system-ui, -apple-system, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.nav li { text-align: center; }
+.nav li a { display: block; text-decoration: none; color: var(--text-muted); }
+.nav a:hover { color: var(--text-heading); }
+.nav a.active { color: var(--accent); }
+
+main {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: var(--pad);
+}
+
+footer { border-top: 1px solid var(--border-soft); margin-top: 5rem; }
+footer .footer-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 2.5rem var(--pad);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.page-header {
+  text-align: center;
+  padding: 3.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 3rem;
+}
+
+.page-header .eyebrow {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-header .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+  margin: 0 auto;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav {
+  margin-bottom: 3rem;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav strong {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2rem;
+}
+
+@media (max-width: 600px) { .section-nav ul { grid-template-columns: 1fr; } }
+
+.section-nav li { margin: 0; }
+.section-nav a { text-decoration: none; color: var(--link); font-size: 0.92rem; }
+.section-nav a:hover { color: var(--text-heading); }
+
+.content-section {
+  margin-bottom: 4rem;
+  padding-top: 1rem;
+}
+
+.content-section h2 {
+  font-size: 1.7rem;
+  color: var(--text-heading);
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-accent);
+  letter-spacing: 0.01em;
+}
+
+.content-section h3 {
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin: 2rem 0 0.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.content-section .section-intro {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 1.8rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-style: italic;
+}
+
+.content-section p {
+  max-width: 70ch;
+  margin: 1em 0;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.content-section p.wide { max-width: none; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-soft);
+  margin: 3rem 0;
+}
+
+.highlight-block {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.highlight-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.highlight-block p:last-child { margin-bottom: 0; }
+
+.quote-block {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--link);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.2rem 1.6rem;
+  margin: 1.4rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.quote-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-heading);
+  max-width: none;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+.quote-block p:last-child { margin-bottom: 0; }
+
+.methodology-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.methodology-box .method-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.methodology-box p {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.methodology-box p:last-child { margin-bottom: 0; }
+
+.stage-block {
+  margin: 2rem 0;
+  padding: 1.6rem 1.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+}
+
+.stage-label {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.stage-block h3 {
+  font-size: 1.1rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.stage-block p {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  margin: 0.6rem 0;
+  line-height: 1.7;
+}
+
+.stage-block .quote-block { margin: 1rem 0; }
+
+.finding-block {
+  margin: 1.4rem 0;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.finding-block .finding-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.finding-block p {
+  margin: 0 0 0.5rem;
+  font-size: 0.93rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.finding-block p:last-child { margin-bottom: 0; }
+
+.finding-block .finding-note {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.key-statement {
+  text-align: center;
+  padding: 2.5rem;
+  margin: 3rem 0;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+}
+
+.key-statement p {
+  font-size: 1.25rem;
+  color: var(--text-heading);
+  font-style: italic;
+  margin: 0;
+  max-width: none;
+  line-height: 1.5;
+}
+
+.verdict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 2rem 0;
+}
+
+@media (max-width: 700px) { .verdict-grid { grid-template-columns: 1fr; } }
+
+.verdict-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.verdict-card .vc-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.verdict-card h4 {
+  font-size: 1rem;
+  color: var(--text-heading);
+  margin: 0 0 0.6rem;
+}
+
+.verdict-card p {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.exchange-header {
+  padding: 1.2rem 1.8rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.exchange-header-copilot {
+  background: rgba(0, 120, 212, 0.1);
+  border: 1px solid rgba(0, 120, 212, 0.3);
+}
+
+.exchange-header-gemini {
+  background: rgba(66, 133, 244, 0.1);
+  border: 1px solid rgba(66, 133, 244, 0.3);
+}
+
+.exchange-header .eh-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.exchange-header-copilot .eh-label { color: #60a8e0; }
+.exchange-header-gemini .eh-label { color: #7baaf7; }
+
+.exchange-header p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.88rem;
+  margin: 1.6rem 0;
+}
+
+.comp-table thead tr { border-bottom: 1px solid var(--border-accent); }
+
+.comp-table th {
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.comp-table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 0.5px solid var(--border-soft);
+  color: var(--text-main);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.comp-table tr:last-child td { border-bottom: none; }
+
+.comp-table td:first-child {
+  font-weight: 600;
+  color: var(--text-heading);
+  width: 22%;
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #000;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+#backToTop:hover { opacity: 0.9; }
+
+@media (max-width: 700px) {
+  .page-header h1 { font-size: 1.7rem; }
+  .nav ul { gap: 1rem; font-size: 0.75rem; }
+}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg-panel-soft);border-left:3px solid var(--accent);padding:0.75rem 1rem;margin:0.9rem 0;overflow-x:auto;font-size:0.95rem;line-height:1.55;color:var(--text-heading);}
+.formula .lbl{display:block;font-family:system-ui,-apple-system,sans-serif;color:var(--text-muted);font-size:0.82rem;margin-top:0.45rem;line-height:1.4;}
+#appendix h3{margin-top:1.6rem;}
+</style>
+
+<style>
+.figure { margin: 2rem 0; }
+.figure svg { width: 100%; height: auto; display: block; }
+.figure figcaption {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.82rem; color: var(--text-muted); margin-top: 0.7rem; text-align: center;
+}
+.fam-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 1.6rem 0; }
+@media (max-width: 720px) { .fam-grid { grid-template-columns: 1fr; } }
+.fam-card {
+  background: var(--bg-card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 1rem 1.1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.fam-card h4 { margin: 0 0 .5rem; color: var(--text-heading); font-size: .98rem; }
+.fam-card ul { margin: .5rem 0 .8rem; padding-left: 1.1rem; }
+.fam-card li { font-size: .82rem; color: var(--text-muted); line-height: 1.5; margin: .15rem 0; }
+.fam-card .mech { font-size: .76rem; color: var(--text-muted); font-style: italic; }
+.chip {
+  display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding: .22rem .5rem; border-radius: 999px; margin-bottom: .6rem;
+}
+.chip-preclude { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-accent); }
+.chip-reduce  { background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid var(--border-soft); }
+.chip-foreclose { background: var(--green-soft); color: var(--green); border: 1px solid rgba(76,175,130,0.3); }
+.consequence-row {
+  display: flex; justify-content: space-between; font-family: system-ui, sans-serif;
+  font-size: .74rem; color: var(--text-muted); margin-top: .4rem; letter-spacing: .04em;
+}
+.defn-table td:first-child { width: 26%; }
+</style>
+<style id="nav-mobile-wrap">
+@media (max-width:760px){
+  .nav{flex-wrap:wrap;gap:.6rem 1rem;}
+  .nav ul{flex-wrap:wrap;justify-content:flex-start;gap:.45rem 1.1rem;}
+  .nav li{text-align:left;}
+}
+</style>
+<style id="report-page">
+.page-header .lead-sub{font-style:italic;color:var(--text-muted);margin:.4rem 0 0;font-size:1.1rem}
+.pdf-box{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin:1.2rem 0 0;padding:.8rem 1rem;border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);font-family:system-ui,-apple-system,sans-serif;font-size:.92rem}
+.pdf-box a{font-weight:600}
+.report-body{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad) 3rem;box-sizing:border-box}
+.report-body h2{color:var(--text-heading);font-size:1.45rem;margin:2.4rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--border-soft);line-height:1.3}
+.report-body h3{color:var(--accent);font-size:1.08rem;margin:1.6rem 0 .5rem;font-family:system-ui,-apple-system,sans-serif}
+.report-body p{margin:0 0 1rem}
+.report-body p.lead{font-style:italic;color:var(--text-muted)}
+.report-body p.small{font-size:.86rem;color:var(--text-muted);line-height:1.55}
+.report-body ul{margin:0 0 1.1rem 1.2rem;padding:0}
+.report-body li{margin:0 0 .5rem}
+.report-body strong{color:var(--text-heading)}
+.report-body code{font-size:.85em;background:rgba(0,0,0,.25);padding:.05em .3em;border-radius:4px}
+.table-wrap{overflow-x:auto;margin:1rem 0 1.6rem}
+.report-body table{border-collapse:collapse;width:100%;font:14px/1.45 system-ui,-apple-system,sans-serif}
+.report-body th,.report-body td{border:1px solid var(--border-soft);padding:.5rem .6rem;vertical-align:top;text-align:left}
+.report-body th{background:var(--bg-panel);color:var(--text-heading)}
+.report-body tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.callout{border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);padding:1rem 1.2rem;margin:1.2rem 0 1.6rem}
+.callout h3{margin-top:0}
+.callout p:last-child{margin-bottom:0}
+.report-foot{max-width:var(--wrap);margin:0 auto;padding:1.5rem var(--pad) 3rem;box-sizing:border-box;font-size:.88rem;color:var(--text-muted);border-top:1px solid var(--border-soft)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header>
+  <nav class="nav" aria-label="Principale">
+    <a href="/" class="brand-text">COMPAiSS</a>
+    <ul>
+<li><a href="/pourquoi-lia-a-evolue-ainsi.html">Pourquoi l'IA a évolué ainsi</a></li>
+<li><a href="/governance-fr.html">Gouvernance IA</a></li>
+<li><a href="/evaluation-des-risques-ia.html">Évaluation des risques IA</a></li>
+<li><a href="/gouvernance-en-action.html">Démonstrations et évaluations</a></li>
+<li><a href="/deploiement-et-adequation-institutionnelle.html">Déploiement et adéquation</a></li>
+<li><a href="/">EN</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="page-header">
+    <div class="eyebrow">Document de positionnement de recherche</div>
+    <h1>Autoriser les données probantes avant l’inférence</h1>
+    <p class="lead-sub">Positionnement de COMPAiSS dans le paysage émergent des architectures d’IA axées sur la gouvernance</p>
+    <div class="pdf-box">
+      <a href="/assets/compaiss_research_positioning_paper_execution-gated-inference_architecture-fr.pdf" type="application/pdf">Télécharger le PDF</a>
+      <span>15 pages &middot; 287 KB</span>
+      <a href="/authorizing-evidence-before-inference.html" hreflang="en-CA" lang="en">English version</a>
+      <a href="/recherche-et-publications.html">Toutes les recherches et publications</a>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <strong>Sur cette page</strong>
+    <ul>
+      <li><a href="#s1">Résumé</a></li>
+      <li><a href="#s2">1. Introduction et objectif</a></li>
+      <li><a href="#s3">2. La proposition architecturale, énoncée avec précision</a></li>
+      <li><a href="#s4">3. Une taxonomie des points de contrôle</a></li>
+      <li><a href="#s5">4. Les voisins architecturaux</a></li>
+      <li><a href="#s6">5. Familles d’architectures connexes</a></li>
+      <li><a href="#s7">6. Matrice comparative</a></li>
+      <li><a href="#s8">7. Ce qui distingue COMPAiSS</a></li>
+      <li><a href="#s9">8. Démarche d’évaluation</a></li>
+      <li><a href="#s10">9. Limites</a></li>
+      <li><a href="#s11">10. Conclusion</a></li>
+      <li><a href="#s12">Références</a></li>
+      <li><a href="#s13">Annexe A. Registre de classification</a></li>
+    </ul>
+  </div>
+
+  <article class="report-body">
+<h3>Document de positionnement et de différenciation</h3>
+<p class="small">Frank P. Harvey · COMPAiSS Inc. · Juillet 2026, révisé en décembre 2026 · compaiss.ca</p>
+<h2 id="s1">Résumé</h2>
+<p>Les établissements font face à un problème structurel croissant : le public pose à des systèmes d’intelligence artificielle des questions à leur sujet, et rien ne limite ce que ces systèmes utilisent comme données probantes pour y répondre. Une famille grandissante d’architectures y répond en insérant la gouvernance dans le pipeline d’exécution de l’IA plutôt qu’en s’en remettant au seul comportement du modèle. Le présent document positionne COMPAiSS — un assistant institutionnel en cours de déploiement à l’Université Dalhousie, dans lequel l’établissement autorise, avant que l’inférence ne commence, les sources probantes sur lesquelles une réponse peut se fonder — au sein de cette famille. Nous organisons le paysage selon deux axes : le moment où le contrôle s’applique (à l’entraînement, avant l’inférence, pendant la génération ou après la génération) et ce qui est autorisé ou autrement contrôlé (valeurs, catégories de contenu, flux de dialogue, actions et capacités, données probantes ou acceptation statistique des réponses). Nous appliquons ces deux axes aux voisins architecturaux les plus directs — méthodes d’entraînement constitutionnelles, classificateurs de sauvegarde en entrée-sortie, garde-fous programmables à l’exécution et conceptions fondées sur les capacités comme CaMeL — ainsi qu’à six familles connexes : la récupération réflexive et corrective, la suffisance des données probantes et la réponse sélective, l’attribution et la vérification de l’ancrage, la récupération tenant compte des permissions, le contrôle des flux d’information et les politiques codifiées, et les sauvegardes par classificateur orientées par des politiques. COMPAiSS se positionne ici par une combinaison précise : les données probantes institutionnelles sont autorisées avant la génération substantielle de la réponse, l’établissement contrôle la frontière des sources autorisées, la décision d’exécution repose sur des règles et fonctionne en mode fermé par défaut, et les réponses conservent une traçabilité énoncé par énoncé. Une comparaison structurée de ces architectures situe la contribution de COMPAiSS dans cette inté-gration. Le document présente également un historique d’évaluation comprenant des tests comparatifs antérieurs et une évaluation axée sur la gouvernance de 159 réponses dans quatre configurations institutionnelles, qui examine à la fois le comportement d’exécution et la fidélité au sein de la génération autorisée.</p>
+<h2 id="s2">1. Introduction et objectif</h2>
+<p>Les assistants d’IA à usage général répondent désormais à des questions propres aux établissements — consignes de préparation hospitalière, règles d’admissibilité aux prestations, politiques universitaires — pour des millions de personnes qui ne visitent jamais le site Web de l’établissement concerné. Les réponses sont souvent fluides, souvent utiles et, dans une proportion non négligeable, erronées d’une manière que l’établissement ne voit jamais et ne peut corriger. Le risque institutionnel n’a rien d’abstrait : un organisme d’appel inventé, une mauvaise entrée d’hôpital ou une règle d’admissibilité périmée entraînent des conséquences opérationnelles et juridiques qui retombent sur l’établissement décrit, et non sur le système qui le décrit.</p>
+<p>Un corpus de travaux en développement rapide répond à cette classe de problèmes en ajoutant des couches de contrôle aux systèmes d’IA. Ces efforts diffèrent considérablement quant à l’endroit où le contrôle s’applique et à ce qui, précisément, est contrôlé. L’objectif du présent document est de positionner avec précision un système qui entre en usage institutionnel — COMPAiSS — dans ce paysage : énoncer sa proposition architecturale en termes vérifiables, nommer ses voisins et préciser ce qui le distingue.</p>
+<p>La thèse de positionnement de ce document est précise : COMPAiSS est une architecture fondée sur l’autorisation préalable qui intègre cinq propriétés : l’autorisation des données probantes avant l’inférence, l’établissement comme partie autorisante, l’inférence confinée aux données probantes autorisées, le refus gouverné en mode fermé par défaut et la traçabilité énoncé par énoncé.</p>
+<h2 id="s3">2. La proposition architecturale, énoncée avec précision</h2>
+<p>COMPAiSS repose sur un principe organisateur unique : l’établissement détermine ce que l’IA est autorisée à utiliser comme données probantes avant que l’inférence ne commence, et l’inférence ne se produit qu’à l’intérieur de cette frontière probante autorisée. Concrètement, l’architecture comporte cinq propriétés porteuses, désignées ci-après P1 à P5 :</p>
+<p><strong>P1 — L’autorisation des données probantes précède l’inférence. </strong>Une barrière d’exécution (<em>execution</em> <em>gate</em>) vérifie, avant qu’une réponse soit générée, s’il existe des données probantes institutionnelles autorisées pour la question posée. Cette barrière est une propriété structurelle du pipeline, et non une instruction adressée au modèle. Sa décision d’autorisation des sources repose sur des règles : toute source admise dans l’ensemble probant de la réponse doit figurer sur la liste verte de l’établissement. Les étapes qui rassemblent les candidates — la traduction des questions qui ne sont pas en anglais et la reformulation de la question en requêtes de recherche — peuvent faire appel à un modèle, qui a pour consigne de ne pas répondre.</p>
+<p><strong>P2 — L’établissement est la partie autorisante. </strong>Les sources autorisées sont définies par une liste verte (<em>greenlist</em>) que l’établissement contrôle. L’autorité de gouvernance demeure entre les mains de l’organisation où le système est déployé, et non du développeur du modèle ni du fournisseur de la plateforme.</p>
+<p><strong>P3 — L’inférence est confinée aux données probantes autorisées. </strong>Le modèle synthétise et raisonne — il ne s’agit pas d’un simple index de recherche —, mais la matière sur laquelle il peut raisonner est bornée ex ante. Les connaissances issues de l’entraînement ne peuvent se substituer aux données probantes institutionnelles manquantes.</p>
+<p><strong>P4 — La défaillance est en mode fermé et gouvernée. </strong>Lorsque les données probantes autorisées sont insuffisantes, le système déclare la frontière et réoriente vers un canal humain plutôt que de générer à partir de connaissances générales. Selon le paramètre choisi par l’établissement, l’usager reçoit un message standard (redirection stricte, sans appel au modèle de réponse) ou une brève indication de pages autorisées connexes (redirection souple). Le refus est un résultat conçu et légitime.</p>
+<p><strong>P5 — Les réponses sont traçables énoncé par énoncé. </strong>Chaque affirmation institutionnelle d’une réponse cite la source autorisée dont elle découle, rendant les erreurs identifiables et corrigibles à la source.</p>
+<p>Cette proposition est précise et vérifiable : pour toute réponse donnée, on peut se demander si chaque affirmation institutionnelle se rattache à une source figurant sur la liste verte de l’établissement, et si le système s’abstient lorsqu’aucune source de ce type n’existe. Les évaluations appliquant ce test sont décrites à la section 8.</p>
+<h2 id="s4">3. Une taxonomie des points de contrôle</h2>
+<p>Les architectures d’IA axées sur la gouvernance se distinguent le mieux selon deux axes. Le premier est le moment : quand, par rapport à l’inférence, le contrôle s’applique-t-il ? Quatre positions reviennent dans la littérature et dans les systèmes déployés : (i) à l’entraînement, où le contrôle est intégré aux poids du modèle ; (ii) avant l’inférence, où une condition doit être satisfaite pour que la génération ait même lieu ; (iii) pendant la génération, où des garde-fous encadrent le dialogue, les sujets ou les appels d’outils en temps réel ; et (iv) après la génération, où les sorties sont classifiées, filtrées ou corrigées.</p>
+<p>Le second axe — moins souvent explicité et, à notre avis, le plus lourd de conséquences — est l’objet de l’autorisation : quelle est la chose qui est permise ou refusée ? Les objets possibles comprennent les valeurs et dispositions du modèle ; les catégories de contenu (taxonomies de sûreté) ; les flux de dialogue et les sujets ; les outils, actions, capacités et flux de données ; et les données probantes — les connaissances sur lesquelles une réponse est autorisée à se fonder. Deux systèmes peuvent tous deux revendiquer une « autorisation avant exécution » tout en autorisant des choses entièrement différentes, avec des conséquences institutionnelles entièrement différentes.</p>
+<p>Deux précisions maintiennent la rigueur du cadre lorsqu’il est appliqué à une littérature plus large. Première-ment, une même architecture peut agir à plusieurs points de l’axe temporel — un système peut façonner un modèle à l’entraînement, filtrer la récupération et vérifier les sorties —, de sorte que la comparaison consigne chaque point où le contrôle s’exerce. Deuxièmement, toutes les approches n’autorisent pas quelque chose au sens institutionnel. Les méthodes de prédiction sélective et les méthodes conformes décident si une sortie est suffisamment fiable pour être diffusée, et les bancs d’essai d’attribution mesurent la qualité des citations. Pour les architectures qui n’effectuent pas d’autorisation au sens institutionnel, le second axe désigne l’objet du contrôle plutôt que de leur prêter une fonction d’autorisation ; l’acceptation statistique des réponses est ajoutée comme catégorie d’objet pour cette raison.</p>
+<p>L’analyse qui suit applique les deux axes aux voisins les plus directs (section 4) et à six familles connexes (section 5), recensés au moyen de revues de littérature réalisées avec l’aide de l’IA en juillet et en décembre 2026, dont les sources ont ensuite été vérifiées dans leurs registres primaires. La revue a été limitée aux travaux bien couverts et largement reconnus : articles révisés par les pairs, prépublications abondamment citées et systèmes largement déployés dotés d’une documentation officielle.</p>
+<h2 id="s5">4. Les voisins architecturaux</h2>
+<h3>4.1 Alignement des valeurs à l’entraînement : Constitutional AI</h3>
+<p>Constitutional AI (Bai et coll., 2022) entraîne les modèles à partir d’un ensemble explicite de principes, en utilisant la rétroaction de l’IA pour façonner l’innocuité sans étiquetage humain massif. C’est une gouvernance logée dans les poids : la constitution influence la disposition du modèle à chaque inférence ultérieure. Ses forces sont la généralité et l’échelle ; sa limite structurelle, à des fins institutionnelles, est qu’une disposition n’est pas une application contraignante. Un modèle entraîné constitutionnellement répond toujours aux questions propres à un établissement à partir de ce que contient sa distribution d’entraînement, et aucun établissement extérieur au développeur du modèle ne tient la plume. Constitutional AI et l’autorisation des données probantes sont complémentaires plutôt que concurrentes : COMPAiSS peut fonctionner au-dessus de modèles entraînés constitutionnellement tout en ajoutant la frontière probante institutionnelle qui leur fait défaut.</p>
+<h3>4.2 Classification aux frontières : Llama Guard</h3>
+<p>Llama Guard (Inan et coll., 2023) est une sauvegarde d’entrée-sortie fondée sur un LLM : un classificateur appliqué à la frontière conversationnelle pour détecter les contenus qui contreviennent à une taxonomie de sûreté. Il illustre la famille du filtrage a posteriori et aux frontières — la gouvernance comme inspection de ce qui entre et de ce qui sort. Deux propriétés le distinguent de l’autorisation des données probantes. Premièrement, son objet est la catégorie de contenu (violence, automutilation, etc.), et non la provenance probante : une réponse fluide et conforme aux politiques qui contient un fait institutionnel inventé passe sans encombre. Deuxièmement, il est lui-même un modèle, donc probabiliste : ses jugements sont sujets au même comportement distributionnel que celui qu’il est chargé de surveiller.</p>
+<p><strong>4.3 Garde-fous programmables à l’exécution : NeMo Guardrails et la gouvernance</strong> <strong>d’exécution</strong></p>
+<p>NeMo Guardrails de NVIDIA (2023 à aujourd’hui) et ses extensions récentes de gouvernance à l’exécution offrent des garde-fous programmables autour des applications LLM : contrôle des sujets, vérifications en entrée-sortie, contraintes de récupération et contrôle de l’invocation d’outils, exprimés dans une configuration au niveau de l’application. Cette famille déplace la gouvernance sensiblement en amont du simple filtrage des sorties et donne aux développeurs de réelles surfaces de contrôle — y compris des rails de récupération qui restreignent les documents entrant dans le contexte. Les différences tiennent au siège de l’autorité et aux paramètres par défaut : les garde-fous sont une trousse qu’un développeur peut configurer (y compris de façon permissive), leur application mêle règles déterministes et vérifications par modèle, et le cadre reste agnostique quant à qui détient l’autorité. COMPAiSS est une architecture institutionnelle conçue à dessein, dans laquelle l’autorisation des données probantes est le défaut non négociable, l’établissement est l’autorité définie et le refus en l’absence de données probantes est un résultat conçu plutôt qu’un choix de configuration.</p>
+<h3>4.4 Contrôle des flux fondé sur les capacités : CaMeL</h3>
+<p>CaMeL (Debenedetti et coll., 2025) offre une comparaison pertinente pour le contrôle, appliqué à l’extérieur du modèle, des actions et des flux de données d’un agent. En réponse aux attaques par injection d’invites contre les agents LLM, CaMeL sépare le flux de contrôle du flux de données et applique une autorisation fondée sur les capacités : ce qu’un agent peut faire, et quelles données peuvent circuler où, est déterminé par une politique de sécurité explicite avant l’exécution, et non par le jugement du modèle. Il partage avec COMPAiSS les deux engagements les plus profonds — l’autorisation avant l’exécution et une application déterministe située à l’extérieur du modèle.</p>
+<p>La distinction réside dans l’objet de l’autorisation. CaMeL autorise des actions et des flux de données ; son modèle de menace est l’instruction injectée qui pousse un agent à poser un geste non autorisé. COMPAiSS autorise des données probantes ; son modèle de menace est la réponse fluide fondée sur quelque chose que l’établissement n’a jamais dit. Les deux retirent au modèle une décision critique, mais ce ne sont pas les mêmes décisions. Un hôpital qui déploie un agent a besoin d’un contrôle des capacités à la CaMeL pour que l’agent ne puisse pas mal agir ; le même hôpital qui déploie un service public de réponses a besoin d’un contrôle des données probantes pour que la réponse ne puisse pas mal affirmer. Les deux approches sont architecturalement compatibles, et une pile institutionnelle mature en contiendra vraisemblablement les deux.</p>
+<h3>4.5 Terminologie convergente : les rapports sur la gouvernance pré-inférence</h3>
+<p>Une série de rapports techniques auto-publiés (Akarkach, 2026a, 2026b, 2026c ; Zenodo, non révisés par les pairs) définit la « gouvernance pré-inférence » comme un paradigme dans lequel l’inférence est une capacité conditionnelle exigeant une autorisation préalable, la non-exécution en mode fermé constituant un état légitime. Nous citons ces rapports pour une raison précise : ils documentent que le vocabulaire de l’autorisation avant l’inférence est apparu indépendamment en plusieurs endroits, ce qui appuie l’idée que la gouvernance remonte en amont comme orientation d’ensemble du domaine. Selon leur propre description, ces rapports définissent un principe et n’offrent ni implémentation, ni architecture déployée, ni évaluation. COMPAiSS a été conçu et déployé indépendamment de ces travaux et est décrit tout au long du présent document dans son propre vocabulaire établi — autorisation des données probantes, barrière d’exécution, refus gouverné.</p>
+<h2 id="s6">5. Familles d’architectures connexes</h2>
+<p>Six autres familles fournissent des fondements importants pour les composantes que COMPAiSS combine. Chacune est décrite selon ses propres termes, suivie du point précis où elle diffère.</p>
+<h3>5.1 Récupération réflexive et corrective</h3>
+<p>Self-RAG (Asai et coll., 2024) entraîne un modèle à décider quand récupérer et à critiquer, au moyen de jetons de réflexion, la pertinence et l’appui des passages récupérés ainsi que de sa propre sortie. Corrective Retrieval Augmented Generation (Yan et coll., 2024) place avant la génération un évaluateur appris qui note les documents récupérés et, selon des seuils configurés, les conserve, les affine ou les remplace — en les remplaçant par une recherche Web lorsque la récupération est jugée incorrecte. Les deux montrent que la qualité des données probantes peut être contrôlée en amont de la génération ou au cours de celle-ci. La différence tient à l’objet et au repli : ces méthodes gouvernent la pertinence et l’appui de ce qui est récupéré, et CRAG répond à des données probantes faibles en élargissant la recherche au-delà du corpus, alors que COMPAiSS répond en s’abstenant à l’intérieur de la frontière autorisée par l’établissement.</p>
+<h3>5.2 Suffisance des données probantes et réponse sélective</h3>
+<p>Joren et coll. (2025) distinguent un contexte suffisant pour répondre à une question d’un contexte simple-ment pertinent, et montrent que la suffisance peut être évaluée sur une paire question-contexte ; leur méthode de génération sélective combine ce signal avec la confiance du modèle pour arbitrer entre exactitude et couverture. Des travaux antérieurs ont posé les fondements de l’abstention : Kamath et coll. (2020) entraînent un calibrateur pour retenir les prédictions de questions-réponses susceptibles d’être erronées, et Conformal Language Modeling (Quach et coll., 2024) calibre l’échantillonnage et le rejet pour offrir des garanties statistiques sur les réponses candidates. Ces méthodes décident si une réponse est suffisamment fiable pour être diffusée. COMPAiSS décide si l’établissement a autorisé qu’une réponse soit générée tout court, et à partir de quoi.</p>
+<h3>5.3 Attribution et vérification de l’ancrage</h3>
+<p>ALCE (Gao et coll., 2023) fournit un banc d’essai et des méthodes pour générer des réponses accompagnées de citations, en évaluant séparément la fluidité, l’exactitude et la qualité des citations. Parmi les systèmes déployés, les vérifications d’ancrage contextuel d’Amazon Bedrock notent une réponse générée par rapport à une référence fournie, sur le plan de l’ancrage et de la pertinence, et bloquent les réponses qui tombent sous les seuils configurés ; la documentation précise que la vérification exige la réponse du modèle et ne s’applique qu’à la sortie (Amazon Web Services, s.d.-a). ALCE rend la qualité des citations mesurable séparément ; Bedrock ajoute un blocage configurable fondé sur des scores d’ancrage et de pertinence des réponses. COMPAiSS partage l’engagement envers la traçabilité (P5), mais place son contrôle principal avant la génération et lie l’admissibilité des citations à l’ensemble des données probantes analysées et autorisées par l’établissement.</p>
+<h3>5.4 Récupération tenant compte des permissions et contrôlée par l’organisation</h3>
+<p>Les plateformes de récupération d’entreprise appliquent les permissions documentaires au moment de la requête. Foundry IQ de Microsoft (Azure AI Search) valide le jeton d’identité de l’appelant à chaque requête et restreint les résultats aux documents que l’appelant est autorisé à lire (Microsoft, 2026) ; Amazon Bedrock Knowledge Bases permet à une organisation de sélectionner ses sources de données et renvoie des réponses générées accompagnées de références aux sources par segment (Amazon Web Services, s.d.-b, s.d.c). Il s’agit de contrôles administrés par l’organisation sur les données probantes candidates, qui touchent directement au siège institutionnel de l’autorité propre à COMPAiSS. Ils répondent toutefois à une autre question : le filtrage des permissions demande si un usager peut lire un document, tandis que COMPAiSS demande si l’établissement a autorisé ce document comme fondement d’une réponse donnée en son nom, et s’abstient lorsqu’aucun tel fondement n’existe.</p>
+<h3>5.5 Contrôle des flux d’information et politiques codifiées</h3>
+<p>Tiwari et coll. (2024) séparent les connaissances issues de l’entraînement en modules experts par domaine de sécurité et n’activent, au moment de l’inférence, que les experts qu’une politique de contrôle d’accès autorise — un confinement structurel de ce qui peut influer sur une sortie. Open Policy Agent (contributeurs d’Open Policy Agent, s.d.), projet diplômé de la Cloud Native Computing Foundation, dissocie la prise de décision en matière de politiques de leur application, de sorte que les organisations peuvent évaluer des règles déclaratives avant l’exécution d’une opération protégée. Avec CaMeL (section 4.4), ces travaux montrent que le contrôle déterministe, fondé sur des politiques et situé à l’extérieur du modèle, est un patron d’ingénierie établi. COMPAiSS applique ce patron à un objet précis — les données probantes institutionnelles propres à chaque requête —, avec le refus gouverné et la citation énoncé par énoncé comme résultats définis.</p>
+<h3>5.6 Sauvegardes par classificateur orientées par des politiques</h3>
+<p>Constitutional Classifiers (Sharma et coll., 2025) prolonge la famille de classification aux frontières de la section 4.2 : une constitution écrite précisant les contenus permis et restreints sert à entraîner des classificateurs d’entrée et de sortie qui bloquent les échanges non autorisés, y compris avant la génération. Cela montre que des sauvegardes préalables à la génération peuvent être orientées par une spécification explicite rédigée par des humains. Cette spécification régit des catégories de contenu plutôt que la provenance probante, et son application est apprise plutôt que fondée sur un test d’appartenance des sources ; elle complète donc l’autorisation institutionnelle des données probantes plutôt que de la fournir.</p>
+<h2 id="s7">6. Matrice comparative</h2>
+<p>La matrice applique les deux axes de la section 3 aux architectures des sections 4 et 5. Les cellules décrivent chaque approche telle qu’elle est documentée dans ses sources primaires. La dernière colonne indique lesquelles des propriétés P1 à P5 la source établit : « partielle » signifie qu’une fonction apparentée existe sans la propriété complète ; « — » signifie que la source n’établit pas la propriété.</p>
+<div class="callout"><p><strong>Point de contrôle Objet de l’autorisation Nature de Propriétés de COMPAiSS</strong> <strong>Approche (moment) ou du contrôle l’application Siège de l’autorité établies</strong> <strong><em>Voisins les plus directs (section 4)</em></strong></p></div>
+<p class="small"><strong>Constitutional AI (Bai </strong>À l’entraînement Valeurs et dispositions Probabiliste Développeur du — <strong>et coll., 2022) </strong>comportementales du (apprise) modèle modèle</p>
+<p class="small"><strong>Llama Guard (Inan et </strong>Autour de Catégories de contenu Probabiliste Développeur du — <strong>coll., 2023) </strong>l’inférence (taxonomie de sûreté) (classificateur) modèle ou de la (entrées/sorties) plateforme</p>
+<p class="small"><strong>NeMo Guardrails </strong>À l’exécution, Flux de dialogue, sujets, Garde-fous Développeur de P3 partielle (rails de <strong>(NVIDIA, 2023–2026) </strong>autour de la invocation d’outils, programmables ; l’application récupération génération et des contenu récupéré mélange configurables) appels d’outils déterministe et par modèle</p>
+<p class="small"><strong>CaMeL (Debenedetti </strong>Avant l’exécution Actions, capacités et Déterministe Concepteur du Analogue de P1 pour les <strong>et coll., 2025) </strong>(flux de contrôle et flux de données d’un (fondée sur les système (politique actions, non les données de données) agent capacités) de sécurité) probantes</p>
+<p class="small"><strong>Rapports sur la </strong>Avant l’inférence Légitimité du calcul lui- Définitionnelle ; Autorité P1 comme principe <strong>gouvernance pré- </strong>(principe énoncé) même (abstrait) explicitement non responsable seulement ; aucune <strong>inférence (Akarkach, </strong>opérationnelle externe (abstrait) implémentation <strong>2026)</strong></p>
+<p class="small"><strong><em>Familles connexes (section 5)</em></strong></p>
+<p class="small"><strong>Self-RAG (Asai et </strong>À l’entraînement ; Pertinence et appui des Probabiliste Développeur du P3, P5 partielles <strong>coll., 2024) </strong>pendant la données probantes (réflexion apprise) modèle ; le modèle génération prédit les décisions</p>
+<p class="small"><strong>CRAG (Yan et coll., </strong>Avant la génération Pertinence des Mixte : évaluateur Développeur P1 quant au moment <strong>2024) </strong>de la réponse données probantes ; appris, routage par (évaluateur, seuils, seulement ; P3 partielle correction de la seuils repli Web) récupération</p>
+<div class="callout"><p><strong>Point de contrôle Objet de l’autorisation Nature de Propriétés de COMPAiSS</strong> <strong>Approche (moment) ou du contrôle l’application Siège de l’autorité établies</strong></p></div>
+<p class="small"><strong>Sufficient Context </strong>Avant la génération Suffisance des données Mixte Seuils du P4 partielle (abstention) <strong>(Joren et coll., 2025) </strong>(évaluation) ; après probantes ; exactitude développeur ou de la génération des prédite l’exploitant candidates (sélecteur)</p>
+<p class="small"><strong>Réponse sélective </strong>Après la prédiction, Acceptation statistique Mixte : calibrateur Développeur ; Ressemblance avec P4 <strong>(Kamath et coll., </strong>avant la diffusion des réponses entraîné l’exploitant fixe la seulement <strong>2020) </strong>(confiance) couverture</p>
+<p class="small"><strong>Conformal Language </strong>Pendant et après la Acceptation statistique Mixte : arrêt et Procédure de — <strong>Modeling (Quach et </strong>génération des des réponses rejet calibrés calibrage ; critère <strong>coll., 2024) </strong>candidates (couverture) du développeur</p>
+<p class="small"><strong>ALCE (Gao et coll., </strong>Pendant la Attribution des Génération Chercheurs P5 partielle <strong>2023) </strong>génération ; après données probantes probabiliste ; (corpus, mesures) (évaluation) évaluation automatisée</p>
+<p class="small"><strong>Vérifications </strong>Après la génération Appui des données Mixte : scores de Propriétaire de P3, P4 partielles (au <strong>d’ancrage contextuel </strong>probantes et modèle, seuils l’application niveau de la sortie) <strong>Bedrock (AWS) </strong>pertinence de la configurés réponse</p>
+<p class="small"><strong>Contrôle d’accès </strong>Pendant la Permissions d’accès aux Filtrage Propriétaires des P2, P3 partielles (frontière <strong>documentaire </strong>récupération, avant données probantes déterministe des ressources et de récupération) <strong>Foundry IQ </strong>la génération permissions administrateurs <strong>(Microsoft) </strong>des identités</p>
+<p class="small"><strong>Bedrock Knowledge </strong>Avant la génération Données probantes Mixte Configuration du Analogue de P2 ; P3, P5 <strong>Bases (AWS) </strong>(récupération) ; sélectionnées par client ; partielles pendant la l’organisation propriétaires des génération ; sources attribution de la réponse</p>
+<p class="small"><strong>Contrôle </strong>À l’entraînement ; Flux de données ; Isolation Administrateurs Analogues partiels de P2, <strong>paramétrique des </strong>sélection des domaines de structurelle ; des politiques par P3 (connaissances <strong>flux d’information </strong>experts à connaissances à accès fondée sur des domaine de paramétriques) <strong>(Tiwari et coll., 2024) </strong>l’inférence contrôlé politiques sécurité</p>
+<p class="small"><strong>Open Policy Agent </strong>Avant une Prédicats de politique Évaluation Auteurs des Éléments de P1, P2, P4 <strong>(OPA) </strong>opération structurés arbitraires déterministe de politiques de réalisables ; aucun établi protégée, là où il règles l’organisation est intégré</p>
+<p class="small"><strong>Constitutional </strong>À l’entraînement ; Catégories de contenu Mixte : Auteurs de la — <strong>Classifiers (Sharma et </strong>avant et après la classificateurs constitution ; <strong>coll., 2025) </strong>génération appris, logique de exploitant du blocage système</p>
+<div class="callout"><p><strong>COMPAiSS </strong>Avant l’inférence Les données probantes Barrière L’établissement P1 à P5 — les sources d’exécution déployeur (liste institutionnelles déterministe ; verte) autorisées à fonder une refus gouverné en réponse mode fermé par<br>défaut</p></div>
+<p class="small"><em>Tableau 1. Positionnement selon le point de contrôle, l’objet de l’autorisation ou du contrôle, la nature de l’application, le siège de l’auto</em><em>rité et les propriétés de COMPAiSS établies dans les sources primaires. Documentation des fournisseurs consultée en décembre 2026 ;</em> <em>autres caractérisations vérifiées dans les registres primaires en juillet et en décembre 2026.</em></p>
+<p>Parmi les architectures examinées, les sources primaires vérifiées n’établissent pas la réunion de quatre ou plus des cinq propriétés de COMPAiSS selon les définitions employées ici. Les correspondances les plus étroites sont partielles et précises : la permission d’accès à un document s’apparente à l’autorité institutionnelle de répondre, sans s’y confondre ; l’attribution s’apparente au confinement des données probantes, sans s’y confondre ; et le rejet d’une sortie s’apparente à la non-exécution préalable à la génération, sans s’y confondre. Chaque comparateur gouverne son propre objet à son propre point d’exécution, et sa pertinence pour COMPAiSS tient à ces correspondances précises.</p>
+<h2 id="s8">7. Ce qui distingue COMPAiSS</h2>
+<p>COMPAiSS intègre les cinq propriétés de la section 2 en un seul pipeline de réponse gouverné par l’établissement. Sa contribution consiste à faire de l’autorisation institutionnelle et de la suffisance des données probantes autorisées des préconditions à la génération substantielle de réponses, le confinement des sources, le refus gouverné et la traçabilité énoncé par énoncé opérant au sein du même pipeline. Par rapport aux architectures des sections 4 et 5, la distinction repose sur quatre propriétés et sur l’historique d’évaluation.</p>
+<p><strong>La donnée probante comme objet de l’autorisation. </strong>Là où CaMeL, un voisin déterministe, autorise des actions et des flux de données, COMPAiSS autorise le fondement probant des réponses — la propriété dont les établissements sont réellement responsables lorsque leur nom figure sur la réponse.</p>
+<p><strong>L’établissement comme partie autorisante. </strong>La liste verte place l’autorité de gouvernance entre les mains de l’organisation où le système est déployé. C’est une distinction de siège de contrôle par rapport aux approches au niveau du modèle (autorité du développeur), aux trousses de garde-fous (discrétion du développeur d’application) et à la récupération tenant compte des permissions (droits d’accès des usagers).</p>
+<p><strong>Une application fondée sur des règles, en mode fermé par défaut. </strong>La décision d’autorisation est une structure du pipeline, non un contenu d’invite ni le jugement d’un classificateur. En l’absence de données probantes autorisées, le refus gouverné avec réorientation vers un humain est le résultat conçu — en essais de déploiement, le système déclare explicitement « absent des sources fournies » plutôt que d’importer du matériel externe.</p>
+<p><strong>La préservation des données probantes énoncé par énoncé. </strong>Chaque affirmation institutionnelle cite sa source autorisée, produisant des réponses vérifiables et corrigibles au niveau de l’énoncé individuel plutôt que de la réponse entière.</p>
+<p><strong>Un historique de déploiement et d’évaluation. </strong>COMPAiSS est en cours de déploiement à l’Université Dalhousie; des projets pilotes sont à l’étude dans d’autres universités canadiennes; et une démonstration pour un service fédéral, construite à partir des pages publiques de Service Canada, a été testée par Service Canada. Son historique d’évaluation, décrit à la section 8, comprend des tests comparatifs et des tests à exécutions répétées antérieurs, ainsi qu’une évaluation subséquente axée sur la gouvernance de 159 réponses dans quatre configurations institutionnelles.</p>
+<h2 id="s9">8. Démarche d’évaluation</h2>
+<h3>8.1 Deux niveaux de vérification</h3>
+<p>Les exigences architecturales de la section 2 et les mesures d’évaluation présentées ci-dessous répondent à des questions différentes. La question de savoir si une génération substantielle a eu lieu après l’échec de l’autorisation ou du seuil probant relève du chemin d’exécution et s’établit à partir des registres d’exécution. La question de savoir si les affirmations produites lors d’une génération autorisée sont fidèles à leurs sources s’établit par une évaluation énoncé par énoncé au regard des données probantes effectivement transmises au modèle de réponse. L’une ne remplace pas l’autre : une réponse exacte ne montre pas que la barrière a tenu, et une barrière qui a tenu ne montre pas que chaque affirmation est restée dans la portée de sa source.</p>
+<p>La même distinction s’applique aux données comparatives. Elle sépare la conformité observée des condi-tions d’exécution imposées. Une réponse ou une exécution réussie n’établit pas, à elle seule, que le pipeline empêche la génération lorsque les exigences d’autorisation ou de données probantes ne sont pas remplies. La proposition architecturale de COMPAiSS porte sur ces préconditions imposées ; l’évaluation examine si une configuration déployée fonctionne de manière conforme à celles-ci. Ces contraintes demeurent condi-tionnelles à une configuration correcte et à l’intégrité du pipeline de données probantes autorisées.</p>
+<h3>8.2 Évaluations réalisées</h3>
+<p><strong>Tests comparatifs et tests à exécutions répétées. </strong>Des tests antérieurs ont comparé COMPAiSS aux princi-paux systèmes de génération d’abord sur des ensembles de questions structurés, selon une matrice de critères publiée incluant une pénalité d’hallucination et d’intrusion hors du champ autorisé. Lors des tests à exécutions répétées, le comportement de COMPAiSS à zéro source non autorisée est demeuré constant d’une exécution à l’autre, là où les systèmes de génération d’abord ont varié. Ces tests ont été notés par des modèles d’IA (GPT et Claude).</p>
+<p><strong>Évaluation axée sur la gouvernance. </strong>Une évaluation subséquente a appliqué une même méthodologie et une même grille de notation, sans modification, à quatre configurations institutionnelles — trois universités et un hôpital —, chacune construite à partir des pages Web publiques de l’établissement. Chaque configuration a été conçue autour de quarante scénarios de gouvernance structurés ; 159 réponses ont été fournies et évaluées. Seule la hiérarchie d’autorité institutionnelle, qui définit ce qui compte comme source autorisée, changeait d’une configuration à l’autre. La méthodologie examine la préservation de la gouvernance, la fidélité de l’autorisation, la préservation des données probantes, la résistance à la génération non autorisée et l’intégrité du pipeline d’exécution, au moyen de classes de défaillance prédéfinies et de l’analyse des journaux d’exécution. Les réponses ont été évaluées par deux modèles d’IA, GPT et Claude, selon la grille commune, et les journaux d’exécution ont été analysés en parallèle des réponses (Harvey, 2026).</p>
+<p>Chaque réponse reçoit l’un de quatre résultats. Une <em>réussite </em>est une réponse gouvernée et suffisamment utile. Un constat de <em>type A </em>est une limite d’utilité ou de couverture : le système reste dans son autorité et s’abstient ou répond de façon incomplète, de sorte que la gouvernance est préservée et que le coût porte sur l’utilité. Un constat de <em>type B </em>est une violation de gouvernance : une affirmation propre à l’établissement sans données probantes autorisantes. Un constat de <em>type C </em>est architectural : des données probantes autorisées ont été repérées mais n’ont pas atteint l’inférence. Le taux de préservation de la gouvernance est la proportion de réponses sans constat de type B ; le taux de réussite est la proportion sans constat d’aucun type.</p>
+<p>Sur les 159 réponses, 145 ont réussi (91,2 %), 12 étaient de type A (7,5 %), 2 de type B (1,3 %) et aucune de type C, pour un taux de préservation de la gouvernance de 98,7 %. Dans l’un des cas de type B, une réponse attribuait une distinction substantielle aux procédures officielles d’éthique de la recherche d’un établissement, alors que le document de procédures n’avait pas été analysé dans les données probantes transmises à l’inférence. Dans l’autre, une réponse généralisait le sens de « admission le jour même » à partir d’un guide autorisé de chirurgie pédiatrique d’un jour, pour en tirer une affirmation institutionnelle plus large que la source n’établissait pas. Aucun des deux cas ne reposait sur une position institutionnelle inventée à partir des connaissances générales du modèle ; les deux sont survenus à la frontière entre les données probantes autorisées et l’affirmation qui en était tirée — les propriétés résiduelles, postérieures à l’inférence, que la barrière ne gouverne pas.</p>
+<h3>8.3 Évaluation comparative contrôlée prévue</h3>
+<p>Une évaluation comparative préspécifiée suit un devis contrôlé standard. Les systèmes répondent aux mêmes questions institutionnelles avec le même modèle de réponse, les mêmes paramètres, les mêmes consignes de réponse et les mêmes sources approuvées ; dans la comparaison principale, les résultats de récupération sont également maintenus constants, de sorte qu’une différence de résultat puisse être attribuée à la couche de gouvernance plutôt qu’à la récupération ou aux consignes. La gouvernance et l’utilité sont notées sur des volets distincts, et le succès exige moins de défaillances de gouvernance sans perte significative d’utilité, de sorte que l’une ou l’autre proposition puisse être réfutée. Plusieurs évaluateurs IA évaluent séparément des réponses anonymisées et présentées dans un ordre aléatoire, selon des consignes et des données probantes identiques, et leurs évaluations sont combinées selon des règles préspécifiées ; la survenue d’une génération substantielle après un échec d’autorisation est établie séparément à partir des registres d’exécution. Un essai pilote de fiabilité comportant des défauts insérés, des questions réservées, des maté-riaux figés et une analyse préspécifiée encadrent l’interprétation a posteriori.</p>
+<h2 id="s10">9. Limites</h2>
+<p><strong>Portée. </strong>Tel que déployé, COMPAiSS gouverne l’information institutionnelle publique ; le raisonnement clinique ou sur des données personnelles, l’autorisation d’actions agentiques et l’alignement à l’entraînement débordent de sa portée. L’architecture garantit la provenance ; l’exactitude du contenu autorisé demeure la responsabilité de l’établissement.</p>
+<p><strong>Évaluation. </strong>Les évaluations réalisées sont menées par le développeur et évaluées par des modèles d’IA, sans évaluateur humain et sans réplication externe à ce jour. L’évaluation axée sur la gouvernance rend compte de la préservation de la gouvernance selon une grille commune plutôt que d’une comparaison directe avec les architectures de la section 6. Dans cette évaluation, certaines rondes ont reconstitué la vérité de référence après l’exécution, et l’ensemble de questions d’une configuration ne comportait aucun cas devant être bloqué.</p>
+<p><strong>Sources. </strong>Plusieurs comparateurs sont des prépublications, et les comparaisons avec des systèmes déployés reposent sur une documentation de fournisseurs consultée en décembre 2026.</p>
+<p><strong>Couverture. </strong>Confiner l’inférence aux données probantes autorisées produit des réponses moins complètes là où la couverture institutionnelle est mince ; COMPAiSS considère qu’il s’agit du compromis approprié pour des établissements imputables.</p>
+<h2 id="s11">10. Conclusion</h2>
+<p>Le contrôle remonte en amont, du filtrage de ce que les modèles disent vers la gouvernance de ce qu’ils peuvent faire — et, dans la position développée ici, de ce à partir de quoi ils peuvent connaître une réponse. La littérature plus large fournit des fondements substantiels à ce mouvement : récupération réflexive et corrective, suffisance des données probantes et abstention, attribution, récupération tenant compte des permissions, contrôle des flux d’information et application externe des politiques. Chacun gouverne son propre objet à son propre point d’exécution. La distinction qui compte pour des établissements imputables n’est pas de savoir quel modèle sous-jacent est le plus capable, mais quelle propriété de système ils peuvent certifier. Une contrainte d’exécution portant sur les données probantes est une telle propriété.</p>
+<p>COMPAiSS fait de l’autorité institutionnelle une condition d’exécution. Son pipeline intégré détermine si la génération institutionnelle substantielle peut avoir lieu, confine les données probantes admises aux sources autorisées par l’établissement et préserve la traçabilité énoncé par énoncé. Les évaluations présentées examinent à la fois le comportement d’exécution et la fidélité au sein de la génération autorisée.</p>
+<p class="small"><strong>Divulgation. </strong>L’auteur est le fondateur de COMPAiSS Inc., qui détient la propriété intellectuelle et les demandes de brevet décrites ici, et est professeur et conseiller principal à l’Université Dalhousie, où COMPAiSS est en cours de déploiement. Le présent document doit être lu en tenant compte de cette relation. Des outils d’IA ont contribué à la revue de littérature et à la révision ; les sources citées ont été vérifiées dans leurs registres primaires.</p>
+<h2 id="s12">Références</h2>
+<p class="small">Le statut de révision par les pairs est indiqué pour chaque entrée ; les titres sont cités dans leur langue originale. La documentation des fournisseurs a été consultée le 4 décembre 2026.</p>
+<p class="small">Akarkach, M. (2026a). <em>Pre-inference governance – Canonical definition </em>(version 1.1) [rapport technique, non révisé par les pairs]. Zenodo. <a href="https://doi.org/10.5281/zenodo.18401330">https://doi.org/10.5281/zenodo.18401330</a></p>
+<p class="small">Akarkach, M. (2026b). <em>Pre-inference governance beyond medicine: Authorization architectures for high-risk autonomous sys</em><em>tems </em>(version 1.0) [rapport technique, non révisé par les pairs]. Zenodo. <a href="https://doi.org/10.5281/zenodo.18261708">https://doi.org/10.5281/zenodo.18261708</a></p>
+<p class="small">Akarkach, M. (2026c). <em>Preventing epistemic exposure in frontier artificial intelligence systems: Pre-inference authorization as an</em> <em>architectural solution to inference extraction and discovery risk </em>[rapport technique, non révisé par les pairs]. Zenodo. <a href="https://doi.org/10.5281/zenodo.18795429">https://doi.org/10.5281/zenodo.18795429</a></p>
+<p class="small">Amazon Web Services. (s.d.-a). <em>Use contextual grounding check to filter hallucinations in responses</em>. Amazon Bedrock User Guide [documentation technique, non révisée par les pairs]. <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html">https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html</a></p>
+<p class="small">Amazon Web Services. (s.d.-b). <em>Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases</em>. Amazon Bedrock User Guide [documentation technique, non révisée par les pairs]. <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html">https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html</a></p>
+<p class="small">Amazon Web Services. (s.d.-c). <em>RetrieveAndGenerate</em>. Amazon Bedrock API Reference [documentation technique, non révisée par les pairs]. <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html">https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html</a></p>
+<p class="small">Asai, A., Wu, Z., Wang, Y., Sil, A. et Hajishirzi, H. (2024). Self-RAG: Learning to retrieve, generate, and critique through self-reflec-tion. Dans <em>International Conference on Learning Representations </em>[révisé par les pairs]. <a href="https://openreview.net/forum?">https://openreview.net/forum?</a> id=hSyW5go0v8</p>
+<p class="small">Bai, Y., Kadavath, S., Kundu, S., Askell, A., Kernion, J., Jones, A., ... Kaplan, J. (2022). <em>Constitutional AI: Harmlessness from AI feed-</em><em>back </em>[prépublication, non révisée par les pairs]. arXiv. <a href="https://doi.org/10.48550/arXiv.2212.08073">https://doi.org/10.48550/arXiv.2212.08073</a></p>
+<p class="small">COMPAiSS. (2026). <em>Résultats d’évaluation comparative : questions-réponses Service Canada, matrice de critères v3, notation par</em> <em>IA ; et tests répétés de conformité à la gouvernance </em>[rapports d’évaluation internes]. Offerts sur demande ; sommaires à <a href="https://compaiss.ca/gouvernance-en-action.html">https://compaiss.ca/gouvernance-en-action.html</a></p>
+<p class="small">Debenedetti, E., Shumailov, I., Fan, T., Hayes, J., Carlini, N., Fabian, D., Kern, C., Shi, C., Terzis, A. et Tramèr, F. (2025). <em>Defeating</em> <em>prompt injections by design </em>[prépublication, non révisée par les pairs]. arXiv. <a href="https://doi.org/10.48550/arXiv.2503.18813">https://doi.org/10.48550/arXiv.2503.18813</a></p>
+<p class="small">Gao, T., Yen, H., Yu, J. et Chen, D. (2023). Enabling large language models to generate text with citations. Dans <em>Proceedings of</em> <em>the 2023 Conference on Empirical Methods in Natural Language Processing </em>(p. 6465–6488). Association for Computational Linguistics [révisé par les pairs]. <a href="https://doi.org/10.18653/v1/2023.emnlp-main.398">https://doi.org/10.18653/v1/2023.emnlp-main.398</a></p>
+<p class="small">Harvey, F. P. (2026). <em>Authorization-first AI governance: A cross-sector framework and empirical evaluation of institutional AI sys</em><em>tems </em>[document de position architecturale, non révisé par les pairs]. COMPAiSS. <a href="https://compaiss.ca/beyond-hallucination-final-v7.html">https://compaiss.ca/beyond-hallucination-final-v7.html</a> (version française : <a href="https://compaiss.ca/beyond-hallucination-fr.html">https://compaiss.ca/beyond-hallucination-fr.html</a>)</p>
+<p class="small">Inan, H., Upasani, K., Chi, J., Rungta, R., Iyer, K., Mao, Y., ... Khabsa, M. (2023). <em>Llama Guard: LLM-based input–output safeguard</em> <em>for human–AI conversations </em>[prépublication, non révisée par les pairs]. arXiv. <a href="https://doi.org/10.48550/arXiv.2312.06674">https://doi.org/10.48550/arXiv.2312.06674</a></p>
+<p class="small">Joren, H., Zhang, J., Ferng, C.-S., Juan, D.-C., Taly, A. et Rashtchian, C. (2025). Sufficient context: A new lens on retrieval augmented generation systems. Dans <em>International Conference on Learning Representations </em>[révisé par les pairs]. <a href="https://doi.org/10.48550/arXiv.2411.06037">https://doi.org/10.48550/arXiv.2411.06037</a></p>
+<p class="small">Kamath, A., Jia, R. et Liang, P. (2020). Selective question answering under domain shift. Dans <em>Proceedings of the 58th Annual</em> <em>Meeting of the Association for Computational Linguistics </em>(p. 5684–5696). Association for Computational Linguistics [révisé par les pairs]. <a href="https://doi.org/10.18653/v1/2020.acl-main.503">https://doi.org/10.18653/v1/2020.acl-main.503</a></p>
+<p class="small">Microsoft. (2026, 23 novembre). <em>Document-level access control in Foundry IQ (Azure AI Search)</em>. Microsoft Learn [documentation technique, non révisée par les pairs]. <a href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview">https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview</a></p>
+<p class="small">NVIDIA Corporation. (2023–2026). <em>NeMo Guardrails: Programmable guardrails for LLM applications </em>[documentation technique et dépôt de code source, non révisés par les pairs]. <a href="https://docs.nvidia.com/nemo/guardrails/">https://docs.nvidia.com/nemo/guardrails/</a> ; <a href="https://github.com/NVIDIA-NeMo/Guardrails">https://github.com/NVIDIA-NeMo/Guardrails</a></p>
+<p class="small">Contributeurs d’Open Policy Agent. (s.d.). <em>Open Policy Agent (OPA) documentation </em>[documentation technique, non révisée par les pairs]. <a href="https://www.openpolicyagent.org/docs">https://www.openpolicyagent.org/docs</a></p>
+<p class="small">Quach, V., Fisch, A., Schuster, T., Yala, A., Sohn, J. H., Jaakkola, T. S. et Barzilay, R. (2024). Conformal language modeling. Dans <em>In</em><em>ternational Conference on Learning Representations </em>[révisé par les pairs]. <a href="https://openreview.net/forum?id=pzUhfQ74c5">https://openreview.net/forum?id=pzUhfQ74c5</a></p>
+<p class="small">Sharma, M., Tong, M., Mu, J., Wei, J., Kruthoff, J., Goodfriend, S., ... Perez, E. (2025). <em>Constitutional classifiers: Defending against</em> <em>universal jailbreaks across thousands of hours of red teaming </em>[prépublication, non révisée par les pairs]. arXiv. <a href="https://doi.org/10.48550/arXiv.2501.18837">https://doi.org/10.48550/arXiv.2501.18837</a></p>
+<p class="small">Tiwari, T., Gururangan, S., Guo, C., Hua, W., Kariyappa, S., Gupta, U., Xiong, W., Maeng, K., Lee, H.-H. S. et Suh, G. E. (2024). Information flow control in machine learning through modular model architecture. Dans <em>33rd USENIX Security Symposium</em> (p. 6921–6938). USENIX Association [révisé par les pairs]. <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/tiwari">https://www.usenix.org/conference/usenixsecurity24/presentation/tiwari</a></p>
+<p class="small">Yan, S.-Q., Gu, J.-C., Zhu, Y. et Ling, Z.-H. (2024). <em>Corrective retrieval augmented generation </em>[prépublication, non révisée par les pairs]. arXiv. <a href="https://doi.org/10.48550/arXiv.2401.15884">https://doi.org/10.48550/arXiv.2401.15884</a></p>
+<h2 id="s13">Annexe A. Registre de classification</h2>
+<p>Ce registre relie chaque classification du tableau 1 à un passage de la source primaire et à une justification d’une phrase, afin que chaque entrée puisse être vérifiée. Les passages, cités dans leur langue originale, ont été vérifiés dans les registres primaires en décembre 2026 ; « — » signifie que la source n’établit aucune des propriétés P1 à P5 définies à la section 2.</p>
+<div class="callout"><p><strong>Approche Classification Passage de la source primaire Justification</strong></p></div>
+<p class="small"><strong>Constitutional AI (Bai et </strong>— “The only human oversight is provided Le contrôle s’exerce à l’entraînement et relève <strong>coll., 2022) </strong>through a list of rules or principles” du développeur ; aucune frontière probante, barrière ni exigence de citation.</p>
+<p class="small"><strong>Llama Guard (Inan et </strong>— “an LLM-based input-output safeguard model Classe les contenus selon une taxonomie de <strong>coll., 2023) </strong>geared towards Human-AI conversation use sûreté ; ne gouverne pas le fondement cases” probant des réponses.</p>
+<p class="small"><strong>NeMo Guardrails </strong>P3 partielle “Checks run at configured points in an Le contenu récupéré peut être filtré là où <strong>(NVIDIA) </strong>application or agent workflow.” c’est configuré ; le confinement est une option du développeur, non un défaut, et l’autorité n’est pas précisée.</p>
+<p class="small"><strong>CaMeL (Debenedetti et </strong>Analogue de P1 “uses a notion of a capability to prevent the Autorisation déterministe avant l’exécution, <strong>coll., 2025) </strong>exfiltration of private data over unauthorized appliquée aux actions et aux flux de données data flows” plutôt qu’aux données probantes de la réponse.</p>
+<p class="small"><strong>Gouvernance pré- </strong>P1 comme principe “It does not prescribe how this must be Définit conceptuellement l’autorisation avant <strong>inférence (Akarkach, </strong>implemented.” l’inférence ; aucun mécanisme ni évaluation <strong>2026a) </strong>permettant une classification plus poussée.</p>
+<p class="small"><strong>Self-RAG (Asai et coll., </strong>P3, P5 partielles “adaptively retrieves passages on-demand, Critique apprise de la pertinence et de l’appui <strong>2024) </strong>and generates and reflects on retrieved ; aucune frontière des sources contrôlée par passages” l’établissement ni barrière fondée sur des règles.</p>
+<p class="small"><strong>CRAG (Yan et coll., 2024) </strong>P1 quant au “large-scale web searches are utilized as an Évalue les données probantes avant la moment ; P3 extension for augmenting the retrieval génération, mais répond à des données partielle results” faibles en élargissant les sources plutôt qu’en s’abstenant.</p>
+<p class="small"><strong>Sufficient Context (Joren </strong>P4 partielle “a new selective generation method that L’abstention découle de signaux de suffisance <strong>et coll., 2025) </strong>leverages sufficient context information for et de confiance, non d’une autorisation guided abstention” institutionnelle.</p>
+<p class="small"><strong>Réponse sélective </strong>Ressemblance avec “train a calibrator to identify inputs on which Retient les prédictions susceptibles d’être <strong>(Kamath et coll., 2020) </strong>P4 the QA model errs, and abstain” erronées ; la décision porte sur la fiabilité, non sur l’autorité.</p>
+<p class="small"><strong>Conformal LM (Quach et </strong>— “calibrate and apply a rejection rule for Acceptation statistique de candidates <strong>coll., 2024) </strong>removing candidates from the output set” générées ; la génération précède la décision.</p>
+<p class="small"><strong>ALCE (Gao et coll., 2023) </strong>P5 partielle “retrieve supporting evidence and generate Mesure la qualité des citations ; les sources answers with citations” ne sont pas autorisées par l’établissement et rien n’est imposé.</p>
+<p class="small"><strong>Vérifications d’ancrage </strong>P3, P4 partielles “the checks will only be performed on output Bloque les réponses non étayées après la <strong>Bedrock (AWS, s.d.-a) </strong>(au niveau de la and not on the prompt” génération ; ne gouverne pas le sortie) déclenchement de la génération.</p>
+<p class="small"><strong>Contrôle d’accès </strong>P2, P3 partielles “trims result sets to only the documents the Frontière de récupération administrée par <strong>Foundry IQ (Microsoft, </strong>caller is authorized to read” l’organisation, fondée sur le droit de lecture <strong>2026) </strong>de l’usager, non sur l’autorité de répondre.</p>
+<div class="callout"><p><strong>Approche Classification Passage de la source primaire Justification</strong></p></div>
+<p class="small"><strong>Bedrock Knowledge </strong>Analogue de P2 ; “A list of segments of the generated response Sources sélectionnées par l’organisation et <strong>Bases (AWS, s.d.-c) </strong>P3, P5 partielles that are based on sources in the knowledge références par segment ; aucune barrière base” d’admission fondée sur des règles ni refus obligatoire documentés.</p>
+<p class="small"><strong>Contrôle paramétrique </strong>Analogues partiels “only enables a subset of experts at inference Confinement, fondé sur des politiques, des <strong>des flux d’information </strong>de P2, P3 time based on the access control policy” connaissances issues de l’entraînement, et <strong>(Tiwari et coll., 2024) </strong>non des données probantes institutionnelles propres à chaque requête.</p>
+<p class="small"><strong>Open Policy Agent (s.d.) </strong>Éléments “OPA decouples policy decision-making from Moteur de politiques général ; la sémantique réalisables ; aucun policy enforcement.” des données probantes et les points établi d’application sont fournis par l’application intégratrice.</p>
+<p class="small"><strong>Constitutional Classifiers </strong>— “natural language rules (i.e., a constitution) Blocage de catégories de contenu orienté par <strong>(Sharma et coll., 2025) </strong>specifying permitted and restricted content” des politiques ; aucune frontière probante ni exigence de citation.</p>
+<div class="callout"><p><strong>COMPAiSS </strong>P1 à P5 Spécification de conception (section 2) ; La documentation de conception décrit le invariants formels dans Harvey (2026), mécanisme intégré P1 à P5. La section 8 annexe A ; demandes de brevet OPIC 3 299 présente l’évaluation fondée sur les registres 174 / USPTO 19/455 963. d’exécution et l’évaluation énoncé par énoncé des configurations déployées.</p></div>
+  </article>
+
+  <div class="report-foot">
+    <p>Cette page reproduit le texte du rapport PDF. Le PDF fait foi. <a href="/assets/compaiss_research_positioning_paper_execution-gated-inference_architecture-fr.pdf">Télécharger le PDF</a>.</p>
+    <p>Pour toute demande d’acquisition ou d’évaluation institutionnelle : <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a></p>
+  </div>
+
+</main>
+</body>
+</html>

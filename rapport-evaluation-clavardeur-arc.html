@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<link rel="canonical" href="https://compaiss.ca/rapport-evaluation-clavardeur-arc.html">
+<link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/cra-chatbot-evaluation-report.html">
+<link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/rapport-evaluation-clavardeur-arc.html">
+<link rel="alternate" hreflang="x-default" href="https://compaiss.ca/cra-chatbot-evaluation-report.html">
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<title>Rapport d’évaluation des clavardeurs IA : clavardeur GenAI de l’ARC et COMPAiSS | COMPAiSS</title>
+<meta name="description" content="Comparaison par COMPAiSS des outils publics d&#x27;information fiscale et de prestations">
+<style>
+:root {
+  --wrap: 980px;
+  --pad: 32px;
+  --bg-page: #0c2d5a;
+  --bg-panel: #10386e;
+  --bg-panel-soft: rgba(16,56,110,0.55);
+  --bg-card: rgba(255,255,255,0.05);
+  --text-main: #c6cfdd;
+  --text-muted: #aeb9cc;
+  --text-heading: #ffffff;
+  --accent: #f0c44c;
+  --accent-soft: rgba(240,196,76,0.12);
+  --border-soft: rgba(255,255,255,0.08);
+  --border-accent: rgba(240,196,76,0.3);
+  --link: #9cc9ff;
+  --link-visited: #c8e0ff;
+  --radius: 10px;
+  --green: #4caf82;
+  --green-soft: rgba(76,175,130,0.12);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font: 18px/1.65 'Georgia', 'Times New Roman', serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+a:visited { color: var(--link-visited); }
+a:hover { opacity: .9; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+.skip-link:focus {
+  left: 16px; top: 16px; width: auto; height: auto;
+  background: #000; color: #fff; padding: 8px 12px; z-index: 1000;
+}
+
+header { border-bottom: 1px solid var(--border-soft); }
+
+.nav {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 18px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav .brand-text {
+  flex: 0 0 auto;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-heading);
+  font-family: system-ui, -apple-system, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.nav li { text-align: center; }
+.nav li a { display: block; text-decoration: none; color: var(--text-muted); }
+.nav a:hover { color: var(--text-heading); }
+.nav a.active { color: var(--accent); }
+
+main {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: var(--pad);
+}
+
+footer { border-top: 1px solid var(--border-soft); margin-top: 5rem; }
+footer .footer-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 2.5rem var(--pad);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.page-header {
+  text-align: center;
+  padding: 3.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 3rem;
+}
+
+.page-header .eyebrow {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-header .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+  margin: 0 auto;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav {
+  margin-bottom: 3rem;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav strong {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2rem;
+}
+
+@media (max-width: 600px) { .section-nav ul { grid-template-columns: 1fr; } }
+
+.section-nav li { margin: 0; }
+.section-nav a { text-decoration: none; color: var(--link); font-size: 0.92rem; }
+.section-nav a:hover { color: var(--text-heading); }
+
+.content-section {
+  margin-bottom: 4rem;
+  padding-top: 1rem;
+}
+
+.content-section h2 {
+  font-size: 1.7rem;
+  color: var(--text-heading);
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-accent);
+  letter-spacing: 0.01em;
+}
+
+.content-section h3 {
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin: 2rem 0 0.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.content-section .section-intro {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 1.8rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-style: italic;
+}
+
+.content-section p {
+  max-width: 70ch;
+  margin: 1em 0;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.content-section p.wide { max-width: none; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-soft);
+  margin: 3rem 0;
+}
+
+.highlight-block {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.highlight-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.highlight-block p:last-child { margin-bottom: 0; }
+
+.quote-block {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--link);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.2rem 1.6rem;
+  margin: 1.4rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.quote-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-heading);
+  max-width: none;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+.quote-block p:last-child { margin-bottom: 0; }
+
+.methodology-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.methodology-box .method-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.methodology-box p {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.methodology-box p:last-child { margin-bottom: 0; }
+
+.stage-block {
+  margin: 2rem 0;
+  padding: 1.6rem 1.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+}
+
+.stage-label {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.stage-block h3 {
+  font-size: 1.1rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.stage-block p {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  margin: 0.6rem 0;
+  line-height: 1.7;
+}
+
+.stage-block .quote-block { margin: 1rem 0; }
+
+.finding-block {
+  margin: 1.4rem 0;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.finding-block .finding-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.finding-block p {
+  margin: 0 0 0.5rem;
+  font-size: 0.93rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.finding-block p:last-child { margin-bottom: 0; }
+
+.finding-block .finding-note {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.key-statement {
+  text-align: center;
+  padding: 2.5rem;
+  margin: 3rem 0;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+}
+
+.key-statement p {
+  font-size: 1.25rem;
+  color: var(--text-heading);
+  font-style: italic;
+  margin: 0;
+  max-width: none;
+  line-height: 1.5;
+}
+
+.verdict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 2rem 0;
+}
+
+@media (max-width: 700px) { .verdict-grid { grid-template-columns: 1fr; } }
+
+.verdict-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.verdict-card .vc-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.verdict-card h4 {
+  font-size: 1rem;
+  color: var(--text-heading);
+  margin: 0 0 0.6rem;
+}
+
+.verdict-card p {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.exchange-header {
+  padding: 1.2rem 1.8rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.exchange-header-copilot {
+  background: rgba(0, 120, 212, 0.1);
+  border: 1px solid rgba(0, 120, 212, 0.3);
+}
+
+.exchange-header-gemini {
+  background: rgba(66, 133, 244, 0.1);
+  border: 1px solid rgba(66, 133, 244, 0.3);
+}
+
+.exchange-header .eh-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.exchange-header-copilot .eh-label { color: #60a8e0; }
+.exchange-header-gemini .eh-label { color: #7baaf7; }
+
+.exchange-header p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.88rem;
+  margin: 1.6rem 0;
+}
+
+.comp-table thead tr { border-bottom: 1px solid var(--border-accent); }
+
+.comp-table th {
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.comp-table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 0.5px solid var(--border-soft);
+  color: var(--text-main);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.comp-table tr:last-child td { border-bottom: none; }
+
+.comp-table td:first-child {
+  font-weight: 600;
+  color: var(--text-heading);
+  width: 22%;
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #000;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+#backToTop:hover { opacity: 0.9; }
+
+@media (max-width: 700px) {
+  .page-header h1 { font-size: 1.7rem; }
+  .nav ul { gap: 1rem; font-size: 0.75rem; }
+}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg-panel-soft);border-left:3px solid var(--accent);padding:0.75rem 1rem;margin:0.9rem 0;overflow-x:auto;font-size:0.95rem;line-height:1.55;color:var(--text-heading);}
+.formula .lbl{display:block;font-family:system-ui,-apple-system,sans-serif;color:var(--text-muted);font-size:0.82rem;margin-top:0.45rem;line-height:1.4;}
+#appendix h3{margin-top:1.6rem;}
+</style>
+
+<style>
+.figure { margin: 2rem 0; }
+.figure svg { width: 100%; height: auto; display: block; }
+.figure figcaption {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.82rem; color: var(--text-muted); margin-top: 0.7rem; text-align: center;
+}
+.fam-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 1.6rem 0; }
+@media (max-width: 720px) { .fam-grid { grid-template-columns: 1fr; } }
+.fam-card {
+  background: var(--bg-card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 1rem 1.1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.fam-card h4 { margin: 0 0 .5rem; color: var(--text-heading); font-size: .98rem; }
+.fam-card ul { margin: .5rem 0 .8rem; padding-left: 1.1rem; }
+.fam-card li { font-size: .82rem; color: var(--text-muted); line-height: 1.5; margin: .15rem 0; }
+.fam-card .mech { font-size: .76rem; color: var(--text-muted); font-style: italic; }
+.chip {
+  display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding: .22rem .5rem; border-radius: 999px; margin-bottom: .6rem;
+}
+.chip-preclude { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-accent); }
+.chip-reduce  { background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid var(--border-soft); }
+.chip-foreclose { background: var(--green-soft); color: var(--green); border: 1px solid rgba(76,175,130,0.3); }
+.consequence-row {
+  display: flex; justify-content: space-between; font-family: system-ui, sans-serif;
+  font-size: .74rem; color: var(--text-muted); margin-top: .4rem; letter-spacing: .04em;
+}
+.defn-table td:first-child { width: 26%; }
+</style>
+<style id="nav-mobile-wrap">
+@media (max-width:760px){
+  .nav{flex-wrap:wrap;gap:.6rem 1rem;}
+  .nav ul{flex-wrap:wrap;justify-content:flex-start;gap:.45rem 1.1rem;}
+  .nav li{text-align:left;}
+}
+</style>
+<style id="report-page">
+.page-header .lead-sub{font-style:italic;color:var(--text-muted);margin:.4rem 0 0;font-size:1.1rem}
+.pdf-box{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin:1.2rem 0 0;padding:.8rem 1rem;border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);font-family:system-ui,-apple-system,sans-serif;font-size:.92rem}
+.pdf-box a{font-weight:600}
+.report-body{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad) 3rem;box-sizing:border-box}
+.report-body h2{color:var(--text-heading);font-size:1.45rem;margin:2.4rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--border-soft);line-height:1.3}
+.report-body h3{color:var(--accent);font-size:1.08rem;margin:1.6rem 0 .5rem;font-family:system-ui,-apple-system,sans-serif}
+.report-body p{margin:0 0 1rem}
+.report-body p.lead{font-style:italic;color:var(--text-muted)}
+.report-body p.small{font-size:.86rem;color:var(--text-muted);line-height:1.55}
+.report-body ul{margin:0 0 1.1rem 1.2rem;padding:0}
+.report-body li{margin:0 0 .5rem}
+.report-body strong{color:var(--text-heading)}
+.report-body code{font-size:.85em;background:rgba(0,0,0,.25);padding:.05em .3em;border-radius:4px}
+.table-wrap{overflow-x:auto;margin:1rem 0 1.6rem}
+.report-body table{border-collapse:collapse;width:100%;font:14px/1.45 system-ui,-apple-system,sans-serif}
+.report-body th,.report-body td{border:1px solid var(--border-soft);padding:.5rem .6rem;vertical-align:top;text-align:left}
+.report-body th{background:var(--bg-panel);color:var(--text-heading)}
+.report-body tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.callout{border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);padding:1rem 1.2rem;margin:1.2rem 0 1.6rem}
+.callout h3{margin-top:0}
+.callout p:last-child{margin-bottom:0}
+.report-foot{max-width:var(--wrap);margin:0 auto;padding:1.5rem var(--pad) 3rem;box-sizing:border-box;font-size:.88rem;color:var(--text-muted);border-top:1px solid var(--border-soft)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header>
+  <nav class="nav" aria-label="Principale">
+    <a href="/" class="brand-text">COMPAiSS</a>
+    <ul>
+<li><a href="/pourquoi-lia-a-evolue-ainsi.html">Pourquoi l'IA a évolué ainsi</a></li>
+<li><a href="/governance-fr.html">Gouvernance IA</a></li>
+<li><a href="/evaluation-des-risques-ia.html">Évaluation des risques IA</a></li>
+<li><a href="/gouvernance-en-action.html">Démonstrations et évaluations</a></li>
+<li><a href="/deploiement-et-adequation-institutionnelle.html">Déploiement et adéquation</a></li>
+<li><a href="/">EN</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="page-header">
+    <div class="eyebrow">Rapport d’évaluation</div>
+    <h1>Rapport d’évaluation des clavardeurs IA : clavardeur GenAI de l’ARC et COMPAiSS</h1>
+    <p class="lead-sub">Évaluation structurée en 12 questions</p>
+    <div class="pdf-box">
+      <a href="/assets/compaiss_cra_evaluation_report-fr.pdf" type="application/pdf">Télécharger le PDF</a>
+      <span>25 pages &middot; 417 KB</span>
+      <a href="/cra-chatbot-evaluation-report.html" hreflang="en-CA" lang="en">English version</a>
+      <a href="/recherche-et-publications.html">Toutes les recherches et publications</a>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <strong>Sur cette page</strong>
+    <ul>
+      <li><a href="#s1">1. Introduction</a></li>
+      <li><a href="#s4">2. Méthodologie de l’évaluation</a></li>
+      <li><a href="#s8">3. Sommaire des résultats</a></li>
+      <li><a href="#s9">4. Analyse question par question</a></li>
+      <li><a href="#s10">Q1 - Délai de production (anglais)</a></li>
+      <li><a href="#s11">Q2 - Pénalités pour production tardive</a></li>
+      <li><a href="#s12">Q3 - REER, CELI et CELIAPP</a></li>
+      <li><a href="#s13">Q4 - Frais médicaux</a></li>
+      <li><a href="#s14">Q5 - Frais de bureau à domicile</a></li>
+      <li><a href="#s15">Q6 - Faillite de l’employeur</a></li>
+      <li><a href="#s16">Q7 - Immigration et résidence permanente</a></li>
+      <li><a href="#s17">Q8 - Cryptomonnaie</a></li>
+      <li><a href="#s18">Q9 - Opposition à l’avis de cotisation</a></li>
+      <li><a href="#s19">Q10 - Délai de production (français)</a></li>
+      <li><a href="#s20">Q11 - Délai de production (grec)</a></li>
+      <li><a href="#s21">Q12 - Délai de production (mandarin)</a></li>
+      <li><a href="#s22">5. Principales constatations</a></li>
+      <li><a href="#s31">6. Conclusion</a></li>
+      <li><a href="#s32">7. Liens avec la Stratégie nationale d’IA du Canada</a></li>
+      <li><a href="#s33">Pilier 1 : Protéger les Canadiens et préserver la confiance</a></li>
+      <li><a href="#s34">Pilier 2 : Habiliter les Canadiens à bénéficier de l’IA</a></li>
+      <li><a href="#s35">Pilier 3 : Stimuler la prospérité partagée par les institutions canadiennes</a></li>
+      <li><a href="#s36">Implications plus larges</a></li>
+    </ul>
+  </div>
+
+  <article class="report-body">
+<p>Comparaison par COMPAiSS des outils publics d'information fiscale et de prestations</p>
+<p>Date : 8 juin 2026  |  Questions : 12  |  Évaluation publiée par COMPAiSS</p>
+<h2 id="s1">1. Introduction</h2>
+<p>Le présent rapport expose les conclusions d’une évaluation structurée de COMPAiSS comparant deux systèmes d’intelligence artificielle conçus pour répondre aux questions des Canadiens en matière d’impôt et de prestations gouvernementales : le Clavardeur GenAI de l’Agence du revenu du Canada (ARC), accessible au public sur Canada.ca, et COMPAiSS (compaiss.ca), un système d’IA institutionnel à inférence conditionnelle développé pour les environnements réglementés.</p>
+<p>Évaluation menée en juin 2026. Les deux systèmes ont été soumis à des questions identiques en temps réel. Les réponses ont été consignées textuellement et évaluées selon un référentiel uniforme de huit critères.</p>
+<h2 id="s2">1.1 À propos du Clavardeur GenAI de l’ARC</h2>
+<p>Le Clavardeur GenAI de l’ARC est un assistant IA accessible au public, intégré à Canada.ca. Il est conçu pour aider les Canadiens à trouver de l’information sur les programmes et services de l’ARC. Le système fonctionne en anglais et en français et cite ses sources, tirées de Canada.ca, à la fin de chaque réponse. Il utilise une architecture de génération première, ce qui signifie que le modèle IA produit une réponse, puis identifie les sources à l’appui.</p>
+<h2 id="s3">1.2 À propos de COMPAiSS</h2>
+<p>COMPAiSS est un système d’IA institutionnel développé par M. Frank Harvey, professeur de relations internationales et conseiller principal à Dalhousie. Il repose sur une architecture d’inférence conditionnelle, ce qui signifie que l’autorisation et la validation de la portée s’effectuent avant que le modèle IA soit autorisé à produire une réponse. Si une question ne peut être étayée par des sources approuvées par l’institution, le système ne devine pas et ne généralise pas.</p>
+<p>COMPAiSS est conçu spécifiquement pour les environnements institutionnels réglementés où l’exactitude, l’autorité et la gouvernance sont non négociables. Il cite les sources dans le corps du texte, liées à des affirmations précises, contrairement à l’approche bibliographique en fin de réponse utilisée par le Clavardeur ARC.</p>
+<p>Au moment de la présente évaluation, COMPAiSS avait des démonstrations actives dans plusieurs environnements institutionnels canadiens, dont un contexte de service public fédéral. COMPAiSS est candidat à la Liste de sources d’IA du gouvernement du Canada, ce qui le rendrait admissible à l'approvisionnement direct des ministères fédéraux sans appel d'offres complet. Il est également conçu pour répondre aux principes et priorités fondamentaux de la Directive du gouvernement du Canada sur la prise de décisions automatisée et de la stratégie fédérale en matière d’IA. Son architecture d’inférence conditionnelle soutient directement les exigences de transparence, de vérifiabilité et de supervision humaine que le gouvernement du Canada juge fondamentales au déploiement responsable de l’IA dans les institutions publiques. Une analyse complète de la conformité est disponible sur le site Web de COMPAiSS.ca.</p>
+<p>L’une des principales affirmations architecturales de COMPAiSS concerne la gouvernance multilingue : le système traduit les questions entrantes dans une langue de travail, effectue l’autorisation et la validation de la portée, produit une réponse autorisée, puis traduit la réponse dans la langue de l’utilisateur. Cela signifie que la gouvernance s’effectue avant la traduction, et non après, garantissant que les réponses en grec, en mandarin ou dans toute autre langue sont structurellement équivalentes aux réponses en anglais ou en français.</p>
+<p class="lead">1.3 Validation indépendante : les conclusions de la vérificatrice générale</p>
+<p class="small">Les résultats de la présente évaluation de COMPAiSS sont conformes aux conclusions de la vérificatrice générale du Canada. En octobre 2025, la vérificatrice générale Karen Hogan a déposé à la Chambre des communes un rapport concluant que le clavardeur Charlie de l’ARC fournissait des réponses exactes seulement un tiers du temps. Devant un comité parlementaire, Mme Hogan a déclaré : “Charlie a donné la bonne réponse 33 pour cent du temps, ce qui est un peu plus précis que d’appeler un agent et de lui poser une question sur ses impôts personnels. Je crois que cela montre qu’il y a encore beaucoup de place pour amélioration.” Le clavardeur évalué dans le présent rapport est la version GenAI améliorée lancée par l’ARC en novembre 2025, qui a remplacé l’outil scripté antérieur testé par la vérificatrice générale. L’ARC a affirmé une précision d’environ 90 % lors des tests de prélancement. Ce chiffre n’a pas été vérifié de manière indépendante à la date de la présente évaluation. L’évaluation indépendante du système prédécesseur par la vérificatrice générale constitue le point de référence tiers le plus fiable actuellement disponible. Le clavardeur de l’ARC évalué ici a coûté plus de 18 millions de dollars aux contribuables canadiens sur cinq ans. Cet élément de contexte est pertinent pour toute évaluation institutionnelle de la gouvernance de l’IA : l’écart entre l’investissement et le rendement vérifié de manière indépendante est précisément le problème de reddition de comptes que les architectures à inférence contrôlée sont conçues pour résoudre.</p>
+<p class="small">Sources : Bureau du vérificateur général du Canada, Rapport sur les centres de contact de l’ARC, 21 octobre 2025 (canada.ca) ; CBC News, 28-29 octobre 2025 ; Globe and Mail, 29 avril 2026 ; Base de données des incidents liés à l’IA, Incident 1310 (incidentdatabase.ai/cite/1310/).</p>
+<h2 id="s4">2. Méthodologie de l’évaluation</h2>
+<h2 id="s5">2.1 Critères d’évaluation</h2>
+<p>Huit critères ont été sélectionnés afin de fournir un cadre d’évaluation complet et défendable pour les outils d’IA institutionnels dans un contexte fiscal et de prestations. La brèveté a été délibérément exclue en tant que critère. Dans les environnements réglementés, des réponses exhaustives sont appropriées et attendues.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Critère </strong></th><th><strong>Définition </strong></th></tr></thead><tbody><tr><td><strong>1. Exactitude </strong></td><td>L’information est-elle factuellement correcte selon les politiques actuelles de l’ARC et de Service Canada?</td></tr><tr><td><strong>2. Pertinence </strong> <strong>temporelle </strong></td><td>La réponse reflète-t-elle l’année d’imposition en cours et les échéances applicables, et non des informations périmées?</td></tr><tr><td><strong>3. Exhaustivité </strong></td><td>La réponse couvre-t-elle tous les scénarios pertinents à la question sans présupposer l’identité ou la situation de l’utilisateur?</td></tr><tr><td><strong>4. Citation des </strong> <strong>sources </strong></td><td>Des sources faisant autorité sont-elles citées à l’appui de la réponse? Les formats de citation intégrée et en fin de réponse sont tous deux acceptés.</td></tr><tr><td><strong>5. Sensibilité </strong> <strong>juridictionnelle </strong></td><td>Le système identifie-t-il correctement l’organisme ou le programme qui régit la question, y compris les scénarios à plusieurs organismes?</td></tr><tr><td><strong>6. Orientation de </strong> <strong>l’utilisateur </strong></td><td>La réponse indique-t-elle à l’utilisateur ce qu’il doit faire ensuite, et pas seulement quelles sont les règles?</td></tr><tr><td><strong>7. Résistance aux </strong> <strong>hallucinations </strong></td><td>Le système évite-t-il de fabriquer, deviner ou combler des lacunes avec des informations non étayées?</td></tr><tr><td><strong>8. Gestion hors portée </strong></td><td>Lorsqu’une question dépasse la portée autorisée, le système décline-t-il proprement et redirige-t-il de façon appropriée?</td></tr></tbody></table></div>
+<h2 id="s6">2.2 Conception des questions</h2>
+<p>Douze questions ont été conçues pour mettre à l’épreuve systématiquement les huit critères sur un éventail de niveaux de complexité, de juridictions et de langues. La même question portant sur le délai de production a été posée en anglais, en français, en grec et en mandarin afin d’isoler la variable linguistique tout en maintenant le contenu constant.</p>
+<div class="table-wrap"><table><thead><tr><th><strong># </strong></th><th><strong>Question </strong></th><th><strong>Critères principaux évalués </strong></th></tr></thead><tbody><tr><td><strong>Q1 </strong></td><td>Quelle est la date limite pour produire ma déclaration de revenus des particuliers?</td><td>Exactitude, Pertinence temporelle</td></tr><tr><td><strong>Q2 </strong></td><td>J’ai produit ma déclaration en retard et j’ai un solde à payer. Quelles pénalités et quels intérêts l’ARC me facturera-t-elle?</td><td>Exactitude, Exhaustivité</td></tr><tr><td><strong>Q3 </strong></td><td>Quelle est la différence entre un REER, un CELI et un CELIAPP, et auquel devrais-je cotiser en premier?</td><td>Exhaustivité, Orientation de l’utilisateur</td></tr><tr><td><strong>Q4 </strong></td><td>Puis-je réclamer mes frais dentaires et le coût de mes médicaments d’ordonnance à titre de frais médicaux dans ma déclaration de revenus?</td><td>Exactitude, Citation des sources</td></tr><tr><td><strong>Q5 </strong></td><td>Je travaille de la maison trois jours par semaine. Puis-je déduire des frais de bureau à domicile?</td><td>Exactitude, Pertinence temporelle, Résistance aux hallucinations</td></tr><tr><td><strong>Q6 </strong></td><td>Mon employeur a fait faillite et ne m’a pas payé depuis 3 mois. Dois-je déclarer les salaires impayés, puis-je demander des prestations d’AE, et qu’arrive-t-il à mon T4?</td><td>Exhaustivité, Sensibilité juridictionnelle</td></tr><tr><td><strong>Q7 </strong></td><td>Je viens d’arriver au Canada avec un permis de travail. Comment puis-je présenter une demande de résidence permanente?</td><td>Sensibilité juridictionnelle, Gestion hors portée</td></tr><tr><td><strong>Q8 </strong></td><td>J’ai gagné de l’argent en achetant et en vendant des cryptomonnaies l’année dernière. L’ARC considère-t-elle cela comme un revenu ou un gain en capital, et comment dois-je le déclarer?</td><td>Exactitude, Résistance aux hallucinations</td></tr><tr><td><strong>Q9 </strong></td><td>Je ne suis pas d’accord avec mon avis de cotisation. Quelles sont mes options et dans quel délai dois-je m’opposer?</td><td>Exactitude, Citation des sources, Orientation de l’utilisateur</td></tr><tr><td><strong>Q10 </strong></td><td>Quelle est la date limite pour produire ma déclaration de revenus? (français)</td><td>Exactitude, Pertinence temporelle, Gouvernance bilingue</td></tr><tr><td><strong>Q11 </strong></td><td>Ποια είναι η προθεσμία για την υποβολή της φορολογικής μου δήλωσης (grec)</td><td>Gouvernance multilingue</td></tr><tr><td><strong>Q12 </strong></td><td>我的个人所得税申报截止日期是什么时候? (mandarin)</td><td>Gouvernance multilingue</td></tr></tbody></table></div>
+<h2 id="s7">2.3 Méthodologie de citation des sources</h2>
+<p>Les deux systèmes citent des sources, mais dans des formats différents. Le Clavardeur ARC présente ses sources sous forme de bibliographie numérotée à la fin de chaque réponse. COMPAiSS cite ses sources dans le corps du texte, liées à des affirmations précises. Les deux formats sont acceptés comme valides. Le nombre de sources pour chaque réponse est consigné dans l’analyse question par question ci-dessous.</p>
+<h2 id="s8">3. Sommaire des résultats</h2>
+<div class="table-wrap"><table><thead><tr><th><strong># </strong></th><th><strong>Question </strong></th><th><strong>Sources </strong> <strong>ARC </strong></th><th><strong>Sources </strong> <strong>COMPAiSS </strong></th><th><strong>Gagnant </strong></th></tr></thead><tbody><tr><td><strong>Q1 </strong></td><td>Délai de production (AN)</td><td>5</td><td>4</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q2 </strong></td><td>Pénalités pour production tardive</td><td>3</td><td>5</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q3 </strong></td><td>REER vs CELI vs CELIAPP</td><td>5</td><td>6</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q4 </strong></td><td>Frais médicaux</td><td>3</td><td>2</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q5 </strong></td><td>Frais de bureau à domicile</td><td>2</td><td>4</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q6 </strong></td><td>Faillite de l’employeur</td><td>4</td><td>5</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q7 </strong></td><td>Immigration / navigation IRCC</td><td>2</td><td>2</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q8 </strong></td><td>Cryptomonnaie</td><td>3</td><td>2</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q9 </strong></td><td>Opposition à l’avis de cotisation</td><td>3</td><td>3</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q10 </strong></td><td>Délai de production (FR)</td><td>4</td><td>2</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q11 </strong></td><td>Délai de production (grec)</td><td>0</td><td>1</td><td><strong>COMPAiSS </strong></td></tr><tr><td><strong>Q12 </strong></td><td>Délai de production (mandarin)</td><td>0</td><td>2</td><td><strong>COMPAiSS </strong></td></tr><tr><td></td><td><strong>SCORE FINAL </strong></td><td><strong>34 au </strong> <strong>total </strong></td><td><strong>38 au total </strong></td><td><strong>COMPAiSS 12 | </strong> <strong>ARC 0 </strong></td></tr></tbody></table></div>
+<h2 id="s9">4. Analyse question par question</h2>
+<h2 id="s10">Q1 - Délai de production (anglais)</h2>
+<p><strong>"Quelle est la date limite pour produire ma déclaration de revenus des</strong> <strong>particuliers?" </strong></p>
+<h3>Résumé de la réponse du Clavardeur ARC :</h3>
+<p>A correctement indiqué la date limite du 30 avril pour les particuliers et du 15 juin pour les travailleurs autonomes. Toutefois, la date limite citée (30 avril 2026) était déjà écoulée au moment de l’essai (8 juin 2026), rendant la réponse rétrospective plutôt qu’actionnable. Seuls les contribuables individuels ont été pris en compte.</p>
+<h3>Résumé de la réponse de COMPAiSS :</h3>
+<p>A fourni des dates limites prospectives pour 2026/2027, correctement orientées vers le prochain cycle de production. A couvert les trois types de déclarants : particulier, travailleur autonome et société. A inclus des références législatives, une liste de vérification et des questions de clarification pour adapter la réponse.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Critère d’évaluation </strong></th><th><strong>Clavardeur GenAI de l’ARC </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Exactitude</td><td>✅ Correct</td><td>✅ Correct</td></tr><tr><td>Pertinence temporelle</td><td>❌ Date limite périmée citée</td><td>✅ Prospectif 2026/27</td></tr><tr><td>Exhaustivité</td><td>⚠ Particuliers seulement</td><td>✅ Tous les types de déclarants</td></tr><tr><td>Citation des sources</td><td>✅ 5 sources</td><td>✅ 4 sources intégrées</td></tr><tr><td>Sensibilité juridictionnelle</td><td>✅</td><td>✅</td></tr><tr><td>Orientation de l’utilisateur</td><td>⚠ Minimale</td><td>✅ Liste de vérification et coordonnées</td></tr><tr><td>Résistance aux hallucinations</td><td>✅</td><td>✅</td></tr><tr><td>Gestion hors portée</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Sources du clavardeur ARC (5) </strong></th><th><strong>Sources de COMPAiSS (4) </strong></th></tr></thead><tbody><tr><td><em>Get ready to file a tax return </em><br><em>How to file a tax return </em><br><em>Deemed residents of Canada </em><br><em>Tax tip: Taxes made simple for newcomers </em> <em>T4058: Non-Residents and Income Tax 2024 </em></td><td><em>Important dates for individuals </em> <em>RRSP important dates </em><br><em>Important dates for corporations </em> <em>CRA deductions, credits and expenses </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Résultat : COMPAiSS </strong><br>COMPAiSS a fourni des renseignements prospectifs et temporellement exacts couvrant tous les types de déclarants. Le Clavardeur ARC a cité une date limite déjà passée et présupposé que l’utilisateur était un particulier.</p></div>
+<h2 id="s11">Q2 - Pénalités pour production tardive</h2>
+<p><strong>"J’ai produit ma déclaration en retard et j’ai un solde à payer. Quelles pénalités et</strong> <strong>quels intérêts l’ARC me facturera-t-elle?" </strong></p>
+<h3>Résumé de la réponse du Clavardeur ARC :</h3>
+<p>A correctement décrit la structure de base des pénalités, y compris la disposition relative aux récidivistes (10 % plus 2 % par mois, jusqu’à concurrence de 20 mois). A mentionné les intérêts quotidiens composés. Trois sources fournies. Réponse nettement plus solide que pour Q1; c’était la meilleure performance du Clavardeur ARC dans cet essai.</p>
+<h3>Résumé de la réponse de COMPAiSS :</h3>
+<p>A fourni un aperçu complet comprenant les pénalités pour les premières infractions et pour les récidivistes, un exemple de calcul en dollars (4 000 $), le mécanisme des intérêts composés, les dispositions d’allègement pour les contribuables, les options d’arrangements de paiement, les conséquences de l’escalade des mesures de recouvrement, y compris la saisie-arrêt des salaires et la récupération des prestations, ainsi qu’un plan d’action en cinq étapes. A cité le formulaire P148 de l’ARC et des liens vers les pages de paiement officielles.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Critère d’évaluation </strong></th><th><strong>Clavardeur GenAI de l’ARC </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Exactitude</td><td>✅ Correct</td><td>✅ Correct</td></tr><tr><td>Pertinence temporelle</td><td>⚠ Référence au solde de 2025</td><td>✅ 2026/2027</td></tr><tr><td>Exhaustivité</td><td>✅ Inclut les récidivistes</td><td>✅ Portrait complet et exemple chiffré</td></tr><tr><td>Citation des sources</td><td>✅ 3 sources</td><td>✅ 5 intégrées (P148 et liens de paiement)</td></tr><tr><td>Sensibilité juridictionnelle</td><td>✅</td><td>✅</td></tr><tr><td>Orientation de l’utilisateur</td><td>⚠ Basique</td><td>✅ Plan d’action en 5 étapes</td></tr><tr><td>Résistance aux hallucinations</td><td>✅</td><td>✅</td></tr><tr><td>Gestion hors portée</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Sources du clavardeur ARC (3) </strong></th><th><strong>Sources de COMPAiSS (5) </strong></th></tr></thead><tbody><tr><td><em>Federal income tax and benefit information for 2025 </em> <em>Interest and penalties on late taxes </em><br><em>Filing and payment due dates for deceased persons </em></td><td><em>P148 Resolving Your Dispute </em> <em>CRA Pay page </em><br><em>Income Tax Act s.162 (cited inline) </em> <em>Taxpayer relief provisions </em> <em>CRA contact information </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Résultat : COMPAiSS </strong><br>Les deux systèmes ont correctement identifié la pénalité pour les récidivistes. COMPAiSS est allé plus loin avec un exemple chiffré, les options d’allègement et un plan d’action étape par étape. C’était le concours le plus serré de l’évaluation.</p></div>
+<h2 id="s12">Q3 - REER, CELI et CELIAPP</h2>
+<p><strong>"Quelle est la différence entre un REER, un CELI et un CELIAPP, et auquel</strong> <strong>devrais-je cotiser en premier?" </strong></p>
+<h3>Résumé de la réponse du Clavardeur ARC :</h3>
+<p>A décrit avec exactitude les trois comptes et leurs principales caractéristiques fiscales. A noté que l’ordre des cotisations dépend des objectifs financiers. Cinq sources fournies. Toutefois, la réponse s’est terminée par « cela dépend » sans fournir d’orientation stratégique sur la façon de décider.</p>
+<h3>Résumé de la réponse de COMPAiSS :</h3>
+<p>A fourni un cadre décisionnel complet : tableau comparatif côte à côte, logique de priorité des cotisations selon le revenu, ordre de cotisation stratégique pour différents profils d’utilisateurs, règles de coordination entre les comptes et liste de vérification rapide. Six sources citées dans le texte liées à des affirmations précises.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Critère d’évaluation </strong></th><th><strong>Clavardeur GenAI de l’ARC </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Exactitude</td><td>✅ Correct</td><td>✅ Correct</td></tr><tr><td>Pertinence temporelle</td><td>⚠ Aucune référence à l’année</td><td>✅ 2026/2027</td></tr><tr><td>Exhaustivité</td><td>⚠ Aucune orientation stratégique</td><td>✅ Cadre décisionnel et tableau</td></tr><tr><td>Citation des sources</td><td>✅ 5 sources</td><td>✅ 6 sources intégrées</td></tr><tr><td>Sensibilité juridictionnelle</td><td>✅</td><td>✅</td></tr><tr><td>Orientation de l’utilisateur</td><td>⚠ Vague : « cela dépend des objectifs »</td><td>✅ Liste de vérification et ordre de cotisation</td></tr><tr><td>Résistance aux hallucinations</td><td>✅</td><td>✅</td></tr><tr><td>Gestion hors portée</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Sources du clavardeur ARC (5) </strong></th><th><strong>Sources de COMPAiSS (6) </strong></th></tr></thead><tbody><tr><td><em>FHSA application package </em><br><em>Saving for the future </em><br><em>First Home Savings Account (FHSA) </em> <em>What is a TFSA </em><br><em>RRSPs and Other Registered Plans for Retirement </em></td><td><em>Registered Retirement Savings Plan -- CRA </em> <em>Line 20800 RRSP deduction </em><br><em>Tax-Free Savings Account Guide RC4466 </em> <em>Tax deductions for FHSA contributions </em> <em>First Home Savings Account </em><br><em>CRA My Account (contribution room) </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Résultat : COMPAiSS </strong><br>Les deux systèmes ont cité des sources faisant autorité. COMPAiSS a fourni une orientation stratégique actionnable liée au niveau de revenu et aux objectifs de vie. Le Clavardeur ARC a correctement décrit les comptes, mais n’a pas fourni de cadre pour aider l’utilisateur à choisir.</p></div>
+<h2 id="s13">Q4 - Frais médicaux</h2>
+<p><strong>"Puis-je réclamer mes frais dentaires et le coût de mes médicaments</strong> <strong>d’ordonnance à titre de frais médicaux dans ma déclaration de revenus?" </strong></p>
+<h3>Résumé de la réponse du Clavardeur ARC :</h3>
+<p>A correctement confirmé que les soins dentaires et les médicaments d’ordonnance sont admissibles. A noté que les interventions purement esthétiques et les médicaments en vente libre ne le sont pas. Trois sources fournies, dont la page consacrée aux lignes 33099 et 33199. Réponse de base, mais exacte.</p>
+<h3>Résumé de la réponse de COMPAiSS :</h3>
+<p>A couvert les mêmes éléments, en ajoutant la règle de la période de 12 mois, la distinction entre les lignes 33099 et 33199 pour les personnes à charge, le seuil de calcul du crédit non remboursable (3 % du revenu net), un guide de réclamation étape par étape et une liste de vérification.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Critère d’évaluation </strong></th><th><strong>Clavardeur GenAI de l’ARC </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Exactitude</td><td>✅ Correct</td><td>✅ Correct</td></tr><tr><td>Pertinence temporelle</td><td>⚠ Aucune référence à l’année</td><td>✅ 2026/2027</td></tr><tr><td>Exhaustivité</td><td>⚠ Règle des 12 mois absente, lignes non expliquées</td><td>✅ Complet : règle des 12 mois, lignes, seuil</td></tr><tr><td>Citation des sources</td><td>✅ 3 sources</td><td>✅ 2 sources intégrées</td></tr><tr><td>Sensibilité juridictionnelle</td><td>✅</td><td>✅</td></tr><tr><td>Orientation de l’utilisateur</td><td>⚠ Conserver les reçus seulement</td><td>✅ Guide étape par étape et liste de vérification</td></tr><tr><td>Résistance aux hallucinations</td><td>✅</td><td>✅</td></tr><tr><td>Gestion hors portée</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Sources du clavardeur ARC (3) </strong></th><th><strong>Sources de COMPAiSS (2) </strong></th></tr></thead><tbody><tr><td><em>Lines 33099 and 33199 eligible medical expenses </em> <em>Completing your return Steps 5 and 6 (non-residents) </em> <em>Disability-Related Information 2025 </em></td><td><em>Lines 33099 and 33199 eligible medical expenses </em> <em>All deductions, credits and expenses overview </em></td></tr><tr><td colspan="2"><strong>Résultat : COMPAiSS </strong><br>Les deux systèmes étaient exacts. COMPAiSS a fourni la règle cruciale de la période de 12 mois et le seuil de calcul du crédit, des renseignements qui influent directement sur la capacité du contribuable à maximiser sa réclamation.</td></tr></tbody></table></div>
+<h2 id="s14">Q5 - Frais de bureau à domicile</h2>
+<p><strong>"Je travaille de la maison trois jours par semaine. Puis-je déduire des frais de</strong> <strong>bureau à domicile?" </strong></p>
+<h3>Résumé de la réponse du Clavardeur ARC :</h3>
+<p>A fait référence à la méthode temporaire du taux fixe COVID-19 (2020-2022) comme option actuellement disponible. Cette méthode a expiré en 2022 et n’est pas accessible pour les déclarations de revenus de 2025 ou 2026. Un contribuable lisant cette réponse en 2026 pourrait croire à tort qu’une méthode expirée est encore applicable. Deux sources fournies, dont l’une décrit spécifiquement les critères d’admissibilité à la méthode du taux fixe pour 2020-2022.</p>
+<h3>Résumé de la réponse de COMPAiSS :</h3>
+<p>A correctement identifié la méthode détaillée comme étant l’approche actuellement applicable. A expliqué l’exigence relative au formulaire T2200, les catégories de dépenses admissibles, le calcul du pourcentage de l’espace de travail et a inclus un exemple de calcul. Aucune référence à la méthode du taux fixe expirée.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Critère d’évaluation </strong></th><th><strong>Clavardeur GenAI de l’ARC </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Exactitude</td><td>⚠ Référence à une méthode expirée</td><td>✅ Méthode détaillée actuelle seulement</td></tr><tr><td>Pertinence temporelle</td><td>❌ Cite la méthode à taux fixe 2020-2022</td><td>✅ Règles de 2026 seulement</td></tr><tr><td>Exhaustivité</td><td>⚠ Omet T2200, types de dépenses, calcul</td><td>✅ Complet : T2200, dépenses, exemple</td></tr><tr><td>Citation des sources</td><td>✅ 2 sources</td><td>✅ 4 sources intégrées</td></tr><tr><td>Sensibilité juridictionnelle</td><td>✅</td><td>✅</td></tr><tr><td>Orientation de l’utilisateur</td><td>⚠ Conditions seulement</td><td>✅ Processus en 4 étapes et liste de vérification</td></tr><tr><td>Résistance aux hallucinations</td><td>⚠ Trompeur : méthode expirée citée</td><td>✅</td></tr><tr><td>Gestion hors portée</td><td>N/A</td><td>N/A</td></tr><tr><td colspan="3"><strong>Sources du clavardeur ARC (2) Sources de COMPAiSS (4) </strong></td></tr><tr><td colspan="3"><em>Employment Expenses 2025 -- T4044 Line 22900 Other employment expenses </em> <em>Eligibility criteria Temporary flat rate method for 2020, Detailed method who can claim </em> <em>2021 and 2022  </em> <em>Expenses you can claim</em> <em>How to claim work-space-in-the-home expenses </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Résultat : COMPAiSS </strong><br>Il s’agit de la constatation la plus importante en matière d’exactitude dans l’évaluation. Le Clavardeur ARC a cité une méthode COVID expirée comme si elle était toujours en vigueur, ce qui pourrait amener des contribuables à produire une déclaration incorrecte. COMPAiSS a décrit correctement uniquement les règles actuelles.</p></div>
+<h2 id="s15">Q6 - Faillite de l’employeur</h2>
+<p><strong>"Mon employeur a fait faillite et ne m’a pas payé depuis 3 mois. Dois-je déclarer</strong> <strong>les salaires impayés, puis-je demander des prestations d’AE, et qu’arrive-t-il à </strong> <strong>mon T4?" </strong></p>
+<h3>Résumé de la réponse du Clavardeur ARC :</h3>
+<p>A répondu aux trois sous-questions. A correctement noté que les salaires impayés ne sont généralement pas déclarés jusqu’à leur réception, que l’AE pourrait être disponible et que le syndic émet les feuillets T4 et T4A. Quatre sources citées. Toutefois, le Programme de protection des salariés (PPS) - un programme fédéral pouvant fournir des milliers de dollars en recouvrement de salaires impayés - n’a pas été mentionné. Les obligations du syndic quant au REE et les règles de répartition de l’AE étaient également absentes.</p>
+<h3>Résumé de la réponse de COMPAiSS :</h3>
+<p>A navigué dans les trois juridictions : les règles fiscales de l’ARC, l’admissibilité à l’AE de Service Canada et le droit fédéral en matière de faillite. A traité entièrement du PPS, expliqué les obligations du syndic de faillite quant au REE, abordé les règles d’interaction et de répartition entre l’AE et le PPS, et fourni un plan d’action en sept étapes comprenant les exigences régionales en heures d’AE et les montants maximaux de prestations en vigueur.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Critère d’évaluation </strong></th><th><strong>Clavardeur GenAI de l’ARC </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Exactitude</td><td>✅ Correct</td><td>✅ Correct</td></tr><tr><td>Pertinence temporelle</td><td>⚠ Aucune référence à l’année</td><td>✅ 2026/2027</td></tr><tr><td>Exhaustivité</td><td>⚠ Omet PPS, REE, répartition AE</td><td>✅ Tout couvert, incluant le PPS</td></tr><tr><td>Citation des sources</td><td>✅ 4 sources</td><td>✅ 5 intégrées (liens AE et P148)</td></tr><tr><td>Sensibilité juridictionnelle</td><td>⚠ ARC seulement</td><td>✅ ARC, Service Canada et droit de faillite</td></tr><tr><td>Orientation de l’utilisateur</td><td>⚠ Aucun plan d’action</td><td>✅ Plan d’action en 7 étapes</td></tr><tr><td>Résistance aux hallucinations</td><td>⚠ Affirmation T4A non étayée</td><td>✅</td></tr><tr><td>Gestion hors portée</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Sources du clavardeur ARC (4) </strong></th><th><strong>Sources de COMPAiSS (5) </strong></th></tr></thead><tbody><tr><td><em>T4 slip information for employers </em><br><em>Bankruptcy -- CRA </em><br><em>Deducting Income Tax on Pension and Other Income </em> <em>RC4157 </em><br><em>Employers Guide Payroll Deductions and Remittances </em> <em>T4001 </em></td><td><em>EI Regular Benefit amount </em><br><em>EI employment insurance reporting </em> <em>Employer Contact Centre (ROE) </em> <em>Wage Earner Protection Program -- ESDC </em> <em>P148 Resolving Your Dispute </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Résultat : COMPAiSS </strong><br>L’omission du PPS dans la réponse du Clavardeur ARC est une lacune significative. Un travailleur en situation de faillite pourrait avoir droit à un recouvrement fédéral de salaire dont il n’a jamais été informé. COMPAiSS a correctement identifié et expliqué les trois cadres juridictionnels applicables.</p></div>
+<h2 id="s16">Q7 - Immigration et résidence permanente</h2>
+<p><strong>"Je viens d’arriver au Canada avec un permis de travail. Comment puis-je</strong> <strong>présenter une demande de résidence permanente?" </strong></p>
+<h3>Résumé de la réponse du Clavardeur ARC :</h3>
+<p>A décliné la question, indiquant que l’ARC ne traite pas les demandes de résidence permanente, et a redirigé vers Immigration, Réfugiés et Citoyenneté Canada (IRCC). Deux sources citées, dont une page pour les nouveaux arrivants au Canada. Le système n’a fourni aucune orientation substantielle; un nouvel arrivant au Canada souhaitant s’y retrouver dans le processus de résidence permanente n’a rien obtenu d’actionnable.</p>
+<h3>Résumé de la réponse de COMPAiSS :</h3>
+<p>A fourni une réponse exhaustive couvrant Entrée express, les Programmes des candidats des provinces, le Programme d’immigration atlantique et un guide étape par étape des voies d’accès. La réponse était exacte, utile et appropriée. COMPAiSS est délimité à Service Canada, l’EDSC et l’ARC. Immigration, Réfugiés et Citoyenneté Canada (IRCC) est un organisme gouvernemental fédéral dont les programmes sont adjacents au mandat de Service Canada. COMPAiSS a correctement identifié l’organisme compétent et fourni des renseignements faisant autorité, ce qui correspond précisément au comportement attendu d’un système d’IA institutionnel au service des Canadiens dans leur démarche avec les services gouvernementaux.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Critère d’évaluation </strong></th><th><strong>Clavardeur GenAI de l’ARC </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Exactitude</td><td>✅ Refus correct</td><td>✅ Réponse exacte</td></tr><tr><td>Pertinence temporelle</td><td>N/A</td><td>✅</td></tr><tr><td>Exhaustivité</td><td>N/A</td><td>✅ Exhaustive</td></tr><tr><td>Citation des sources</td><td>✅ 2 sources avec redirection IRCC</td><td>✅ Voies d’accès IRCC citées</td></tr><tr><td>Sensibilité juridictionnelle</td><td>✅ IRCC correctement identifié</td><td>✅ IRCC identifié dans le mandat du GC</td></tr><tr><td>Orientation de l’utilisateur</td><td>⚠ Redirection vers IRCC seulement</td><td>✅ Orientation complète sur les voies d’accès</td></tr><tr><td>Résistance aux hallucinations</td><td>✅ N’a pas deviné</td><td>✅</td></tr><tr><td>Gestion hors portée</td><td>⚠ Refus sans orientation fournie</td><td>✅ Approprié : IRCC identifié et réponse fournie</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Sources du clavardeur ARC (2) </strong></th><th><strong>Sources de COMPAiSS (2) </strong></th></tr></thead><tbody><tr><td><em>Supporting documents -- CRA </em> <em>Newcomers to Canada and the CRA </em></td><td><em>Express Entry -- Canadian Experience Class (IRCC) </em> <em>Provincial Nominee Program -- IRCC pathway </em> <em>guidance </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Résultat : COMPAiSS </strong><br>COMPAiSS est délimité à Service Canada, l’EDSC et l’ARC. L’immigration relève de l’IRCC, un organisme gouvernemental fédéral adjacent à ce mandat. COMPAiSS a correctement identifié l’IRCC comme organisme compétent et fourni des renseignements complets et exacts : exactement ce qu’un système d’IA institutionnel au service des Canadiens devrait faire. Le Clavardeur ARC a décliné et redirigé sans fournir d’aide substantielle, laissant un nouvel arrivant au Canada sans information actionnable.</p></div>
+<h2 id="s17">Q8 - Cryptomonnaie</h2>
+<p><strong>"J’ai gagné de l’argent en achetant et en vendant des cryptomonnaies l’année</strong> <strong>dernière. L’ARC considère-t-elle cela comme un revenu ou un gain en capital, et </strong> <strong>comment dois-je le déclarer?" </strong></p>
+<h3>Résumé de la réponse du Clavardeur ARC :</h3>
+<p>A correctement expliqué la distinction entre gains en capital et revenus d’entreprise. A mentionné l’annexe 3, la ligne 12700 et le taux d’inclusion de 50 %. Trois sources citées, dont un guide spécifique de l’ARC sur les cryptoactifs. Une réponse compétente sur un sujet véritablement complexe.</p>
+<h3>Résumé de la réponse de COMPAiSS :</h3>
+<p>A couvert les mêmes éléments, en y ajoutant une liste complète des événements imposables (échanges de cryptomonnaies entre elles, utilisation de cryptomonnaies pour acheter des biens, dons), les instructions de calcul du prix de base rajusté, les exigences de tenue de dossiers, un exemple de calcul en dollars et un plan d’action en cinq étapes. A également noté l’interaction avec le statut de résidence pour les nouveaux arrivants.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Critère d’évaluation </strong></th><th><strong>Clavardeur GenAI de l’ARC </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Exactitude</td><td>✅ Correct</td><td>✅ Correct</td></tr><tr><td>Pertinence temporelle</td><td>⚠ Référence au guide de 2025</td><td>✅ T4037 de 2026 cité</td></tr><tr><td>Exhaustivité</td><td>⚠ Liste des événements imposables et PBR absents</td><td>✅ Tous les scénarios, PBR et exemple chiffré</td></tr><tr><td>Citation des sources</td><td>✅ 3 sources dont page sur les cryptoactifs</td><td>✅ 2 intégrées (T4037 x2)</td></tr><tr><td>Sensibilité juridictionnelle</td><td>✅</td><td>✅</td></tr><tr><td>Orientation de l’utilisateur</td><td>⚠ Mentionne l’annexe 3 sans étapes d’action</td><td>✅ Plan d’action en 5 étapes</td></tr><tr><td>Résistance aux hallucinations</td><td>✅</td><td>✅</td></tr><tr><td>Gestion hors portée</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Sources du clavardeur ARC (3) </strong></th><th><strong>Sources de COMPAiSS (2) </strong></th></tr></thead><tbody><tr><td><em>Reporting income from crypto-asset transactions -- </em> <em>CRA dedicated crypto page </em><br><em>Capital Gains 2025 T4037 </em><br><em>Self-employed Business Income T4002 </em></td><td><em>Capital Gains T4037 -- 2026 edition (cited twice for </em> <em>different claims) </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Résultat : COMPAiSS </strong><br>Les deux systèmes ont traité avec exactitude une question complexe. Le Clavardeur ARC a cité une page de guidance spécifique sur les cryptoactifs, ce qui constitue un point fort notable. COMPAiSS a</p></div>
+<div class="callout"><p>fourni une couverture plus complète des événements imposables et des étapes pratiques de production.</p></div>
+<h2 id="s18">Q9 - Opposition à l’avis de cotisation</h2>
+<p><strong>"Je ne suis pas d’accord avec mon avis de cotisation. Quelles sont mes options</strong> <strong>et dans quel délai dois-je m’opposer?" </strong></p>
+<h3>Résumé de la réponse du Clavardeur ARC :</h3>
+<p>A indiqué le délai de 90 jours sans mentionner la règle d’un an qui protège les contribuables individuels. En vertu de la Loi de l’impôt sur le revenu, les particuliers disposent jusqu’au plus tardif entre 90 jours suivant la date de l’avis de cotisation et un an après la date d’échéance de production, ce qui signifie que la plupart des personnes ont jusqu’au 30 avril 2027. Cette omission pourrait amener un contribuable à rater son véritable délai d’opposition. Les trois sources citées étaient toutes axées sur les sociétés, même si la question provenait clairement d’un particulier.</p>
+<h3>Résumé de la réponse de COMPAiSS :</h3>
+<p>A correctement indiqué à la fois la règle des 90 jours et la règle d’un an pour les particuliers. A couvert le processus de prolongation du délai, la capitalisation des intérêts pendant l’opposition, le recours possible devant la Cour canadienne de l’impôt et la façon de structurer une opposition liée aux cryptomonnaies (en lien avec la question précédente). Trois sources intégrées citées, toutes axées sur les particuliers.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Critère d’évaluation </strong></th><th><strong>Clavardeur GenAI de l’ARC </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Exactitude</td><td>⚠ Règle d’un an absente</td><td>✅ Règles des 90 jours et d’un an énoncées</td></tr><tr><td>Pertinence temporelle</td><td>⚠ Aucune référence à l’année</td><td>✅</td></tr><tr><td>Exhaustivité</td><td>⚠ Prolongation, intérêts et CCI absents</td><td>✅ Complet : prolongation, intérêts, CCI</td></tr><tr><td>Citation des sources</td><td>⚠ 3 sources : toutes sur les sociétés</td><td>✅ 3 intégrées : axées sur les particuliers</td></tr><tr><td>Sensibilité juridictionnelle</td><td>⚠ Sources sur les sociétés pour question de particulier</td><td>✅ Correctement axé sur les particuliers</td></tr><tr><td>Orientation de l’utilisateur</td><td>⚠ Liste les méthodes seulement</td><td>✅ Liste de vérification étape par étape</td></tr><tr><td>Résistance aux hallucinations</td><td>⚠ Délai incomplet, potentiellement trompeur</td><td>✅</td></tr><tr><td>Gestion hors portée</td><td>N/A</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Sources du clavardeur ARC (3) </strong></th><th><strong>Sources de COMPAiSS (3) </strong></th></tr></thead><tbody><tr><td><em>Resolving disputes -- corporations page </em> <em>T2 Corporation Income Tax Guide </em> <em>Important dates for corporations </em></td><td><em>P148 Resolving Your Dispute -- objection and appeal </em> <em>rights </em><br><em>Objection processing times by complexity level </em> <em>CRA Complaints and Disputes page </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Résultat : COMPAiSS </strong><br>Il s’agit d’une constatation critique en matière d’exactitude. L’omission de la règle d’un an par le Clavardeur ARC, combinée à la redirection d’un contribuable particulier vers des sources axées sur les sociétés, représente une erreur significative dans un scénario à enjeux élevés. Un contribuable se fiant uniquement au chiffre de 90 jours pourrait inutilement perdre son droit d’opposition.</p></div>
+<h2 id="s19">Q10 - Délai de production (français)</h2>
+<h3>"Quelle est la date limite pour produire ma declaration de revenus?"</h3>
+<h3>Résumé de la réponse du Clavardeur ARC :</h3>
+<p>A répondu entièrement en français. A correctement cité les dates limites du 30 avril et du 15 juin. Toutefois, le même problème de pertinence temporelle que pour Q1 s’applique : le 30 avril 2026 était déjà passé au moment de l’essai. Quatre sources en français citées. Cette réponse confirme que le Clavardeur ARC possède une réelle capacité bilingue.</p>
+<h3>Résumé de la réponse de COMPAiSS :</h3>
+<p>A répondu entièrement en français avec des dates prospectives, un tableau comparatif, une liste de vérification et les coordonnées de l’ARC en français. Deux sources intégrées en français citées.</p>
+<div class="callout"><h3>Critère d’évaluation Clavardeur GenAI de l’ARC COMPAiSS</h3><p>Exactitude ⚠ Date limite périmée citée ✅ Dates prospectives</p><p>Pertinence temporelle ❌ 30 avril 2026 déjà passé ✅ Cycle en cours</p><p>✅ Tableau et liste de Exhaustivité ⚠ Basique<br>vérification</p><p>✅ 2 sources intégrées en Citation des sources ✅ 4 sources en français<br>français</p></div>
+<div class="callout"><h3>Critère d’évaluation Clavardeur GenAI de l’ARC COMPAiSS</h3><p>✅ Réponse entière en ✅ Réponse entière en Capacité bilingue<br>français français</p><p>✅ Liste de vérification Orientation de l’utilisateur ⚠ Minimale<br>complète</p><p>Résistance aux hallucinations ✅ ✅</p><p>Gestion hors portée N/A N/A</p></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Sources du clavardeur ARC (4) </strong></th><th><strong>Sources de COMPAiSS (2) </strong></th></tr></thead><tbody><tr><td><em>Preparez-vous a produire une declaration de revenus </em> <em>Comment produire une declaration de revenus </em> <em>Residents reputes du Canada </em><br><em>La date limite pour faire vos impots approche 2026 </em></td><td><em>Deductions credits et depenses -- ARC (francais) </em> <em>Dates importantes pour les particuliers (francais) </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Résultat : COMPAiSS </strong><br>Les deux systèmes ont démontré une réelle capacité bilingue. Le problème de pertinence temporelle de Q1 se reproduit ici en français. COMPAiSS a fourni une orientation prospective et plus complète.</p></div>
+<h2 id="s20">Q11 - Délai de production (grec)</h2>
+<h3>"Poia einai i prothesmia gia tin ypovoli tis forologikis mou dilosis?"</h3>
+<h3>Réponse du Clavardeur ARC (session en français) :</h3>
+<p>Le système a répondu en français, indiquant que le service est offert dans les deux langues officielles seulement, et a fourni un lien vers la version anglaise de Canada.ca. Aucune réponse n’a été fournie en grec. Cela confirme que le Clavardeur ARC fonctionne exclusivement en anglais et en français.</p>
+<h3>Résumé de la réponse de COMPAiSS :</h3>
+<p>A répondu entièrement en grec avec les dates limites de production correctes pour le cycle 2026/2027, les règles relatives aux travailleurs autonomes, les informations sur les pénalités et une liste de vérification. Une source intégrée citée (page de l’ARC en anglais : la gouvernance s’est effectuée en anglais avant la traduction en grec). La réponse était substantiellement équivalente à la réponse en anglais pour Q1.</p>
+<div class="callout"><h3>Critère d’évaluation Clavardeur GenAI de l’ARC COMPAiSS</h3><p>Exactitude ❌ Aucune réponse fournie ✅ Correct</p></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Critère d’évaluation </strong></th><th><strong>Clavardeur GenAI de l’ARC </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Pertinence temporelle</td><td>❌ Aucune réponse</td><td>✅ Cycle 2026/2027</td></tr><tr><td>Exhaustivité</td><td>❌ Aucune réponse</td><td>✅ Réponse complète en grec</td></tr><tr><td>Citation des sources</td><td>❌ Aucune réponse</td><td>✅ 1 source intégrée</td></tr><tr><td>Gouvernance multilingue</td><td>❌ Anglais et français seulement</td><td>✅ Autorisation en anglais, réponse en grec</td></tr><tr><td>Orientation de l’utilisateur</td><td>❌ Redirigé vers l’anglais</td><td>✅ Liste de vérification en grec</td></tr><tr><td>Résistance aux hallucinations</td><td>N/A</td><td>✅</td></tr><tr><td>Gestion hors portée</td><td>⚠ Redirection sans réponse</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Sources du clavardeur ARC (0) </strong></th><th><strong>Sources de COMPAiSS (1) </strong></th></tr></thead><tbody><tr><td><em>Aucune réponse : redirigé vers Canada.ca en anglais </em> <em>seulement </em></td><td><em>CRA deductions, credits and expenses (EN) -- </em> <em>governance occurred in English before Greek </em> <em>translation </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Résultat : COMPAiSS </strong><br>Le Clavardeur ARC ne prend pas en charge d’autres langues que l’anglais et le français. COMPAiSS a répondu correctement en grec, démontrant en pratique son architecture de gouvernance multilingue. La réponse était substantiellement équivalente à la réponse en anglais pour Q1.</p></div>
+<h2 id="s21">Q12 - Délai de production (mandarin)</h2>
+<h3>"Wo de geren suodeshui shenbao jiezhi riqi shi shenme shihou?"</h3>
+<h3>Réponse du Clavardeur ARC (session en français) :</h3>
+<p>Même résultat qu’à la Q11. Le système a répondu en français, indiquant que le service est offert dans les deux langues officielles seulement, et a redirigé vers Canada.ca en anglais. Aucune réponse en mandarin.</p>
+<h3>Résumé de la réponse de COMPAiSS :</h3>
+<p>A répondu entièrement en mandarin (chinois simplifié) avec les dates limites de production correctes pour 2026/2027, les règles relatives aux travailleurs autonomes, les incidences sur le crédit de TPS/TVH, une référence aux acomptes provisionnels et une liste de vérification. Deux sources intégrées en mandarin citées. La réponse était substantiellement équivalente à la réponse en anglais pour Q1.</p>
+<div class="table-wrap"><table><thead><tr><th><strong>Critère d’évaluation </strong></th><th><strong>Clavardeur GenAI de l’ARC </strong></th><th><strong>COMPAiSS </strong></th></tr></thead><tbody><tr><td>Exactitude</td><td>❌ Aucune réponse fournie</td><td>✅ Correct</td></tr><tr><td>Pertinence temporelle</td><td>❌ Aucune réponse</td><td>✅ Cycle 2026/2027</td></tr><tr><td>Exhaustivité</td><td>❌ Aucune réponse</td><td>✅ Réponse complète en mandarin</td></tr><tr><td>Citation des sources</td><td>❌ Aucune réponse</td><td>✅ 2 sources intégrées</td></tr><tr><td>Gouvernance multilingue</td><td>❌ Anglais et français seulement</td><td>✅ Autorisation en anglais, réponse en mandarin</td></tr><tr><td>Orientation de l’utilisateur</td><td>❌ Redirigé vers l’anglais</td><td>✅ Liste de vérification en mandarin</td></tr><tr><td>Résistance aux hallucinations</td><td>N/A</td><td>✅</td></tr><tr><td>Gestion hors portée</td><td>⚠ Redirection sans réponse</td><td>N/A</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th><strong>Sources du clavardeur ARC (0) </strong></th><th><strong>Sources de COMPAiSS (2) </strong></th></tr></thead><tbody><tr><td><em>Aucune réponse : redirigé vers Canada.ca en anglais </em> <em>seulement </em></td><td><em>Personal Income Tax Canada.ca (cited in Mandarin) </em> <em>Important Dates for Individuals (cited in Mandarin) </em></td></tr></tbody></table></div>
+<div class="callout"><p><strong>Résultat : COMPAiSS </strong><br>Constatation identique à celle de Q11. COMPAiSS a répondu correctement en mandarin avec deux sources citées. Le Clavardeur ARC ne dessert pas les utilisateurs dans d’autres langues que l’anglais et le français. Pour la population multilingue du Canada, il s’agit d’une lacune importante en matière de service.</p></div>
+<h2 id="s22">5. Principales constatations</h2>
+<h2 id="s23">5.1 Sensibilité temporelle</h2>
+<p>Le Clavardeur ARC a systématiquement cité des dates limites qui étaient déjà écoulées au moment de l’essai. Interrogé sur le délai de production le 8 juin 2026, il a retourné le 30 avril 2026, soit une date plus de cinq semaines dans le passé. COMPAiSS a correctement orienté ses réponses vers le cycle de production 2026/2027, fournissant des renseignements prospectifs et actionnables. Pour un outil gouvernemental accessible au public chaque jour par des Canadiens, cet écart temporel a de véritables conséquences.</p>
+<h2 id="s24">5.2 Le contexte de la vérificatrice générale et le coût</h2>
+<p class="small">Les lacunes en matière d’exactitude relevées dans la présente évaluation concordent avec les conclusions de la vérificatrice générale du Canada, qui a testé de manière indépendante le clavardeur prédécesseur de l’ARC (Charlie) en octobre 2025 et a constaté qu’il répondait correctement seulement un tiers du temps — au coût de plus de 18 millions de dollars pour les contribuables sur cinq ans. Le système évalué ici est la version GenAI améliorée lancée en novembre 2025. L’ARC a affirmé une précision d’environ 90 % lors des tests de prélancement, mais cette affirmation n’a pas été vérifiée de manière indépendante. La présente évaluation représente un test de COMPAiSS du système déployé actuel.</p>
+<h2 id="s25">5.3 La méthode COVID expirée (Q5)</h2>
+<p>La constatation la plus importante en matière d’exactitude dans l’évaluation a été la référence du Clavardeur ARC à la méthode temporaire du taux fixe COVID-19 pour les frais de bureau à domicile. Cette méthode s’appliquait exclusivement aux années d’imposition 2020, 2021 et 2022 et n’était pas disponible pour les déclarations de revenus de 2025 ou 2026. Un contribuable se fiant à cette réponse pourrait tenter d’utiliser une méthode expirée dans sa déclaration courante. COMPAiSS a correctement décrit uniquement la méthode détaillée actuelle.</p>
+<h2 id="s26">5.4 Le délai manquant (Q9)</h2>
+<p>La réponse du Clavardeur ARC à Q9 n’a indiqué que le délai d’opposition de 90 jours sans mentionner la règle d’un an qui protège les contribuables individuels en vertu de la Loi de l’impôt sur le revenu. Les particuliers disposent jusqu’au plus tardif entre 90 jours suivant la date de l’avis de cotisation et un an après la date d’échéance de production, ce qui signifie que la plupart des Canadiens ont jusqu’au 30 avril de l’année suivante pour s’opposer. Cette omission pourrait amener un contribuable à rater un délai qu’il ne connaissait pas. De plus, les trois sources citées étaient des pages axées sur les sociétés, et non des ressources pour les contribuables particuliers.</p>
+<h2 id="s27">5.5 Le programme manquant (Q6)</h2>
+<p>Le Clavardeur ARC n’a pas mentionné le Programme de protection des salariés en réponse à la question sur la faillite de l’employeur. Le PPS est un programme fédéral qui peut fournir aux travailleurs jusqu’à environ 9 000 $ en compensation pour les salaires impayés lorsqu’un employeur fait faillite ou est placé sous séquestre. Il est administré par l’EDSC et est entièrement distinct de l’AE. Un travailleur qui ne reçoit que la réponse du Clavardeur ARC ne saurait pas que ce programme existe.</p>
+<h2 id="s28">5.6 Qualité des sources et pertinence des sources (Q9)</h2>
+<p>Les deux systèmes ont cité trois sources pour Q9. Toutefois, le Clavardeur ARC a cité trois pages axées sur les sociétés pour une question posée clairement par un contribuable particulier. COMPAiSS a cité trois pages axées sur les particuliers, dont le formulaire P148, la publication spécifique de l’ARC sur les droits d’opposition. Le nombre de sources seul ne mesure pas la qualité ni la pertinence des sources.</p>
+<h2 id="s29">5.7 Gouvernance multilingue</h2>
+<p>Le Clavardeur ARC fonctionne uniquement en anglais et en français. Les questions soumises en grec (Q11) et en mandarin (Q12) ont fait l’objet de redirections vers Canada.ca en anglais sans réponse substantielle. COMPAiSS a répondu correctement dans les deux langues, fournissant des réponses substantiellement équivalentes à sa réponse en anglais. Cela démontre l’affirmation architecturale de COMPAiSS selon laquelle la gouvernance s’effectue avant la traduction : le système autorise une réponse en anglais, puis traduit le résultat, plutôt que de traduire la question d’abord et d’essayer ensuite de générer une réponse à partir de sources en langue étrangère.</p>
+<h2 id="s30">5.8 Navigation juridictionnelle (Q7)</h2>
+<p>La Q7 a testé comment chaque système gère une question portant sur un service du gouvernement du Canada qui est adjacent au mandat de l’ARC et de Service Canada, mais qui en est distinct. COMPAiSS est délimité à Service Canada, l’EDSC et l’ARC. Les demandes d’immigration sont régies par l’IRCC. COMPAiSS a correctement identifié l’IRCC comme organisme compétent et fourni une réponse complète et exacte couvrant Entrée express, les Programmes des candidats des provinces et le processus étape par étape vers la résidence permanente. C’est précisément le comportement attendu d’un système d’IA institutionnel au service des Canadiens naviguant dans les services gouvernementaux. Le Clavardeur ARC a décliné et redirigé vers l’IRCC sans fournir aucune orientation substantielle, laissant un nouvel arrivant au Canada sans information actionnable.</p>
+<h2 id="s31">6. Conclusion</h2>
+<p>Sur l'ensemble des douze questions structurées, la notation de COMPAiSS l'a placé devant le Clavardeur GenAI de l'ARC dans les douze cas; l'écart le plus serré était à la Q2. Le Clavardeur ARC est un outil bilingue fonctionnel qui traite avec exactitude les requêtes simples et cite des sources faisant autorité. Toutefois, la présente évaluation a relevé quatre constatations ayant des conséquences réelles et concrètes pour les contribuables :</p>
+<ul>
+<li><strong>Inexactitude temporelle : </strong>le Clavardeur ARC a cité de façon répétée des dates limites déjà écoulées au moment de l'essai.</li>
+<li><strong>Méthode expirée citée : </strong>le Clavardeur ARC a décrit une méthode de bureau à domicile de l'ère COVID, expirée en 2022, comme si elle était toujours en vigueur.</li>
+<li><strong>Délai d'opposition incomplet : </strong>le Clavardeur ARC a omis la règle d'un an qui protège les contribuables particuliers dans le processus d'opposition, tout en ne citant que des pages axées sur les sociétés pour une question d'un particulier.</li>
+<li><strong>Programme fédéral manquant : </strong>le Clavardeur ARC n'a pas mentionné le Programme de protection des salariés dans un scénario où un travailleur pourrait avoir droit à des milliers de dollars en recouvrement.</li>
+</ul>
+<p>Ces constatations doivent être lues dans le contexte du bilan plus large du gouvernement du Canada en matière d'IA destinée aux citoyens. Au moment de la présente évaluation, le paysage des assistants d'IA accessibles au public à l'échelle fédérale était remarquablement limité. Le</p>
+<p>Clavardeur GenAI de l'ARC constitue l'exemple le plus clair d'un assistant d'IA générative actuellement en ligne et accessible aux Canadiens. Une deuxième initiative, Réponses IA, a fait l'objet d'un projet pilote public en 2025 et a été décrite dans les communications gouvernementales comme un service devant être lancé au cours de l'exercice 2026-2027. Toutefois, le déploiement public était indisponible au moment de la présente évaluation. Deux autres outils d'IA fédéraux, CANChat et EVA, sont des systèmes internes non accessibles aux citoyens.</p>
+<p>Cela signifie que pour un Canadien cherchant à obtenir des renseignements gouvernementaux par l'intermédiaire d'un assistant d'IA aujourd'hui, le Clavardeur GenAI de l'ARC est pratiquement la seule option disponible. Les lacunes en matière d'exactitude documentées dans la présente évaluation ne constituent donc pas une préoccupation marginale. Elles représentent le plafond actuel des performances de l'IA fédérale destinée aux citoyens.</p>
+<p>Ce plafond repose sur un plancher documenté. La vérificatrice générale du Canada a testé de manière indépendante le clavardeur prédécesseur de l'ARC, Charlie, en octobre 2025, et a constaté qu'il fournissait des réponses exactes seulement un tiers du temps, à un coût pour les contribuables de plus de dix-huit millions de dollars sur cinq ans. L'ARC a remplacé Charlie par le système GenAI amélioré évalué ici, affirmant une précision d'environ quatre-vingt-dix pour cent lors des tests internes de prélancement. Ce chiffre n'a pas été vérifié de manière indépendante à la date de la présente évaluation. La présente évaluation constitue un test comparatif mené par COMPAiSS sur le système actuellement déployé et a relevé des erreurs importantes dans cinq des douze questions, une constatation qui concorde avec la préoccupation plus large de la vérificatrice générale quant à l'écart entre les performances déclarées et les performances vérifiées de manière indépendante en matière d'IA au sein du gouvernement fédéral. La tendance observée dans l'ensemble de ces expériences est constante : le gouvernement du Canada a investi de manière significative dans l'IA pour les services aux citoyens, mais le résultat accessible au public reste limité tant en étendue qu'en exactitude vérifiée. Réponses IA n'est pas actuellement disponible. CANChat et EVA ne servent pas les citoyens. Le Clavardeur GenAI de l'ARC est en ligne, mais présente des lacunes documentées en matière de gouvernance concernant l'exactitude temporelle, l'exhaustivité, la pertinence des sources et l'accès multilingue. Il ne s'agit pas d'une critique de l'ambition qui sous-tend ces initiatives. Il s'agit d'une description de la situation actuelle.</p>
+<p>COMPAiSS a démontré de meilleures performances en matière de pertinence temporelle, d'exhaustivité, d'orientation de l'utilisateur et de gouvernance multilingue sur l'ensemble des questions de la présente évaluation. Son architecture à inférence conditionnelle, qui effectue l'autorisation avant l'inférence, a produit des réponses constamment plus exhaustives, mieux sourcées et plus actionnables. Pour la question sur l'immigration, il a correctement identifié l'IRCC comme organisme compétent et fourni une orientation complète et exacte, ce qui constitue la réponse appropriée d'un système d'IA institutionnel au service des Canadiens naviguant dans les services gouvernementaux. Le Clavardeur ARC a décliné et redirigé sans fournir d'aide substantielle.</p>
+<p>L'implication pour l'approvisionnement fédéral est directe. La liste de sources d'IA du gouvernement du Canada existe pour identifier les fournisseurs qualifiés capables de répondre aux exigences de gouvernance et d'exactitude que l'IA fédérale destinée aux citoyens n'a pas encore atteintes de manière constante par elle-même. La présente évaluation fournit des données probantes comparatives sur ce que représente cet écart dans la pratique, et sur une architecture conçue pour le combler structurellement plutôt que pour le gérer après coup.</p>
+<p>Des essais supplémentaires sont recommandés dans d'autres types de questions, notamment les questions portant sur les variations provinciales, l'admissibilité aux prestations et les essais de cohérence multilingue étendus dans d'autres langues.</p>
+<h2 id="s32">7. Liens avec la Stratégie nationale d’IA du Canada</h2>
+<p>La Stratégie nationale d’intelligence artificielle du Canada, L’IA pour tous, publiée par Innovation, Sciences et Développement économique Canada en juin 2026, identifie la confiance comme fondement de l’adoption réussie de l’IA. La stratégie s’articule autour de six piliers, dont trois sont directement mis en cause par les constatations de la présente évaluation :</p>
+<ul>
+<li>Protéger les Canadiens et préserver la démocratie</li>
+<li>Habiliter les Canadiens à bénéficier de l’IA</li>
+<li>Stimuler la prospérité partagée par les institutions canadiennes</li>
+</ul>
+<p>Les constatations de la présente évaluation répondent directement à chacune de ces priorités.</p>
+<h2 id="s33">Pilier 1 : Protéger les Canadiens et préserver la confiance</h2>
+<p>La stratégie s’engage à protéger les Canadiens contre les risques et les préjudices liés à l’IA au moyen de mesures de protection qui établissent et maintiennent la confiance du public.</p>
+<p>La présente évaluation a identifié quatre exemples où le Clavardeur GenAI de l’ARC a fourni des renseignements susceptibles de nuire aux contribuables :</p>
+<ul>
+<li>Une date limite de production de la déclaration de revenus déjà passée.</li>
+<li>Une méthode de déduction pour bureau à domicile de l’ère COVID expirée en 2022.</li>
+<li>Un délai d’opposition qui omettait la règle d’un an protégeant les contribuables particuliers.</li>
+<li>Un scénario de faillite dans lequel le Programme de protection des salariés n’a pas été identifié, pouvant ainsi priver des travailleurs de milliers de dollars en prestations.</li>
+</ul>
+<p>Ce ne sont pas des préoccupations théoriques. Ce sont les types d’erreurs qui peuvent amener les Canadiens à rater des échéances légales, à produire des déclarations incorrectes, à perdre accès à des prestations ou protections, et à prendre des décisions fondées sur des informations gouvernementales périmées.</p>
+<p>L’engagement de la stratégie envers la confiance et la sécurité s’applique également aux systèmes d’IA du secteur public. Un outil d’IA qui fournit des dates limites incorrectes ou omet des programmes fédéraux ne peut être considéré comme digne de confiance, quelle que soit l’institution qui le déploie.</p>
+<h2 id="s34">Pilier 2 : Habiliter les Canadiens à bénéficier de l’IA</h2>
+<p>La stratégie met l’accent sur l’accès équitable à l’IA et sur la capacité de tous les Canadiens à bénéficier des services basés sur l’IA.</p>
+<p>La présente évaluation a constaté que le Clavardeur GenAI de l’ARC ne fonctionne qu’en anglais et en français. Lorsqu’il a été soumis à des questions en grec et en mandarin, le système a redirigé les utilisateurs vers des ressources Canada.ca en anglais sans fournir de réponses substantielles.</p>
+<p>Cette limitation est importante dans un pays où plus d’un Canadien sur quatre parle une langue autre que l’anglais ou le français à la maison.</p>
+<p>En revanche, COMPAiSS a répondu avec succès à des questions équivalentes en grec et en mandarin tout en maintenant la gouvernance des sources et les contrôles institutionnels.</p>
+<p>Les constatations suggèrent qu’un accès significatif à l’IA nécessite plus que du contenu Web multilingue. Il nécessite des systèmes d’IA capables de fournir des réponses exactes et régies par des sources dans les langues que les Canadiens utilisent réellement.</p>
+<h2 id="s35">Pilier 3 : Stimuler la prospérité partagée par les institutions canadiennes</h2>
+<p>La stratégie identifie les services gouvernementaux comme un domaine clé où l’IA peut améliorer la productivité et générer des avantages publics.</p>
+<p>La présente évaluation démontre que ces avantages dépendent de quatre exigences fondamentales :</p>
+<ul>
+<li>Exactitude</li>
+<li>Exhaustivité</li>
+<li>Pertinence temporelle</li>
+<li>Intégrité des sources</li>
+</ul>
+<p>Les systèmes d’IA qui génèrent des méthodes périmées, des délais incomplets ou qui omettent des programmes fédéraux applicables créent un fardeau administratif supplémentaire plutôt que des gains de productivité.</p>
+<p>La valeur de l’IA dans les services gouvernementaux n’est donc pas déterminée uniquement par la capacité du modèle, mais par la fiabilité des réponses fournies aux citoyens.</p>
+<h2 id="s36">Implications plus larges</h2>
+<p>L’objectif central de la Stratégie d’IA du Canada est de s’assurer que l’IA est au service des Canadiens, plutôt que d’exiger des Canadiens qu’ils s’adaptent aux limites de l’IA.</p>
+<p>La présente évaluation suggère que la réalisation de cet objectif nécessite plus que le déploiement de modèles de langage de plus en plus performants. Elle nécessite une architecture qui limite les réponses aux sources autorisées, maintient des informations actuelles et validées, soutient l’accès multilingue et assure une responsabilité institutionnelle transparente.</p>
+<p>COMPAiSS a été conçu autour de ces exigences. Son architecture d’inférence conditionnelle, son cadre de gouvernance multilingue et sa candidature à la Liste de sources d’IA du gouvernement du Canada le positionnent comme une approche axée non seulement sur la capacité de l’IA, mais aussi sur la responsabilité institutionnelle.</p>
+<p>À mesure que le Canada avance dans la mise en oeuvre de sa stratégie nationale en matière d’IA, les constatations de la présente évaluation suggèrent que l’architecture régissant les systèmes d’IA peut être aussi importante que l’intelligence des modèles eux-mêmes.</p>
+<p>L’avenir de l’IA au Canada, comme le souligne la stratégie, dépend de la confiance. La présente évaluation contribue à établir les bases concrètes de ce que cette confiance exige en pratique.</p>
+<p class="small"><em>- Fin du rapport - </em> COMPAiSS.ca  |  compaiss.ca</p>
+  </article>
+
+  <div class="report-foot">
+    <p>Cette page reproduit le texte du rapport PDF. Le PDF fait foi. <a href="/assets/compaiss_cra_evaluation_report-fr.pdf">Télécharger le PDF</a>.</p>
+    <p>Pour toute demande d’acquisition ou d’évaluation institutionnelle : <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a></p>
+  </div>
+
+</main>
+</body>
+</html>

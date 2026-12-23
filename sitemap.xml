@@ -195,7 +195,7 @@
 
   <url>
     <loc>https://compaiss.ca/research-and-publications.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/research-and-publications.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/recherche-et-publications.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/research-and-publications.html"/>
@@ -203,7 +203,7 @@
 
   <url>
     <loc>https://compaiss.ca/recherche-et-publications.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/research-and-publications.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/recherche-et-publications.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/research-and-publications.html"/>
@@ -417,6 +417,102 @@
     <lastmod>2026-11-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/assets/compaiss_research_positioning_paper_execution-gated-inference_architecture.pdf"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/assets/compaiss_research_positioning_paper_execution-gated-inference_architecture-fr.pdf"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/authorizing-evidence-before-inference.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/authorizing-evidence-before-inference.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/autoriser-les-preuves-avant-linference.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/authorizing-evidence-before-inference.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/autoriser-les-preuves-avant-linference.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/authorizing-evidence-before-inference.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/autoriser-les-preuves-avant-linference.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/authorizing-evidence-before-inference.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/cra-chatbot-evaluation-report.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/cra-chatbot-evaluation-report.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/rapport-evaluation-clavardeur-arc.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/cra-chatbot-evaluation-report.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/rapport-evaluation-clavardeur-arc.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/cra-chatbot-evaluation-report.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/rapport-evaluation-clavardeur-arc.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/cra-chatbot-evaluation-report.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/policy-regulatory-alignment-report-2026.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/policy-regulatory-alignment-report-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/rapport-alignement-reglementaire-politique-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/policy-regulatory-alignment-report-2026.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/rapport-alignement-reglementaire-politique-2026.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/policy-regulatory-alignment-report-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/rapport-alignement-reglementaire-politique-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/policy-regulatory-alignment-report-2026.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/governance-stress-test-01.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/governance-stress-test-01.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/test-de-stress-gouvernance-01.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/governance-stress-test-01.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/test-de-stress-gouvernance-01.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/governance-stress-test-01.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/test-de-stress-gouvernance-01.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/governance-stress-test-01.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/governance-stress-test-02.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/governance-stress-test-02.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/test-de-stress-gouvernance-02.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/governance-stress-test-02.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/test-de-stress-gouvernance-02.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/governance-stress-test-02.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/test-de-stress-gouvernance-02.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/governance-stress-test-02.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/execution-gated-inference-white-paper.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/execution-gated-inference-white-paper.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/livre-blanc-inference-a-execution-conditionnelle.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/execution-gated-inference-white-paper.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/livre-blanc-inference-a-execution-conditionnelle.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/execution-gated-inference-white-paper.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/livre-blanc-inference-a-execution-conditionnelle.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/execution-gated-inference-white-paper.html"/>
   </url>
 
 </urlset>
