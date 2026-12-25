@@ -403,6 +403,7 @@ gtag('config', 'G-JR7LJGK5PK');
         alt="COMPAiSS - Conçu pour les environnements où la précision est obligatoire. Là où l'IA cesse de supposer."
       ></h1>
     </div>
+    <p class="name-expansion" style="margin:0 auto 1.4rem;font-size:1rem;letter-spacing:0.02em;color:var(--text-heading);font-family:system-ui,-apple-system,sans-serif;">Contrôle de la permission du modèle par l'appui de sources institutionnelles autorisées<br><span style="font-size:0.88rem;color:var(--text-muted);" lang="en"><b style="color:var(--accent);">C</b>ontrol <b style="color:var(--accent);">o</b>f <b style="color:var(--accent);">M</b>odel <b style="color:var(--accent);">P</b>ermission through <b style="color:var(--accent);">A</b>uthorized <b style="color:var(--accent);">I</b>nstitutional <b style="color:var(--accent);">S</b>ource <b style="color:var(--accent);">S</b>upport</span></p>
     <p class="hero-statement">
       <strong style="display:block; font-size:1.35rem; line-height:1.5; max-width:720px; margin:0 auto;">
         COMPAiSS n'autorise pas l'IA à produire une réponse à moins que cette production ne soit préalablement autorisée à partir des sources approuvées par l'établissement.
@@ -916,7 +917,7 @@ var failState = {
 </table>
 
 <p>La récupération et le reclassement estiment généralement la pertinence, et la pertinence à elle seule n'établit ni l'autorisation institutionnelle ni l'appui à une affirmation précise. Les améliorations apportées aux incorporations, aux algorithmes de récupération ou aux modèles de classement peuvent améliorer des prédictions individuelles, mais elles n'éliminent pas la dépendance fondamentale à l'égard de l'estimation statistique apprise. Au moment où le modèle de langage commence à générer une réponse, plusieurs modèles d'IA ont déjà déterminé quelles données probantes il verra — et ne verra pas. L'architecture demeure donc fondamentalement axée sur la génération en premier lieu : la récupération identifie ce qui est probablement le plus pertinent, et le modèle de langage génère à partir de ces données probantes probabilistes.</p>
-<p>COMPAiSS utilise plusieurs de ces mêmes techniques pour trouver les données probantes : la formulation des requêtes, un index des sources approuvées interrogé par mots-clés et par le sens, et le reclassement sémantique. La différence tient à leur position. Dans COMPAiSS, elles n'opèrent qu'à l'intérieur de la frontière autorisée, et avant le portail : chaque candidat doit figurer sur la liste approuvée par l'institution, et son contenu doit être lu et vérifié, avant que le modèle de réponse puisse s'exécuter. Une erreur de récupération peut rendre une réponse moins complète. Elle ne peut pas introduire une source non approuvée.</p>
+<p>COMPAiSS utilise une recherche moderne pour trouver les données probantes. La différence tient à sa position : elle n'opère qu'à l'intérieur de la liste approuvée. Des règles fixes déterminent ce qui est approuvé, et le modèle de réponse ne peut pas s'exécuter tant qu'un contenu approuvé n'a pas été lu et vérifié. Une erreur de récupération peut rendre une réponse moins complète. Elle ne peut pas introduire une source non approuvée.</p>
 <p>Les évaluations indépendantes des principaux systèmes juridiques d'entreprise et de génération augmentée par récupération continuent de documenter des erreurs résiduelles d'hallucination et d'exactitude, malgré des architectures de récupération sophistiquées. Il ne s'agit pas de défaillances d'implémentation. Ce sont des conséquences prévisibles d'une architecture axée sur la génération en premier lieu, fonctionnant sous incertitude de récupération.</p>
 
 <div class="highlight-block">
@@ -1024,7 +1025,7 @@ var failState = {
     <p class="section-intro">Séparer la langue du sens au niveau architectural.</p>
     <p>Les systèmes d'IA grand public traduisent souvent la question d'un utilisateur dans le cadre de leur recherche d'informations. Dans de nombreux systèmes basés sur le RAG, cette étape de traduction est entrelacée avec la récupération et le raisonnement. En conséquence, de petites différences de formulation peuvent influencer les documents récupérés, la façon dont les passages sont interprétés et ce que le système finit par mettre en valeur dans sa réponse.</p>
     <p>COMPAiSS évite ce problème en séparant la langue du sens au niveau architectural. Lorsqu'une question est soumise dans une langue non anglaise, elle est d'abord traduite en anglais comme étape de prétraitement en dehors du cadre d'autorisation institutionnelle. La traduction ne récupère pas de documents, n'interprète pas de politique, n'applique pas de règles institutionnelles et ne génère pas de réponses.</p>
-    <p>Une fois traduite, la question est évaluée pour la portée institutionnelle et l'autorisation avant tout raisonnement institutionnel principal. Après que la réponse est déterminée, elle est retraduite dans la langue choisie par l'utilisateur pour la présentation.</p>
+    <p>Une fois traduite, la question est évaluée pour la portée institutionnelle et l'autorisation avant tout raisonnement institutionnel principal. La réponse est fournie dans la langue de l'utilisateur.</p>
     <p>En fixant le sens, la portée et l'autorisation avant la génération, COMPAiSS empêche la dérive d'interprétation et l'incohérence interlinguistique courantes dans les systèmes basés sur le RAG - garantissant que les réponses institutionnelles restent précises, faisant autorité et cohérentes quelle que soit la langue.</p>
   </div>
 
@@ -1081,12 +1082,6 @@ var failState = {
     <p>Un environnement de démonstration de service public à l'échelle fédérale a également été développé pour démontrer l'inférence à exécution contrôlée dans des contextes de services aux citoyens à volume élevé, reflétant des environnements organisationnels qui gèrent des dizaines de millions d'interactions citoyennes annuellement par téléphone, en personne et par voie numérique.</p>
     <p>Le système a été façonné par une expérience directe de gouvernance institutionnelle et est actuellement évalué dans les domaines des services aux étudiants et du registrariat ou la précision des politiques et l'autorité institutionnelle sont essentielles.</p>
 <p><strong>Pour une évaluation institutionnelle ou des demandes de partenariat technologique :</strong> <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a></p>
-
-<div class="highlight-block" style="margin-top:2rem;">
-  <p style="margin:0 0 0.4rem;font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);font-weight:700;font-family:system-ui,-apple-system,sans-serif;">Nouvelle : Investigation architecturale (exploratoire)</p>
-  <p style="margin:0 0 0.6rem;font-size:0.95rem;color:var(--text-main);max-width:none;line-height:1.65;">Nous avons demandé à Copilot et à Gemini d’analyser les différences architecturales entre eux-mêmes et COMPAiSS. Au fil d’échanges menés par COMPAiSS, les deux se sont éloignés de leur cadrage initial. Il s’agit de réponses de modèles d’IA, présentées comme analyse exploratoire et non comme validation indépendante.</p>
-  <p style="margin:0;font-size:0.95rem;max-width:none;"><a href="/investigation-architecturale.html">Lire l&#x2019;investigation &rarr;</a></p>
-</div>
 
   <hr>
 

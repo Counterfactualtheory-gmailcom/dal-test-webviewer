@@ -501,7 +501,7 @@ header {
       </div>
       <div class="privacy-item">
         <div class="pi-label">Surveillance de sécurité responsable</div>
-        <p>Les adresses IP et les agents utilisateurs des navigateurs sont conservés aux fins de surveillance de la sécurité, notamment pour détecter les robots malveillants, les abus automatisés et les activités suspectes. COMPAiSS n'utilise pas ces renseignements pour établir l'identité des utilisateurs.</p>
+        <p>Les adresses IP et les agents utilisateurs des navigateurs sont conservés aux fins de surveillance de la sécurité, notamment pour détecter les robots malveillants, les abus automatisés et les activités suspectes. COMPAiSS n'utilise pas ces renseignements pour établir l'identité des utilisateurs. Chaque établissement qui adopte COMPAiSS choisit si ces données de sécurité sont conservées pour son déploiement.</p>
       </div>
     </div>
 
@@ -605,12 +605,11 @@ header {
     <p>Plutôt que de confier toutes les tâches à un seul modèle, COMPAiSS attribue chaque étape à l'outil le mieux adapté et tient les modèles d'IA à l'écart de la décision d'autorisation elle-même. La sélection des modèles peut être configurée selon le déploiement, et l'architecture s'adapte à différents modèles et fournisseurs d'IA à mesure que leurs capacités évoluent. Dans l'ordre :</p>
     <ul>
       <li><strong>Traitement des langues.</strong> Lorsqu'une question n'est pas en anglais, une étape dédiée au traitement linguistique la traduit afin qu'elle puisse être vérifiée par rapport aux sources en anglais. Les réponses sont rendues dans la langue de l'usager.</li>
-      <li><strong>Planification de la recherche.</strong> Un modèle reformule la question en requêtes de recherche précises. Il a pour consigne de ne pas répondre à la question; son résultat sert uniquement à trouver des pages.</li>
-      <li><strong>Autorisation - aucun modèle d'IA.</strong> Chaque page trouvée est vérifiée par rapport à la liste des sources approuvées de l'établissement. Si aucune source approuvée n'est trouvée et lue, la question ne reçoit pas de réponse : selon le paramètre choisi par l'établissement, l'usager reçoit un message standard (redirection stricte, sans exécution du modèle de réponse) ou une brève réponse l'orientant vers des pages approuvées connexes (redirection souple).</li>
-      <li><strong>Classement des sources et rédaction des réponses encadrées.</strong> Seules les pages approuvées sont classées et lues. Un modèle rapide et économique rédige ensuite la réponse, uniquement à partir de ce contenu approuvé. Comme le travail de repérage et de classement des bonnes sources est déjà accompli, l'étape de rédaction exige rapidité et précision, et non le modèle le plus imposant.</li>
+      <li><strong>Autorisation - aucun modèle d'IA.</strong> Chaque page trouvée est vérifiée par rapport à la liste des sources approuvées de l'établissement. Si aucune source approuvée n'est trouvée et lue, le modèle de réponse ne s'exécute jamais. L'établissement choisit comment les questions hors portée sont redirigées.</li>
+      <li><strong>Rédaction des réponses encadrées.</strong> Un modèle rédige la réponse uniquement à partir du contenu approuvé.</li>
     </ul>
 
-    <p>Cette répartition place le raisonnement le plus poussé là où l'exactitude se joue - dans le repérage des bonnes sources autorisées - tout en gardant les réponses rapides et abordables à l'échelle d'un établissement. Chaque reçu de conformité consigne le modèle utilisé pour la réponse.</p>
+    <p>Chaque reçu de conformité consigne le modèle utilisé pour la réponse.</p>
 
     <p>COMPAiSS utilise des versions de modèles précises plutôt que des versions qui se mettent à jour automatiquement, de sorte que le comportement des modèles ne change pas à l'insu de l'établissement. Un changement de modèle n'est effectué qu'après des tests selon les cinq critères ci-dessous, et les établissements sont avisés avant tout changement important de version. Des options hébergées au Canada sont aussi offertes : Azure OpenAI dans la région Canada Est de Microsoft, et les modèles Cohere Command hébergés sur une infrastructure canadienne.</p>
     <div class="card-grid">
@@ -711,8 +710,8 @@ header {
       <span>Les mises à jour de la liste verte sont soumises directement au dépôt de déploiement de l'institution. Le déploiement se met à jour automatiquement à chaque soumission (les déploiements clients fonctionnent sur une infrastructure canadienne), ce qui signifie qu'une liste verte corrigée est en ligne en quelques minutes après l'application du correctif - sans interruption de service et avec un historique de versions complet conservé dans Git.</span>
     </li>
     <li>
-      <strong>Index des sources approuvées et recherche par le sens</strong>
-      <span>Après des modifications de la liste verte, un pipeline de construction automatisé actualise l'index des sources approuvées et la recherche par le sens à partir des seules URL approuvées. Chaque construction porte une empreinte : si les données de recherche par le sens ne correspondent pas à l'index actuel, la recherche par le sens se désactive plutôt que de fournir des résultats issus d'une construction non concordante. Chaque résultat de recherche est revérifié par rapport à la liste verte en vigueur, de sorte qu'une source retirée de la liste ne peut plus être utilisée, même avant la prochaine reconstruction.</span>
+      <strong>Index des sources approuvées</strong>
+      <span>Après des modifications de la liste verte, l'index des sources approuvées est actualisé automatiquement, à partir des seules URL approuvées. Une source retirée de la liste ne peut plus être utilisée.</span>
     </li>
   </ul>
   <p>Les audits de la liste verte sont effectués selon un cycle de maintenance régulier et chaque fois que des modifications connues de l'infrastructure web institutionnelle se sont produites - par exemple, à la suite d'une refonte du site web ou d'une restructuration d'unité. Le résultat de l'audit fait autorité : les URL confirmées actives sont conservées, et les URL confirmées inactives sont supprimées ou remplacées par des successeurs vérifiés.</p>

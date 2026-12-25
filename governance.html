@@ -537,7 +537,7 @@ header {
       </div>
       <div class="privacy-item">
         <div class="pi-label">Responsible Security Monitoring</div>
-        <p>IP addresses and browser user agents are retained for security monitoring, including the detection of malicious bots, automated abuse and suspicious activity. COMPAiSS does not use this information to establish the identities of individual users.</p>
+        <p>IP addresses and browser user agents are retained for security monitoring, including the detection of malicious bots, automated abuse and suspicious activity. COMPAiSS does not use this information to establish the identities of individual users. Each institution that adopts COMPAiSS chooses whether these security records are retained for its deployment.</p>
       </div>
     </div>
 
@@ -638,15 +638,14 @@ header {
 
     <p>COMPAiSS is model-agnostic by design. The governance architecture - the rules, the execution gate, the approved source list - sits entirely outside the AI models. Models can be changed, or matched to each task, without changing a single governance rule, so institutions are not locked into a single provider.</p>
 
-    <p>Rather than asking one model to do everything, COMPAiSS assigns each step to the tool best suited to it, and keeps AI models out of the authorization decision itself. Model selection is configurable by deployment, and the architecture accommodates different AI models and providers as their capabilities evolve. In order:</p>
+    <p>Rather than asking one model to do everything, COMPAiSS assigns each step to the tool best suited to it, and keeps AI models out of the authorization decision itself. Model selection is configurable by deployment, and the architecture accommodates different AI models and providers as their capabilities evolve.</p>
     <ul>
       <li><strong>Language handling.</strong> When a question is not in English, a dedicated language-processing step translates it so it can be checked against English-language sources. Answers are returned in the user's language.</li>
-      <li><strong>Search planning.</strong> A model rewrites the question into precise search queries. It is instructed not to answer the question; its output can only help find pages.</li>
-      <li><strong>Authorization - no AI model.</strong> Every page found is checked against the institution's approved source list. If no approved source is found and read, the question is not answered: depending on the institution's setting, the user receives a standard message (hard redirect, and the answer model never runs) or a brief reply pointing to related approved pages (soft redirect).</li>
-      <li><strong>Source ranking and governed answer generation.</strong> Only approved pages are ranked and read. A fast, cost-efficient model then composes the answer from that approved content alone. Because the work of finding and ranking the right sources is already done, the answering step needs speed and precision, not the largest model.</li>
+      <li><strong>Authorization - no AI model.</strong> Every page found is checked against the institution's approved source list. If no approved source is found and read, the answer model never runs. The institution chooses how out-of-scope questions are redirected.</li>
+      <li><strong>Governed answer generation.</strong> A model composes the answer from approved content alone.</li>
     </ul>
 
-    <p>This division puts the most capable reasoning where accuracy is decided - in finding the right authorized sources - while keeping answers fast and affordable at institutional scale. Every compliance receipt records the model used for that answer.</p>
+    <p>Every compliance receipt records the model used for that answer.</p>
 
     <p>COMPAiSS uses specific model versions rather than automatically updating ones, so model behaviour does not change silently. A model change is made only after testing against the five metrics below, and institutions are notified before any material change to model versions. Canadian-hosted options are also available: Azure OpenAI in Microsoft's Canada East region, and Cohere Command models hosted on Canadian infrastructure.</p>
     <div class="card-grid">
@@ -750,8 +749,8 @@ header {
       <span>Greenlist updates are committed directly to the institution's deployment repository. The deployment redeploys automatically on commit (client deployments run on Canadian infrastructure), meaning a corrected greenlist is live within minutes of the patch being applied - with no downtime and a full version history preserved in Git.</span>
     </li>
     <li>
-      <strong>Approved-source index and meaning search</strong>
-      <span>After greenlist changes, an automated build pipeline refreshes the approved-source index and meaning search from the approved URLs only. Each build is fingerprinted: if the meaning-search data does not match the current index, meaning search switches off rather than serving results from a mismatched build. Every search result is re-checked against the live greenlist, so a source removed from the list cannot be used even before the next rebuild.</span>
+      <strong>Approved-source index</strong>
+      <span>After greenlist changes, the approved-source index is refreshed automatically, from the approved URLs only. A source removed from the list can no longer be used.</span>
     </li>
   </ul>
 

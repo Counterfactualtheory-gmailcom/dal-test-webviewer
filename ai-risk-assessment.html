@@ -638,7 +638,7 @@ header {
       <div class="card">
         <div class="card-icon">🏛</div>
         <h3>System Name</h3>
-        <p>COMPAiSS - Compliance-Oriented Multi-Platform AI Institutional Scope System</p>
+        <p>COMPAiSS - Control of Model Permission through Authorized Institutional Source Support</p>
       </div>
       <div class="card">
         <div class="card-icon">🏗</div>
@@ -693,7 +693,7 @@ header {
       </li>
       <li>
         <strong>No personal information is requested</strong>
-        <span>Queries are stateless. The system receives text input only. The system does not ask for names, identification numbers, account information or any other personal information, and users should not include personal or sensitive information in their questions. No conversation history is kept; query text may appear temporarily in operational logs for answer-quality review before the logs are deleted. Whether a Privacy Impact Assessment is required is determined for each institutional deployment.</span>
+        <span>Queries are stateless. The system receives text input only. The system does not ask for names, identification numbers, account information or any other personal information, and users should not include personal or sensitive information in their questions. No conversation history is kept. Submitted questions are kept for quality control and testing, to ensure the system functions correctly and consistently. Whether a Privacy Impact Assessment is required is determined for each institutional deployment.</span>
       </li>
       <li>
         <strong>All impacts are immediately and fully reversible</strong>
@@ -720,11 +720,11 @@ header {
     <div class="data-grid">
       <div class="data-item">
         <div class="di-label">Personal Data Collected</div>
-        <p>None. No names, IDs, account numbers, or any identifying information at any stage.</p>
+        <p>No names, IDs, account numbers or other personal identifiers are requested. IP addresses and browser user agents are retained for security monitoring only.</p>
       </div>
       <div class="data-item">
         <div class="di-label">Query Retention</div>
-        <p>No conversation history. Query text may appear temporarily in operational logs for answer-quality review before the logs are deleted.</p>
+        <p>No conversation history. Submitted questions are kept for quality control and testing, to ensure the system functions correctly and consistently.</p>
       </div>
       <div class="data-item">
         <div class="di-label">Security Classification</div>
@@ -748,7 +748,7 @@ header {
 
     <div class="test-result">
       <div class="test-label">Data Governance Finding</div>
-      <p>COMPAiSS is designed so that no personal information is needed to use it: there are no accounts, user profiles or conversation histories. Query text may appear temporarily in operational logs, under the retention controls described in the Privacy Policy.</p>
+      <p>COMPAiSS is designed so that no personal information is needed to use it: there are no accounts, user profiles or conversation histories. Submitted questions are kept for quality control and testing, to ensure the system functions correctly and consistently. Retention controls are described in the Privacy Policy.</p>
     </div>
   </div>
 
@@ -1098,28 +1098,31 @@ header {
 
   <div class="gov-section privacy-section" id="privacy-policy">
     <h2>Privacy Policy</h2>
-    <p class="section-intro">COMPAiSS Inc. | Last updated: June 2026</p>
+    <p class="section-intro">COMPAiSS Inc. | Last updated: December 2026</p>
 
     <p>COMPAiSS is designed so that privacy protection is not a policy commitment layered on top of the platform - it is a structural property of how the system works. This policy describes what data COMPAiSS collects, processes, and retains in connection with institutional deployments, including the Dalhousie University COMPAiSS deployment.</p>
 
     <div class="test-result">
       <div class="test-label">Summary</div>
-      <p>COMPAiSS does not require users to provide personal information or create an account. Users should not include personal or sensitive information in their questions. Query text is processed to provide a response. Queries are stateless: no conversation history or user profile is kept. Query text may appear temporarily in operational logs for answer-quality review before the logs are deleted (see Operational Logs below); it is not used for any other purpose.</p>
+      <p>COMPAiSS does not require users to provide personal information or create an account. Users should not include personal or sensitive information in their questions. Query text is processed to provide a response. Queries are stateless: no conversation history or user profile is kept. Submitted questions are kept for quality control and testing, to ensure the system functions correctly and consistently. They are not used for any other purpose.</p>
     </div>
 
     <h3>What We Do Not Collect</h3>
-    <p>COMPAiSS does not require users to sign in or create an account. No identifying information is collected at any stage:</p>
+    <p>COMPAiSS does not require users to sign in or create an account. The following are not collected:</p>
     <ul>
       <li>No names, email addresses, student IDs, or account credentials</li>
-      <li>No device identifiers, IP addresses, or MAC addresses</li>
+      <li>No MAC addresses or hardware identifiers</li>
       <li>No location data, contacts, photos, microphone access, or device storage</li>
       <li>No cookies or web tracking technologies used by the COMPAiSS application itself</li>
-      <li>No conversation history retained; query text appears only temporarily in operational logs (see below)</li>
+      <li>No conversation history or user profile</li>
       <li>No third-party marketing tools or advertising frameworks within the COMPAiSS application</li>
     </ul>
 
+    <h3>Security Records</h3>
+    <p>IP addresses and browser user agents are retained for security monitoring, including the detection of malicious bots, automated abuse and attacks. They are not used to identify individual users. Each institution that adopts COMPAiSS chooses whether these security records are retained for its deployment.</p>
+
     <h3>How Queries Are Processed</h3>
-    <p>When a user submits a query, it is validated against the institution's approved source list before any AI generation occurs. If the query falls within the authorized scope, it is transmitted securely via HTTPS to the AI inference layer for processing. The response is returned to the user. The query is not kept as conversation history; its text may appear temporarily in operational logs, as described below.</p>
+    <p>When a user submits a query, it is validated against the institution's approved source list before any AI generation occurs. If the query falls within the authorized scope, it is transmitted securely via HTTPS to the AI inference layer for processing. The response is returned to the user. The query is not kept as conversation history. Its text is kept for quality control and testing, as described below.</p>
 
     <div class="privacy-grid">
       <div class="privacy-card">
@@ -1141,7 +1144,7 @@ header {
     </div>
 
     <h3>Operational Logging</h3>
-    <p>COMPAiSS maintains operational logs for platform integrity, security, and governance purposes. These logs record system-level events such as gate authorization results, source retrieval outcomes, and platform version information. Apart from query text, which may appear temporarily for answer-quality review before the logs are deleted, logs do not contain user identifiers or any personally identifiable information. Retention controls are configurable per institutional agreement. Access to logs is restricted to authorized personnel.</p>
+    <p>COMPAiSS maintains operational logs for platform integrity, security, and governance purposes. These logs record system-level events such as gate authorization results, source retrieval outcomes, and platform version information. Submitted questions are kept for quality control and testing. Apart from question text and the IP addresses and browser user agents described under Security Records, logs do not contain user identifiers. Retention controls are configurable per institutional agreement. Access to logs is restricted to authorized personnel.</p>
 
     <h3>Aggregated Usage Data</h3>
     <p>Anonymized, aggregated usage patterns - such as topic areas generating high query volume - may be made available to the institution for service planning purposes. This data cannot be traced back to any individual user and does not constitute personal information under PIPEDA or applicable provincial privacy law.</p>
@@ -1153,10 +1156,10 @@ header {
       <li><strong style="color: var(--text-heading);">Fly.io (Toronto, YYZ)</strong> - Application hosting and platform infrastructure</li>
       <li><strong style="color: var(--text-heading);">Cloudflare</strong> - Network protection, DDoS mitigation, and traffic filtering</li>
     </ul>
-    <p>No identifying information is shared with any third party. All third-party services operate under contractual data protection obligations consistent with Canadian privacy requirements.</p>
+    <p>Cloudflare processes IP addresses in order to provide network protection. No names, account details or other personal identifiers are shared with any third party. All third-party services operate under contractual data protection obligations consistent with Canadian privacy requirements.</p>
 
     <h3>Data Subject Rights</h3>
-    <p>Because COMPAiSS does not create accounts or user profiles, it holds no personal record associated with an individual user. Query text that appears temporarily in operational logs is not linked to user identifiers. Users who have questions about what information, if any, may be held in connection with their use of the platform are encouraged to contact us directly.</p>
+    <p>Because COMPAiSS does not create accounts or user profiles, it holds no personal record associated with an individual user. Users who have questions about what information, if any, may be held in connection with their use of the platform are encouraged to contact us directly.</p>
 
     <h3>Security</h3>
     <p>All communications between users and the COMPAiSS platform are encrypted using HTTPS with TLS 1.2 or higher. Data at rest is protected using AES-256 encryption. Network-level protection is provided by Cloudflare infrastructure.</p>
@@ -1178,11 +1181,6 @@ header {
 <footer>
   <div class="footer-inner">
     <p style="margin:0 0 .6rem;"><a href="/research-and-publications.html">Research &amp; Publications</a> &middot; <a href="/about.html">About COMPAiSS</a></p>
-    <div class="highlight-block" style="margin-top:2rem;">
-      <p style="margin:0 0 0.4rem;font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);font-weight:700;font-family:system-ui,-apple-system,sans-serif;">Architectural Investigation</p>
-      <p style="margin:0 0 0.6rem;font-size:0.95rem;color:var(--text-main);max-width:none;line-height:1.65;">The bounded failure model described in this risk assessment was put to analytical scrutiny by Copilot in a structured exchange. The conclusions it reached after sustained engagement with the evidence are documented here.</p>
-      <p style="margin:0;font-size:0.95rem;max-width:none;"><a href="/architecture-investigation.html">Read the architectural investigation &rarr;</a></p>
-    </div>
   </div>
 </footer>
 

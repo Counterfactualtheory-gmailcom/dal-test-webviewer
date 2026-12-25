@@ -749,12 +749,12 @@ Read the full paper (PDF) →
 
     <p>The conventional question in AI system design is: <em>how do we improve the responses AI produces?</em> More retrieval, better filtering, stronger guardrails, more moderation. Each of these answers assumes the model will run and asks how to shape what comes out.</p>
 
-    <p>COMPAiSS asks a different question first: <em>under what conditions should this system be permitted to produce a response at all?</em> That question is answered before the answer model is called. If no authorized institutional source content can be retrieved and read for the question, the answer model does not run. There is no response to filter, no hallucination to catch, no refusal to generate, because no answer was ever produced. Application code - not the model - ends the request and returns a fixed, non-generative message. The gate is a set of fixed rules: only pages on the institution's approved list that are eligible to be read can be selected, and at least one of them must be read and yield a minimum amount of text. These rules establish that a minimum of authorized evidence is available. They do not judge whether that evidence fully answers the question; that is left to the answer model, which is instructed to rely only on authorized sources.</p>
+    <p>COMPAiSS asks a different question first: <em>under what conditions should this system be permitted to produce a response at all?</em> That question is answered before the answer model is called. If no authorized institutional source content can be retrieved and read for the question, the answer model does not run. There is no response to filter, no hallucination to catch, no refusal to generate, because no answer was ever produced. Application code - not the model - ends the request and returns a fixed, non-generative message. The gate is a set of fixed rules, enforced by the application and not by a model.</p>
 
-    <p>Models are used before that point, but in supporting roles: detecting the language of a question and translating it, rewriting it for search, searching by meaning and ranking candidate pages. They help find evidence; they cannot authorize it. A page a model ranks highly is still read only if the fixed rules allow it, and none of these models can produce the answer. One decision does rest on a model's assessment: whether a question is clearly outside the institution's scope. That verdict, too, is acted on by application code, which ends the request with fixed text.</p>
+    <p>AI helps find the evidence. It cannot authorize it.</p>
 
     <div class="highlight-block">
-      <p><strong>Fixed rules, with model assistance.</strong> The authorization decision rests on fixed rules: the approved list, eligibility and the minimum-evidence requirement. Models can influence which approved pages are read; they cannot add a page the rules exclude. The early out-of-scope assessment additionally uses a model verdict to determine whether the request should terminate; application code enforces that verdict. Enforcement is deterministic throughout: once authorization fails, the answer model is not called, whatever it might have been able to say. This does not guarantee that every authorization decision is correct. It guarantees that the decision, once made, governs what the system is permitted to do.</p>
+      <p><strong>Rules decide. AI assists.</strong> The authorization decision rests on fixed rules. Once authorization fails, the answer model is not called, whatever it might have been able to say.</p>
     </div>
 
     <p>To see what this looks like in practice, consider what happens when a user asks the McGill University deployment a question outside its institutional scope:</p>
@@ -771,7 +771,7 @@ Read the full paper (PDF) →
   </p>
 </div>
 
-<p>No answer was generated. The answer model was never called. The judgement that the question was clearly out of scope came from a scope-assessment step, which uses a language model as a classifier; the response itself is fixed text, and application code, not a model, ended the request before any answer could be written - at no answer-generation cost. This is a <em>hard redirect</em>, used when a question is entirely outside the institution's scope. For questions closer to the institution's mandate, a deployment can instead give a <em>soft redirect</em>: a short reply, generated from authorized sources, that explains the question is out of scope and points to related institutional resources. A soft redirect is only possible when authorized institutional content has been retrieved: the answer model is then called with that content, and its instructions direct it to explain that the question is out of scope and to refer to related resources rather than answer the original question. That limit is set by the model's instructions, not by a separate gate. Where no authorized content can be retrieved, the answer model is not called at all.</p>
+<p>No answer was generated. The answer model was never called, and there was no answer-generation cost. This is a <em>hard redirect</em>. An institution can instead choose a <em>soft redirect</em>, which points the user to related approved resources. Where no authorized content can be retrieved, the answer model is not called at all.</p>
     
     <p>This changes several things at once. When no authorized evidence is available, it prevents an answer from being generated at all - not by catching a fabricated response after it has been produced, but by not calling the model that would produce it. It removes the cost of answer generation for those requests. And it makes the decision auditable: for each request, the logs record whether authorization succeeded and whether the answer model was called.</p>
 
@@ -804,12 +804,6 @@ Read the full paper (PDF) →
       <p>The field has spent a decade making AI better at answering questions. In many of the environments where it matters most, the critical requirement is something different: a system that is honest about when it should not answer at all - and that enforces that decision through deterministic application logic.</p>
       <p>That is the problem the current path cannot fully solve. And it is why a different architectural approach is not merely an incremental improvement, but a structural departure from the assumption that has defined the field.</p>
     </div>
-
-<div class="highlight-block" style="margin-top:1.5rem;">
-  <p style="margin:0 0 0.4rem;font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);font-weight:700;font-family:system-ui,-apple-system,sans-serif;">Related Investigation</p>
-  <p style="margin:0 0 0.6rem;font-size:0.95rem;color:var(--text-main);max-width:none;line-height:1.65;">When Copilot analyzed the assumptions behind modern AI architectures, it reached the same foundational distinction described on this page. That exploratory exchange is documented in a structured analytical investigation.</p>
-  <p style="margin:0;font-size:0.95rem;max-width:none;"><a href="/architecture-investigation.html">Read the structured architectural investigation →</a></p>
-</div>
 
 <div class="highlight-block" style="margin-top:1.5rem;">
       <h3>The Implication That Follows</h3>

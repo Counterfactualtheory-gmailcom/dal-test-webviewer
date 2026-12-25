@@ -535,7 +535,7 @@
       </div>
     </div>
 
-    <p>This distinction is not a feature difference. It is a methodological one. Conventional AI systems optimize for the first question. COMPAiSS is architected around the second. For regulated public institutions - government services, universities, hospitals, professional regulators - the second question is the one that matters. When a citizen asks about their benefit eligibility, or a student asks about academic standing, the institution's obligation is not to provide an accurate answer from any available source. It is to provide an authorized answer from its own institutional sources. An unauthorized truth carries the same governance risk as a hallucinated one, because the institution cannot be held accountable for information it did not authorize.</p>
+    <p>This distinction is not a feature difference. It is a methodological one. Conventional AI systems optimize for the first question. COMPAiSS is architected around the second. For regulated public institutions - government services, universities, hospitals, professional regulators - the second question is the one that matters. When a citizen asks about their benefit eligibility, or a student asks about academic standing, the institution's obligation is not to provide an accurate answer from any available source. It is to provide an authorized answer from its own institutional sources. An unauthorized truth carries the same governance risk as a hallucinated one. An institution that deploys AI without an authorization gate has, in effect, accepted responsibility for whatever it says. COMPAiSS reverses that: the institution decides in advance which sources can speak for it, and the answer model is not called without them.</p>
 
     <p>This difference explains why the regulatory alignment comparison that follows consistently favors an authorization-first architecture. The EU AI Act, the Canadian Treasury Board Directive, PIPEDA, and Quebec Law 25 were all written in response to the governance failures of generation-first systems. Their traceability, transparency, accountability, and human oversight requirements map directly and naturally to an architecture that enforces authorization before generation - not because COMPAiSS was designed to satisfy those regulations, but because both are responses to the same underlying institutional governance problem.</p>
   </div>
@@ -667,7 +667,7 @@
       <div class="reg-box">
         <div class="reg-box-label">European Union</div>
         <h3>EU AI Act (Regulation 2024/1689)</h3>
-        <p>Entered into force August 2024. Prohibited practices enforced from February 2025. GPAI transparency requirements in force from August 2025. Full high-risk system requirements apply August 2026. Penalties up to €35 million or 7% of global turnover. Education, employment, essential services, and public-sector AI are classified as high-risk categories under Annex III, with mandatory conformity assessments, technical documentation, human oversight, traceability, and registration in the EU AI database.</p>
+        <p>Entered into force August 2024. Prohibited practices enforced from February 2025. GPAI transparency requirements in force from August 2025. Requirements for stand-alone high-risk systems apply from December 2, 2027. Fines reach €35 million or 7% of global turnover for prohibited practices, and €15 million or 3% for most other obligations. Education, employment, essential services, and public-sector AI are classified as high-risk categories under Annex III, with mandatory conformity assessments, technical documentation, human oversight, traceability, and registration in the EU AI database.</p>
       </div>
       <div class="reg-box">
         <div class="reg-box-label">Canada</div>
@@ -1028,7 +1028,7 @@
       <div class="principle-body">
         <div class="principle-col col-compaiss">
           <div class="col-label compaiss">COMPAiSS</div>
-          <div class="col-text">COMPAiSS's greenlist architecture is designed to provide structural bias mitigation for institutional use cases by constraining outputs to authorized institutional sources. Because the system draws from the institution's own published policies - which must by law be non-discriminatory - the bias introduced by the AI is bounded by the source material rather than by broad training corpus characteristics. Multilingual capability is governed pre-inference: translation normalizes the question before authorization, and the authorized answer is then translated back, designed to ensure users in different languages receive the same institutionally authorized content rather than a corpus-shaped approximation. Independent bias testing across languages and demographic groups would strengthen this assessment.</div>
+          <div class="col-text">COMPAiSS's greenlist architecture is designed to provide structural bias mitigation for institutional use cases by constraining outputs to authorized institutional sources. Because the system draws from the institution's own published policies - which must by law be non-discriminatory - the bias introduced by the AI is bounded by the source material rather than by broad training corpus characteristics. Multilingual capability is governed pre-inference: translation normalizes the question before authorization, and the authorized answer is provided in the user's language, designed to ensure users in different languages receive the same institutionally authorized content rather than a corpus-shaped approximation. Independent bias testing across languages and demographic groups would strengthen this assessment.</div>
           <div class="score-row">
             <span class="score-label">Alignment</span>
             <div class="score-bar-wrap"><div class="score-bar high" style="width:82%"></div></div>
@@ -1252,9 +1252,9 @@
         </tr>
         <tr class="total-row">
           <td colspan="3">Overall Illustrative Architectural Alignment (15 principles, mean)</td>
-          <td class="center">8.9 / 10</td>
+          <td class="center">9.0 / 10</td>
           <td class="center">4.2 / 10</td>
-          <td class="center" style="color:var(--green);">+4.7</td>
+          <td class="center" style="color:var(--green);">+4.8</td>
         </tr>
       </tbody>
     </table>
