@@ -35,7 +35,7 @@
 
   <url>
     <loc>https://compaiss.ca/governance.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/governance.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/governance-fr.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/governance.html"/>
@@ -43,7 +43,7 @@
 
   <url>
     <loc>https://compaiss.ca/governance-fr.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/governance.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/governance-fr.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/governance.html"/>
@@ -67,7 +67,7 @@
 
   <url>
     <loc>https://compaiss.ca/ai-risk-assessment.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/ai-risk-assessment.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/evaluation-des-risques-ia.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/ai-risk-assessment.html"/>
@@ -75,7 +75,7 @@
 
   <url>
     <loc>https://compaiss.ca/evaluation-des-risques-ia.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/ai-risk-assessment.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/evaluation-des-risques-ia.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/ai-risk-assessment.html"/>
@@ -99,7 +99,7 @@
 
   <url>
     <loc>https://compaiss.ca/deployment-and-institutional-fit.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/deployment-and-institutional-fit.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/deploiement-et-adequation-institutionnelle.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/deployment-and-institutional-fit.html"/>
@@ -107,7 +107,7 @@
 
   <url>
     <loc>https://compaiss.ca/deploiement-et-adequation-institutionnelle.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/deployment-and-institutional-fit.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/deploiement-et-adequation-institutionnelle.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/deployment-and-institutional-fit.html"/>
@@ -179,7 +179,7 @@
 
   <url>
     <loc>https://compaiss.ca/research-and-publications.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/research-and-publications.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/recherche-et-publications.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/research-and-publications.html"/>
@@ -187,7 +187,7 @@
 
   <url>
     <loc>https://compaiss.ca/recherche-et-publications.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/research-and-publications.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/recherche-et-publications.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/research-and-publications.html"/>
@@ -342,24 +342,28 @@
 
   <url>
     <loc>https://compaiss.ca/assets/compaiss_cra_evaluation_report.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/assets/compaiss_cra_evaluation_report.pdf"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/assets/compaiss_cra_evaluation_report-fr.pdf"/>
   </url>
 
   <url>
     <loc>https://compaiss.ca/assets/compaiss_cra_evaluation_report-fr.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/assets/compaiss_cra_evaluation_report.pdf"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/assets/compaiss_cra_evaluation_report-fr.pdf"/>
   </url>
 
   <url>
     <loc>https://compaiss.ca/assets/compaiss_policy_regulatory_alignment_report_2026.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/assets/compaiss_policy_regulatory_alignment_report_2026.pdf"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/assets/compaiss_rapport_alignement_reglementaire_politique_2026.pdf"/>
   </url>
 
   <url>
     <loc>https://compaiss.ca/assets/compaiss_rapport_alignement_reglementaire_politique_2026.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/assets/compaiss_policy_regulatory_alignment_report_2026.pdf"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/assets/compaiss_rapport_alignement_reglementaire_politique_2026.pdf"/>
   </url>
@@ -421,7 +425,7 @@
 
   <url>
     <loc>https://compaiss.ca/cra-chatbot-evaluation-report.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/cra-chatbot-evaluation-report.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/rapport-evaluation-clavardeur-arc.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/cra-chatbot-evaluation-report.html"/>
@@ -429,7 +433,7 @@
 
   <url>
     <loc>https://compaiss.ca/rapport-evaluation-clavardeur-arc.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/cra-chatbot-evaluation-report.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/rapport-evaluation-clavardeur-arc.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/cra-chatbot-evaluation-report.html"/>
@@ -437,7 +441,7 @@
 
   <url>
     <loc>https://compaiss.ca/policy-regulatory-alignment-report-2026.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/policy-regulatory-alignment-report-2026.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/rapport-alignement-reglementaire-politique-2026.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/policy-regulatory-alignment-report-2026.html"/>
@@ -445,7 +449,7 @@
 
   <url>
     <loc>https://compaiss.ca/rapport-alignement-reglementaire-politique-2026.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/policy-regulatory-alignment-report-2026.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/rapport-alignement-reglementaire-politique-2026.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/policy-regulatory-alignment-report-2026.html"/>

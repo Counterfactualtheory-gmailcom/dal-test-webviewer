@@ -269,6 +269,17 @@ header {
       max-width: none;
     }
 
+    /* Governance criteria table */
+    .criteria-wrap { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--border-soft); border-radius: var(--radius); }
+    .criteria { width: 100%; border-collapse: collapse; background: var(--bg-card); font-family: system-ui, -apple-system, sans-serif; font-size: 0.92rem; line-height: 1.6; }
+    .criteria th, .criteria td { padding: 0.85rem 1.1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-soft); }
+    .criteria tbody:last-child tr:last-child > * { border-bottom: none; }
+    .criteria thead th, .criteria th[scope="row"] { color: var(--text-heading); }
+    .criteria th[scope="row"] { width: 34%; font-weight: 600; }
+    .criteria th[scope="rowgroup"] { color: var(--accent); font-size: 0.82rem; letter-spacing: 0.06em; }
+    .criteria td { color: var(--text-main); }
+    @media (max-width: 600px) { .criteria th, .criteria td { padding: 0.7rem 0.75rem; } }
+
     .verified-list {
       list-style: none;
       margin: 1.5rem 0;
@@ -477,6 +488,7 @@ header {
       <li><a href="#common-questions">Questions fréquentes en matière de gouvernance</a></li>
       <li><a href="#accountability">Responsabilité institutionnelle</a></li>
       <li><a href="#transparency">Transparence en temps réel</a></li>
+      <li><a href="#frameworks">Critères reconnus de gouvernance de l'IA</a></li>
     </ul>
   </div>
 
@@ -805,6 +817,43 @@ header {
       </div>
     </div>
 
+  </div>
+
+  <hr>
+
+  <div class="gov-section" id="frameworks">
+    <h2>Critères reconnus de gouvernance de l'IA</h2>
+    <p class="section-intro">Comment COMPAiSS répond à des critères issus de trois cadres reconnus de gouvernance de l'IA.</p>
+
+    <p>L'institution détermine quelles sources sont autorisées. COMPAiSS applique cette autorité avant l'exécution du modèle de réponse, plutôt que de s'en remettre uniquement à des contrôles exercés une fois la réponse produite. Si aucune source approuvée n'est trouvée et lue, le modèle de réponse ne s'exécute jamais.</p>
+    <p>Cette architecture répond aux critères suivants du Cadre de gestion des risques liés à l'IA du NIST, du Top 10 de l'OWASP pour les applications LLM et de la norme ISO/IEC 42001.</p>
+
+    <div class="criteria-wrap" tabindex="0" role="region" aria-label="Critères reconnus de gouvernance de l'IA">
+      <table class="criteria">
+        <thead><tr><th scope="col">Critère de gouvernance</th><th scope="col">Comment COMPAiSS y répond</th></tr></thead>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="2"><a href="https://doi.org/10.6028/NIST.AI.100-1" target="_blank" rel="noopener">Cadre de gestion des risques liés à l'IA du NIST (AI RMF 1.0)</a></th></tr>
+          <tr><th scope="row">Gouverner : autorité, rôles et contrôles clairement documentés</th><td>L'institution approuve les sources et fixe le périmètre. Toute modification est consignée dans un historique sous contrôle de version.</td></tr>
+          <tr><th scope="row">Cartographier : périmètre défini et risques recensés</th><td>Chaque déploiement a un périmètre défini et une liste de sources approuvées. Les risques et les mesures d'atténuation figurent dans l'<a href="/evaluation-des-risques-ia.html">évaluation des risques et de la responsabilité liés à l'IA</a>.</td></tr>
+          <tr><th scope="row">Mesurer : essais et performance documentés</th><td>COMPAiSS a publié des évaluations de 159 réponses dans quatre configurations institutionnelles, notées par des modèles d'IA. De ce nombre, 157 ne comportaient aucune violation de gouvernance. Les reçus de conformité documentent les interactions individuelles.</td></tr>
+          <tr><th scope="row">Gérer : traitement des risques en exploitation</th><td>Le portail d'exécution bloque les questions qu'aucune source approuvée n'appuie. Les sources approuvées sont vérifiées selon un cycle de maintenance régulier.</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="2"><a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/" target="_blank" rel="noopener">Top 10 de l'OWASP pour les applications LLM 2026</a></th></tr>
+          <tr><th scope="row">Injection de commandes</th><td>Le portail tranche la question du périmètre avant l'exécution du modèle de réponse ; reformuler une question ne la fait donc pas entrer dans le périmètre approuvé. Les tentatives à l'intérieur du périmètre sont atténuées par le traitement des saisies et font partie des tests de sécurité continus.</td></tr>
+          <tr><th scope="row">Mésinformation</th><td>Les réponses sont rédigées à partir de contenu approuvé et citent les sources utilisées, ce qui permet de vérifier les affirmations institutionnelles.</td></tr>
+          <tr><th scope="row">Consommation non limitée</th><td>La limitation du débit, la limite de 300 mots par requête et le portail réduisent les ressources qu'un trafic abusif peut utiliser.</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="2"><a href="https://www.iso.org/standard/42001" target="_blank" rel="noopener">ISO/IEC 42001:2023, systèmes de management de l'IA</a></th></tr>
+          <tr><th scope="row">Maîtrise opérationnelle</th><td>L'architecture applique à chaque question les règles de l'institution sur les sources et le périmètre.</td></tr>
+          <tr><th scope="row">Évaluation des performances</th><td>Les reçus de conformité et les rapports de gouvernance fournissent à l'institution ses propres documents à examiner.</td></tr>
+          <tr><th scope="row">Amélioration continue</th><td>La vérification des sources et les constats d'évaluation indiquent le contenu ou la couverture à corriger.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Cette correspondance porte sur certains critères. Elle ne constitue ni une certification ni une approbation du NIST, de l'OWASP ou de l'ISO. La norme ISO/IEC 42001 s'applique aux organismes, et COMPAiSS peut appuyer le système de management propre à l'institution. La correspondance complète et les éléments à l'appui figurent dans le <a href="/rapport-alignement-reglementaire-politique-2026.html">rapport d'alignement réglementaire et politique</a>.</p>
   </div>
 
 </main>

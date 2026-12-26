@@ -274,6 +274,17 @@ header {
     }
 
     /* Verified list */
+    /* Governance criteria table */
+    .criteria-wrap { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--border-soft); border-radius: var(--radius); }
+    .criteria { width: 100%; border-collapse: collapse; background: var(--bg-card); font-family: system-ui, -apple-system, sans-serif; font-size: 0.92rem; line-height: 1.6; }
+    .criteria th, .criteria td { padding: 0.85rem 1.1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-soft); }
+    .criteria tbody:last-child tr:last-child > * { border-bottom: none; }
+    .criteria thead th, .criteria th[scope="row"] { color: var(--text-heading); }
+    .criteria th[scope="row"] { width: 34%; font-weight: 600; }
+    .criteria th[scope="rowgroup"] { color: var(--accent); font-size: 0.82rem; letter-spacing: 0.06em; }
+    .criteria td { color: var(--text-main); }
+    @media (max-width: 600px) { .criteria th, .criteria td { padding: 0.7rem 0.75rem; } }
+
     .verified-list {
       list-style: none;
       margin: 1.5rem 0;
@@ -513,6 +524,7 @@ header {
       <li><a href="#common-questions">Common Governance Questions</a></li>
       <li><a href="#accountability">Institutional Accountability</a></li>
       <li><a href="#transparency">Real-Time Governance Transparency</a></li>
+      <li><a href="#frameworks">Recognized AI Governance Criteria</a></li>
     </ul>
   </div>
 
@@ -846,6 +858,43 @@ header {
       </div>
     </div>
 
+  </div>
+
+  <hr>
+
+  <div class="gov-section" id="frameworks">
+    <h2>Recognized AI Governance Criteria</h2>
+    <p class="section-intro">How COMPAiSS addresses criteria from three recognized AI governance frameworks.</p>
+
+    <p>The institution determines which sources are authorized. COMPAiSS enforces that authority before the answer model runs, rather than relying only on controls applied after an answer has been produced. If no approved source is found and read, the answer model never runs.</p>
+    <p>That architecture addresses the following criteria in the NIST AI Risk Management Framework, the OWASP Top 10 for LLM Applications and ISO/IEC 42001.</p>
+
+    <div class="criteria-wrap" tabindex="0" role="region" aria-label="Recognized AI Governance Criteria">
+      <table class="criteria">
+        <thead><tr><th scope="col">Governance criterion</th><th scope="col">How COMPAiSS addresses it</th></tr></thead>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="2"><a href="https://doi.org/10.6028/NIST.AI.100-1" target="_blank" rel="noopener">NIST AI Risk Management Framework (AI RMF 1.0)</a></th></tr>
+          <tr><th scope="row">Govern: clear authority, roles and documented controls</th><td>The institution approves the sources and sets the scope. Changes to either are recorded in a version-controlled history.</td></tr>
+          <tr><th scope="row">Map: defined scope and identified risks</th><td>Each deployment has a defined scope and an approved source list. Risks and mitigations are set out in the <a href="/ai-risk-assessment.html">AI Risk and Accountability Assessment</a>.</td></tr>
+          <tr><th scope="row">Measure: documented testing and performance</th><td>COMPAiSS has published evaluations of 159 answers across four institutional configurations, scored by AI models. Of these, 157 had no governance violation. Compliance receipts provide a record of individual interactions.</td></tr>
+          <tr><th scope="row">Manage: risk treatment in operation</th><td>The execution gate blocks questions that no approved source supports. Approved sources are checked on a regular maintenance cycle.</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="2"><a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications 2026</a></th></tr>
+          <tr><th scope="row">Prompt injection</th><td>The gate decides scope before the answer model runs, so rewording a question does not move it inside the approved scope. Attempts within scope are mitigated by input handling and are part of ongoing security testing.</td></tr>
+          <tr><th scope="row">Misinformation</th><td>Answers are composed from approved content and cite the sources used, so institutional claims can be checked.</td></tr>
+          <tr><th scope="row">Unbounded consumption</th><td>Rate limits, a 300-word query limit and the gate reduce the resources that abusive traffic can use.</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="2"><a href="https://www.iso.org/standard/42001" target="_blank" rel="noopener">ISO/IEC 42001:2023, AI management systems</a></th></tr>
+          <tr><th scope="row">Operational control</th><td>The institution&rsquo;s source and scope rules are enforced by the architecture on every question.</td></tr>
+          <tr><th scope="row">Performance evaluation</th><td>Compliance receipts and governance reports give the institution its own records to review.</td></tr>
+          <tr><th scope="row">Continual improvement</th><td>Source audits and evaluation findings show which content or coverage to correct.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>This mapping covers selected criteria. It is not a certification or endorsement by NIST, OWASP or ISO. ISO/IEC 42001 applies to organizations, and COMPAiSS can support an institution&rsquo;s own management system. The full mapping and supporting evidence are in the <a href="/policy-regulatory-alignment-report-2026.html">Policy and Regulatory Alignment Report</a>.</p>
   </div>
 
 </main>
