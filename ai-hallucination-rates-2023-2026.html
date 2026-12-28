@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<link rel="canonical" href="https://compaiss.ca/ai-hallucination-rates-2023-2026.html">
+<link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/ai-hallucination-rates-2023-2026.html">
+<link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/taux-hallucination-ia-2023-2026.html">
+<link rel="alternate" hreflang="x-default" href="https://compaiss.ca/ai-hallucination-rates-2023-2026.html">
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<title>AI Hallucination Rates 2023–2026: Verified Evidence by Model and Task | COMPAiSS</title>
+<meta name="description" content="How often do AI models hallucinate? Verified rates from clinical, legal, citation and benchmark studies, 2023 to 2026, with what each number measures and what it means for institutions.">
+<style>
+:root {
+  --wrap: 980px;
+  --pad: 32px;
+  --bg-page: #0c2d5a;
+  --bg-panel: #10386e;
+  --bg-panel-soft: rgba(16,56,110,0.55);
+  --bg-card: rgba(255,255,255,0.05);
+  --text-main: #c6cfdd;
+  --text-muted: #aeb9cc;
+  --text-heading: #ffffff;
+  --accent: #f0c44c;
+  --accent-soft: rgba(240,196,76,0.12);
+  --border-soft: rgba(255,255,255,0.08);
+  --border-accent: rgba(240,196,76,0.3);
+  --link: #9cc9ff;
+  --link-visited: #c8e0ff;
+  --radius: 10px;
+  --green: #4caf82;
+  --green-soft: rgba(76,175,130,0.12);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font: 18px/1.65 'Georgia', 'Times New Roman', serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+a:visited { color: var(--link-visited); }
+a:hover { opacity: .9; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+.skip-link:focus {
+  left: 16px; top: 16px; width: auto; height: auto;
+  background: #000; color: #fff; padding: 8px 12px; z-index: 1000;
+}
+
+header { border-bottom: 1px solid var(--border-soft); }
+
+.nav {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 18px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav .brand-text {
+  flex: 0 0 auto;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-heading);
+  font-family: system-ui, -apple-system, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.nav li { text-align: center; }
+.nav li a { display: block; text-decoration: none; color: var(--text-muted); }
+.nav a:hover { color: var(--text-heading); }
+.nav a.active { color: var(--accent); }
+
+main {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: var(--pad);
+}
+
+footer { border-top: 1px solid var(--border-soft); margin-top: 5rem; }
+footer .footer-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 2.5rem var(--pad);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.page-header {
+  text-align: center;
+  padding: 3.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 3rem;
+}
+
+.page-header .eyebrow {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-header .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+  margin: 0 auto;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav {
+  margin-bottom: 3rem;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav strong {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2rem;
+}
+
+@media (max-width: 600px) { .section-nav ul { grid-template-columns: 1fr; } }
+
+.section-nav li { margin: 0; }
+.section-nav a { text-decoration: none; color: var(--link); font-size: 0.92rem; }
+.section-nav a:hover { color: var(--text-heading); }
+
+.content-section {
+  margin-bottom: 4rem;
+  padding-top: 1rem;
+}
+
+.content-section h2 {
+  font-size: 1.7rem;
+  color: var(--text-heading);
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-accent);
+  letter-spacing: 0.01em;
+}
+
+.content-section h3 {
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin: 2rem 0 0.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.content-section .section-intro {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 1.8rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-style: italic;
+}
+
+.content-section p {
+  max-width: 70ch;
+  margin: 1em 0;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.content-section p.wide { max-width: none; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-soft);
+  margin: 3rem 0;
+}
+
+.highlight-block {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.highlight-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.highlight-block p:last-child { margin-bottom: 0; }
+
+.quote-block {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--link);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.2rem 1.6rem;
+  margin: 1.4rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.quote-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-heading);
+  max-width: none;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+.quote-block p:last-child { margin-bottom: 0; }
+
+.methodology-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.methodology-box .method-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.methodology-box p {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.methodology-box p:last-child { margin-bottom: 0; }
+
+.stage-block {
+  margin: 2rem 0;
+  padding: 1.6rem 1.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+}
+
+.stage-label {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.stage-block h3 {
+  font-size: 1.1rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.stage-block p {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  margin: 0.6rem 0;
+  line-height: 1.7;
+}
+
+.stage-block .quote-block { margin: 1rem 0; }
+
+.finding-block {
+  margin: 1.4rem 0;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.finding-block .finding-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.finding-block p {
+  margin: 0 0 0.5rem;
+  font-size: 0.93rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.finding-block p:last-child { margin-bottom: 0; }
+
+.finding-block .finding-note {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.key-statement {
+  text-align: center;
+  padding: 2.5rem;
+  margin: 3rem 0;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+}
+
+.key-statement p {
+  font-size: 1.25rem;
+  color: var(--text-heading);
+  font-style: italic;
+  margin: 0;
+  max-width: none;
+  line-height: 1.5;
+}
+
+.verdict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 2rem 0;
+}
+
+@media (max-width: 700px) { .verdict-grid { grid-template-columns: 1fr; } }
+
+.verdict-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.verdict-card .vc-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.verdict-card h4 {
+  font-size: 1rem;
+  color: var(--text-heading);
+  margin: 0 0 0.6rem;
+}
+
+.verdict-card p {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.exchange-header {
+  padding: 1.2rem 1.8rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.exchange-header-copilot {
+  background: rgba(0, 120, 212, 0.1);
+  border: 1px solid rgba(0, 120, 212, 0.3);
+}
+
+.exchange-header-gemini {
+  background: rgba(66, 133, 244, 0.1);
+  border: 1px solid rgba(66, 133, 244, 0.3);
+}
+
+.exchange-header .eh-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.exchange-header-copilot .eh-label { color: #60a8e0; }
+.exchange-header-gemini .eh-label { color: #7baaf7; }
+
+.exchange-header p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.88rem;
+  margin: 1.6rem 0;
+}
+
+.comp-table thead tr { border-bottom: 1px solid var(--border-accent); }
+
+.comp-table th {
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.comp-table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 0.5px solid var(--border-soft);
+  color: var(--text-main);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.comp-table tr:last-child td { border-bottom: none; }
+
+.comp-table td:first-child {
+  font-weight: 600;
+  color: var(--text-heading);
+  width: 22%;
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #000;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+#backToTop:hover { opacity: 0.9; }
+
+@media (max-width: 700px) {
+  .page-header h1 { font-size: 1.7rem; }
+  .nav ul { gap: 1rem; font-size: 0.75rem; }
+}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg-panel-soft);border-left:3px solid var(--accent);padding:0.75rem 1rem;margin:0.9rem 0;overflow-x:auto;font-size:0.95rem;line-height:1.55;color:var(--text-heading);}
+.formula .lbl{display:block;font-family:system-ui,-apple-system,sans-serif;color:var(--text-muted);font-size:0.82rem;margin-top:0.45rem;line-height:1.4;}
+#appendix h3{margin-top:1.6rem;}
+</style>
+
+<style>
+.figure { margin: 2rem 0; }
+.figure svg { width: 100%; height: auto; display: block; }
+.figure figcaption {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.82rem; color: var(--text-muted); margin-top: 0.7rem; text-align: center;
+}
+.fam-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 1.6rem 0; }
+@media (max-width: 720px) { .fam-grid { grid-template-columns: 1fr; } }
+.fam-card {
+  background: var(--bg-card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 1rem 1.1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.fam-card h4 { margin: 0 0 .5rem; color: var(--text-heading); font-size: .98rem; }
+.fam-card ul { margin: .5rem 0 .8rem; padding-left: 1.1rem; }
+.fam-card li { font-size: .82rem; color: var(--text-muted); line-height: 1.5; margin: .15rem 0; }
+.fam-card .mech { font-size: .76rem; color: var(--text-muted); font-style: italic; }
+.chip {
+  display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding: .22rem .5rem; border-radius: 999px; margin-bottom: .6rem;
+}
+.chip-preclude { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-accent); }
+.chip-reduce  { background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid var(--border-soft); }
+.chip-foreclose { background: var(--green-soft); color: var(--green); border: 1px solid rgba(76,175,130,0.3); }
+.consequence-row {
+  display: flex; justify-content: space-between; font-family: system-ui, sans-serif;
+  font-size: .74rem; color: var(--text-muted); margin-top: .4rem; letter-spacing: .04em;
+}
+.defn-table td:first-child { width: 26%; }
+</style>
+<style id="nav-mobile-wrap">
+@media (max-width:760px){
+  .nav{flex-wrap:wrap;gap:.6rem 1rem;}
+  .nav ul{flex-wrap:wrap;justify-content:flex-start;gap:.45rem 1.1rem;}
+  .nav li{text-align:left;}
+}
+</style>
+<style id="report-page">
+.page-header .lead-sub{font-style:italic;color:var(--text-muted);margin:.4rem 0 0;font-size:1.1rem}
+.pdf-box{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin:1.2rem 0 0;padding:.8rem 1rem;border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);font-family:system-ui,-apple-system,sans-serif;font-size:.92rem}
+.pdf-box a{font-weight:600}
+.report-body{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad) 3rem;box-sizing:border-box}
+.report-body h2{color:var(--text-heading);font-size:1.45rem;margin:2.4rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--border-soft);line-height:1.3}
+.report-body h3{color:var(--accent);font-size:1.08rem;margin:1.6rem 0 .5rem;font-family:system-ui,-apple-system,sans-serif}
+.report-body p{margin:0 0 1rem}
+.report-body p.lead{font-style:italic;color:var(--text-muted)}
+.report-body p.small{font-size:.86rem;color:var(--text-muted);line-height:1.55}
+.report-body ul{margin:0 0 1.1rem 1.2rem;padding:0}
+.report-body li{margin:0 0 .5rem}
+.report-body strong{color:var(--text-heading)}
+.report-body code{font-size:.85em;background:rgba(0,0,0,.25);padding:.05em .3em;border-radius:4px}
+.table-wrap{overflow-x:auto;margin:1rem 0 1.6rem}
+.report-body table{border-collapse:collapse;width:100%;font:14px/1.45 system-ui,-apple-system,sans-serif}
+.report-body th,.report-body td{border:1px solid var(--border-soft);padding:.5rem .6rem;vertical-align:top;text-align:left}
+.report-body th{background:var(--bg-panel);color:var(--text-heading)}
+.report-body tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.callout{border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);padding:1rem 1.2rem;margin:1.2rem 0 1.6rem}
+.callout h3{margin-top:0}
+.callout p:last-child{margin-bottom:0}
+.report-foot{max-width:var(--wrap);margin:0 auto;padding:1.5rem var(--pad) 3rem;box-sizing:border-box;font-size:.88rem;color:var(--text-muted);border-top:1px solid var(--border-soft)}
+</style>
+<style>.report-body ol{margin:0 0 1.1rem 1.4rem;padding:0}.report-body ol.refs li{font-size:.88rem;overflow-wrap:anywhere;scroll-margin-top:1rem}.report-body h2{scroll-margin-top:1rem}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Report", "headline": "Hallucination Rates in Contemporary AI Systems (2023–2026)", "name": "Hallucination Rates in Contemporary AI Systems (2023–2026)", "description": "How often do AI models hallucinate? Verified rates from clinical, legal, citation and benchmark studies, 2023 to 2026, with what each number measures and what it means for institutions.", "url": "https://compaiss.ca/ai-hallucination-rates-2023-2026.html", "inLanguage": "en-CA", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "COMPAiSS Inc.", "url": "https://compaiss.ca/"}, "publisher": {"@type": "Organization", "name": "COMPAiSS Inc."}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <nav class="nav" aria-label="Primary">
+    <a href="/" class="brand-text">COMPAiSS</a>
+    <ul>
+      <li><a href="/why-ai-developed-this-way.html">Why AI Developed This Way</a></li>
+      <li><a href="/governance.html">AI Governance</a></li>
+      <li><a href="/ai-risk-assessment.html">AI Risk Assessment</a></li>
+      <li><a href="/compaiss_demos_and_pricing.html">Demos and Pricing</a></li>
+      <li><a href="/deployment-and-institutional-fit.html">Deployment and Fit</a></li>
+      <li><a href="/taux-hallucination-ia-2023-2026.html" hreflang="fr-CA">FR</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="page-header">
+    <div class="eyebrow">COMPAiSS Evidence Base</div>
+    <h1>Hallucination Rates in Contemporary AI Systems (2023–2026)</h1>
+    <p class="lead-sub">Revised edition, December 21, 2026. All sources re-verified against primary publications.</p>
+    <div class="pdf-box">
+      <a href="/assets/hallucination_rates_in_contemporary_ai_Systems-2023-2026.pdf" type="application/pdf">Download the PDF</a>
+      <span>8 pages &middot; 106 KB</span>
+      <a href="/taux-hallucination-ia-2023-2026.html" hreflang="fr-CA" lang="fr">Version française</a>
+      <a href="/research-and-publications.html">All research and publications</a>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <strong>On this page</strong>
+    <ul>
+      <li><a href="#s1">1. Why hallucination persists</a></li>
+      <li><a href="#s2">2. Verified evidence base</a></li>
+      <li><a href="#s3">3. Benchmarks: what the numbers measure</a></li>
+      <li><a href="#s4">4. What the evidence establishes</a></li>
+      <li><a href="#s5">5. Six mechanisms that are often confused</a></li>
+      <li><a href="#s6">6. The governance implication</a></li>
+      <li><a href="#s7">Conclusion</a></li>
+      <li><a href="#s8">References</a></li>
+    </ul>
+  </div>
+
+  <article class="report-body">
+<div class="fam-grid"><div class="fam-card"><h4 style="font-size:1.5rem;color:var(--accent)">50–83%</h4><p style="font-size:.86rem;margin:0 0 .5rem">Hallucination rates of six models given clinical prompts containing fabricated details</p><span class="mech">Omar et al., 2025 [3]</span></div><div class="fam-card"><h4 style="font-size:1.5rem;color:var(--accent)">17% to &gt;34%</h4><p style="font-size:.86rem;margin:0 0 .5rem">Error rates of AI legal research tools marketed as eliminating or avoiding hallucination</p><span class="mech">Magesh et al., 2025 [4]</span></div><div class="fam-card"><h4 style="font-size:1.5rem;color:var(--accent)">22–94%</h4><p style="font-size:.86rem;margin:0 0 .5rem">AA-Omniscience hallucination rate across 26 leading models (share of unknown answers guessed wrongly)</p><span class="mech">Stanford AI Index 2026 [11]</span></div><div class="fam-card"><h4 style="font-size:1.5rem;color:var(--accent)">1.8–24.2%</h4><p style="font-size:.86rem;margin:0 0 .5rem">Hallucination rate when summarizing a supplied document, the most constrained task measured</p><span class="mech">Vectara leaderboard, Nov. 30, 2026 [13]</span></div></div>
+<div class="callout">
+<p><strong>Central finding.</strong> Hallucination has persisted across every model generation, domain and architecture examined in this evidence base, including systems built specifically to prevent it. Research published in 2026 explains much of the reason: standard training and evaluation reward a model for guessing rather than abstaining <a href="#ref1">[1]</a>. Rates vary widely, but they vary with conditions, not because the problem has been solved.</p>
+<p>The research documents why model capability, confidence and benchmark accuracy alone are insufficient foundations for institutional permission to answer. COMPAiSS addresses that permission question architecturally.</p>
+</div>
+<p>Hallucination rates depend on the model, task, evidence available, prompting, tool configuration, abstention behaviour and evaluation method. A percentage reported without those conditions is not a meaningful institutional assurance claim. Each figure below is therefore given with the task and measurement that produced it.</p>
+<h2 id="s1">1. Why hallucination persists</h2>
+<h3>Training and evaluation incentives reward guessing</h3>
+<p>Kalai, Nachum, Vempala and Zhang, writing in Nature in 2026, give a statistical account of where hallucinations come from and why they survive post-training <a href="#ref1">[1]</a>. Their argument has two parts:</p>
+<ul>
+<li><strong>Pretraining.</strong> Even with error-free training data, the next-word objective creates statistical pressure toward errors. The pressure is strongest for arbitrary facts that appear rarely in the data, such as a particular person's birthday. Recurring patterns such as spelling and syntax are learned reliably.</li>
+<li><strong>Evaluation.</strong> Under accuracy-only grading, a wrong answer and an "I don't know" both score zero. Guessing therefore becomes the dominant strategy, and leaderboards built on accuracy reward models that guess over models that abstain appropriately.</li>
+</ul>
+<p>The authors' proposed remedy is to change mainstream scoring so that appropriate abstention is no longer penalized. They also reject the claim that hallucination is inevitable: a model that abstains when uncertain need not hallucinate. Their analysis rests on stated statistical assumptions. It explains the incentive structure of current training and evaluation; it is not a theorem about every possible AI architecture. The 2025 research version of the paper and the 2026 journal article are one contribution, not two independent studies.</p>
+<p>A separate formal result by Xu, Jain and Kankanhalli shows that, in a formal world where both the model and the ground truth are computable functions, a language model used as a general problem solver cannot avoid all hallucination <a href="#ref2">[2]</a>. The result holds under those assumptions. The empirical and incentive-based account above is more informative for deployment decisions.</p>
+<div class="callout">
+<h3>What this means for institutions</h3>
+<p>Whether a model abstains is shaped by incentives inside the model's own training and evaluation. Those incentives favour answering. An answer model's willingness to guess does not confer institutional authority to generate an answer. If the decision to answer is left to the model, the institution has delegated it to a system trained to prefer answering.</p>
+</div>
+<h2 id="s2">2. Verified evidence base</h2>
+<p>Every study below was checked against its primary publication. Rates are reported for the specific task and conditions each study measured.</p>
+<h3>Clinical decision support: fabricated details in prompts</h3>
+<p>Omar and colleagues embedded a single fabricated detail (an invented lab test, sign or condition) in 300 physician-validated clinical vignettes and tested six models, producing 5,400 outputs <a href="#ref3">[3]</a>. Models elaborated on the fabricated detail in 65.9% of outputs under default prompting. A mitigation prompt lowered the overall rate to 44.2%. Setting temperature to zero did not help (66.5%). Rates under default prompting ranged from 50.0% (GPT-4o, short cases) to 82.7% (distilled DeepSeek-R1, short cases). GPT-4o's best result, with the mitigation prompt, was about 21–25%.</p>
+<p class="small"><strong>Scope:</strong> these prompts were deliberately adversarial; they are not routine clinical deployment rates. The finding that temperature zero did not reduce hallucination shows that deterministic output is not the same as correct output.</p>
+<h3>Legal research: retrieval-based tools marketed as hallucination-free</h3>
+<p>In the first preregistered evaluation of commercial AI legal research tools, Magesh and colleagues ran more than 200 legal queries against products from LexisNexis and Thomson Reuters <a href="#ref4">[4]</a>. The tools hallucinated less than general-purpose GPT-4, but Lexis+ AI and Ask Practical Law AI each produced incorrect or misgrounded answers more than 17% of the time, and Westlaw AI-Assisted Research more than 34% of the time. The study distinguishes two failures: an incorrect answer misstates the law or the facts; a misgrounded answer cites a source that does not support its claim. The second can be more dangerous because the citation looks authoritative.</p>
+<p class="small"><strong>Scope:</strong> the products were tested in 2024; the results do not measure their current versions. The finding that matters is structural: retrieval reduced hallucination but did not eliminate it, and supplying sources did not guarantee that answers were supported by them.</p>
+<h3>Fabricated citations in scientific writing</h3>
+<p>Chelli and colleagues asked GPT-3.5, GPT-4 and Bard to reproduce the reference lists of 11 published systematic reviews (471 references analysed) <a href="#ref5">[5]</a>. A reference was counted as hallucinated if at least two of its title, first author and year were wrong. Hallucination rates were 39.6% for GPT-3.5 (55 of 139), 28.6% for GPT-4 (34 of 119) and 91.4% for Bard (95 of 104).</p>
+<h3>Reasoning models and the effect of browsing</h3>
+<p>OpenAI's own system cards show that hallucination rates depend heavily on the evaluation and on whether the model can look information up <a href="#ref6">[6]</a><a href="#ref7">[7]</a>.</p>
+<div class="table-wrap"><table><thead><tr><th>Evaluation (hallucination rate, lower is better)</th><th>o3</th><th>o4-mini</th><th>o1</th><th>o3 with browsing</th><th>ChatGPT agent</th></tr></thead><tbody><tr><td>SimpleQA (short factual questions)</td><td>51%</td><td>79%</td><td>44%</td><td>4.6%</td><td>7.9%</td></tr><tr><td>PersonQA (questions about people)</td><td>33%</td><td>48%</td><td>16%</td><td>2.4%</td><td>4.3%</td></tr></tbody></table></div>
+<p class="small"><strong>Sources:</strong> o3 and o4-mini System Card, April 2025 (no browsing) <a href="#ref6">[6]</a>; ChatGPT Agent System Card, July 2025 (browsing enabled) <a href="#ref7">[7]</a>.</p>
+<p>Without browsing, o3 hallucinated more than o1 on both evaluations. OpenAI attributes this partly to o3 making more claims overall, both accurate and inaccurate. With browsing, rates fell by an order of magnitude. Two conclusions follow. Greater model capability does not automatically produce greater factual reliability. And access to external information can substantially improve factual performance.</p>
+<div class="callout">
+<p>Access to external information can improve factual performance. It does not, by itself, establish that an institution authorized the sources or permitted the substantive answer-generation path to execute.</p>
+</div>
+<h3>Questions about things that do not exist</h3>
+<p>PhantomBench (Jung and Gonen, 2026 preprint) tests 23 models on 62,411 invented terms and entities derived from real concepts <a href="#ref8">[8]</a>. Across the full benchmark, models gave hallucinated explanations in 33.4% of questions that asked what an invented concept means, against 16.2% of questions that asked whether it exists. A question that presupposes something exists roughly doubles the rate. Larger models did not reliably abstain more; reasoning models generally hallucinated more on presupposing questions; and domain-specialized models gave mixed results.</p>
+<p class="small"><strong>Scope:</strong> a preprint (arXiv v3, December 2026), not yet peer reviewed; its rates are benchmark results, not ordinary-use error rates. Relevance: institutional questions often presuppose a policy, service, office or person that does not exist ("What is the form for…", "Who do I contact in…"). The benchmark shows how readily models fill that gap. It did not evaluate COMPAiSS.</p>
+<h3>Beliefs stated by the user</h3>
+<p>Suzgun and colleagues (Nature Machine Intelligence, 2025) tested 24 models on 13,000 questions distinguishing belief, knowledge and fact <a href="#ref9">[9]</a>. When asked to acknowledge a belief held by the user, models performed far worse when that belief was false. GPT-4o's accuracy fell from 98.2% for true beliefs to 64.4% for false ones, and DeepSeek R1's from over 90% to 14.4%. Newer models were on average 34.3% less likely to acknowledge a false first-person belief than a true one. The Stanford AI Index 2026 highlights the same result <a href="#ref11">[11]</a>.</p>
+<p class="small"><strong>Scope:</strong> this measures how models handle epistemic framing, not a hallucination rate. It matters because users' questions routinely carry their own beliefs and premises, and how a model treats them is unreliable.</p>
+<h3>Consistency is not correctness</h3>
+<p>Ganesh, Shokri and Farnadi (EACL 2026) measured how answers change when the same question is phrased differently ("prompt multiplicity") <a href="#ref10">[10]</a>. They found more than 50% inconsistency on the Med-HALT medical benchmark. They also found that common hallucination-detection methods respond to consistency rather than correctness, and that retrieval, while beneficial, can introduce additional inconsistency. Over 50% inconsistency is not the same as over 50% hallucination. The finding supports a testing principle: institutional evaluations should use several phrasings of each question, not one.</p>
+<h2 id="s3">3. Benchmarks: what the numbers measure</h2>
+<p>Published hallucination rates range from under 2% to over 90%. The spread is mostly a spread in what is being measured.</p>
+<div class="table-wrap"><table><thead><tr><th>Benchmark</th><th>Task</th><th>How "hallucination rate" is defined</th><th>Reported range</th></tr></thead><tbody><tr><td>AA-Omniscience (Artificial Analysis), reported in Stanford AI Index 2026 <a href="#ref11">[11]</a><a href="#ref12">[12]</a></td><td>Open-domain knowledge questions across six domains; models may decline</td><td>Wrong answers as a share of all questions the model did not answer correctly (wrong, partial or declined). It measures how often a model guesses when it does not know.</td><td>22% (Grok 4.20 Beta) to 94% (gpt-oss-20B), 26 models</td></tr><tr><td>Vectara HHEM leaderboard <a href="#ref13">[13]</a></td><td>Summarize a supplied article (over 7,700 articles, up to 24,000 words)</td><td>Share of summaries containing content not supported by the article, judged by Vectara's HHEM-2.3 model</td><td>1.8% to 24.2%, Nov. 30, 2026</td></tr><tr><td>SimpleQA / PersonQA (OpenAI) <a href="#ref6">[6]</a><a href="#ref7">[7]</a></td><td>Short factual questions</td><td>Share of all questions answered incorrectly</td><td>2.4% to 79% depending on model and browsing</td></tr></tbody></table></div>
+<p>Even the most constrained task, summarizing a document the model has been given, is not solved. On Vectara's leaderboard of November 30, 2026, current frontier models from all major developers fall between roughly 6% and 14% (for example GPT-6 Sol 6.5%, Claude Opus 5.5 9.9%, Gemini 3.1 Pro 10.4%) <a href="#ref13">[13]</a>. Vectara rebuilt the leaderboard on a larger, harder dataset because top models had clustered on the old one <a href="#ref14">[14]</a>; figures from the earlier version, including the sub-1% rates cited in the previous edition of this document, are not comparable with current results.</p>
+<p>A low rate on one constrained task is not a property of the model in general. Leaderboard values change as models and benchmark versions change; the rankings quoted here are dated, and AA-Omniscience has since moved to a revised version (v1.1, October 2026) <a href="#ref12">[12]</a>.</p>
+<h2 id="s4">4. What the evidence establishes</h2>
+<ol>
+<li><strong>Hallucination persists across generations and domains.</strong> It appears in general-purpose models, reasoning models, retrieval-based legal tools and clinical settings, from 2023 to the end of 2026.</li>
+<li><strong>Greater capability does not automatically produce greater reliability or more reliable abstention.</strong> o3 hallucinated more than o1 without browsing; larger and reasoning-oriented models did not abstain more reliably on nonexistent concepts <a href="#ref6">[6]</a><a href="#ref8">[8]</a>.</li>
+<li><strong>The incentives that produce hallucination are built into current training and evaluation.</strong> Accuracy-only grading rewards guessing over appropriate abstention <a href="#ref1">[1]</a>.</li>
+<li><strong>Retrieval and better prompts reduce hallucination but do not eliminate it.</strong> Browsing cut rates sharply <a href="#ref7">[7]</a>; mitigation prompts helped <a href="#ref3">[3]</a>; retrieval-based legal tools still erred more than one time in six <a href="#ref4">[4]</a>.</li>
+<li><strong>Framing and phrasing change outcomes.</strong> Presupposing questions, user beliefs and rephrasing all shift results substantially <a href="#ref8">[8]</a><a href="#ref9">[9]</a><a href="#ref10">[10]</a>.</li>
+<li><strong>Benchmarks measure what a system produces under specified conditions.</strong> They do not determine whether a system is permitted to answer in a given institutional setting.</li>
+</ol>
+<h2 id="s5">5. Six mechanisms that are often confused</h2>
+<p>Discussions of hallucination often treat different mechanisms as interchangeable. They answer different questions.</p>
+<div class="table-wrap"><table><thead><tr><th>Mechanism</th><th>Question it answers</th><th>What the evidence shows</th></tr></thead><tbody><tr><td>1. Improving the model's factual knowledge</td><td>Does the model know more?</td><td>Helps, but capability gains do not guarantee reliability <a href="#ref6">[6]</a>.</td></tr><tr><td>2. Prompting or training the model to acknowledge uncertainty</td><td>Will the model admit what it does not know?</td><td>Helps, but works against incentives that reward guessing <a href="#ref1">[1]</a><a href="#ref3">[3]</a>.</td></tr><tr><td>3. Retrieving information to improve an answer</td><td>Does the model have better material to answer from?</td><td>Large gains <a href="#ref7">[7]</a>, yet answers can still be wrong or misgrounded <a href="#ref4">[4]</a>.</td></tr><tr><td>4. Scoring evidence adequacy before generation</td><td>Is the retrieved context sufficient to answer?</td><td>Reduces unsupported answers at a cost in coverage; does not eliminate them <a href="#ref15">[15]</a><a href="#ref16">[16]</a>.</td></tr><tr><td>5. Checking claims after generation</td><td>Does the produced answer look supported or consistent?</td><td>Detectors may track consistency rather than correctness <a href="#ref10">[10]</a>.</td></tr><tr><td>6. Making institutional source authorization an externally enforced condition for substantive answer generation</td><td>Is the system permitted to generate a substantive answer from this evidence?</td><td>The question the other five do not answer. This is the COMPAiSS architecture.</td></tr></tbody></table></div>
+<h3>Evidence-sufficiency research is related, but answers a different question</h3>
+<p>Two lines of research gate or steer generation using an estimate of whether the retrieved context is adequate.</p>
+<ul>
+<li>Sufficiency-Gated RAG (Shishir et al., 2026) places a gate between retriever and generator that answers, abstains or retrieves again based on a score of context adequacy <a href="#ref15">[15]</a>. One of the scorers is the generator itself, prompted as a judge. On HotpotQA, unsupported answers fell from 26.2% (ordinary RAG) to 17.1% with the best gate, while the system answered only 57.2% of questions.</li>
+<li>Sufficient Context (Joren et al., 2024–2025) separates context that is relevant from context sufficient to answer <a href="#ref16">[16]</a>. Larger models answered well when context was sufficient but often answered wrongly instead of abstaining when it was not. Combining a sufficiency signal with model confidence ("guided abstention") raised the share of correct answers among those given by 2–10%.</li>
+</ul>
+<p>Both are valuable. Both estimate whether evidence is adequate, often by calling a model to score it. Neither establishes whether the evidence is authorized: whether it comes from sources the institution has defined as authoritative and is readable under fixed evidence-admission rules. An adequacy estimate and institution-defined source authorization are different predicates. Calling a model to score evidence is also different from calling a model to generate the substantive answer.</p>
+<h2 id="s6">6. The governance implication</h2>
+<div class="callout">
+<p>COMPAiSS's innovation is the causal relationship that makes institutional source authorization a condition for substantive answer generation.</p>
+</div>
+<p>Institution-defined source boundaries and fixed evidence-admission rules govern whether the answer-generation path may execute. When approved, readable evidence is not present, the substantive answer is not generated. Institutional redirects (hard and soft, which are distinct mechanisms), link enforcement and inspectable evidence-and-decision receipts extend that authority across the response process.</p>
+<p>COMPAiSS’s contribution is not merely better retrieval, workflow integration, ordinary citation, prompt-based refusal or post-generation hallucination detection. It makes institution-defined source authority an externally enforced condition for substantive answer generation. Evidence-adequacy gates ask whether retrieved material can support an answer; COMPAiSS additionally requires that the material come from sources the institution has authorized. The answer model cannot confer that authority on itself.</p>
+<p>COMPAiSS does not compete with other systems on hallucination rate. It decides, before substantive answer generation, whether that generation is permitted, and records the evidence and authorization decision for institutional inspection.</p>
+<p>The research above does not evaluate COMPAiSS and does not validate its tests. It shows that the risks COMPAiSS is designed to control are real, persistent and not removed by model improvement alone. It also points to testing practices that institutional evaluations, including COMPAiSS's own, should follow: varied phrasings of each question <a href="#ref10">[10]</a>, questions built on false or nonexistent premises <a href="#ref8">[8]</a>, and questions that embed the user's own beliefs <a href="#ref9">[9]</a>.</p>
+<h2 id="s7">Conclusion</h2>
+<p>Improving factuality is valuable, but factuality improvement and institutional authorization answer different questions. Benchmarks measure what a system produces under specified conditions. Institutional governance must also determine whether the system is permitted to generate a substantive answer from the evidence available. For regulated institutions, which answer to students, patients, clients and regulators for what their systems say, that determination cannot rest on the model's own confidence. It requires an architecture with an execution gate. COMPAiSS makes institutional source authority operative at that execution boundary and records the evidence and decisions for inspection.</p>
+<h2 id="s8">References</h2>
+<ol class="refs">
+<li id="ref1">Kalai, A. T., Nachum, O., Vempala, S. S. &amp; Zhang, E. Evaluating large language models for accuracy incentivizes hallucinations. Nature 653, 1047 (2026). Published online April 22, 2026. <a href="https://doi.org/10.1038/s41586-026-10549-w" rel="noopener">doi.org/10.1038/s41586-026-10549-w</a>. Earlier research version: Why Language Models Hallucinate, OpenAI, September 2025.</li>
+<li id="ref2">Xu, Z., Jain, S. &amp; Kankanhalli, M. Hallucination is Inevitable: An Innate Limitation of Large Language Models. arXiv:2401.11817v2 (February 2025). <a href="https://arxiv.org/abs/2401.11817" rel="noopener">arxiv.org/abs/2401.11817</a></li>
+<li id="ref3">Omar, M., Sorin, V., Collins, J. D., Reich, D., Freeman, R., Gavin, N., Charney, A., Stump, L., Bragazzi, N. L., Nadkarni, G. N. &amp; Klang, E. Multi-model assurance analysis showing large language models are highly vulnerable to adversarial hallucination attacks during clinical decision support. Communications Medicine 5, 330 (2025). <a href="https://doi.org/10.1038/s43856-025-01021-3" rel="noopener">doi.org/10.1038/s43856-025-01021-3</a></li>
+<li id="ref4">Magesh, V., Surani, F., Dahl, M., Suzgun, M., Manning, C. D. &amp; Ho, D. E. Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools. Journal of Empirical Legal Studies 22(2), 216–242 (2025). <a href="https://doi.org/10.1111/jels.12413" rel="noopener">doi.org/10.1111/jels.12413</a></li>
+<li id="ref5">Chelli, M., Descamps, J., Lavoué, V., Trojani, C., Azar, M., Deckert, M., Raynier, J.-L., Clowez, G., Boileau, P. &amp; Ruetsch-Chelli, C. Hallucination Rates and Reference Accuracy of ChatGPT and Bard for Systematic Reviews: Comparative Analysis. Journal of Medical Internet Research 26, e53164 (2024). <a href="https://doi.org/10.2196/53164" rel="noopener">doi.org/10.2196/53164</a></li>
+<li id="ref6">OpenAI. OpenAI o3 and o4-mini System Card, Table 4 (April 16, 2025). <a href="https://openai.com/index/o3-o4-mini-system-card" rel="noopener">openai.com/index/o3-o4-mini-system-card</a></li>
+<li id="ref7">OpenAI. ChatGPT Agent System Card, Hallucinations (July 17, 2025). <a href="https://deploymentsafety.openai.com/chatgpt-agent/hallucinations" rel="noopener">deploymentsafety.openai.com/chatgpt-agent/hallucinations</a></li>
+<li id="ref8">Jung, H. &amp; Gonen, H. PhantomBench: Benchmarking the Non-existential Threat of Language Models. arXiv:2606.11105v3 (preprint; December 4, 2026). <a href="https://arxiv.org/abs/2606.11105" rel="noopener">arxiv.org/abs/2606.11105</a></li>
+<li id="ref9">Suzgun, M., Gur, T., Bianchi, F., Ho, D. E., Icard, T., Jurafsky, D. &amp; Zou, J. Language models cannot reliably distinguish belief from knowledge and fact. Nature Machine Intelligence (2025). <a href="https://doi.org/10.1038/s42256-025-01113-8" rel="noopener">doi.org/10.1038/s42256-025-01113-8</a></li>
+<li id="ref10">Ganesh, P., Shokri, R. &amp; Farnadi, G. Rethinking Hallucinations: Correctness, Consistency, and Prompt Multiplicity. Proceedings of EACL 2026 (Vol. 1), 6959–6978. <a href="https://aclanthology.org/2026.eacl-long.327" rel="noopener">aclanthology.org/2026.eacl-long.327</a></li>
+<li id="ref11">Stanford Institute for Human-Centered AI. AI Index Report 2026, Chapter 3: Responsible AI (April 2026). <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report/responsible-ai" rel="noopener">hai.stanford.edu/ai-index/2026-ai-index-report/responsible-ai</a></li>
+<li id="ref12">Artificial Analysis. AA-Omniscience: Knowledge and Hallucination Benchmark, methodology (v1.1). Accessed December 21, 2026. <a href="https://artificialanalysis.ai/evaluations/omniscience" rel="noopener">artificialanalysis.ai/evaluations/omniscience</a></li>
+<li id="ref13">Vectara. Hallucination Leaderboard (HHEM-2.3), last updated November 30, 2026. Accessed December 21, 2026. <a href="https://github.com/vectara/hallucination-leaderboard" rel="noopener">github.com/vectara/hallucination-leaderboard</a></li>
+<li id="ref14">Vectara. Introducing the Next Generation of Vectara's Hallucination Leaderboard. <a href="https://vectara.com/blog/introducing-the-next-generation-of-vectaras-hallucination-leaderboard" rel="noopener">vectara.com/blog/introducing-the-next-generation-of-vectaras-hallucination-leaderboard</a></li>
+<li id="ref15">Shishir, H. R., Nahar, N., Azad, R. U., Mahmud, T., Hossain, M. S. &amp; Andersson, K. Sufficiency-Gated Retrieval-Augmented Generation: Reducing Hallucination via Context Adequacy Estimation. Computers, Materials &amp; Continua 90(1), 91 (2027; issue published November 24, 2026). <a href="https://doi.org/10.32604/cmc.2026.088937" rel="noopener">doi.org/10.32604/cmc.2026.088937</a></li>
+<li id="ref16">Joren, H., Zhang, J., Ferng, C.-S., Juan, D.-C., Taly, A. &amp; Rashtchian, C. Sufficient Context: A New Lens on Retrieval Augmented Generation Systems. arXiv:2411.06037v3 (April 2025). <a href="https://arxiv.org/abs/2411.06037" rel="noopener">arxiv.org/abs/2411.06037</a></li>
+</ol>
+  </article>
+
+  <div class="report-foot">
+    <p><strong>Related:</strong> <a href="/institutional-ai-failures.html">When Institutions Get AI Wrong</a> &middot; <a href="/compaiss_demos_and_pricing.html">See how COMPAiSS answers the same questions</a></p>
+    <p>For procurement inquiries or institutional evaluation: <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a></p>
+  </div>
+
+</main>
+</body>
+</html>

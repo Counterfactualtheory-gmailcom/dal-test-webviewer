@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<link rel="canonical" href="https://compaiss.ca/institutional-ai-failures.html">
+<link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/institutional-ai-failures.html">
+<link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/echecs-ia-institutionnels.html">
+<link rel="alternate" hreflang="x-default" href="https://compaiss.ca/institutional-ai-failures.html">
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<title>When Institutions Get AI Wrong: Five Documented Cases | COMPAiSS</title>
+<meta name="description" content="Five documented cases of AI problems in universities, colleges and regulated settings, from Cal State’s OpenAI contract to legal research tools, and the governance gap they share.">
+<style>
+:root {
+  --wrap: 980px;
+  --pad: 32px;
+  --bg-page: #0c2d5a;
+  --bg-panel: #10386e;
+  --bg-panel-soft: rgba(16,56,110,0.55);
+  --bg-card: rgba(255,255,255,0.05);
+  --text-main: #c6cfdd;
+  --text-muted: #aeb9cc;
+  --text-heading: #ffffff;
+  --accent: #f0c44c;
+  --accent-soft: rgba(240,196,76,0.12);
+  --border-soft: rgba(255,255,255,0.08);
+  --border-accent: rgba(240,196,76,0.3);
+  --link: #9cc9ff;
+  --link-visited: #c8e0ff;
+  --radius: 10px;
+  --green: #4caf82;
+  --green-soft: rgba(76,175,130,0.12);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font: 18px/1.65 'Georgia', 'Times New Roman', serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+a:visited { color: var(--link-visited); }
+a:hover { opacity: .9; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+.skip-link:focus {
+  left: 16px; top: 16px; width: auto; height: auto;
+  background: #000; color: #fff; padding: 8px 12px; z-index: 1000;
+}
+
+header { border-bottom: 1px solid var(--border-soft); }
+
+.nav {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 18px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav .brand-text {
+  flex: 0 0 auto;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-heading);
+  font-family: system-ui, -apple-system, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.nav li { text-align: center; }
+.nav li a { display: block; text-decoration: none; color: var(--text-muted); }
+.nav a:hover { color: var(--text-heading); }
+.nav a.active { color: var(--accent); }
+
+main {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: var(--pad);
+}
+
+footer { border-top: 1px solid var(--border-soft); margin-top: 5rem; }
+footer .footer-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 2.5rem var(--pad);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.page-header {
+  text-align: center;
+  padding: 3.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 3rem;
+}
+
+.page-header .eyebrow {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-header .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+  margin: 0 auto;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav {
+  margin-bottom: 3rem;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav strong {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2rem;
+}
+
+@media (max-width: 600px) { .section-nav ul { grid-template-columns: 1fr; } }
+
+.section-nav li { margin: 0; }
+.section-nav a { text-decoration: none; color: var(--link); font-size: 0.92rem; }
+.section-nav a:hover { color: var(--text-heading); }
+
+.content-section {
+  margin-bottom: 4rem;
+  padding-top: 1rem;
+}
+
+.content-section h2 {
+  font-size: 1.7rem;
+  color: var(--text-heading);
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-accent);
+  letter-spacing: 0.01em;
+}
+
+.content-section h3 {
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin: 2rem 0 0.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.content-section .section-intro {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 1.8rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-style: italic;
+}
+
+.content-section p {
+  max-width: 70ch;
+  margin: 1em 0;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.content-section p.wide { max-width: none; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-soft);
+  margin: 3rem 0;
+}
+
+.highlight-block {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.highlight-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.highlight-block p:last-child { margin-bottom: 0; }
+
+.quote-block {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--link);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.2rem 1.6rem;
+  margin: 1.4rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.quote-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-heading);
+  max-width: none;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+.quote-block p:last-child { margin-bottom: 0; }
+
+.methodology-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.methodology-box .method-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.methodology-box p {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.methodology-box p:last-child { margin-bottom: 0; }
+
+.stage-block {
+  margin: 2rem 0;
+  padding: 1.6rem 1.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+}
+
+.stage-label {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.stage-block h3 {
+  font-size: 1.1rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.stage-block p {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  margin: 0.6rem 0;
+  line-height: 1.7;
+}
+
+.stage-block .quote-block { margin: 1rem 0; }
+
+.finding-block {
+  margin: 1.4rem 0;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.finding-block .finding-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.finding-block p {
+  margin: 0 0 0.5rem;
+  font-size: 0.93rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.finding-block p:last-child { margin-bottom: 0; }
+
+.finding-block .finding-note {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.key-statement {
+  text-align: center;
+  padding: 2.5rem;
+  margin: 3rem 0;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+}
+
+.key-statement p {
+  font-size: 1.25rem;
+  color: var(--text-heading);
+  font-style: italic;
+  margin: 0;
+  max-width: none;
+  line-height: 1.5;
+}
+
+.verdict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 2rem 0;
+}
+
+@media (max-width: 700px) { .verdict-grid { grid-template-columns: 1fr; } }
+
+.verdict-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.verdict-card .vc-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.verdict-card h4 {
+  font-size: 1rem;
+  color: var(--text-heading);
+  margin: 0 0 0.6rem;
+}
+
+.verdict-card p {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.exchange-header {
+  padding: 1.2rem 1.8rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.exchange-header-copilot {
+  background: rgba(0, 120, 212, 0.1);
+  border: 1px solid rgba(0, 120, 212, 0.3);
+}
+
+.exchange-header-gemini {
+  background: rgba(66, 133, 244, 0.1);
+  border: 1px solid rgba(66, 133, 244, 0.3);
+}
+
+.exchange-header .eh-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.exchange-header-copilot .eh-label { color: #60a8e0; }
+.exchange-header-gemini .eh-label { color: #7baaf7; }
+
+.exchange-header p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.88rem;
+  margin: 1.6rem 0;
+}
+
+.comp-table thead tr { border-bottom: 1px solid var(--border-accent); }
+
+.comp-table th {
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.comp-table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 0.5px solid var(--border-soft);
+  color: var(--text-main);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.comp-table tr:last-child td { border-bottom: none; }
+
+.comp-table td:first-child {
+  font-weight: 600;
+  color: var(--text-heading);
+  width: 22%;
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #000;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+#backToTop:hover { opacity: 0.9; }
+
+@media (max-width: 700px) {
+  .page-header h1 { font-size: 1.7rem; }
+  .nav ul { gap: 1rem; font-size: 0.75rem; }
+}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg-panel-soft);border-left:3px solid var(--accent);padding:0.75rem 1rem;margin:0.9rem 0;overflow-x:auto;font-size:0.95rem;line-height:1.55;color:var(--text-heading);}
+.formula .lbl{display:block;font-family:system-ui,-apple-system,sans-serif;color:var(--text-muted);font-size:0.82rem;margin-top:0.45rem;line-height:1.4;}
+#appendix h3{margin-top:1.6rem;}
+</style>
+
+<style>
+.figure { margin: 2rem 0; }
+.figure svg { width: 100%; height: auto; display: block; }
+.figure figcaption {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.82rem; color: var(--text-muted); margin-top: 0.7rem; text-align: center;
+}
+.fam-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 1.6rem 0; }
+@media (max-width: 720px) { .fam-grid { grid-template-columns: 1fr; } }
+.fam-card {
+  background: var(--bg-card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 1rem 1.1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.fam-card h4 { margin: 0 0 .5rem; color: var(--text-heading); font-size: .98rem; }
+.fam-card ul { margin: .5rem 0 .8rem; padding-left: 1.1rem; }
+.fam-card li { font-size: .82rem; color: var(--text-muted); line-height: 1.5; margin: .15rem 0; }
+.fam-card .mech { font-size: .76rem; color: var(--text-muted); font-style: italic; }
+.chip {
+  display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding: .22rem .5rem; border-radius: 999px; margin-bottom: .6rem;
+}
+.chip-preclude { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-accent); }
+.chip-reduce  { background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid var(--border-soft); }
+.chip-foreclose { background: var(--green-soft); color: var(--green); border: 1px solid rgba(76,175,130,0.3); }
+.consequence-row {
+  display: flex; justify-content: space-between; font-family: system-ui, sans-serif;
+  font-size: .74rem; color: var(--text-muted); margin-top: .4rem; letter-spacing: .04em;
+}
+.defn-table td:first-child { width: 26%; }
+</style>
+<style id="nav-mobile-wrap">
+@media (max-width:760px){
+  .nav{flex-wrap:wrap;gap:.6rem 1rem;}
+  .nav ul{flex-wrap:wrap;justify-content:flex-start;gap:.45rem 1.1rem;}
+  .nav li{text-align:left;}
+}
+</style>
+<style id="report-page">
+.page-header .lead-sub{font-style:italic;color:var(--text-muted);margin:.4rem 0 0;font-size:1.1rem}
+.pdf-box{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin:1.2rem 0 0;padding:.8rem 1rem;border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);font-family:system-ui,-apple-system,sans-serif;font-size:.92rem}
+.pdf-box a{font-weight:600}
+.report-body{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad) 3rem;box-sizing:border-box}
+.report-body h2{color:var(--text-heading);font-size:1.45rem;margin:2.4rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--border-soft);line-height:1.3}
+.report-body h3{color:var(--accent);font-size:1.08rem;margin:1.6rem 0 .5rem;font-family:system-ui,-apple-system,sans-serif}
+.report-body p{margin:0 0 1rem}
+.report-body p.lead{font-style:italic;color:var(--text-muted)}
+.report-body p.small{font-size:.86rem;color:var(--text-muted);line-height:1.55}
+.report-body ul{margin:0 0 1.1rem 1.2rem;padding:0}
+.report-body li{margin:0 0 .5rem}
+.report-body strong{color:var(--text-heading)}
+.report-body code{font-size:.85em;background:rgba(0,0,0,.25);padding:.05em .3em;border-radius:4px}
+.table-wrap{overflow-x:auto;margin:1rem 0 1.6rem}
+.report-body table{border-collapse:collapse;width:100%;font:14px/1.45 system-ui,-apple-system,sans-serif}
+.report-body th,.report-body td{border:1px solid var(--border-soft);padding:.5rem .6rem;vertical-align:top;text-align:left}
+.report-body th{background:var(--bg-panel);color:var(--text-heading)}
+.report-body tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.callout{border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);padding:1rem 1.2rem;margin:1.2rem 0 1.6rem}
+.callout h3{margin-top:0}
+.callout p:last-child{margin-bottom:0}
+.report-foot{max-width:var(--wrap);margin:0 auto;padding:1.5rem var(--pad) 3rem;box-sizing:border-box;font-size:.88rem;color:var(--text-muted);border-top:1px solid var(--border-soft)}
+</style>
+<style>.report-body ol{margin:0 0 1.1rem 1.4rem;padding:0}.report-body ol.refs li{font-size:.88rem;overflow-wrap:anywhere;scroll-margin-top:1rem}.report-body h2{scroll-margin-top:1rem}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Report", "headline": "When Institutions Get AI Wrong", "name": "When Institutions Get AI Wrong", "description": "Five documented cases of AI problems in universities, colleges and regulated settings, from Cal State’s OpenAI contract to legal research tools, and the governance gap they share.", "url": "https://compaiss.ca/institutional-ai-failures.html", "inLanguage": "en-CA", "datePublished": "2026-05-25", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "COMPAiSS Inc.", "url": "https://compaiss.ca/"}, "publisher": {"@type": "Organization", "name": "COMPAiSS Inc."}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+  <nav class="nav" aria-label="Primary">
+    <a href="/" class="brand-text">COMPAiSS</a>
+    <ul>
+      <li><a href="/why-ai-developed-this-way.html">Why AI Developed This Way</a></li>
+      <li><a href="/governance.html">AI Governance</a></li>
+      <li><a href="/ai-risk-assessment.html">AI Risk Assessment</a></li>
+      <li><a href="/compaiss_demos_and_pricing.html">Demos and Pricing</a></li>
+      <li><a href="/deployment-and-institutional-fit.html">Deployment and Fit</a></li>
+      <li><a href="/echecs-ia-institutionnels.html" hreflang="fr-CA">FR</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="page-header">
+    <div class="eyebrow">COMPAiSS Institutional Research</div>
+    <h1>When Institutions Get AI Wrong</h1>
+    <p class="lead-sub">Five Documented Cases from Higher Education and Regulated Environments. Revised December 2026.</p>
+    <div class="pdf-box">
+      <a href="/assets/institutional_ai_failures_in_practice.pdf" type="application/pdf">Download the PDF</a>
+      <span>4 pages &middot; 61 KB</span>
+      <a href="/echecs-ia-institutionnels.html" hreflang="fr-CA" lang="fr">Version française</a>
+      <a href="/research-and-publications.html">All research and publications</a>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <strong>On this page</strong>
+    <ul>
+      <li><a href="#s1">Case 1. California State University renews its OpenAI contract</a></li>
+      <li><a href="#s2">Case 2. California community colleges and unreliable chatbots</a></li>
+      <li><a href="#s3">Case 3. More capable models, more errors</a></li>
+      <li><a href="#s4">Case 4. Legal research tools: grounded, and still wrong</a></li>
+      <li><a href="#s5">Case 5. A tool without clear rules: the student experience</a></li>
+      <li><a href="#s6">What the five cases have in common</a></li>
+    </ul>
+  </div>
+
+  <article class="report-body">
+<p>These five cases document publicly reported problems with AI in regulated and institutional settings. Three are deployments in California public higher education. Two document the reliability problem behind them. Each is drawn from independently published sources, which were rechecked in December 2026.</p>
+<p>Together they show a consistent pattern. Institutions are asked to stand behind answers they did not authorize, from systems that cannot tell them whether an authoritative source existed. Disclaimers, monitoring and after-the-fact filtering do not settle that question.</p>
+<h2 id="s1">Case 1. California State University renews its OpenAI contract</h2>
+<p class="small">Source: <a href="https://edsource.org/2026/cal-state-renews-controversial-system-wide-contract-with-openai/758919" rel="noopener">Kate Rix, EdSource, May 21, 2026</a></p>
+<p>California State University renewed its agreement with OpenAI at $13 million a year for three years. It gives more than 470,000 students and 63,000 faculty and staff on 22 campuses access to ChatGPT Edu. The first agreement cost $17 million for 18 months. EdSource describes it as OpenAI's largest partnership with any higher education institution.</p>
+<p>Faculty had petitioned the university to cancel, arguing that the product was "not designed, trained, or optimized for education." One professor told EdSource that general-purpose chatbots are poorly suited to work that depends on evidence and cited sources. Other faculty supported the agreement, pointing to data security and equal access. The university called the renewal part of a continuing process to balance innovation, risk and educational outcomes.</p>
+<div class="callout"><h3>Key finding</h3><p>The objection was not only about cost. It was about fit: whether a general-purpose model, trained on everything, can serve an institution that has to answer for what it says. A system-wide licence settles who has access. It does not settle which sources an answer may rely on.</p></div>
+<h2 id="s2">Case 2. California community colleges and unreliable chatbots</h2>
+<p class="small">Source: <a href="https://calmatters.org/education/higher-education/college-beat/2026/03/college-ai-chatbot/" rel="noopener">Martin Romero, CalMatters, March 6, 2026</a></p>
+<p>Community college districts have spent heavily on chatbots for admissions, financial aid and campus services. Three districts reported annual costs from about $151,000 to nearly half a million dollars. Los Angeles has approved about $3.8 million in contracts and amendments through 2029.</p>
+<p>CalMatters found repeated errors. One college's chatbot named a president who had left the post, and gave the wrong hours for the financial aid office. Another often sent students to the wrong office. Several of these tools rely on question libraries that staff maintain by hand, in one district reviewed once or twice a year. District officials attributed the problems to how the tools were set up and what information they drew on, not to the technology itself. Los Angeles plans to move to an AI system that also draws on external websites.</p>
+<div class="callout"><h3>Key finding</h3><p>These were not mainly hallucinations. They were stale sources, delivered with confidence and with no sign that the source was out of date. An institutional answer is only as good as the source behind it, so the institution has to control which sources count, keep them current, and be able to see which one was used. Adding a more capable model does not do that work.</p></div>
+<h2 id="s3">Case 3. More capable models, more errors</h2>
+<p class="small">Source: <a href="https://www.nytimes.com/2025/05/05/technology/ai-hallucinations-chatgpt-google.html" rel="noopener">Cade Metz and Karen Weise, The New York Times, May 5, 2025</a></p>
+<p>The New York Times reported that the newest reasoning systems from OpenAI, Google and DeepSeek were producing more errors, not fewer, and that the companies did not fully understand why.</p>
+<p>OpenAI's own testing showed the pattern. Its o3 model hallucinated on 33% of questions about people, about double the rate of the earlier o1 model. The smaller o4-mini reached 48%. Those tests were run without web access; the rates fall sharply when a model can look information up.</p>
+<div class="callout"><h3>Key finding</h3><p>Capability and reliability are different things. An institution cannot assume that the next model will be safer to put in front of the public, and it cannot leave the decision to answer to the model.</p></div>
+<h2 id="s4">Case 4. Legal research tools: grounded, and still wrong</h2>
+<p class="small">Sources: <a href="https://doi.org/10.1111/jels.12413" rel="noopener">Magesh et al., Journal of Empirical Legal Studies, 2025</a>; <a href="https://mitsloanedtech.mit.edu/ai/basics/addressing-ai-hallucinations-and-bias/" rel="noopener">MIT Sloan Teaching &amp; Learning Technologies</a></p>
+<p>Stanford researchers ran the first preregistered evaluation of commercial AI legal research tools. The products retrieve documents before answering, and their makers had promoted them as avoiding or eliminating hallucination. Lexis+ AI and Ask Practical Law AI still gave incorrect or poorly supported answers more than 17% of the time, and Westlaw AI-Assisted Research more than 34%. The products were tested in 2024, so the results do not describe current versions.</p>
+<p>General-purpose chatbots did worse. In the team's earlier study of 2023-era models, they hallucinated on 58% to 82% of legal queries. MIT Sloan's guidance for educators cites the same figures.</p>
+<div class="callout"><h3>Key finding</h3><p>Retrieval helps, and it is not enough. Giving a model documents does not guarantee that its answer follows from them, and it does not establish that the institution approved those documents.</p></div>
+<h2 id="s5">Case 5. A tool without clear rules: the student experience</h2>
+<p class="small">Sources: <a href="https://calmatters.org/education/2026/05/california-state-university-open-ai-chatgpt-contract/" rel="noopener">Angel Corzo, CalMatters, May 1, 2026</a>; <a href="https://edsource.org/2026/cal-state-renews-controversial-system-wide-contract-with-openai/758919" rel="noopener">EdSource, May 21, 2026</a></p>
+<p>Before the Cal State renewal, CalMatters described what the first agreement looked like on campus. Student leaders said they had not been consulted. Tutoring staff struggled to advise students whose professors blamed them for cheating. One campus writing centre built its own guide after students were penalized for using AI. The student association described the result as confusion, fear and mistrust.</p>
+<p>A system-wide survey of more than 94,000 students and employees was mixed. Sixty-four per cent of students said AI had helped their learning, but 67% said their professors did not teach them to use it effectively, and 52% of faculty reported a negative effect on their teaching.</p>
+<div class="callout"><h3>Key finding</h3><p>Access arrived before authority. Students had a tool the university had paid for and no consistent answer about when they could use it or rely on it. That is a governance gap, and it costs an institution trust.</p></div>
+<h2 id="s6">What the five cases have in common</h2>
+<p>The cases differ in vendor, setting and technology. Some involve generative models, and some involve older question libraries. The shared gap is not one product. In each, nothing outside the system established, before an answer was given, whether an authoritative and current source supported it.</p>
+<p>That is the question COMPAiSS is built around. The institution decides which sources count. Fixed rules, not AI, enforce that decision. If no approved source is found and read, the answer model never runs. There is no response to filter, and no misinformation to correct after a student has already acted on it.</p>
+<p>COMPAiSS does not make a source correct. An institution still has to keep its own pages accurate. What it adds is control over which sources may be used, and a record of what was used for each answer.</p>
+<p class="small">None of the institutions or publishers named here is a COMPAiSS client or partner, and none has endorsed this document. Patent pending: CIPO 3,299,174 / USPTO 19/455,963.</p>
+  </article>
+
+  <div class="report-foot">
+    <p><strong>Related:</strong> <a href="/ai-hallucination-rates-2023-2026.html">Hallucination Rates in Contemporary AI Systems (2023–2026)</a> &middot; <a href="/compaiss_demos_and_pricing.html">See how COMPAiSS answers the same questions</a></p>
+    <p>For procurement inquiries or institutional evaluation: <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a></p>
+  </div>
+
+</main>
+</body>
+</html>

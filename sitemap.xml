@@ -503,4 +503,36 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/execution-gated-inference-white-paper.html"/>
   </url>
 
+  <url>
+    <loc>https://compaiss.ca/ai-hallucination-rates-2023-2026.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/ai-hallucination-rates-2023-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/taux-hallucination-ia-2023-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/ai-hallucination-rates-2023-2026.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/taux-hallucination-ia-2023-2026.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/ai-hallucination-rates-2023-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/taux-hallucination-ia-2023-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/ai-hallucination-rates-2023-2026.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/institutional-ai-failures.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/institutional-ai-failures.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/echecs-ia-institutionnels.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/institutional-ai-failures.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/echecs-ia-institutionnels.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/institutional-ai-failures.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/echecs-ia-institutionnels.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/institutional-ai-failures.html"/>
+  </url>
+
 </urlset>
