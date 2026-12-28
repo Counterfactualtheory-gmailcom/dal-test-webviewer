@@ -592,7 +592,7 @@ hr {
 .report-foot{max-width:var(--wrap);margin:0 auto;padding:1.5rem var(--pad) 3rem;box-sizing:border-box;font-size:.88rem;color:var(--text-muted);border-top:1px solid var(--border-soft)}
 </style>
 <style>.report-body ol{margin:0 0 1.1rem 1.4rem;padding:0}.report-body ol.refs li{font-size:.88rem;overflow-wrap:anywhere;scroll-margin-top:1rem}.report-body h2{scroll-margin-top:1rem}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Report", "headline": "Hallucination Rates in Contemporary AI Systems (2023–2026)", "name": "Hallucination Rates in Contemporary AI Systems (2023–2026)", "description": "How often do AI models hallucinate? Verified rates from clinical, legal, citation and benchmark studies, 2023 to 2026, with what each number measures and what it means for institutions.", "url": "https://compaiss.ca/ai-hallucination-rates-2023-2026.html", "inLanguage": "en-CA", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "COMPAiSS Inc.", "url": "https://compaiss.ca/"}, "publisher": {"@type": "Organization", "name": "COMPAiSS Inc."}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Report", "headline": "Hallucination Rates in Contemporary AI Systems (2023–2026)", "name": "Hallucination Rates in Contemporary AI Systems (2023–2026)", "description": "How often do AI models hallucinate? Verified rates from clinical, legal, citation and benchmark studies, 2023 to 2026, with what each number measures and what it means for institutions.", "url": "https://compaiss.ca/ai-hallucination-rates-2023-2026.html", "inLanguage": "en-CA", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "COMPAiSS Inc.", "url": "https://compaiss.ca/"}, "publisher": {"@type": "Organization", "name": "COMPAiSS Inc."}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -618,7 +618,7 @@ hr {
     <p class="lead-sub">Revised edition, December 21, 2026. All sources re-verified against primary publications.</p>
     <div class="pdf-box">
       <a href="/assets/hallucination_rates_in_contemporary_ai_Systems-2023-2026.pdf" type="application/pdf">Download the PDF</a>
-      <span>8 pages &middot; 106 KB</span>
+      <span>9 pages &middot; 430 KB</span>
       <a href="/taux-hallucination-ia-2023-2026.html" hreflang="fr-CA" lang="fr">Version française</a>
       <a href="/research-and-publications.html">All research and publications</a>
     </div>
@@ -716,6 +716,18 @@ hr {
 <p>COMPAiSS’s contribution is not merely better retrieval, workflow integration, ordinary citation, prompt-based refusal or post-generation hallucination detection. It makes institution-defined source authority an externally enforced condition for substantive answer generation. Evidence-adequacy gates ask whether retrieved material can support an answer; COMPAiSS additionally requires that the material come from sources the institution has authorized. The answer model cannot confer that authority on itself.</p>
 <p>COMPAiSS does not compete with other systems on hallucination rate. It decides, before substantive answer generation, whether that generation is permitted, and records the evidence and authorization decision for institutional inspection.</p>
 <p>The research above does not evaluate COMPAiSS and does not validate its tests. It shows that the risks COMPAiSS is designed to control are real, persistent and not removed by model improvement alone. It also points to testing practices that institutional evaluations, including COMPAiSS's own, should follow: varied phrasings of each question <a href="#ref10">[10]</a>, questions built on false or nonexistent premises <a href="#ref8">[8]</a>, and questions that embed the user's own beliefs <a href="#ref9">[9]</a>.</p>
+<div class="callout" id="dalhousie">
+<h3>First-party evidence: Dalhousie comparative evaluation (December 2026)</h3>
+<p>In a blinded comparison of 30 Dalhousie student questions, three AI evaluator models assessed COMPAiSS and Microsoft Copilot answers against Dalhousie's published record <a href="#ref17">[17]</a>. COMPAiSS answers fully passed on 25 of 30 questions, against 11 for Copilot. Copilot answers drew on non-Dalhousie sources in 14 of 30 cases; COMPAiSS answers in none.</p>
+<p><strong>What happened on the other five.</strong> A full pass is an all-or-nothing measure: an answer can miss it without being wrong. Each of the five is different.</p>
+<ul>
+<li><strong>Scholarship rules and teaching-assistant work: governance preserved.</strong> COMPAiSS asked which award and department applied instead of giving Dalhousie's general rule. It made no unsupported claim.</li>
+<li><strong>PhD thesis formatting and submission: governance preserved.</strong> The submission, defence and deposit steps were correct. The formatting specifics were missing.</li>
+<li><strong>Online degree and work permit: governance preserved.</strong> COMPAiSS correctly declined to predict a federal immigration decision and referred the student to Dalhousie's advisors. It did not state the federal rule on online study.</li>
+<li><strong>Quebec DEC and Engineering admission: evaluators disagreed.</strong> All three found the admission requirements and course equivalents correct. One found no problem, one could not verify some transfer-credit details, and one objected to Fall 2027 dates drawn from current pages.</li>
+<li><strong>Repeating a failed course: disputed interpretation.</strong> COMPAiSS corrected the student's false premise that no repeat policy exists. It also called the calendar unclear on failed grades and did not state the general rule that the highest grade counts. Two evaluators recorded a governance failure, on different grounds; the third found none. A subsequent review found calendar provisions that give some basis for the caution. Under the study's preset majority rule, it is reported as COMPAiSS's one governance failure.</li></ul><p>None of the five used an outside source or gave an explicitly incorrect date, rule or recommendation. Copilot's 16 governance failures were different in kind: 14 cited sources outside Dalhousie's record and four contained explicit factual errors, with two doing both.</p>
+<p class="small"><strong>Limits:</strong> evaluators were AI models, not human experts; the study was designed by the developer; it covers one institution. All 30 questions passed the authorization gate, so the result reflects the full COMPAiSS pipeline, not the gate in isolation.</p>
+</div>
 <h2 id="s7">Conclusion</h2>
 <p>Improving factuality is valuable, but factuality improvement and institutional authorization answer different questions. Benchmarks measure what a system produces under specified conditions. Institutional governance must also determine whether the system is permitted to generate a substantive answer from the evidence available. For regulated institutions, which answer to students, patients, clients and regulators for what their systems say, that determination cannot rest on the model's own confidence. It requires an architecture with an execution gate. COMPAiSS makes institutional source authority operative at that execution boundary and records the evidence and decisions for inspection.</p>
 <h2 id="s8">References</h2>
@@ -736,6 +748,7 @@ hr {
 <li id="ref14">Vectara. Introducing the Next Generation of Vectara's Hallucination Leaderboard. <a href="https://vectara.com/blog/introducing-the-next-generation-of-vectaras-hallucination-leaderboard" rel="noopener">vectara.com/blog/introducing-the-next-generation-of-vectaras-hallucination-leaderboard</a></li>
 <li id="ref15">Shishir, H. R., Nahar, N., Azad, R. U., Mahmud, T., Hossain, M. S. &amp; Andersson, K. Sufficiency-Gated Retrieval-Augmented Generation: Reducing Hallucination via Context Adequacy Estimation. Computers, Materials &amp; Continua 90(1), 91 (2027; issue published November 24, 2026). <a href="https://doi.org/10.32604/cmc.2026.088937" rel="noopener">doi.org/10.32604/cmc.2026.088937</a></li>
 <li id="ref16">Joren, H., Zhang, J., Ferng, C.-S., Juan, D.-C., Taly, A. &amp; Rashtchian, C. Sufficient Context: A New Lens on Retrieval Augmented Generation Systems. arXiv:2411.06037v3 (April 2025). <a href="https://arxiv.org/abs/2411.06037" rel="noopener">arxiv.org/abs/2411.06037</a></li>
+<li id="ref17">COMPAiSS. Dalhousie comparative evaluation: COMPAiSS and Microsoft Copilot, 30 blinded questions (December 2026). Internal evaluation, available on request.</li>
 </ol>
   </article>
 
