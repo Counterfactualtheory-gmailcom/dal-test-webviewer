@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<link rel="canonical" href="https://compaiss.ca/sortir-de-la-matrice.html">
+<link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/breaking-out-of-the-matrix.html">
+<link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/sortir-de-la-matrice.html">
+<link rel="alternate" hreflang="x-default" href="https://compaiss.ca/breaking-out-of-the-matrix.html">
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<title>Sortir de la matrice : l’IA à exécution contrôlée et les cabinets-conseils | COMPAiSS</title>
+<meta name="description" content="Un livre blanc pour les cabinets-conseils auprès d’établissements réglementés : pourquoi le modèle « génération d’abord » persiste, ce que change l’inférence à exécution contrôlée, et l’occasion à saisir.">
+<style>
+:root {
+  --wrap: 980px;
+  --pad: 32px;
+  --bg-page: #0c2d5a;
+  --bg-panel: #10386e;
+  --bg-panel-soft: rgba(16,56,110,0.55);
+  --bg-card: rgba(255,255,255,0.05);
+  --text-main: #c6cfdd;
+  --text-muted: #aeb9cc;
+  --text-heading: #ffffff;
+  --accent: #f0c44c;
+  --accent-soft: rgba(240,196,76,0.12);
+  --border-soft: rgba(255,255,255,0.08);
+  --border-accent: rgba(240,196,76,0.3);
+  --link: #9cc9ff;
+  --link-visited: #c8e0ff;
+  --radius: 10px;
+  --green: #4caf82;
+  --green-soft: rgba(76,175,130,0.12);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font: 18px/1.65 'Georgia', 'Times New Roman', serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+a:visited { color: var(--link-visited); }
+a:hover { opacity: .9; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+.skip-link:focus {
+  left: 16px; top: 16px; width: auto; height: auto;
+  background: #000; color: #fff; padding: 8px 12px; z-index: 1000;
+}
+
+header { border-bottom: 1px solid var(--border-soft); }
+
+.nav {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 18px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav .brand-text {
+  flex: 0 0 auto;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-heading);
+  font-family: system-ui, -apple-system, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.nav li { text-align: center; }
+.nav li a { display: block; text-decoration: none; color: var(--text-muted); }
+.nav a:hover { color: var(--text-heading); }
+.nav a.active { color: var(--accent); }
+
+main {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: var(--pad);
+}
+
+footer { border-top: 1px solid var(--border-soft); margin-top: 5rem; }
+footer .footer-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 2.5rem var(--pad);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.page-header {
+  text-align: center;
+  padding: 3.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 3rem;
+}
+
+.page-header .eyebrow {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-header .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+  margin: 0 auto;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav {
+  margin-bottom: 3rem;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav strong {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2rem;
+}
+
+@media (max-width: 600px) { .section-nav ul { grid-template-columns: 1fr; } }
+
+.section-nav li { margin: 0; }
+.section-nav a { text-decoration: none; color: var(--link); font-size: 0.92rem; }
+.section-nav a:hover { color: var(--text-heading); }
+
+.content-section {
+  margin-bottom: 4rem;
+  padding-top: 1rem;
+}
+
+.content-section h2 {
+  font-size: 1.7rem;
+  color: var(--text-heading);
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-accent);
+  letter-spacing: 0.01em;
+}
+
+.content-section h3 {
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin: 2rem 0 0.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.content-section .section-intro {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 1.8rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-style: italic;
+}
+
+.content-section p {
+  max-width: 70ch;
+  margin: 1em 0;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.content-section p.wide { max-width: none; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-soft);
+  margin: 3rem 0;
+}
+
+.highlight-block {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.highlight-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.highlight-block p:last-child { margin-bottom: 0; }
+
+.quote-block {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--link);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.2rem 1.6rem;
+  margin: 1.4rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.quote-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-heading);
+  max-width: none;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+.quote-block p:last-child { margin-bottom: 0; }
+
+.methodology-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.methodology-box .method-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.methodology-box p {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.methodology-box p:last-child { margin-bottom: 0; }
+
+.stage-block {
+  margin: 2rem 0;
+  padding: 1.6rem 1.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+}
+
+.stage-label {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.stage-block h3 {
+  font-size: 1.1rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.stage-block p {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  margin: 0.6rem 0;
+  line-height: 1.7;
+}
+
+.stage-block .quote-block { margin: 1rem 0; }
+
+.finding-block {
+  margin: 1.4rem 0;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.finding-block .finding-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.finding-block p {
+  margin: 0 0 0.5rem;
+  font-size: 0.93rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.finding-block p:last-child { margin-bottom: 0; }
+
+.finding-block .finding-note {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.key-statement {
+  text-align: center;
+  padding: 2.5rem;
+  margin: 3rem 0;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+}
+
+.key-statement p {
+  font-size: 1.25rem;
+  color: var(--text-heading);
+  font-style: italic;
+  margin: 0;
+  max-width: none;
+  line-height: 1.5;
+}
+
+.verdict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 2rem 0;
+}
+
+@media (max-width: 700px) { .verdict-grid { grid-template-columns: 1fr; } }
+
+.verdict-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.verdict-card .vc-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.verdict-card h4 {
+  font-size: 1rem;
+  color: var(--text-heading);
+  margin: 0 0 0.6rem;
+}
+
+.verdict-card p {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.exchange-header {
+  padding: 1.2rem 1.8rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.exchange-header-copilot {
+  background: rgba(0, 120, 212, 0.1);
+  border: 1px solid rgba(0, 120, 212, 0.3);
+}
+
+.exchange-header-gemini {
+  background: rgba(66, 133, 244, 0.1);
+  border: 1px solid rgba(66, 133, 244, 0.3);
+}
+
+.exchange-header .eh-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.exchange-header-copilot .eh-label { color: #60a8e0; }
+.exchange-header-gemini .eh-label { color: #7baaf7; }
+
+.exchange-header p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.88rem;
+  margin: 1.6rem 0;
+}
+
+.comp-table thead tr { border-bottom: 1px solid var(--border-accent); }
+
+.comp-table th {
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.comp-table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 0.5px solid var(--border-soft);
+  color: var(--text-main);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.comp-table tr:last-child td { border-bottom: none; }
+
+.comp-table td:first-child {
+  font-weight: 600;
+  color: var(--text-heading);
+  width: 22%;
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #000;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+#backToTop:hover { opacity: 0.9; }
+
+@media (max-width: 700px) {
+  .page-header h1 { font-size: 1.7rem; }
+  .nav ul { gap: 1rem; font-size: 0.75rem; }
+}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg-panel-soft);border-left:3px solid var(--accent);padding:0.75rem 1rem;margin:0.9rem 0;overflow-x:auto;font-size:0.95rem;line-height:1.55;color:var(--text-heading);}
+.formula .lbl{display:block;font-family:system-ui,-apple-system,sans-serif;color:var(--text-muted);font-size:0.82rem;margin-top:0.45rem;line-height:1.4;}
+#appendix h3{margin-top:1.6rem;}
+</style>
+
+<style>
+.figure { margin: 2rem 0; }
+.figure svg { width: 100%; height: auto; display: block; }
+.figure figcaption {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.82rem; color: var(--text-muted); margin-top: 0.7rem; text-align: center;
+}
+.fam-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 1.6rem 0; }
+@media (max-width: 720px) { .fam-grid { grid-template-columns: 1fr; } }
+.fam-card {
+  background: var(--bg-card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 1rem 1.1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.fam-card h4 { margin: 0 0 .5rem; color: var(--text-heading); font-size: .98rem; }
+.fam-card ul { margin: .5rem 0 .8rem; padding-left: 1.1rem; }
+.fam-card li { font-size: .82rem; color: var(--text-muted); line-height: 1.5; margin: .15rem 0; }
+.fam-card .mech { font-size: .76rem; color: var(--text-muted); font-style: italic; }
+.chip {
+  display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding: .22rem .5rem; border-radius: 999px; margin-bottom: .6rem;
+}
+.chip-preclude { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-accent); }
+.chip-reduce  { background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid var(--border-soft); }
+.chip-foreclose { background: var(--green-soft); color: var(--green); border: 1px solid rgba(76,175,130,0.3); }
+.consequence-row {
+  display: flex; justify-content: space-between; font-family: system-ui, sans-serif;
+  font-size: .74rem; color: var(--text-muted); margin-top: .4rem; letter-spacing: .04em;
+}
+.defn-table td:first-child { width: 26%; }
+</style>
+<style id="nav-mobile-wrap">
+@media (max-width:760px){
+  .nav{flex-wrap:wrap;gap:.6rem 1rem;}
+  .nav ul{flex-wrap:wrap;justify-content:flex-start;gap:.45rem 1.1rem;}
+  .nav li{text-align:left;}
+}
+</style>
+<style id="report-page">
+.page-header .lead-sub{font-style:italic;color:var(--text-muted);margin:.4rem 0 0;font-size:1.1rem}
+.pdf-box{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin:1.2rem 0 0;padding:.8rem 1rem;border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);font-family:system-ui,-apple-system,sans-serif;font-size:.92rem}
+.pdf-box a{font-weight:600}
+.report-body{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad) 3rem;box-sizing:border-box}
+.report-body h2{color:var(--text-heading);font-size:1.45rem;margin:2.4rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--border-soft);line-height:1.3}
+.report-body h3{color:var(--accent);font-size:1.08rem;margin:1.6rem 0 .5rem;font-family:system-ui,-apple-system,sans-serif}
+.report-body p{margin:0 0 1rem}
+.report-body p.lead{font-style:italic;color:var(--text-muted)}
+.report-body p.small{font-size:.86rem;color:var(--text-muted);line-height:1.55}
+.report-body ul{margin:0 0 1.1rem 1.2rem;padding:0}
+.report-body li{margin:0 0 .5rem}
+.report-body strong{color:var(--text-heading)}
+.report-body code{font-size:.85em;background:rgba(0,0,0,.25);padding:.05em .3em;border-radius:4px}
+.table-wrap{overflow-x:auto;margin:1rem 0 1.6rem}
+.report-body table{border-collapse:collapse;width:100%;font:14px/1.45 system-ui,-apple-system,sans-serif}
+.report-body th,.report-body td{border:1px solid var(--border-soft);padding:.5rem .6rem;vertical-align:top;text-align:left}
+.report-body th{background:var(--bg-panel);color:var(--text-heading)}
+.report-body tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.callout{border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);padding:1rem 1.2rem;margin:1.2rem 0 1.6rem}
+.callout h3{margin-top:0}
+.callout p:last-child{margin-bottom:0}
+.report-foot{max-width:var(--wrap);margin:0 auto;padding:1.5rem var(--pad) 3rem;box-sizing:border-box;font-size:.88rem;color:var(--text-muted);border-top:1px solid var(--border-soft)}
+</style>
+<style>.report-body ol{margin:0 0 1.1rem 1.4rem;padding:0}.report-body ol.refs li{font-size:.88rem;overflow-wrap:anywhere;scroll-margin-top:1rem}.report-body h2{scroll-margin-top:1rem}</style>
+<style>.report-body blockquote{margin:1.2rem 0}.report-body blockquote.quote-block p{font-style:normal;color:var(--text-main)}.report-body h4{color:var(--text-heading);font-size:1rem;margin:1rem 0 .3rem;font-family:system-ui,-apple-system,sans-serif}.callout ul,.callout ol{margin-bottom:.6rem}.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr auto 1.15fr;gap:.6rem;align-items:center;margin:0 0 .4rem;font:15px/1.4 system-ui,-apple-system,sans-serif;text-align:center}.flow .st{border:1px solid var(--border-soft);background:var(--bg-panel);border-radius:var(--radius);padding:.9rem .7rem;color:var(--text-main)}.flow .gate{border:2px solid var(--accent)}.flow .ans{background:var(--green-soft);border-color:var(--green)}.flow .ar{color:var(--accent);font-size:.9rem;font-weight:600}.flow .no{grid-column:5;color:var(--accent);font-weight:600;font-size:.9rem}.flow .red{grid-column:4/8}@media (max-width:720px){.flow{grid-template-columns:1fr}.flow .no,.flow .red{grid-column:1}.flow .ar .h{display:inline-block;transform:rotate(90deg)}.flow .ans{margin-bottom:.4rem}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Report", "headline": "Sortir de la matrice", "name": "Sortir de la matrice", "description": "Un livre blanc pour les cabinets-conseils auprès d’établissements réglementés : pourquoi le modèle « génération d’abord » persiste, ce que change l’inférence à exécution contrôlée, et l’occasion à saisir.", "url": "https://compaiss.ca/sortir-de-la-matrice.html", "inLanguage": "fr-CA", "datePublished": "2026-05", "dateModified": "2026-12-29", "author": {"@type": "Person", "name": "Frank P. Harvey", "honorificSuffix": "PhD", "jobTitle": "Founder, CEO and Chief Architect, COMPAiSS Inc."}, "publisher": {"@type": "Organization", "name": "COMPAiSS Inc."}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header>
+  <nav class="nav" aria-label="Principale">
+    <a href="/" class="brand-text">COMPAiSS</a>
+    <ul>
+<li><a href="/pourquoi-lia-a-evolue-ainsi.html">Pourquoi l'IA a évolué ainsi</a></li>
+<li><a href="/governance-fr.html">Gouvernance IA</a></li>
+<li><a href="/evaluation-des-risques-ia.html">Évaluation des risques IA</a></li>
+<li><a href="/gouvernance-en-action.html">Démonstrations et évaluations</a></li>
+<li><a href="/deploiement-et-adequation-institutionnelle.html">Déploiement et adéquation</a></li>
+<li><a href="/breaking-out-of-the-matrix.html" hreflang="en-CA">EN</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="page-header">
+    <div class="eyebrow">Livre blanc COMPAiSS</div>
+    <h1>Sortir de la matrice</h1>
+    <p class="lead-sub">Une nouvelle occasion pour les cabinets-conseils en IA auprès de clients des secteurs réglementés. Mai 2026, sources révisées en décembre 2026.</p>
+    <div class="pdf-box">
+      <a href="/assets/sortir_de_la_matrice_fr_3.pdf" type="application/pdf">Télécharger le PDF</a>
+      <span>Édition de mai 2026 &middot; 12 pages &middot; 152 Ko</span>
+      <a href="/breaking-out-of-the-matrix.html" hreflang="en-CA" lang="en">English version</a>
+      <a href="/recherche-et-publications.html">Toutes les recherches et publications</a>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <strong>Sur cette page</strong>
+    <ul>
+      <li><a href="#s1">1. Le paradigme dominant</a></li>
+      <li><a href="#s2">2. L'alternative architecturale</a></li>
+      <li><a href="#s3">3. L'avantage pour les cabinets-conseils</a></li>
+      <li><a href="#s4">Conclusion</a></li>
+      <li><a href="#s5">Références</a></li>
+    </ul>
+  </div>
+
+  <article class="report-body">
+<p>Par Frank P. Harvey, PhD, conseiller principal, Université Dalhousie; fondateur, chef de la direction et architecte en chef, COMPAiSS Inc.</p>
+<p class="small">Cette version Web met à jour plusieurs statistiques et références du PDF de mai 2026, revérifiées auprès de leurs sources en décembre 2026. L’argumentation est inchangée. Brevet en instance : OPIC 3 299 174 (Canada) / USPTO 19/455 963 (États-Unis).</p>
+<div class="callout">
+<h3>Résumé</h3>
+<p>Ce livre blanc s'adresse aux principaux cabinets-conseils qui accompagnent les institutions réglementées en matière de gouvernance de l'IA. Il documente une évaluation multi-modèle exploratoire, fondée sur des réponses de modèles d'IA, qui suggère que les grands cabinets-conseils opèrent dans le cadre d'un paradigme génération-d'abord, où les hallucinations sont considérées comme inévitables et gérées après le processus d'inférence. Il fait valoir que COMPAiSS introduit un principe architectural alternatif, l'inférence à exécution contrôlée, qui supprime les conditions structurelles favorisant les hallucinations hors portée. Il ne prétend pas offrir un système parfait. Il formule une affirmation plus précise : les erreurs qu'un tel système produit sont qualitativement différentes de celles des systèmes non contrôlés, et ce d'une manière que les institutions réglementées peuvent gouverner, vérifier et assumer. Une démonstration Service Canada, un déploiement en cours à Dalhousie et un projet pilote à l'étude à McGill fournissent des premiers éléments. L'architecture fait l'objet de demandes de brevet en cours d'examen au Canada et aux États-Unis.</p>
+</div>
+<h2 id="s1">1. Le paradigme dominant</h2>
+<h3>1.1 Pourquoi le paradigme génération-d'abord persiste</h3>
+<p>Le paradigme génération-d'abord est le fruit de l'évolution de l'industrie de l'IA. Les grands modèles de langage ont été conçus pour offrir une grande polyvalence : capacité à raisonner dans de nombreux domaines, à inférer le contexte et à produire des réponses fluides sur presque n'importe quel sujet. Pour les applications grand public, la génération de contenu, la productivité interne et la recherche tous azimuts, cette capacité est réellement précieuse.</p>
+<p>Le conseil en IA aux entreprises s'est développé à l'intérieur de ce paradigme. L'approche consultative standard consiste à connecter un modèle polyvalent aux données d'une organisation par le biais de la génération augmentée par récupération (GAR), à ajouter des couches de gouvernance, à créer des tableaux de bord de conformité et à mettre en place des flux d'examen humain. Il s'agit d'une réponse cohérente et justifiable à un défi réel, et les pratiques qui en découlent témoignent d'un investissement et d'une expertise considérables.</p>
+<p>Le paradigme génération-d'abord obéit également à une logique économique structurelle. Puisque l'inférence est toujours autorisée à s'exécuter, les institutions doivent continuellement investir dans l'infrastructure compensatoire qui gère ses sorties. Les outils de modération, les couches de sécurité, les systèmes d'audit et les flux d'examen humain sont de véritables exigences opérationnelles, non des complexités inventées. Ce sont les coûts nécessaires de la gestion du risque dans un système où la réflexion s'effectue toujours en premier. Les cabinets-conseils qui ont bâti leurs pratiques autour de cette infrastructure l'ont fait parce qu'elle était, et demeure, nécessaire pour les déploiements génération-d'abord.</p>
+<p>Ce livre blanc ne soutient pas que ces pratiques ont mal été conçues. Il soutient que, pour une catégorie spécifique d'institutions, dans un contexte de déploiement précis, un point de départ architectural différent est disponible, et que les cabinets-conseils sont bien placés pour guider leurs clients vers cette alternative.</p>
+<h3>1.2 Ce que quatre modèles d'IA ont révélé (exploratoire)</h3>
+<p>COMPAiSS a mené une évaluation multi-modèle exploratoire des recommandations de gouvernance de l'IA diffusées publiquement par les principaux cabinets-conseils aux institutions réglementées. Quatre grands modèles de langage, GPT, Gemini, Copilot et Perplexity, ont reçu chacun une invite identique centrée sur la façon dont ces cabinets conceptualisent et contrôlent les hallucinations de l'IA. Chaque modèle a produit une évaluation autonome. Les quatre évaluations ont ensuite été examinées pour en dégager le consensus et les divergences.</p>
+<p>La conception méthodologique mérite d'être explicitée. Chaque modèle a reçu la même invite strictement délimitée et a été limité à la documentation produit, aux cadres de gouvernance et aux descriptions architecturales accessibles au public. Aucun modèle n'a reçu les sorties des autres durant la phase d'évaluation. Les modèles peuvent partager des données d'entraînement, et COMPAiSS a rédigé l'invite et compilé les résultats; leur accord est donc un signal exploratoire, et non une confirmation indépendante.</p>
+<div class="callout">
+<h3>Constat de consensus multi-modèle (GPT, Gemini, Copilot, Perplexity)</h3>
+<p>Les quatre modèles ont conclu que les principaux cabinets-conseils opèrent dans le cadre d'un paradigme génération-d'abord avec atténuation post-hoc. Les hallucinations sont traitées comme des propriétés inhérentes et probabilistes des grands modèles de langage, à gérer par la gouvernance, la GAR et la supervision humaine après que l'inférence a déjà eu lieu.</p>
+<p>Aucun cabinet n'a été identifié comme prônant le refus d'exécution pré-inférence ou la prévention structurelle des hallucinations. Dans chaque cadre examiné, le refus est lui-même une sortie de l'exécution générative. Le modèle a fonctionné et a produit un refus. C'est architecturalement distinct d'un système dans lequel le modèle n'a jamais fonctionné.</p>
+</div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Cabinet</th><th scope="col">Ce que le cadre traite</th><th scope="col">Ce que l'évaluation multi-modèle a révélé</th></tr></thead><tbody><tr><th scope="row">Deloitte</th><td>Cadres de gouvernance, assurance qualité et révision humaine après génération</td><td>Les hallucinations sont traitées comme un risque inévitable de fiabilité ; aucun mécanisme de prévention structurelle identifié</td></tr><tr><th scope="row">PwC</th><td>GAR et discipline d'invite pour réduire les sorties plausibles mais sans fondement</td><td>La génération se produit toujours en premier ; l'atténuation est appliquée pendant et après, non avant</td></tr><tr><th scope="row">KPMG</th><td>Auditabilité, surveillance et contrôles de gouvernance après génération</td><td>Les hallucinations sont traitées comme endémiques ; abordées de manière réactive par des cadres de surveillance</td></tr><tr><th scope="row">Microsoft</th><td>Ancrage, boucles de correction et outils de sécurité (Prompt Shields, Azure AI Content Safety)</td><td>Les hallucinations définies comme contenu non ancré ; réduites, non prévenues ; l'inférence s'exécute toujours</td></tr></tbody></table></div>
+<blockquote class="quote-block"><p>GPT ne trouve aucune preuve de refus d'exécution pré-inférence ni de prévention structurelle au sein d'aucun cabinet. Gemini énonce explicitement qu'aucun des quatre cabinets ne remet en question l'hypothèse génération-d'abord. Copilot ne trouve aucune préconisation de blocage pré-génération ; le refus est traité comme un comportement configuré, non comme une architecture par défaut. Perplexity note explicitement que la GAR est traitée comme un mécanisme compensatoire, non comme une porte à verrou dur empêchant l'inférence.</p><p class="small">Source : COMPAiSS, Hallucinations par conception : une évaluation multi-modèle, 2026</p></blockquote>
+<h3>1.3 Le problème structurel des hallucinations</h3>
+<p>La persistance des hallucinations dans toutes les approches d'atténuation actuelles n'est pas un échec d'efforts d'ingénierie. C'est la conséquence d'une hypothèse architecturale partagée : l'inférence générative s'exécute en premier, et la sécurité est appliquée après. Chaque système GAR, chaque garde-fou, chaque couche de modération, chaque flux d'examen humain opère sur des sorties que le modèle génératif a déjà produites.</p>
+<p>La GAR est la recommandation consultative dominante pour les institutions réglementées. L'intuition qui la sous-tend est juste : si l'IA ne consulte que des documents approuvés, les hallucinations peuvent être contrôlées. La limite réside dans ce que la GAR fait réellement par rapport à ce dont les institutions ont besoin. La GAR contrôle ce que l'IA lit, pas si ni comment l'IA est autorisée à raisonner. Même avec un corpus de récupération bien sélectionné, le modèle génératif sous-jacent conserve la capacité d'extrapoler à partir de sa mémoire paramétrique, d'interpréter incorrectement le contenu récupéré et de produire des sorties plausibles non ancrées dans ce qui a été récupéré.</p>
+<div class="callout">
+<h3>Taux d'hallucination documentés dans les systèmes d'IA d'entreprise (2023 à 2025)</h3>
+<ul>
+<li><strong>De plus de 17 % à plus de 34 % :</strong> réponses inexactes ou mal étayées de Lexis+ AI (plus de 17 %) et de Westlaw AI-Assisted Research (plus de 34 %). Ces plateformes juridiques GAR spécialisées avaient été présentées par leurs fournisseurs comme évitant ou éliminant l'hallucination. Les produits ont été testés en 2024. (Magesh et al., 2025)</li>
+<li><strong>50 à 83 % :</strong> taux d'hallucination adversariale de six modèles d'IA soumis à des vignettes cliniques validées par des médecins, dans lesquelles un détail inventé avait été délibérément inséré. (Omar et al., Communications Medicine, 2025)</li>
+<li><strong>33 à 51 % :</strong> taux d'hallucination du modèle de raisonnement OpenAI o3 à deux bancs d'essai factuels sans accès au Web, plus élevés que ceux du modèle antérieur o1 dans les deux cas. Avec la navigation Web, les taux d'o3 sont tombés à 2,4 % et 4,6 %. (Fiches système d'OpenAI, 2025)</li>
+<li><strong>0 à 6 % :</strong> taux d'hallucination de robots conversationnels d'information sur le cancer limités à une seule source fiable et vérifiée (0 % avec GPT-4, 6 % avec GPT-3.5), contre environ 40 % pour des robots sans récupération. La source dont une réponse est tirée compte. (Nishisako, Higashi et Wakao, JMIR Cancer, 2025)</li>
+</ul>
+<p>Le constat central des recherches de 2023 à 2025 : l'hallucination n'est pas une limitation temporaire que l'amélioration des modèles éliminera. C'est une propriété structurelle persistante des architectures inférence-d'abord. Les modèles plus capables n'hallucinent pas automatiquement moins. Sur des tâches de raisonnement complexes, certains hallucinent davantage.</p>
+</div>
+<h2 id="s2">2. L'alternative architecturale</h2>
+<h3>2.1 L'inférence à exécution contrôlée</h3>
+<p>COMPAiSS introduit un principe architectural différent. Plutôt que de générer une réponse puis de la filtrer, COMPAiSS évalue l'autorisation avant que toute inférence générative ne soit autorisée à se produire.</p>
+<div class="callout">
+<h3>Comparaison architecturale</h3>
+<h4>Génération-d'abord (tous les systèmes d'entreprise actuels) :</h4>
+<p>Requête reçue &gt; Exécution d'inférence instanciée &gt; Modèle génératif exécuté &gt; Sortie produite &gt; Sécurité / filtrage / modération appliqués &gt; Réponse livrée</p>
+<h4>COMPAiSS : inférence à exécution contrôlée :</h4>
+<p>Requête reçue &gt; Porte d'autorisation évalue les sources institutionnelles &gt; SI autorisé : exécution d'inférence instanciée &gt; Réponse générée à partir des sources approuvées &gt; Réponse livrée</p>
+<p>SI non autorisé : aucune exécution d'inférence instanciée. Aucune réponse générée. Réponse d'échec sécurisé livrée sans coût de génération de réponse.</p>
+</div>
+<p>La porte d'exécution pré-inférence n'est pas un garde-fou, un filtre ni une couche de modération appliquée à un service d'inférence en cours d'exécution. C'est une condition qui détermine si une exécution d'inférence peut exister pour une requête donnée. Lorsque l'autorisation échoue parce qu'aucune source institutionnelle n'appuie une réponse, aucune réponse n'est générée. Il n'y a pas d'inférence non autorisée d'où des hallucinations hors portée pourraient surgir.</p>
+<p>Cette distinction n'est pas sémantique. Dans les systèmes génération-d'abord : le modèle existe et l'autorisation régit ce qu'il produit. Dans les systèmes à exécution contrôlée : l'autorisation détermine si le modèle existe. Le modèle ne s'exécute que lorsque les sources autorisées le confirment.</p>
+<p>Dans la portée autorisée, COMPAiSS emploie une architecture de défense en profondeur. Des contraintes basées sur des instructions guident le comportement du modèle lors de l'inférence autorisée. La validation post-génération des URL s'assure que tous les liens pointent vers des sources institutionnelles autorisées. Ces contrôles réduisent le risque de génération dans la portée autorisée sans l'éliminer. La section 2.2 aborde cela directement.</p>
+<h3>2.2 Ce que COMPAiSS ne prétend pas</h3>
+<p>Certains réviseurs d'une version antérieure de ce document ont noté que certaines formulations laissaient entendre que le contrôle d'exécution élimine les hallucinations de façon générale. Ce n'est pas l'affirmation, et la distinction importe pour un public de gouvernance.</p>
+<p>COMPAiSS formule une affirmation précise, tirée de sa propre documentation technique :</p>
+<blockquote class="quote-block"><p>« COMPAiSS élimine par conception les hallucinations liées aux violations de portée, et réduit sensiblement, sans les éliminer, les risques de qualité de génération dans la portée autorisée grâce à l'analyse structurée et à des contextes d'inférence étroitement délimités. »</p><p class="small">Source : Documentation technique COMPAiSS</p></blockquote>
+<p>Dans la portée autorisée, le modèle génératif sous-jacent peut encore mal interpréter des éléments de preuve, agréger incorrectement de l'information provenant de plusieurs sources ou produire des réponses techniquement ancrées mais pratiquement trompeuses. Ces risques résiduels sont réels et reconnus. Ils sont également qualitativement différents des risques d'hallucination dans les systèmes non contrôlés, et cette différence détermine si les institutions réglementées peuvent gouverner et assumer leurs déploiements d'IA.</p>
+<p>La question pertinente n'est jamais de savoir si un système est parfait. Aucun système d'IA ne l'est. La question pertinente est : quels types d'erreurs ce système produit-il, et l'institution peut-elle les détecter, les gouverner et les assumer ? Le tableau ci-dessous répond directement à cette question.</p>
+<h3>2.3 Comparaison des profils de défaillance</h3>
+<p>Le bien-fondé de l'inférence à exécution contrôlée ne repose pas sur l'affirmation que COMPAiSS ne fait jamais d'erreurs. Il repose sur l'affirmation que les erreurs qu'il commet sont qualitativement différentes de celles des systèmes non contrôlés, d'une manière qui importe spécifiquement pour la gouvernance institutionnelle réglementée.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Dimension</th><th scope="col">COMPAiSS : erreurs dans la portée autorisée (résiduelles)</th><th scope="col">IA génération-d'abord : risque d'hallucination (structurel)</th></tr></thead><tbody><tr><th scope="row">Classe d'erreur</th><td>Navigationnelle ou interprétative : le client peut être dirigé vers une page institutionnelle autorisée moins pertinente</td><td>Fabricatoire ou décisionnelle : règle d'admissibilité, montant de prestation, date limite ou détail de politique halluciné, présenté avec pleine assurance</td></tr><tr><th scope="row">Ancrage dans les sources</th><td>Chaque réponse renvoie à au moins une URL de source institutionnelle vérifiée et approuvée</td><td>La réponse peut ne citer aucune source, une source fabriquée ou une source réelle qui n'étaye pas l'affirmation faite</td></tr><tr><th scope="row">Autorité décisionnelle</th><td>Aucune : le système fournit de l'information seulement et ne détermine pas l'admissibilité, ne calcule pas les prestations ni ne statue sur les réclamations</td><td>Aucune formellement, mais les réponses erronées empreintes d'assurance sont couramment utilisées comme si elles faisaient autorité</td></tr><tr><th scope="row">Rectifiabilité</th><td>Immédiatement rectifiable : le client peut reformuler sa requête, suivre le lien source ou contacter le personnel</td><td>Souvent non reconnue comme incorrecte par l'utilisateur ; l'erreur peut ne se révéler qu'après qu'une décision conséquente ait été prise</td></tr><tr><th scope="row">Fréquence avec la GAR (entreprises)</th><td>Erreurs navigationnelles dans la portée autorisée : non repérées indépendamment ; le journal d'audit permet la détection et la correction</td><td>De plus de 17 % à plus de 34 % sur des requêtes juridiques soumises à des plateformes juridiques GAR spécialisées, testées en 2024 (Magesh et al., 2025)</td></tr><tr><th scope="row">Conséquence dans le pire cas</th><td>L'utilisateur contacte le personnel pour clarification ; aucun changement à ses droits ou prestations</td><td>Un citoyen vulnérable agit sur la foi d'un montant de prestation halluciné, d'une date limite manquée ou d'une règle d'admissibilité fausse, aux conséquences potentiellement irréversibles</td></tr></tbody></table></div>
+<p class="small">Remarque : les erreurs navigationnelles dans la portée autorisée de COMPAiSS ne sont pas repérées indépendamment sur un ensemble de données public. Le journal d'audit disponible pour les administrateurs institutionnels permet la détection et la correction. Les taux d'hallucination génération-d'abord cités reflètent des recherches publiées, révisées par des pairs, portant sur des systèmes d'entreprise dans des domaines réglementés.</p>
+<p>L'asymétrie du tableau ci-dessus est l'argument de gouvernance. Les erreurs que COMPAiSS produit sont délimitées, traçables jusqu'à leur source, rectifiables et n'ont aucune autorité décisionnelle. Les erreurs que les systèmes génération-d'abord produisent dans les environnements réglementés sont documentées à des taux allant de plus de 17 % à plus de 34 % sur des plateformes de recherche juridique spécialisées, structurellement inévitables, et dans le pire des cas, elles sont exploitées par des personnes vulnérables qui n'ont aucun moyen de savoir que l'information qu'elles ont reçue a été fabriquée.</p>
+<blockquote class="quote-block"><p>« Le pire résultat d'une réponse incorrecte de COMPAiSS est navigationnel ou interprétatif, non fabricatoire ni décisionnel : le client peut être dirigé vers une page autorisée moins pertinente. Le pire résultat d'une réponse IA non contrôlée est une réponse fausse, spécifique et assurée, un montant de prestation halluciné, une règle d'admissibilité ou une date limite erronée, qu'un client vulnérable exploite sans savoir que l'information était fausse. »</p><p class="small">Source : Livre blanc COMPAiSS, Inférence à exécution contrôlée, 2026</p></blockquote>
+<h3>2.4 Deux points d'entrée</h3>
+<p>COMPAiSS opère à deux points d'entrée naturels dans le parcours d'IA d'une institution.</p>
+<p>Pour les institutions ayant déjà investi dans la GAR : COMPAiSS opère comme une couche de gouvernance pré-inférence qui résout les taux d'hallucination résiduels que la GAR seule ne peut régler. Il ne s'agit pas d'une recommandation de remplacement de l'infrastructure existante. C'est un contrôle de gouvernance qui comble la lacune structurelle que l'architecture génération-d'abord laisse ouverte. Les cabinets-conseils peuvent le présenter comme une mise à niveau de la maturité de gouvernance, aidant les institutions ayant investi dans l'infrastructure GAR à atteindre le seuil de responsabilité que les environnements réglementés exigent.</p>
+<p>Pour les institutions sans investissement GAR : qu'elles soient limitées par les coûts ou préoccupées par les taux de défaillance documentés dans les meilleures conditions GAR, ces institutions disposent d'une alternative directe. COMPAiSS fournit une architecture d'IA entièrement gouvernée qui fait respecter la portée, l'autorité des sources et la politique institutionnelle sans nécessiter d'investissement en infrastructure d'entreprise. Pour ces clients, les cabinets-conseils peuvent présenter COMPAiSS comme le parcours gouvernance-d'abord.</p>
+<h3>2.5 Structure de coûts</h3>
+<p>Le bien-fondé financier découle de l'architecture. Environ 40 % des requêtes n'atteignent jamais le modèle de génération des réponses. Les réponses autorisées sont générées à partir du texte extrait des sources autorisées; la consommation de jetons par requête n'est donc pas nécessairement inférieure à celle d'un GAR conventionnel. L'économie estimée provient surtout des requêtes refusées et de l'infrastructure vectorielle et de modération évitée.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Composante de coût</th><th scope="col">GAR conventionnelle</th><th scope="col">COMPAiSS</th></tr></thead><tbody><tr><th scope="row">Inférence (jetons)</th><td>10 000 $ à 30 000 $</td><td>7 000 $ à 18 000 $</td></tr><tr><th scope="row">Infrastructure GAR</th><td>30 000 $ à 60 000 $</td><td>Non encore estimé</td></tr><tr><th scope="row">Outils de sécurité et de modération</th><td>30 000 $ à 75 000 $</td><td>0 $</td></tr><tr><th scope="row">Surveillance et conformité</th><td>10 000 $ à 20 000 $</td><td>5 000 $ à 15 000 $</td></tr><tr><th scope="row">COÛT ANNUEL TOTAL</th><td><strong>80 000 $ à 185 000 $</strong></td><td><strong>12 000 $ à 33 000 $</strong></td></tr></tbody></table></div>
+<p class="small">Estimations, et non coûts mesurés. Hypothèses : environ 100 000 requêtes annuelles, taux d'autorisation d'environ 60 %. Les chiffres GAR conventionnels reflètent les coûts d'exploitation annuels totaux incluant le calcul d'inférence, l'infrastructure de base de données vectorielles persistante et les outils de gouvernance compensatoires, basés sur des repères de déploiement GAR d'entreprise publiés. Les chiffres COMPAiSS reflètent les coûts d'API d'inférence aux tarifs actuels des modèles, la récupération par liste verte et l'hébergement de la plateforme; la consommation de jetons de COMPAiSS pourrait être plus élevée que prévu. Les coûts réels varient selon le volume, le modèle et la configuration infonuagique. L'hébergement de la recherche et de l'index de COMPAiSS n'est pas encore estimé et est exclu de son total. Chiffres indicatifs, non contractuels.</p>
+<p>L'écart de coût estimé, d'environ 6 fois au point milieu de ces fourchettes, n'est pas obtenu par une capacité réduite : le coût est évité parce que les requêtes non autorisées n'atteignent jamais le modèle de génération des réponses.</p>
+<h3>2.6 État des déploiements</h3>
+<div class="callout">
+<h3>Démonstrations, projets pilotes et déploiements (mai 2026)</h3>
+<h4>Service Canada (démonstration)</h4>
+<p>Démonstration testée par Service Canada : assurance-emploi, Régime de pensions du Canada, la Sécurité de la vieillesse, le Supplément de revenu garanti et les services liés au numéro d'assurance sociale. Entièrement bilingue avec acheminement aux sources en français confirmé. Prise en charge multilingue des requêtes testée, notamment en tagalog, avec récupération de taux de prestations de l'année en cours exacts à partir des sources officielles du gouvernement du Canada. Audit d'accessibilité WCAG 2.1 AA — Phase 1 complétée ; phase 2 en cours.</p>
+<h4>Université Dalhousie (déploiement en cours)</h4>
+<p>Requêtes sur les affaires étudiantes et les politiques académiques couvrant le bien-être étudiant, le statut académique, les appels de notes et les procédures d'accommodement. Dalhousie a mené une évaluation institutionnelle formelle et a sélectionné COMPAiSS à la suite d'une évaluation concurrentielle incluant un fournisseur d'IA génération-d'abord bien établi dans l'enseignement supérieur.</p>
+<h4>Université McGill (projet pilote à l'étude)</h4>
+<p>Requêtes sur les admissions au premier cycle et le statut académique. Les tests de frontière ont confirmé que le système cite les sources avec précision lorsque les sources autorisées contiennent une réponse, et reconnaît explicitement les lacunes dans le cas contraire, dirigeant les étudiants vers le bureau concerné plutôt que de produire une réponse fabriquée plausible. Aucune date n'a été générée là où aucune date n'existait dans la source autorisée. Projet pilote à l'étude.</p>
+</div>
+<h2 id="s3">3. L'avantage pour les cabinets-conseils</h2>
+<h3>3.1 L'opportunité consultative</h3>
+<p>Les institutions réglementées subissent une pression de gouvernance croissante de plusieurs côtés simultanément. Le GAO américain a documenté que les cas d'utilisation de l'IA générative dans certaines agences fédérales ont été multipliés par neuf environ entre 2023 et 2024. Selon une analyse de la Brookings Institution, il manquait à plus de 85 % des cas d'utilisation fédéraux à fort impact déployés en 2025 une partie de l'information requise sur l'atténuation des risques. Des tribunaux français ont émis des avertissements judiciaires formels concernant le contenu juridique halluciné par l'IA atteignant les procédures judiciaires fin 2025. Le gouvernement du Québec a publié des orientations réglementaires formelles mettant en garde contre les conséquences pour les citoyens qui s'appuient sur l'information générée par l'IA pour des décisions financières ou de santé. Le Cadre de gestion des risques liés à l'IA du NIST exige la documentation du risque résiduel, reconnaissant que tous les incidents et défaillances ne peuvent être éliminés dans les architectures actuelles.</p>
+<p>Les institutions qui font face à cette pression ont besoin de conseillers capables d'offrir plus qu'une couche de gouvernance supplémentaire appliquée à un système génération-d'abord. Le cabinet-conseil capable d'expliquer l'inférence à exécution contrôlée au conseil d'administration d'un hôpital, au sénat d'une université ou à un directeur général de l'information gouvernemental, et d'aider cette institution à évaluer si ses obligations de gouvernance sont compatibles avec un taux d'hallucination résiduel, offre quelque chose qualitativement différent de ce qui est présentement disponible.</p>
+<h3>3.2 Trois lignes de services consultatifs</h3>
+<div class="callout">
+<h3>Opportunités de services consultatifs</h3>
+<h4>1. Analyse de l'architecture de gouvernance</h4>
+<p>Aider les institutions réglementées à évaluer si leur architecture IA actuelle ou planifiée répond à leurs obligations de gouvernance. La question centrale n'est pas quel produit acheter. C'est de déterminer si le cadre de responsabilité de l'institution est compatible avec un taux d'hallucination résiduel, et dans la négative, quelle alternative architecturale répond à ses obligations.</p>
+<h4>2. Mise en œuvre et conception de la portée</h4>
+<p>Pour les institutions qui adoptent l'inférence à exécution contrôlée, le mandat de mise en œuvre est substantiel : définition de la portée institutionnelle, architecture de la liste verte, intégration aux systèmes existants et préparation du personnel. Ce travail bénéficie d'une expérience consultative dans les environnements réglementés d'une manière qu'un fournisseur technologique seul ne peut reproduire.</p>
+<h4>3. Conseil continu en gouvernance</h4>
+<p>L'IA à exécution contrôlée exige un jugement institutionnel continu : maintenance de la liste verte à mesure que les politiques évoluent, décisions sur les frontières de portée à mesure que de nouveaux programmes s'ajoutent, examen du journal d'audit et rapports de gouvernance. Cette couche consultative est directement liée aux obligations de gouvernance de l'institution plutôt qu'à un produit spécifique.</p>
+</div>
+<h3>3.3 Répondre à l'objection interne</h3>
+<p>L'objection interne franche à tout cabinet-conseil lisant ce document est directe : si l'inférence à exécution contrôlée est adoptée à grande échelle, la pratique consultative de remédiation rétrécit. C'est une observation équitable qui mérite une réponse directe.</p>
+<p>Le modèle de remédiation fait face à ses propres vents contraires. À mesure que les échecs d'hallucination deviennent plus publics et plus lourds de conséquences juridiques, le cabinet-conseil associé à la gouvernance génération-d'abord s'expose à des risques de réputation que n'encourt pas un cabinet conseillant des alternatives gouvernance-d'abord. La question n'est pas de savoir si le paradigme évoluera éventuellement sous la pression réglementaire et institutionnelle. La question est de savoir si un cabinet mène ce changement ou y réagit après qu'un concurrent l'a amorcé.</p>
+<p>De nombreux partenaires de cabinets pourront trouver plus commode de présenter initialement l'inférence à exécution contrôlée comme une architecture de contrôle gouvernance-d'abord pouvant s'associer ou se placer en amont des systèmes génération-d'abord, plutôt que comme un remplacement. Ce positionnement est exact, commercialement sensé et appuyé par la structure à deux points d'entrée décrite à la section 2.4.</p>
+<h3>3.4 Le vent réglementaire favorable</h3>
+<ul>
+<li>Selon la Brookings Institution, il manquait à plus de 85 % des cas d'utilisation fédéraux à fort impact déployés en 2025 une partie de l'information requise sur l'atténuation des risques, ce qui représente à la fois un écart de conformité et une opportunité consultative.</li>
+<li>La loi européenne sur l'IA classe les systèmes d'IA utilisés dans l'éducation, l'emploi, les soins de santé et les services publics essentiels comme à risque élevé, avec des exigences de supervision humaine, d'auditabilité et de transparence que les systèmes génération-d'abord avec des taux d'hallucination résiduels peinent à satisfaire.</li>
+<li>La Directive du Canada sur la prise de décision automatisée crée des obligations de responsabilité pour les agences fédérales qui sont le plus aisément satisfaites par des systèmes dont les sorties sont déterministes et traçables jusqu'à des sources autorisées.</li>
+<li>Les orientations du gouvernement du Québec sur les risques liés à l'IA mettent explicitement en garde contre les conséquences pour les citoyens qui s'appuient sur l'information générée par l'IA pour des décisions financières ou de santé.</li>
+</ul>
+<p>Chacun de ces développements crée une lacune de gouvernance que les institutions réglementées ont besoin d'aide pour combler. Le cabinet-conseil capable d'offrir une réponse architecturale, plutôt qu'un cadre supplémentaire pour gérer un risque inévitable, est le mieux positionné pour s'approprier ce mandat.</p>
+<h3>3.5 Une note sur le ton</h3>
+<p>Ce document utilise les analogies de la Matrice et de la Voie moins empruntée parce qu'il s'agit du cadre conceptuel publié de l'auteur et parce qu'elles communiquent efficacement une distinction architecturale réelle. Il convient toutefois d'être explicite sur ce que ces analogies sont et ne sont pas.</p>
+<p>Elles ne constituent pas des arguments selon lesquels les cabinets-conseils ont mal géré la gouvernance de l'IA. Le paradigme génération-d'abord est rationnel pour les cas d'utilisation auxquels il a été destiné. Elles ne constituent pas non plus des arguments selon lesquels COMPAiSS est la seule architecture de gouvernance défendable. Pour l'IA polyvalente, la recherche de connaissances en entreprise et les applications tous azimuts, les systèmes génération-d'abord servent bien leurs objectifs.</p>
+<p>Elles soutiennent que, pour une catégorie spécifique d'institutions, dans un contexte de déploiement précis, où les citoyens s'appuient sur l'information médiatisée par l'IA pour prendre des décisions concernant leurs prestations, leur santé, leur statut juridique ou leurs droits en matière d'éducation, le point de départ architectural importe d'une manière qu'aucune remédiation en aval ne peut pleinement corriger. C'est une affirmation étroite, précise et empiriquement étayée. C'est l'affirmation que ce document formule.</p>
+<h2 id="s4">Conclusion</h2>
+<p>L'intuition architecturale la plus importante de ce document n'est pas que les taux d'hallucination peuvent être réduits. C'est que l'existence même d'une exécution d'inférence générative peut être soumise à un contrôle de gouvernance. Ce glissement, de la gestion de ce qu'un modèle produit à la gouvernance du fait qu'un modèle s'exécute, est la distinction fondamentale entre l'atténuation des hallucinations et la prévention structurelle des hallucinations hors portée.</p>
+<p>COMPAiSS ne produit pas un système parfait. Dans la portée autorisée, les risques de qualité de génération demeurent et sont gérés par des contrôles de défense en profondeur. L'affirmation honnête et précise est la suivante : le contrôle d'exécution supprime les conditions structurelles qui favorisent les hallucinations hors portée, et les erreurs qui subsistent dans la portée autorisée sont qualitativement différentes de celles des systèmes non contrôlés, d'une manière que les institutions réglementées peuvent gouverner, vérifier et assumer.</p>
+<p>Pour les cabinets-conseils qui accompagnent les institutions réglementées, l'implication pratique est claire. Les institutions posent, avec une urgence croissante, la question de savoir si leurs obligations de gouvernance en matière d'IA sont compatibles avec un taux d'hallucination résiduel. Le cabinet capable de répondre à cette question de manière architecturale, plutôt qu'avec une couche supplémentaire de remédiation, offre quelque chose que le marché actuel ne fournit pas encore à grande échelle.</p>
+<p>COMPAiSS a été testé dans une démonstration de prestation de services fédéraux, est en cours de déploiement dans une université de recherche qui l'a sélectionné préférablement à un concurrent génération-d'abord bien établi, et fait l'objet d'un projet pilote à l'étude dans une deuxième université de recherche. L'architecture est en cours d'examen de brevet au Canada et aux États-Unis. Les études juridiques, cliniques et sur l'information en cancérologie citées sont révisées par des pairs; les évaluations de COMPAiSS sont préliminaires.</p>
+<p>La voie moins empruntée n'est pas une critique de la voie principale. C'est le constat que, pour certaines institutions ayant des obligations de gouvernance spécifiques, une voie différente est disponible. Les cabinets-conseils capables d'expliquer cette différence et de guider les institutions pour lesquelles elle importe vers le bon choix mèneront le prochain chapitre du conseil en gouvernance de l'IA dans les industries réglementées.</p>
+<h2 id="s5">Références</h2>
+<ul class="refs">
+<li>Magesh, V., Surani, F., Dahl, M., Suzgun, M., Manning, C. D., et Ho, D. E. (2025). Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools. Journal of Empirical Legal Studies. <a href="https://doi.org/10.1111/jels.12413" rel="noopener">doi:10.1111/jels.12413</a></li>
+<li>Omar, M., et al. (2025). Multi-model assurance analysis showing large language models are highly vulnerable to adversarial hallucination attacks during clinical decision support. Communications Medicine. PMCID : <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12318031/" rel="noopener">PMC12318031</a>.</li>
+<li>OpenAI. (2025). OpenAI o3 and o4-mini System Card (avril 2025); ChatGPT Agent System Card (juillet 2025). openai.com.</li>
+<li>Nishisako, S., Higashi, T., et Wakao, F. (2025). Reducing Hallucinations and Trade-Offs in Responses in Generative AI Chatbots for Cancer Information: Development and Evaluation Study. JMIR Cancer, 11, e70176. <a href="https://doi.org/10.2196/70176" rel="noopener">doi:10.2196/70176</a></li>
+<li>Sun, et al. (2025). ReDeEP: Detecting Hallucination in LLMs via Decoupled Representation of Retrieval and Encoding. ICLR 2025.</li>
+<li>Harvey, F. (2026). COMPAiSS : architecture d'inférence à exécution contrôlée. Demandes de brevet : OPIC 3 299 174 (Canada) ; USPTO 19/455 963 (États-Unis).</li>
+<li>National Institute of Standards and Technology. (2023). AI Risk Management Framework (AI RMF 1.0). NIST AI 100-1.</li>
+<li>US Government Accountability Office. (2025). Artificial Intelligence: Generative AI Use and Management at Federal Agencies. <a href="https://www.gao.gov/products/gao-25-107653" rel="noopener">GAO-25-107653</a>.</li>
+<li>Brookings Institution. (2026). <a href="https://www.brookings.edu/articles/assessing-the-state-of-ai-adoption-across-the-federal-government/" rel="noopener">Assessing the state of AI adoption across the federal government</a>.</li>
+<li>Gouvernement du Québec. (2025). Risques liés à l'intelligence artificielle. quebec.ca.</li>
+<li>OpenAI. (2025). Why language models hallucinate. <a href="https://openai.com/index/why-language-models-hallucinate/" rel="noopener">openai.com</a>.</li>
+<li>COMPAiSS Inc. (2026). Hallucinations par conception : une évaluation multi-modèle. <a href="/assets/rapport_final-hallucinations_par_conception-fr.pdf">PDF</a>.</li>
+<li>COMPAiSS Inc. (2026). La voie moins empruntée : repenser les coûts, la sécurité et la confiance envers l'IA générative dans les institutions réglementées. <a href="/assets/la_voie_moins_empruntee.pdf">PDF</a>.</li>
+<li>COMPAiSS Inc. (2026). Des économies par conception : pourquoi COMPAiSS coûte moins sans sacrifier la précision. <a href="/assets/economies_de_couts_par_conception_styled.pdf">PDF</a>.</li>
+<li>Secrétariat du Conseil du Trésor du Canada. (2019, modifiée en 2023). Directive sur la prise de décision automatisée. Canada.ca.</li>
+</ul>
+<p class="small">© 2026 COMPAiSS Inc. / Frank Harvey, Université Dalhousie. Ce livre blanc peut être reproduit à des fins académiques, gouvernementales et institutionnelles non commerciales avec attribution. Brevet en instance : OPIC 3 299 174 / USPTO 19/455 963. compaiss.ca</p>
+  </article>
+
+  <div class="report-foot">
+    <p><strong>À lire aussi :</strong> <a href="/livre-blanc-inference-a-execution-conditionnelle.html">Livre blanc : inférence à exécution conditionnelle</a> &middot; <a href="/taux-hallucination-ia-2023-2026.html">Taux d’hallucination dans les systèmes d’IA contemporains (2023-2026)</a> &middot; <a href="/echecs-ia-institutionnels.html">Quand les établissements se trompent avec l’IA</a></p>
+    <p>Pour de plus amples renseignements ou pour discuter d’un partenariat consultatif : <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a></p>
+  </div>
+
+</main>
+</body>
+</html>

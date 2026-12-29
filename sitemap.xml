@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://compaiss.ca/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/index_french.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/"/>
@@ -11,7 +11,7 @@
 
   <url>
     <loc>https://compaiss.ca/index_french.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/index_french.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/"/>
@@ -19,7 +19,7 @@
 
   <url>
     <loc>https://compaiss.ca/about.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/about.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/a-propos.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/about.html"/>
@@ -27,7 +27,7 @@
 
   <url>
     <loc>https://compaiss.ca/a-propos.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/about.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/a-propos.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/about.html"/>
@@ -99,7 +99,7 @@
 
   <url>
     <loc>https://compaiss.ca/deployment-and-institutional-fit.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/deployment-and-institutional-fit.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/deploiement-et-adequation-institutionnelle.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/deployment-and-institutional-fit.html"/>
@@ -107,7 +107,7 @@
 
   <url>
     <loc>https://compaiss.ca/deploiement-et-adequation-institutionnelle.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/deployment-and-institutional-fit.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/deploiement-et-adequation-institutionnelle.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/deployment-and-institutional-fit.html"/>
@@ -179,7 +179,7 @@
 
   <url>
     <loc>https://compaiss.ca/research-and-publications.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/research-and-publications.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/recherche-et-publications.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/research-and-publications.html"/>
@@ -187,7 +187,7 @@
 
   <url>
     <loc>https://compaiss.ca/recherche-et-publications.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/research-and-publications.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/recherche-et-publications.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/research-and-publications.html"/>
@@ -533,6 +533,38 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/institutional-ai-failures.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/echecs-ia-institutionnels.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/institutional-ai-failures.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/breaking-out-of-the-matrix.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/breaking-out-of-the-matrix.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/sortir-de-la-matrice.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/breaking-out-of-the-matrix.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/sortir-de-la-matrice.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/breaking-out-of-the-matrix.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/sortir-de-la-matrice.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/breaking-out-of-the-matrix.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/muhc-healthcare-ai-governance-brief.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/muhc-healthcare-ai-governance-brief.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/cusm-gouvernance-ia-sante-note-direction.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/muhc-healthcare-ai-governance-brief.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/cusm-gouvernance-ia-sante-note-direction.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/muhc-healthcare-ai-governance-brief.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/cusm-gouvernance-ia-sante-note-direction.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/muhc-healthcare-ai-governance-brief.html"/>
   </url>
 
 </urlset>
