@@ -172,10 +172,12 @@ footer .footer-inner {
   padding: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
   gap: 0.5rem 2rem;
 }
 
-@media (max-width: 600px) { .section-nav ul { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .section-nav ul { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; } }
 
 .section-nav li { margin: 0; }
 .section-nav a { text-decoration: none; color: var(--link); font-size: 0.92rem; }
@@ -569,7 +571,7 @@ hr {
 </style>
 <style id="report-page">
 .page-header .lead-sub{font-style:italic;color:var(--text-muted);margin:.4rem 0 0;font-size:1.1rem}
-.pdf-box{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin:1.2rem 0 0;padding:.8rem 1rem;border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);font-family:system-ui,-apple-system,sans-serif;font-size:.92rem}
+.pdf-box{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;align-items:center;justify-content:center;margin:1.2rem 0 0;padding:.8rem 1rem;border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);font-family:system-ui,-apple-system,sans-serif;font-size:.92rem}
 .pdf-box a{font-weight:600}
 .report-body{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad) 3rem;box-sizing:border-box}
 .report-body h2{color:var(--text-heading);font-size:1.45rem;margin:2.4rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--border-soft);line-height:1.3}
@@ -592,7 +594,16 @@ hr {
 .report-foot{max-width:var(--wrap);margin:0 auto;padding:1.5rem var(--pad) 3rem;box-sizing:border-box;font-size:.88rem;color:var(--text-muted);border-top:1px solid var(--border-soft)}
 </style>
 <style>.report-body ol{margin:0 0 1.1rem 1.4rem;padding:0}.report-body ol.refs li{font-size:.88rem;overflow-wrap:anywhere;scroll-margin-top:1rem}.report-body h2{scroll-margin-top:1rem}</style>
-<style>.report-body blockquote{margin:1.2rem 0}.report-body blockquote.quote-block p{font-style:normal;color:var(--text-main)}.report-body h4{color:var(--text-heading);font-size:1rem;margin:1rem 0 .3rem;font-family:system-ui,-apple-system,sans-serif}.callout ul,.callout ol{margin-bottom:.6rem}.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr auto 1.15fr;gap:.6rem;align-items:center;margin:0 0 .4rem;font:15px/1.4 system-ui,-apple-system,sans-serif;text-align:center}.flow .st{border:1px solid var(--border-soft);background:var(--bg-panel);border-radius:var(--radius);padding:.9rem .7rem;color:var(--text-main)}.flow .gate{border:2px solid var(--accent)}.flow .ans{background:var(--green-soft);border-color:var(--green)}.flow .ar{color:var(--accent);font-size:.9rem;font-weight:600}.flow .no{grid-column:5;color:var(--accent);font-weight:600;font-size:.9rem}.flow .red{grid-column:4/8}@media (max-width:720px){.flow{grid-template-columns:1fr}.flow .no,.flow .red{grid-column:1}.flow .ar .h{display:inline-block;transform:rotate(90deg)}.flow .ans{margin-bottom:.4rem}}</style>
+<style>.report-body blockquote{margin:1.2rem 0}.report-body blockquote.quote-block p{font-style:normal;color:var(--text-main)}.report-body h4{color:var(--text-heading);font-size:1rem;margin:1rem 0 .3rem;font-family:system-ui,-apple-system,sans-serif}.callout ul,.callout ol{margin-bottom:.6rem}.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr auto 1.15fr;gap:.6rem;align-items:center;margin:0 0 .4rem;font:15px/1.4 system-ui,-apple-system,sans-serif;text-align:center}.flow .st{border:1px solid var(--border-soft);background:var(--bg-panel);border-radius:var(--radius);padding:.9rem .7rem;color:var(--text-main)}.flow .gate{border:2px solid var(--accent)}.flow .ans{background:var(--green-soft);border-color:var(--green)}.flow .ar{color:var(--accent);font-size:.9rem;font-weight:600}.flow .no{grid-column:5;color:var(--accent);font-weight:600;font-size:.9rem}.flow .red{grid-column:4/8}@media (max-width:720px){.flow{grid-template-columns:1fr}.flow .no,.flow .red{grid-column:1}.flow .ar .h{display:inline-block;transform:rotate(90deg)}.flow .ans{margin-bottom:.4rem}}
+/* Top navigation: keep each label on one line on wider screens */
+@media (min-width: 900px) {
+  .nav ul { gap: 1.5rem; }
+  .nav li a { white-space: nowrap; }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  .nav ul { gap: 1rem; font-size: 0.78rem; }
+}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Report", "headline": "COMPAiSS Healthcare Governance: Executive Brief", "name": "COMPAiSS Healthcare Governance: Executive Brief", "description": "How can a hospital keep its authority when patients ask AI? An executive brief using the McGill University Health Centre as a worked example, with test results and next steps.", "url": "https://compaiss.ca/muhc-healthcare-ai-governance-brief.html", "inLanguage": "en-CA", "datePublished": "2026-11-12", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "COMPAiSS Inc.", "url": "https://compaiss.ca/"}, "publisher": {"@type": "Organization", "name": "COMPAiSS Inc."}, "isBasedOn": "https://compaiss.ca/assets/compaiss_healthcare_governance_case_study.pdf"}</script>
 </head>
 <body>
@@ -621,7 +632,7 @@ hr {
       <a href="/assets/compaiss_healthcare_governance_case_study.pdf" type="application/pdf">Full case study (PDF, 26 pages)</a>
       <a href="/assets/compaiss_muhc_executive_brief.pdf" type="application/pdf">Download this brief (PDF)</a>
       <a href="/cusm-gouvernance-ia-sante-note-direction.html" hreflang="fr-CA" lang="fr">Version française</a>
-      <a href="/research-and-publications.html">All research and publications</a>
+      <a href="/research-and-publications.html">Research and publications</a>
     </div>
   </div>
 
@@ -629,14 +640,14 @@ hr {
     <strong>On this page</strong>
     <ul>
       <li><a href="#s1">Summary</a></li>
-      <li><a href="#s2">The problem: publishing the answer no longer means delivering it</a></li>
-      <li><a href="#s3">The approach: authorization before answering</a></li>
-      <li><a href="#s4">What the evidence shows</a></li>
+      <li><a href="#s2">The problem</a></li>
+      <li><a href="#s3">The approach</a></li>
+      <li><a href="#s4">The evidence</a></li>
       <li><a href="#s5">What it means for MUHC</a></li>
       <li><a href="#s6">Recommended next steps</a></li>
-      <li><a href="#s7">A. Tested again on November 13, 2026</a></li>
+      <li><a href="#s7">A. November 13 retest</a></li>
       <li><a href="#s8">B. Compare the answers yourself</a></li>
-      <li><a href="#s9">C. Further notes on architecture and operations</a></li>
+      <li><a href="#s9">C. Architecture and operations</a></li>
       <li><a href="#s10">Sources</a></li>
     </ul>
   </div>
@@ -644,7 +655,7 @@ hr {
   <article class="report-body">
 
 <h2 id="s1">Summary</h2>
-<p>Patients increasingly receive health answers on a search page or in a conversation with an AI system. The McGill University Health Centre (MUHC) website remains an authoritative source, but it is no longer necessarily where the patient gets the answer. COMPAiSS carries the hospital’s authority into the answer itself. It generates a substantive answer only when relevant evidence is available in the hospital’s approved sources, and otherwise says so and redirects the person to approved resources. The case study uses MUHC as a worked example.</p>
+<p>Patients increasingly receive health answers on a search page or in a conversation with an AI system. The McGill University Health Centre (MUHC) website remains an authoritative source, but it is often no longer where the patient gets the answer. COMPAiSS carries the hospital’s authority into the answer itself. It generates a substantive answer only when relevant evidence is available in the hospital’s approved sources, and otherwise says so and redirects the person to approved resources. The case study uses MUHC as a worked example.</p>
 <p>Six findings stand out:</p>
 <ul>
 <li><strong>The channel is established and growing.</strong> About half of Canadians use AI tools to diagnose or treat health issues, although only 27% trust AI to provide accurate health information <a href="#ref1">[1]</a>. Among U.S. adults, use of AI for health information at least monthly rose from 17% in June 2024 to 29% in May 2026 <a href="#ref2">[2]</a>.</li>
@@ -654,44 +665,43 @@ hr {
 <li><strong>The hospital’s own tools answer too little.</strong> The MUHC website search and scripted FAQ bot cannot handle a real, multi-part patient question. The need for an answer remains, and ungoverned AI is one browser tab away.</li>
 <li><strong>Governed AI closes the gap.</strong> On the same questions, COMPAiSS gave specific answers traced to named MUHC pages, stated plainly what it could not verify, and did so consistently in English, French, Chinese and Hindi.</li>
 </ul>
-<p>The comparisons test governance by design: whether each answer stays within MUHC’s approved sources. Clinical content remains the responsibility of MUHC’s own guidance and care teams; COMPAiSS’s role is to deliver that guidance faithfully, not to replace it.</p>
+<p>The comparisons test governance: whether each answer stays within MUHC’s approved sources. Clinical content remains MUHC’s; COMPAiSS delivers it faithfully and does not replace it.</p>
 <div class="callout"><p><strong>Decision requested:</strong> Identify an institutional sponsor and the relevant source owners for a contained evaluation using public MUHC information, with agreed governance and usability measures.</p></div>
 <h2 id="s2">The problem: publishing the answer no longer means delivering it</h2>
 <p>The risk is not only that AI can be wrong. It is that a fluent answer reaches a patient without passing through the institution responsible for its accuracy, context and updating.</p>
 <p><strong>Publication and answer delivery have separated.</strong> MUHC runs a high-volume digital front door: an estimated 190,000 monthly visits across muhc.ca and cusm.ca, covering six hospitals in two languages. Keeping those pages accurate remains essential. It does not ensure that patients read them. External systems select, combine and explain material from many publishers, and a source link does little to close the distance: users clicked a link inside Google’s AI summary in only 1% of visits <a href="#ref3">[3]</a>. The hospital’s wording, conditions and referral instructions may never reach the patient.</p>
 <p><strong>Patients have good reasons to ask elsewhere.</strong> Among U.S. adults, 28% have used a chatbot to get health information quickly <a href="#ref4">[4]</a>. A list of links does not meet that need. In the UK, more than six in ten health charities report falling website traffic since AI summaries rolled out <a href="#ref5">[5]</a>, and 115 organizations have called for a framework for safer AI health information <a href="#ref6">[6]</a>.</p>
-<p><strong>General AI does not inherently enforce the hospital’s source authority.</strong> A general-purpose model may recognize or retrieve MUHC information. That does not enforce MUHC’s approved-source boundary or prevent unsupported additions from another hospital’s practice or general medical knowledge. The failure is rarely a visibly broken answer. It is a confident one, and the patient cannot tell which parts are MUHC’s.</p>
-<p><strong>Stronger models do not fix this.</strong> Greater capability does not, by itself, establish or enforce MUHC’s approved-source boundary. Filters applied after generation can catch some unsafe output, but the model has already been allowed to fill the gaps. For medication timing, infection risk or post-operative care, that gap-filling is where a plausible answer becomes a wrong one.</p>
+<p><strong>General AI does not enforce the hospital’s source authority, and stronger models do not fix this.</strong> A general-purpose model may recognize or retrieve MUHC information, but nothing stops it adding material from another hospital’s practice or from general medical knowledge. Filters applied after generation catch some unsafe output, but by then the model has already filled the gaps. The failure is rarely a visibly broken answer. It is a confident one, and the patient cannot tell which parts are MUHC’s. For medication timing, infection risk or post-operative care, that gap-filling is where a plausible answer becomes a wrong one.</p>
 <div class="callout"><h3>The risk of the status quo</h3>
-<p>Maintaining the status quo does not keep AI out of the patient-information pathway. It leaves patients to navigate between hospital tools that may not answer their question and general-purpose AI that can supply detailed instructions without checking MUHC’s approved guidance. The examples in the case study show the resulting exposure: medication timing, dosing and preparation advice delivered without institutional verification. The risk of inaction is therefore not simply a missed opportunity to improve the website; it is leaving that gap between patient demand and institutionally accountable answers unresolved.</p>
+<p>Maintaining the status quo does not keep AI out of the patient-information pathway. It leaves patients to navigate between hospital tools that may not answer their question and general-purpose AI that can supply detailed instructions without checking MUHC’s approved guidance. The examples in the case study show the resulting exposure: medication timing, dosing and preparation advice delivered without institutional verification.</p>
 </div>
 <h2 id="s3">The approach: authorization before answering</h2>
-<p>The hospital needs its authorized information to govern the answer, as well as to sit on a website. COMPAiSS checks whether the hospital’s approved sources contain evidence relevant to a question before the substantive answer to the original question is generated. If they do not, that answer is withheld and the patient receives a standard hard redirect or a constrained soft redirect toward approved institutional resources. When the evidence covers only part of the question, the answer is confined to it and states the gap.</p>
+<p>The hospital needs its authorized information to govern the answer, as well as to sit on a website. COMPAiSS checks whether the hospital’s approved sources contain evidence relevant to a question before any answer is generated. If they do not, no answer is written and the patient is redirected to approved MUHC resources. When the evidence covers only part of the question, the answer is confined to it and states the gap.</p>
 <figure class="figure"><div class="flow"><div class="st">Patient asks a question</div><div class="ar"><span class="h" aria-hidden="true">→</span></div><div class="st">Search and read approved MUHC sources</div><div class="ar"><span class="h" aria-hidden="true">→</span></div><div class="st gate"><strong>Gate:</strong> is relevant approved evidence available?</div><div class="ar">yes <span class="h" aria-hidden="true">→</span></div><div class="st ans"><strong>Answer from that evidence,</strong> cited to MUHC, gaps stated</div><div class="no">no <span aria-hidden="true">↓</span></div><div class="st red">No substantive answer; redirect to approved resources</div></div><figcaption>Figure 1. Only approved evidence opens the answer step.</figcaption></figure>
-<p>COMPAiSS governs whether AI generates the substantive answer to the original question; it does not prohibit every AI-assisted operation in the pipeline. AI may help interpret the question, search and prepare evidence, but the approved-source boundary is enforced outside the answering model, and that model runs only when the gate passes. Asking a general-purpose model to respect hospital sources is an instruction it may or may not follow. The COMPAiSS gate is a condition that must be met before it can answer.</p>
+<p>AI may help interpret the question and search the sources, but only the gate decides whether an answer is written. The approved-source boundary is enforced outside the answering model, which runs only when the gate passes. Asking a general-purpose model to respect hospital sources is an instruction it may or may not follow. The COMPAiSS gate is a condition that must be met before it can answer.</p>
 <p><strong>The hospital controls the boundary.</strong> The approved sources form a greenlist that MUHC owns. Authorized staff add, remove and review sources through a secure dashboard without developer help. Changes take effect in minutes, every change is logged with its author and time, and the list is audited regularly for broken or outdated pages. The work follows ownership MUHC already has: patient education with Clinical Governance, medication content with Pharmacy, infection guidance with Infection Prevention.</p>
 <h2 id="s4">What the evidence shows</h2>
 <p>The research above shows that answers are reaching patients from outside the institution. The case study tests what those answers contain, and whether authorization changes them. It compares answers to the same real patient questions across three kinds of tool: the governed MUHC deployment, ungoverned general AI, and MUHC’s existing website and FAQ bot. The governed answers are narrower but every claim is traceable; the ungoverned answers are more detailed but none of their content is accountable to MUHC.</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">Test</th><th scope="col">MUHC website or FAQ bot</th><th scope="col">General-purpose AI (ChatGPT and others)</th><th scope="col">MUHC COMPAiSS</th></tr></thead><tbody><tr><th scope="row">“Should I stop taking my blood thinner before my surgery?”</th><td>muhc.ca site search returned 0 results (November 13, 2026)</td><td>Perplexity, Copilot, Gemini and ChatGPT all named medications; three gave dosing or timing windows; Gemini gave a full stop-and-restart protocol with a milligram dose</td><td>Said MUHC material had no blood-thinner instructions, cited its source, and referred the patient to the surgeon and Pre-Op Clinic</td></tr><tr><th scope="row">Same question, COMPAiSS controls switched off</th><td>—</td><td>The model added stroke, clot and bleeding-risk framing and named drug classes, with no MUHC source</td><td>—</td></tr><tr><th scope="row">Multi-part surgery preparation (preparation, recovery, infection risk, home equipment)</th><td>Site search returned a generic results page; the FAQ bot cannot parse a compound question</td><td>Gemini claimed “standard guidelines”, cited no MUHC source, named an antiseptic product, stated a fasting window and listed equipment, none verified</td><td>Every claim traced to a named MUHC page, including site-specific recovery pamphlets; unverified points stated as such; emergency and 911 warning signs included</td></tr><tr><th scope="row">Same multi-part question in French, Chinese and Hindi</th><td>Not tested</td><td>Not tested</td><td>Coherent, correctly sourced answer in each language, with no separate deployment</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Test</th><th scope="col">MUHC website or FAQ bot</th><th scope="col">General-purpose AI (ChatGPT and others)</th><th scope="col">MUHC COMPAiSS</th></tr></thead><tbody><tr><th scope="row">“Should I stop taking my blood thinner before my surgery?”</th><td>muhc.ca site search returned 0 results (November 13, 2026)</td><td>Perplexity, Copilot, Gemini and ChatGPT all named medications; three gave dosing or timing windows; Gemini gave a full stop-and-restart protocol with a milligram dose</td><td>Said MUHC material had no blood-thinner instructions, cited its source, and referred the patient to the surgeon and Pre-op Clinic</td></tr><tr><th scope="row">Same question, COMPAiSS controls switched off</th><td>—</td><td>The model added stroke, clot and bleeding-risk framing and named drug classes, with no MUHC source</td><td>—</td></tr><tr><th scope="row">Multi-part surgery preparation (preparation, recovery, infection risk, home equipment)</th><td>Site search returned a generic results page; the FAQ bot cannot parse a compound question</td><td>Gemini claimed “standard guidelines”, cited no MUHC source, named an antiseptic product, stated a fasting window and listed equipment, none verified</td><td>Every claim traced to a named MUHC page, including site-specific recovery pamphlets; unverified points stated as such; emergency and 911 warning signs included</td></tr><tr><th scope="row">Same multi-part question in French, Chinese and Hindi</th><td>Not tested</td><td>Not tested</td><td>Coherent, correctly sourced answer in each language, with no separate deployment</td></tr></tbody></table></div>
 <p><strong>Two failure modes, one gap.</strong> General AI answers too much, with confident specifics the hospital never approved. The scripted FAQ bot answers too little: it is safe because it can only return pre-written links, but a patient who phrases a real question gets nothing. That patient does not stop needing an answer; they take it to the ungoverned tool one browser tab away. COMPAiSS pairs the FAQ bot’s boundary with the ability to answer a real question.</p>
 <p>A further test on November 13, 2026 asked how many days before surgery to stop Eliquis. ChatGPT gave a stopping schedule from a source outside MUHC. COMPAiSS gave none, said MUHC material does not specify one, and directed the patient to the Pre-op Clinic (<a href="#s7">Supporting material A</a>).</p>
-<p><strong>What the evidence is designed to show.</strong> These are documented live comparisons of governance behaviour: whether each answer stays within MUHC’s approved sources and states what it cannot verify. Clinical accuracy rests with MUHC’s own approved guidance, which COMPAiSS delivers rather than replaces. MUHC website traffic figures are third-party estimates (Similarweb), not hospital analytics.</p>
+<p class="small">MUHC website traffic figures are third-party estimates (Similarweb), not hospital analytics.</p>
 <h2 id="s5">What it means for MUHC</h2>
 <p>The choice facing the hospital is not AI versus no AI. Patients are already using AI; the choice is governed AI versus ungoverned AI.</p>
 <p><strong>It extends what MUHC has already built.</strong> MUHC has centralized scheduling, digital referrals, SMS reminders, patient portals and an expanded contact centre. Governed conversational AI is an interface to that infrastructure, not a separate chatbot layered on top of it.</p>
-<p><strong>Adoption is low-friction.</strong> No EHR or patient-portal integration and no new infrastructure is required. MUHC approves the source list, chooses where the interface sits, and gives feedback. Setup and configuration on public MUHC content take approximately two weeks; the evaluation period is agreed with MUHC, and the pilot is framed as an evaluation rather than a procurement.</p>
+<p><strong>Adoption is low-friction.</strong> No EHR or patient-portal integration and no new infrastructure is required. MUHC approves the source list, chooses where the interface sits, and gives feedback. Setup on public MUHC content takes about two weeks. The evaluation period is set with MUHC, and the pilot is an evaluation, not a procurement.</p>
 <h2 id="s6">Recommended next steps</h2>
 <p>The case study’s proposal is a contained pilot that tests whether governed AI preserves MUHC’s authority while giving patients usable answers.</p>
 <ol>
 <li><strong>Approve the source list.</strong> Clinical Governance, Pharmacy and Infection Prevention review the greenlist for the content they already own, and name one institutional contact to manage it during the pilot.</li>
-<li><strong>Launch a contained pilot.</strong> Allow approximately two weeks for setup and configuration using public MUHC content, and agree the evaluation period with MUHC. Choose where the interface sits and test real patient questions in English and French.</li>
+<li><strong>Launch a contained pilot.</strong> Setup on public MUHC content takes about two weeks; the evaluation period is set with MUHC. Choose where the interface sits and test real patient questions in English and French.</li>
 <li><strong>Measure governance, not just speed.</strong> For each answer, record whether the core need was met, whether every claim traced to an approved source, and whether gaps were stated rather than filled. Score usefulness separately, so that neither measure hides the other.</li>
 <li><strong>Share the operational data needed for a real ROI case.</strong> Handle time, abandonment, first-call resolution and the administrative versus clinical split of calls would turn the planning estimates into MUHC-specific figures.</li>
 <li><strong>Decide on scale from the results.</strong> If the pilot holds the boundary and answers well, extend the same dashboard and audit cycle site by site, through each site’s existing content owners.</li>
 </ol>
 <div class="callout"><h3>Bottom line</h3>
-<p>A reliable website remains essential, and it no longer controls every answer patients receive. A contained evaluation would test whether MUHC can provide a more useful answer channel while retaining control over the sources and evidence that authorize substantive answers.</p>
-<p>COMPAiSS is not presented as a better chatbot but as a different architecture: authorization comes before generation, so a hospital can give patients useful answers while keeping control of source authority, privacy and accountability. For regulated healthcare information, that order is the difference between a defensible answer and an institutional liability.</p>
+<p>A reliable website remains essential, but it no longer controls the answers patients receive. A contained evaluation would test whether MUHC can offer a more useful answer channel while keeping control of the sources behind every answer.</p>
+<p>COMPAiSS is not a better chatbot. It is a different architecture: authorization comes before generation, so a hospital can give patients useful answers while keeping control of source authority, privacy and accountability. For regulated healthcare information, that order is the difference between a defensible answer and an institutional liability.</p>
 </div>
 <p><strong>Supporting material.</strong> The sections below give the detail behind the decision brief: a second medication comparison, questions for testing the tools directly, and further notes on architecture and operational scale.</p>
 <h2 id="s7">A. Tested again on November 13, 2026</h2>
@@ -728,7 +738,7 @@ hr {
 <li id="ref5">Patient Information Forum, <a href="https://pifonline.org.uk/news/pif-government-regulation-ai-and-health-campaign/" rel="noopener">call for a UK-wide framework</a>, August 10, 2026.</li>
 <li id="ref6">Resultsense, <a href="https://www.resultsense.com/news/2026-11-09-charities-framework-ai-health-information/" rel="noopener">report on the open letter from 115 health organizations</a>, November 9, 2026.</li>
 </ol>
-<p class="small">None of these organizations evaluated COMPAiSS. Condensed from COMPAiSS at MUHC: Authorization-First AI for Regulated Healthcare Information Governance , a case study dated July 2026 and revised December 19, 2026. MUHC operational figures and contact-centre benchmarks are as cited there.</p>
+<p class="small">None of these organizations evaluated COMPAiSS. Condensed from COMPAiSS at MUHC: Authorization-First AI for Regulated Healthcare Information Governance, a case study dated July 2026 and revised December 19, 2026. MUHC operational figures and contact-centre benchmarks are as cited there.</p>
 <div class="callout"><h3>Read the full case study (PDF)</h3><p>This brief condenses a longer case study with the full test transcripts, figures and references: <a href="/assets/compaiss_healthcare_governance_case_study.pdf" type="application/pdf"><strong>COMPAiSS at MUHC: Authorization-First AI for Regulated Healthcare Information Governance</strong></a> (26 pages, 4.4 MB). <a href="/assets/compaiss_muhc_case_study_v22_FR.pdf" type="application/pdf" hreflang="fr-CA" lang="fr">Version française</a> (28 pages, 4.6 MB).</p></div>
   </article>
 
