@@ -20,6 +20,7 @@ Disallow: /tmu
 Disallow: /tmu/
 Disallow: /muhc
 Disallow: /muhc/
+Allow: /muhc-healthcare-ai-governance-brief.html
 Disallow: /ucalgary
 Disallow: /ucalgary/
 Disallow: /uvic
