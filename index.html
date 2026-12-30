@@ -403,6 +403,68 @@ gtag('config', 'G-JR7LJGK5PK');
 @media (max-width:600px) {
   .hero-outer-grid { display:none; }
 }
+
+    /* ---- Front page layout, December 2026 ---- */
+    html { overflow-x: clip; }
+    .nav { max-width: 1240px; }
+    .nav ul { gap: 1.7rem; }
+    @media (min-width: 1180px) { .nav li a { white-space: nowrap; } }
+
+    .hero-front { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); gap: 3.5rem; align-items: center;
+      text-align: left; padding: 3.2rem 0 3.4rem; margin-bottom: 0; border-bottom: none; }
+    .hero-front h1 { font-size: clamp(1.75rem, 3.5vw, 2.85rem); line-height: 1.2; font-weight: 700; color: #fff; margin: 0 0 1.3rem; text-wrap: balance; }
+    .hero-front .hero-sub { font-family: system-ui,-apple-system,sans-serif; font-size: 1.05rem; line-height: 1.55; color: var(--link); margin: 0 0 1.9rem; max-width: 34em; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    .hero-actions a { font-family: system-ui,-apple-system,sans-serif; font-size: 0.95rem; font-weight: 600; padding: 0.8rem 1.6rem; border-radius: 6px; text-decoration: none; }
+    .btn-gold, .btn-gold:visited { background: var(--accent); color: #0a2040; border: 1px solid var(--accent); }
+    .btn-line, .btn-line:visited { color: #fff; border: 1px solid rgba(255,255,255,0.45); }
+    .hero-front .hero-brand { text-align: center; }
+    .hero-front .logo-wrap { overflow: hidden; border-radius: 12px; margin: 0 0 1.1rem; }
+    .hero-front .logo-wrap img { max-width: none; width: 100%; display: block; transform: scale(1.03); }
+    .name-expansion { margin: 0; font-size: 0.95rem; line-height: 1.55; color: #fff; font-family: system-ui,-apple-system,sans-serif; text-wrap: balance; }
+    .name-expansion b { color: var(--accent); }
+
+    /* full-width bands */
+    .record-statement, #structural-problem, #structural-solution, #cost-savings, #translations, #procurement, #explore, .closing-cta { position: relative; }
+    .record-statement::before, #structural-problem::before, #structural-solution::before, #cost-savings::before, #translations::before, #procurement::before, #explore::before, .closing-cta::before {
+      content: ""; position: absolute; z-index: -1; top: -1.6rem; bottom: -1.6rem; left: 50%; width: 100vw; transform: translateX(-50%); background: #09234a; }
+    main { position: relative; z-index: 0; }
+    main > hr { border-top-color: transparent; }
+
+    .record-statement { padding: 2.6rem 0; margin-bottom: 3.6rem; color: #0c2d5a; }
+    .record-statement::before { background: #f5f1e6; top: 0; bottom: 0; }
+    .rs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .rs-pair p { margin: 0; font-size: clamp(1.3rem, 2.3vw, 1.8rem); line-height: 1.32; padding-top: 1rem; }
+    .rs-them { color: #5b6679; border-top: 3px solid #b9bfca; }
+    .rs-us { color: #0c2d5a; font-weight: 700; border-top: 3px solid #d9a520; }
+    .rs-how { margin: 1.8rem 0 0; font-family: system-ui,-apple-system,sans-serif; font-size: 1.12rem; line-height: 1.6; color: #26406a; }
+    .rs-how strong { color: #0c2d5a; }
+
+    .wide-visual { margin: 0 0 3.6rem; }
+    .gate-row { display: grid; grid-template-columns: 1fr 3.4fr 1fr; gap: 1.4rem; align-items: stretch; margin-bottom: 3.6rem; }
+    .gate-row .hero-img-side { min-height: 0; }
+    .gate-row .hero-img-side img { position: absolute; inset: 0; }
+    .gate-row .hero-v2 .hero-static { font-size: clamp(1.5rem,3vw,2.2rem); }
+
+    .soft-strong { color: #fff; font-weight: 500; }
+    .pull { display: block; color: var(--accent); font-weight: 700; font-size: 1.25rem; line-height: 1.45; margin: 0.4rem 0 0; max-width: 72ch; }
+    .content-section h2 { font-size: 1.95rem; line-height: 1.25; }
+    .content-section > p { max-width: 80ch; }
+
+    .closing-cta { padding: 1.6rem 0; margin-bottom: 0; font-family: system-ui,-apple-system,sans-serif; }
+
+    @media (min-width: 1240px) {
+      .hero-front, .record-statement, .wide-visual, .gate-row { margin-left: -90px; margin-right: -90px; }
+    }
+    @media (max-width: 900px) { .gate-row { grid-template-columns: 1fr; } .gate-row .hero-v2 { padding: 0 !important; } }
+    @media (max-width: 700px) {
+      .nav { justify-content: space-between; }
+      .hero-front { grid-template-columns: 1fr; gap: 2rem; padding: 0.6rem 0 2.4rem; }
+      .hero-actions a { flex: 1 1 100%; text-align: center; box-sizing: border-box; }
+      .hero-front .logo-wrap { max-width: 260px; margin-left: auto; margin-right: auto; }
+      .rs-pair { grid-template-columns: 1fr; gap: 1.6rem; }
+      .content-section h2 { font-size: 1.55rem; }
+    }
   </style>
 
 </head>
@@ -429,23 +491,28 @@ gtag('config', 'G-JR7LJGK5PK');
 <main id="main">
 
 
-  <div class="page-header">
-    <div class="eyebrow">Institutional AI Governance</div>
-    <div class="logo-wrap">
-      <h1 style="display:contents;font-size:inherit;font-weight:inherit;line-height:inherit"><img
-        src="/assets/compaiss_logo-en.png"
-        alt="COMPAiSS - Designed for Environments Where Accuracy Is Mandatory. Where AI Stops Guessing."
-      ></h1>
+  <div class="page-header hero-front">
+    <div class="hero-copy">
+      <div class="eyebrow">Institutional AI Governance</div>
+      <h1>COMPAiSS does not allow AI to generate a response unless it is authorized in advance against institution-approved sources.</h1>
+      <p class="hero-sub">An AI system engineered for regulated environments where accuracy, authority, and governance are non-negotiable.</p>
+      <div class="hero-actions">
+        <a class="btn-gold" href="/compaiss_demos_and_pricing.html">See the Demos</a>
+        <a class="btn-line" href="mailto:frank.harvey@compaiss.ca?subject=COMPAiSS%20Evaluation%20Request">Request an Evaluation &rarr;</a>
+      </div>
     </div>
-    <p class="name-expansion" style="margin:0 auto 1.4rem;font-size:1rem;letter-spacing:0.02em;color:var(--text-heading);font-family:system-ui,-apple-system,sans-serif;"><b style="color:var(--accent);">C</b>ontrol <b style="color:var(--accent);">O</b>ver <b style="color:var(--accent);">M</b>odel <b style="color:var(--accent);">P</b>ermission for <b style="color:var(--accent);">AI</b> <b style="color:var(--accent);">S</b>ource <b style="color:var(--accent);">S</b>overeignty</p>
-    <p class="hero-statement">
-      <strong style="display:block; font-size:1.35rem; line-height:1.5; max-width:720px; margin:0 auto;">
-        COMPAiSS does not allow AI to generate a response unless it is authorized in advance against institution-approved sources.
-      </strong>
-      <span style="display:block; margin-top:0.8rem; font-size:0.9rem; color:#9cc9ff; font-family:system-ui,-apple-system,sans-serif;">
-        An AI system engineered for regulated environments where accuracy, authority, and governance are non-negotiable.
-      </span>
-    </p>
+    <div class="hero-brand">
+      <div class="logo-wrap"><img src="/assets/compaiss_logo-en.png" width="1668" height="1324" alt="COMPAiSS - Designed for Environments Where Accuracy Is Mandatory. Where AI Stops Guessing."></div>
+      <p class="name-expansion"><b>C</b>ontrol <b>O</b>ver <b>M</b>odel <b>P</b>ermission for <b>AI</b> <b>S</b>ource <b>S</b>overeignty</p>
+    </div>
+  </div>
+
+  <div class="record-statement">
+    <div class="rs-pair">
+      <p class="rs-them">General-purpose AI treats plausibility as correctness.</p>
+      <p class="rs-us">COMPAiSS treats the institution's authoritative record as correctness.</p>
+    </div>
+    <p class="rs-how">It answers only from that record, surfaces inconsistencies within it so the institution can correct them, <strong>and checks each answer against the source it came from.</strong></p>
   </div>
 
   <style>
@@ -487,33 +554,15 @@ gtag('config', 'G-JR7LJGK5PK');
   </style>
 
 
-<div style="margin:0 0 3rem; text-align:center;">
+<div class="wide-visual">
   <img
     src="/assets/knowledge-universe-comparison.jpg"
     alt="Comparison of the expanding universe of knowledge versus the authorized institutional knowledge universe used by COMPAiSS"
-    style="width:100%; max-width:980px; height:auto; display:block; margin:0 auto; border-radius:10px;">
+    style="width:100%; height:auto; display:block; border-radius:10px;">
 </div>
      
 
-  <div style="margin: 0 0 2.8rem; padding: 1.6rem 2rem; background: rgba(240,196,76,0.07); border: 1px solid rgba(240,196,76,0.3); border-radius: var(--radius); font-family: system-ui, -apple-system, sans-serif;">
-    <div style="font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.9rem;">The AI Governance Paradox</div>
-<p style="font-size: 1.05rem; color: var(--text-heading); line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch; font-weight: 400;">
-  As AI systems gain access to more knowledge and become more capable, they actually become <em>less</em> suitable for regulated institutions, not more.
-</p>
-
-<p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; margin: 0; max-width: 72ch;">
-  The reason is specific. When a student asks about an academic standing policy, a patient asks about a hospital's admission procedures, or a citizen asks about a benefit they may be entitled to, a general-purpose AI doesn't search only that institution's policies or only its authorized pages. It draws on billions of pieces of training data -- policies from other universities, regulations from other jurisdictions, procedures from other hospitals and governments -- and blends that information into an answer that sounds authoritative but may have nothing to do with what your institution actually says.
-  <br><br>
-  This is not a bug. It is how these systems are designed to work. The broader the training data, the more capable the AI, and the more opportunities there are for information from the wrong institution, the wrong jurisdiction, or the wrong year to find its way into the answer. For universities, hospitals, governments, and professional regulators, that noise is not an inconvenience. It is a governance failure.
-  <br><br>
-  A more capable AI doesn't make fewer mistakes of this kind. It makes mistakes that sound more convincing and are therefore much harder to detect. Waiting for future AI models to solve this problem is not a strategy. It compounds the risk.
-  <br><br>
-  <strong style="color: var(--accent);">COMPAiSS does not rely on AI to draw on billions of pieces of training data to answer your question. Instead, it first checks whether the question can be answered exclusively from your institution's authorized sources before the AI is permitted to generate a response. If the answer cannot be supported by approved institutional sources, the AI does not attempt to answer, redirecting the user to the institution.</strong>
-  <br><br>
-  <strong style="color: var(--accent);">The universe of knowledge is vast. COMPAiSS operates only within yours.</strong></p>
-  </div>
-     
-<div style="display:grid; grid-template-columns:3fr 4fr 3fr; gap:1.2rem; align-items:stretch; margin-bottom:3rem;">
+<div class="gate-row">
      
 <div class="hero-img-side" style="position:relative; border-radius:10px; overflow:hidden;">
       <img src="/assets/rag-library.jpg" alt="RAG processes the entire universe of knowledge" style="width:100%; height:100%; object-fit:cover; display:block; filter:brightness(0.7);">
@@ -643,17 +692,61 @@ var failState = {
   })();
   </script>
      
+  <div class="content-section" id="what-compaiss-does">
+    <h2>What COMPAiSS Does</h2>
+    <p class="section-intro">Turning complex institutional web ecosystems into accurate, authoritative, multilingual AI responses.</p>
+    <p>Websites for regulated institutions contain thousands of pages of information - policies, procedures, rules, and support resources - typically distributed across multiple departments, administrative offices, and service units. For most users, navigating these opaque websites to find the right answer quickly is a daunting proposition.</p>
+    <p>Universities, government service departments, hospitals, and professional regulators all face the same challenge: the information exists, but it is spread across hundreds or thousands of webpages and policy documents, each governed by different offices and updated on different schedules.</p>
+    <p>COMPAiSS solves this problem for institutions that have an obligation to provide clear, accurate, and authoritative information - delivered in any language the user prefers - without generating responses that go beyond what the institution has actually authorized.</p>
+  </div>
+
+
+  <div class="content-section" id="why-choose">
+    <h2>Why Institutions Choose COMPAiSS - Governance-First</h2>
+    <p class="section-intro">Eight outcomes that no Generation-First AI system can match by architecture.</p>
+    <div class="benefits-grid">
+      <div class="benefit-item">Blocks answer generation when no authorized source supports the question</div>
+      <div class="benefit-item">Identifies when information cannot be verified from authorized sources.</div>
+      <div class="benefit-item">Moves the governance decision before the answer is generated</div>
+      <div class="benefit-item">Avoids the answer-generation call when authorization fails</div>
+      <div class="benefit-item">Applies the same evidence requirements in every language</div>
+      <div class="benefit-item">Evaluation in days, production in two to three weeks - no IT integration required to start</div>
+      <div class="benefit-item">Produces a complete, auditable procurement trail</div>
+      <div class="benefit-item">Institution controls which sources are authoritative</div>
+      <div class="benefit-item">Institution controls scope - out-of-scope questions are redirected, not answered</div>
+    </div>
+    <p style="margin-top:1.4rem; font-size:0.9rem; color:var(--text-muted); font-family:system-ui,-apple-system,sans-serif; font-style:italic;">Each of these properties is architectural - not a policy setting, not a configuration option, not a dashboard control. They are structural properties of the execution-gated generation model, not settings a user can change.</p>
+  </div>
+
+  <div style="margin: 0 0 2.8rem; padding: 1.6rem 2rem; background: rgba(240,196,76,0.07); border: 1px solid rgba(240,196,76,0.3); border-radius: var(--radius); font-family: system-ui, -apple-system, sans-serif;">
+    <div style="font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.9rem;">The AI Governance Paradox</div>
+<p style="font-size: 1.05rem; color: var(--text-heading); line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch; font-weight: 400;">
+  As AI systems gain access to more knowledge and become more capable, they actually become <em>less</em> suitable for regulated institutions, not more.
+</p>
+
+<p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; margin: 0; max-width: 72ch;">
+  The reason is specific. When a student asks about an academic standing policy, a patient asks about a hospital's admission procedures, or a citizen asks about a benefit they may be entitled to, a general-purpose AI doesn't search only that institution's policies or only its authorized pages. It draws on billions of pieces of training data -- policies from other universities, regulations from other jurisdictions, procedures from other hospitals and governments -- and blends that information into an answer that sounds authoritative but may have nothing to do with what your institution actually says.
+  <br><br>
+  This is not a bug. It is how these systems are designed to work. The broader the training data, the more capable the AI, and the more opportunities there are for information from the wrong institution, the wrong jurisdiction, or the wrong year to find its way into the answer. For universities, hospitals, governments, and professional regulators, that noise is not an inconvenience. It is a governance failure.
+  <br><br>
+  A more capable AI doesn't make fewer mistakes of this kind. It makes mistakes that sound more convincing and are therefore much harder to detect. Waiting for future AI models to solve this problem is not a strategy. It compounds the risk.
+  <br><br>
+  <strong class="soft-strong">COMPAiSS does not rely on AI to draw on billions of pieces of training data to answer your question. Instead, it first checks whether the question can be answered exclusively from your institution's authorized sources before the AI is permitted to generate a response. If the answer cannot be supported by approved institutional sources, the AI does not attempt to answer, redirecting the user to the institution.</strong>
+  <br><br>
+  <strong class="pull">The universe of knowledge is vast. COMPAiSS operates only within yours.</strong></p>
+  </div>
+     
 <div style="margin: 0 0 2.8rem; padding: 1.6rem 2rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); font-family: system-ui, -apple-system, sans-serif;">
   <div style="font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.9rem;">A Different Governance Priority</div>
   <p style="font-size: 1.0rem; color: var(--text-heading); line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch;">
     Much of today's AI safety and hallucination research focuses on determining whether a generated answer is essentially correct. Different approaches attempt to identify uncertainty, detect hallucinations, or recognize out-of-scope questions.
   </p>
 <p style="font-size: 0.92rem; line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch;">
-    <strong style="color: var(--accent);">COMPAiSS addresses a different governance priority. For regulated institutions, correctness and institutional authority are not the same thing. An answer may be confident, factually accurate, and still draw on information outside the sources users assume are governing the response. Origin matters as much as accuracy.</strong>
+    <strong class="soft-strong">COMPAiSS addresses a different governance priority. For regulated institutions, accuracy and institutional authority are not the same thing. An answer may be confident, factually accurate, and still draw on information outside the sources users assume are governing the response. Origin matters as much as accuracy.</strong>
   </p>
   <p style="font-size: 0.92rem; line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch;">
-    <strong style="color: var(--accent);">COMPAiSS is designed to provide answers that are both accurate and institutionally authoritative. Accuracy alone is not sufficient. Its architecture is designed to improve answer accuracy while ensuring that institutional authorization is established before answer generation begins.</strong>  </p>
-  <p style="font-size: 1.05rem; font-weight: 600; color: var(--text-heading); line-height: 1.5; margin: 0; max-width: 72ch;">
+    <strong class="soft-strong">COMPAiSS is designed to provide answers that are both accurate and institutionally authoritative. Accuracy alone is not sufficient. Its architecture is designed to improve answer accuracy while ensuring that institutional authorization is established before answer generation begins.</strong>  </p>
+  <p class="pull">
     An unauthorized truth is just as dangerous as a hallucinated lie.
   </p>
 </div>
@@ -682,32 +775,6 @@ var failState = {
     </ul>
   </div>
 
-
-  <div class="content-section" id="what-compaiss-does">
-    <h2>What COMPAiSS Does</h2>
-    <p class="section-intro">Turning complex institutional web ecosystems into accurate, authoritative, multilingual AI responses.</p>
-    <p>Websites for regulated institutions contain thousands of pages of information - policies, procedures, rules, and support resources - typically distributed across multiple departments, administrative offices, and service units. For most users, navigating these opaque websites to find the right answer quickly is a daunting proposition.</p>
-    <p>Universities, government service departments, hospitals, and professional regulators all face the same challenge: the information exists, but it is spread across hundreds or thousands of webpages and policy documents, each governed by different offices and updated on different schedules.</p>
-    <p>COMPAiSS solves this problem for institutions that have an obligation to provide clear, accurate, and authoritative information - delivered in any language the user prefers - without generating responses that go beyond what the institution has actually authorized.</p>
-  </div>
-
-
-  <div class="content-section" id="why-choose">
-    <h2>Why Institutions Choose COMPAiSS - Governance-First</h2>
-    <p class="section-intro">Eight outcomes that no Generation-First AI system can match by architecture.</p>
-    <div class="benefits-grid">
-      <div class="benefit-item">Blocks answer generation when no authorized source supports the question</div>
-      <div class="benefit-item">Identifies when information cannot be verified from authorized sources.</div>
-      <div class="benefit-item">Moves the governance decision before the answer is generated</div>
-      <div class="benefit-item">Avoids the answer-generation call when authorization fails</div>
-      <div class="benefit-item">Applies the same evidence requirements in every language</div>
-      <div class="benefit-item">Evaluation in days, production in two to three weeks - no IT integration required to start</div>
-      <div class="benefit-item">Produces a complete, auditable procurement trail</div>
-      <div class="benefit-item">Institution controls which sources are authoritative</div>
-      <div class="benefit-item">Institution controls scope - out-of-scope questions are redirected, not answered</div>
-    </div>
-    <p style="margin-top:1.4rem; font-size:0.9rem; color:var(--text-muted); font-family:system-ui,-apple-system,sans-serif; font-style:italic;">Each of these properties is architectural - not a policy setting, not a configuration option, not a dashboard control. They are structural properties of the execution-gated generation model, not settings a user can change.</p>
-  </div>
 
   <hr>
 
@@ -1201,6 +1268,7 @@ var failState = {
 
   <hr>
 
+<div class="closing-cta">
 <div style="font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:#f0c44c;margin-bottom:0.7rem;font-weight:600;">Request an Evaluation</div>
       <p style="margin:0 0 1rem;font-size:0.95rem;color:#c6cfdd;max-width:60ch;">
         COMPAiSS is available for institutional evaluation. To schedule a demonstration, discuss a pilot deployment, or request governance documentation for procurement review:
@@ -1210,7 +1278,6 @@ var failState = {
         Request a Demonstration &rarr;
       </a>
     </div>
-  </div>
      
 </main>
 
@@ -1250,7 +1317,6 @@ var failState = {
     });
   });
 </script>
-</body>
 </body>
 </html>
 

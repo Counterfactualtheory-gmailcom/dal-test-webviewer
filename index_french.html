@@ -363,15 +363,105 @@ gtag('config', 'G-JR7LJGK5PK');
     }
     .hero-img-side { display:block; }
     @media (max-width:900px) { .hero-img-side { display:none; } }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      color: var(--text-heading);
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+    @media (max-width: 700px) {
+      .nav-toggle { display: block; }
+      .nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: #0e2f5c;
+        border-top: 1px solid var(--border-soft);
+        border-bottom: 1px solid var(--border-soft);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 0.5rem 0;
+        z-index: 100;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      }
+      .nav ul.nav-open { display: flex; }
+      .nav li { width: 100%; text-align: left; }
+      .nav li a { padding: 0.75rem var(--pad); font-size: 0.9rem; border-bottom: 1px solid var(--border-soft); }
+      .nav li:last-child a { border-bottom: none; }
+    }
+
+    /* ---- Front page layout, December 2026 ---- */
+    html { overflow-x: clip; }
+    .nav { max-width: 1240px; }
+    .nav ul { gap: 1.7rem; }
+    @media (min-width: 1180px) { .nav li a { white-space: nowrap; } }
+
+    .hero-front { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); gap: 3.5rem; align-items: center;
+      text-align: left; padding: 3.2rem 0 3.4rem; margin-bottom: 0; border-bottom: none; }
+    .hero-front h1 { font-size: clamp(1.75rem, 3.5vw, 2.85rem); line-height: 1.2; font-weight: 700; color: #fff; margin: 0 0 1.3rem; text-wrap: balance; }
+    .hero-front .hero-sub { font-family: system-ui,-apple-system,sans-serif; font-size: 1.05rem; line-height: 1.55; color: var(--link); margin: 0 0 1.9rem; max-width: 34em; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    .hero-actions a { font-family: system-ui,-apple-system,sans-serif; font-size: 0.95rem; font-weight: 600; padding: 0.8rem 1.6rem; border-radius: 6px; text-decoration: none; }
+    .btn-gold, .btn-gold:visited { background: var(--accent); color: #0a2040; border: 1px solid var(--accent); }
+    .btn-line, .btn-line:visited { color: #fff; border: 1px solid rgba(255,255,255,0.45); }
+    .hero-front .hero-brand { text-align: center; }
+    .hero-front .logo-wrap { overflow: hidden; border-radius: 12px; margin: 0 0 1.1rem; }
+    .hero-front .logo-wrap img { max-width: none; width: 100%; display: block; transform: scale(1.03); }
+    .name-expansion { margin: 0; font-size: 0.95rem; line-height: 1.55; color: #fff; font-family: system-ui,-apple-system,sans-serif; text-wrap: balance; }
+    .name-expansion b { color: var(--accent); }
+
+    /* full-width bands */
+    .record-statement, #structural-problem, #structural-solution, #cost-savings, #translations, #procurement, #explore, .closing-cta { position: relative; }
+    .record-statement::before, #structural-problem::before, #structural-solution::before, #cost-savings::before, #translations::before, #procurement::before, #explore::before, .closing-cta::before {
+      content: ""; position: absolute; z-index: -1; top: -1.6rem; bottom: -1.6rem; left: 50%; width: 100vw; transform: translateX(-50%); background: #09234a; }
+    main { position: relative; z-index: 0; }
+    main > hr { border-top-color: transparent; }
+
+    .record-statement { padding: 2.6rem 0; margin-bottom: 3.6rem; color: #0c2d5a; }
+    .record-statement::before { background: #f5f1e6; top: 0; bottom: 0; }
+    .rs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .rs-pair p { margin: 0; font-size: clamp(1.3rem, 2.3vw, 1.8rem); line-height: 1.32; padding-top: 1rem; }
+    .rs-them { color: #5b6679; border-top: 3px solid #b9bfca; }
+    .rs-us { color: #0c2d5a; font-weight: 700; border-top: 3px solid #d9a520; }
+    .rs-how { margin: 1.8rem 0 0; font-family: system-ui,-apple-system,sans-serif; font-size: 1.12rem; line-height: 1.6; color: #26406a; }
+    .rs-how strong { color: #0c2d5a; }
+
+    .wide-visual { margin: 0 0 3.6rem; }
+    .gate-row { display: grid; grid-template-columns: 1fr 3.4fr 1fr; gap: 1.4rem; align-items: stretch; margin-bottom: 3.6rem; }
+    .gate-row .hero-img-side { min-height: 0; }
+    .gate-row .hero-img-side img { position: absolute; inset: 0; }
+    .gate-row .hero-v2 .hero-static { font-size: clamp(1.5rem,3vw,2.2rem); }
+
+    .soft-strong { color: #fff; font-weight: 500; }
+    .pull { display: block; color: var(--accent); font-weight: 700; font-size: 1.25rem; line-height: 1.45; margin: 0.4rem 0 0; max-width: 72ch; }
+    .content-section h2 { font-size: 1.95rem; line-height: 1.25; }
+    .content-section > p { max-width: 80ch; }
+
+    .closing-cta { padding: 1.6rem 0; margin-bottom: 0; font-family: system-ui,-apple-system,sans-serif; }
+
+    @media (min-width: 1240px) {
+      .hero-front, .record-statement, .wide-visual, .gate-row { margin-left: -90px; margin-right: -90px; }
+    }
+    @media (max-width: 900px) { .gate-row { grid-template-columns: 1fr; } .gate-row .hero-v2 { padding: 0 !important; } }
+    @media (max-width: 700px) {
+      .nav { justify-content: space-between; }
+      .hero-front { grid-template-columns: 1fr; gap: 2rem; padding: 0.6rem 0 2.4rem; }
+      .hero-actions a { flex: 1 1 100%; text-align: center; box-sizing: border-box; }
+      .hero-front .logo-wrap { max-width: 260px; margin-left: auto; margin-right: auto; }
+      .rs-pair { grid-template-columns: 1fr; gap: 1.6rem; }
+      .content-section h2 { font-size: 1.55rem; }
+    }
+    .hero-fr h1 { font-size: clamp(1.45rem, 2.9vw, 2.3rem); }
+    .gate-row .hero-gate { max-width: none; }
   </style>
 
-<style id="nav-mobile-wrap">
-@media (max-width:760px){
-  .nav{flex-wrap:wrap;gap:.6rem 1rem;}
-  .nav ul{flex-wrap:wrap;justify-content:flex-start;gap:.45rem 1.1rem;}
-  .nav li{text-align:left;}
-}
-</style>
 </head>
 
 <body>
@@ -379,9 +469,10 @@ gtag('config', 'G-JR7LJGK5PK');
 <a href="#main" class="skip-link">Passer au contenu</a>
 
 <header>
-  <nav class="nav" aria-label="Principal">
+  <nav class="nav" aria-label="Principal" style="position:relative;">
     <a href="/index_french.html" class="brand-text active">COMPAiSS</a>
-    <ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <ul id="navMenu">
       <li><a href="/pourquoi-lia-a-evolue-ainsi.html">Pourquoi l'IA a évolué ainsi</a></li>
       <li><a href="/governance-fr.html">Gouvernance IA</a></li>
       <li><a href="/evaluation-des-risques-ia.html">Évaluation des risques IA</a></li>
@@ -395,26 +486,31 @@ gtag('config', 'G-JR7LJGK5PK');
 <main id="main">
 
 
-  <div class="page-header">
-    <div class="eyebrow">Gouvernance de l'IA institutionnelle</div>
-    <div class="logo-wrap">
-      <h1 style="display:contents;font-size:inherit;font-weight:inherit;line-height:inherit"><img
-        src="/assets/compaiss_logo-fr.png"
-        alt="COMPAiSS - Conçu pour les environnements où la précision est obligatoire. Là où l'IA cesse de supposer."
-      ></h1>
+  <div class="page-header hero-front hero-fr">
+    <div class="hero-copy">
+      <div class="eyebrow">Gouvernance de l'IA institutionnelle</div>
+      <h1>COMPAiSS n'autorise pas l'IA à produire une réponse à moins que cette production ne soit préalablement autorisée à partir des sources approuvées par l'établissement.</h1>
+      <p class="hero-sub">Un système d'IA conçu pour les environnements réglementés où la précision, l'autorité et la gouvernance sont non négociables.</p>
+      <div class="hero-actions">
+        <a class="btn-gold" href="/gouvernance-en-action.html">Voir les démonstrations</a>
+        <a class="btn-line" href="mailto:frank.harvey@compaiss.ca?subject=Demande%20d%27evaluation%20COMPAiSS">Demander une évaluation &rarr;</a>
+      </div>
     </div>
-    <p class="name-expansion" style="margin:0 auto 1.4rem;font-size:1rem;letter-spacing:0.02em;color:var(--text-heading);font-family:system-ui,-apple-system,sans-serif;">Contrôle de la permission du modèle pour la souveraineté des sources de l'IA<br><span style="font-size:0.88rem;color:var(--text-muted);" lang="en"><b style="color:var(--accent);">C</b>ontrol <b style="color:var(--accent);">O</b>ver <b style="color:var(--accent);">M</b>odel <b style="color:var(--accent);">P</b>ermission for <b style="color:var(--accent);">AI</b> <b style="color:var(--accent);">S</b>ource <b style="color:var(--accent);">S</b>overeignty</span></p>
-    <p class="hero-statement">
-      <strong style="display:block; font-size:1.35rem; line-height:1.5; max-width:720px; margin:0 auto;">
-        COMPAiSS n'autorise pas l'IA à produire une réponse à moins que cette production ne soit préalablement autorisée à partir des sources approuvées par l'établissement.
-      </strong>
-      <span style="display:block; margin-top:0.8rem; font-size:0.9rem; color:#9cc9ff; font-family:system-ui,-apple-system,sans-serif;">
-        Un système d'IA conçu pour les environnements réglementés où la précision, l'autorité et la gouvernance sont non négociables.
-      </span>
-    </p>
+    <div class="hero-brand">
+      <div class="logo-wrap"><img src="/assets/compaiss_logo-fr.png" width="1668" height="1322" alt="COMPAiSS - Conçu pour les environnements où la précision est obligatoire. Là où l'IA cesse de supposer."></div>
+      <p class="name-expansion">Contrôle de la permission du modèle pour la souveraineté des sources de l'IA<br><span style="font-size:0.88rem;color:var(--text-muted);" lang="en"><b>C</b>ontrol <b>O</b>ver <b>M</b>odel <b>P</b>ermission for <b>AI</b> <b>S</b>ource <b>S</b>overeignty</span></p>
+    </div>
   </div>
 
-  <style>
+  <div class="record-statement">
+    <div class="rs-pair">
+      <p class="rs-them">Pour l'IA généraliste, ce qui est plausible est juste.</p>
+      <p class="rs-us">Pour COMPAiSS, ce qui est juste, c'est ce que disent les sources officielles de l'établissement.</p>
+    </div>
+    <p class="rs-how">Il répond uniquement à partir de ces sources, en relève les incohérences afin que l'établissement puisse les corriger, <strong>et vérifie chaque réponse par rapport à la source dont elle provient.</strong></p>
+  </div>
+
+<style>
     .hero-v2 { text-align:center; padding:3rem 0 2.8rem; border-bottom:1px solid var(--border-soft); margin-bottom:3rem; }
     .hero-v2 .hero-static { font-size:clamp(1rem,2.2vw,1.4rem); font-weight:400; color:#ffffff; line-height:1.5; margin:0 auto; max-width:760px; font-family:Georgia,'Times New Roman',serif; }
     .hero-v2 .hero-cycling-wrap { font-size:clamp(1rem,2.2vw,1.4rem); font-weight:400; max-width:760px; margin:0 auto 0.6rem; height:2.2rem; display:flex; align-items:center; justify-content:center; font-family:Georgia,'Times New Roman',serif; }
@@ -455,36 +551,10 @@ gtag('config', 'G-JR7LJGK5PK');
     }
   </style>
  
-<img
-  src="/assets/knowledge-universe-comparison-fr.jpg"
-  alt="L'univers en expansion des connaissances"
-  style="max-width:100%;height:auto;display:block;margin:2.5rem auto;border-radius:8px;"
->
+<div class="wide-visual"><img src="/assets/knowledge-universe-comparison-fr.jpg" alt="L'univers en expansion des connaissances" style="width:100%;height:auto;display:block;border-radius:10px;"></div>
      
 
-<div style="margin: 0 0 2.8rem; padding: 1.6rem 2rem; background: rgba(240,196,76,0.07); border: 1px solid rgba(240,196,76,0.3); border-radius: var(--radius); font-family: system-ui, -apple-system, sans-serif;">
-
-  <div style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:0.9rem;">
-    Le Paradoxe de gouvernance de l'IA
-  </div>
-
-<p style="font-size:1.05rem;color:var(--text-heading);line-height:1.65;margin:0 0 1rem;max-width:72ch;font-weight:400;">
-    À mesure que les systèmes d'IA accèdent à davantage de connaissances et deviennent plus performants, ils deviennent en réalité <em>moins</em> adaptés aux établissements réglementés, et non davantage.
-  </p>
-  <p style="font-size:0.92rem;color:var(--text-muted);line-height:1.65;margin:0 0 1rem;max-width:72ch;">
-    La raison est précise. Lorsqu'un étudiant pose une question sur une politique de classement académique, qu'un patient s'interroge sur les procédures d'admission d'un hôpital, ou qu'un citoyen cherche à connaître une prestation à laquelle il pourrait avoir droit, un système d'IA généraliste ne consulte pas uniquement les politiques de cet établissement ni ses pages autorisées. Il puise dans des milliards de données d'entraînement -- politiques d'autres universités, règlements d'autres juridictions, procédures d'autres hôpitaux et gouvernements -- et amalgame ces informations dans une réponse qui semble autoritaire, mais qui peut n'avoir aucun lien avec ce que votre établissement dit réellement.
-  </p>
-<p style="font-size:0.92rem;color:var(--text-muted);line-height:1.65;margin:0 0 1rem;max-width:72ch;">
-  Ce n'est pas un défaut. C'est ainsi que ces systèmes sont conçus pour fonctionner. Plus les données d'entraînement sont vastes, plus l'IA est performante, et plus les risques sont élevés que des informations provenant du mauvais établissement, de la mauvaise juridiction ou de la mauvaise année se retrouvent dans la réponse. Pour les universités, les hôpitaux, les gouvernements et les organismes de réglementation professionnelle, ce bruit n'est pas un inconvénient. C'est une défaillance de gouvernance.
-</p>
-     <p style="font-size:0.92rem;line-height:1.65;margin:0;max-width:72ch;">
-    <strong style="color: var(--accent);">COMPAiSS ne s'appuie pas sur l'IA pour puiser dans des milliards de données d'entraînement afin de répondre à votre question. Il vérifie d'abord si la question peut être répondue exclusivement à partir des sources autorisées de votre établissement, avant que l'IA soit autorisée à générer une réponse. Si la réponse ne peut pas être appuyée par des sources institutionnelles approuvées, l'IA ne tente pas de répondre et redirige l'utilisateur directement vers l'établissement.</strong>
-    <br><br>
-    <strong style="color: var(--accent);">L'univers du savoir est vaste. COMPAiSS opère uniquement dans le vôtre.</strong>
-  </p>
-</div>
-
-  <div style="display:grid; grid-template-columns:3fr 4fr 3fr; gap:1.2rem; align-items:stretch; margin-bottom:3rem;">
+  <div class="gate-row">
 
     <div class="hero-img-side" style="position:relative; border-radius:10px; overflow:hidden;">
       <img src="/assets/rag-library.jpg" alt="L’IA standard traite l'univers entier de la connaissance" style="width:100%; height:100%; object-fit:cover; display:block; filter:brightness(0.7);">
@@ -613,45 +683,6 @@ var failState = {
   })();
   </script>
      
-<div style="margin: 0 0 2.8rem; padding: 1.6rem 2rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); font-family: system-ui, -apple-system, sans-serif;">
-  <div style="font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.9rem;">Une priorité de gouvernance différente</div>
-  <p style="font-size: 1.0rem; color: var(--text-heading); line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch;">
-    Une grande partie de la recherche actuelle sur la sécurité de l'IA et les hallucinations vise à déterminer si une réponse générée est essentiellement correcte. Différentes approches tentent d'identifier l'incertitude, de détecter les hallucinations ou de reconnaître les questions hors portée.
-  </p>
-<p style="font-size: 0.92rem; line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch;">
-    <strong style="color: var(--accent);">COMPAiSS aborde une priorité de gouvernance différente. Pour les établissements réglementés, l'exactitude et l'autorité institutionnelle ne sont pas la même chose. Une réponse peut être formulée avec assurance, être factuellement exacte, et néanmoins s'appuyer sur des sources que l'établissement n'a pas approuvées. L'origine de l'information compte autant que son exactitude.</strong>
-  </p>
-  <p style="font-size: 0.92rem; line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch;">
-    <strong style="color: var(--accent);">COMPAiSS est conçu pour fournir des réponses à la fois exactes et faisant autorité sur le plan institutionnel. L'exactitude seule ne suffit pas. Son architecture est conçue pour améliorer l'exactitude des réponses tout en garantissant que l'autorisation institutionnelle est établie avant le début de leur génération.</strong>  </p>
-  <p style="font-size: 1.05rem; font-weight: 600; color: var(--text-heading); line-height: 1.5; margin: 0; max-width: 72ch;">
-    Une vérité non autorisée est tout aussi dangereuse qu'un mensonge halluciné.
-  </p>
-</div>
-     
-  <div class="section-nav">
-    <strong>Navigation</strong>
-    <ul>
-      <li><a href="#what-compaiss-does">Ce que fait COMPAiSS</a></li>
-      <li><a href="#why-choose">Pourquoi les établissements choisissent COMPAiSS</a></li>
-      <li><a href="#structural-problem">Le problème structurel de l'IA aujourd'hui</a></li>
-      <li><a href="#copilot-evidence">Les données probantes sur Microsoft 365 Copilot</a></li>
-      <li><a href="#accuracy">Là où la précision n'est pas facultative</a></li>
-      <li><a href="#accuracy">Là où la précision n'est pas facultative</a></li>
-      <li><a href="#structural-solution">COMPAiSS : la solution structurelle</a></li>
-      <li><a href="#not-rag-gp-faq">Ni RAG, ni IA généraliste, ni FAQ</a></li>
-      <li><a href="#cost-savings">Économies par conception</a></li>
-      <li><a href="#enterprise-contrast">Le contraste avec les assistants IA d'entreprise</a></li>
-      <li><a href="#translations">Gouvernance multilingue</a></li>
-      <li><a href="#consulting-firms">Pour les cabinets-conseils et intégrateurs</a></li>
-      <li><a href="#procurement">Conçu pour l'approvisionnement institutionnel</a></li>
-      <li><a href="#accountability">Responsabilité et contrôle institutionnels</a></li>
-      <li><a href="#explore">Explorer cette architecture</a></li>
-      <li><a href="#technical-docs">Documentation technique</a></li>
-      <li><a href="/a-propos.html">À propos de COMPAiSS</a></li>
-    </ul>
-  </div>
-
-
   <div class="content-section" id="what-compaiss-does">
     <h2>Ce que fait COMPAiSS</h2>
     <p class="section-intro">Transformer les écosystèmes Web institutionnels complexes en réponses IA précises, faisant autorité et multilingues.</p>
@@ -676,6 +707,67 @@ var failState = {
     </div>
     <p style="margin-top:1.4rem; font-size:0.9rem; color:var(--text-muted); font-family:system-ui,-apple-system,sans-serif; font-style:italic;">Chacune de ces propriétés est architecturale - ce n'est pas un paramètre de politique, ni une option de configuration, ni un contrôle de tableau de bord. Ce sont des propriétés structurelles du modèle d'inférence à exécution contrôlée, et non des paramètres qu'un utilisateur peut modifier.</p>
   </div>
+
+<div style="margin: 0 0 2.8rem; padding: 1.6rem 2rem; background: rgba(240,196,76,0.07); border: 1px solid rgba(240,196,76,0.3); border-radius: var(--radius); font-family: system-ui, -apple-system, sans-serif;">
+
+  <div style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:0.9rem;">
+    Le Paradoxe de gouvernance de l'IA
+  </div>
+
+<p style="font-size:1.05rem;color:var(--text-heading);line-height:1.65;margin:0 0 1rem;max-width:72ch;font-weight:400;">
+    À mesure que les systèmes d'IA accèdent à davantage de connaissances et deviennent plus performants, ils deviennent en réalité <em>moins</em> adaptés aux établissements réglementés, et non davantage.
+  </p>
+  <p style="font-size:0.92rem;color:var(--text-muted);line-height:1.65;margin:0 0 1rem;max-width:72ch;">
+    La raison est précise. Lorsqu'un étudiant pose une question sur une politique de classement académique, qu'un patient s'interroge sur les procédures d'admission d'un hôpital, ou qu'un citoyen cherche à connaître une prestation à laquelle il pourrait avoir droit, un système d'IA généraliste ne consulte pas uniquement les politiques de cet établissement ni ses pages autorisées. Il puise dans des milliards de données d'entraînement -- politiques d'autres universités, règlements d'autres juridictions, procédures d'autres hôpitaux et gouvernements -- et amalgame ces informations dans une réponse qui semble autoritaire, mais qui peut n'avoir aucun lien avec ce que votre établissement dit réellement.
+  </p>
+<p style="font-size:0.92rem;color:var(--text-muted);line-height:1.65;margin:0 0 1rem;max-width:72ch;">
+  Ce n'est pas un défaut. C'est ainsi que ces systèmes sont conçus pour fonctionner. Plus les données d'entraînement sont vastes, plus l'IA est performante, et plus les risques sont élevés que des informations provenant du mauvais établissement, de la mauvaise juridiction ou de la mauvaise année se retrouvent dans la réponse. Pour les universités, les hôpitaux, les gouvernements et les organismes de réglementation professionnelle, ce bruit n'est pas un inconvénient. C'est une défaillance de gouvernance.
+</p>
+     <p style="font-size:0.92rem;line-height:1.65;margin:0;max-width:72ch;">
+    <strong class="soft-strong">COMPAiSS ne s'appuie pas sur l'IA pour puiser dans des milliards de données d'entraînement afin de répondre à votre question. Il vérifie d'abord si la question peut être répondue exclusivement à partir des sources autorisées de votre établissement, avant que l'IA soit autorisée à générer une réponse. Si la réponse ne peut pas être appuyée par des sources institutionnelles approuvées, l'IA ne tente pas de répondre et redirige l'utilisateur directement vers l'établissement.</strong>
+    <br><br>
+    <strong class="pull">L'univers du savoir est vaste. COMPAiSS opère uniquement dans le vôtre.</strong>
+  </p>
+</div>
+
+<div style="margin: 0 0 2.8rem; padding: 1.6rem 2rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); font-family: system-ui, -apple-system, sans-serif;">
+  <div style="font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.9rem;">Une priorité de gouvernance différente</div>
+  <p style="font-size: 1.0rem; color: var(--text-heading); line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch;">
+    Une grande partie de la recherche actuelle sur la sécurité de l'IA et les hallucinations vise à déterminer si une réponse générée est essentiellement correcte. Différentes approches tentent d'identifier l'incertitude, de détecter les hallucinations ou de reconnaître les questions hors portée.
+  </p>
+<p style="font-size: 0.92rem; line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch;">
+    <strong class="soft-strong">COMPAiSS aborde une priorité de gouvernance différente. Pour les établissements réglementés, l'exactitude et l'autorité institutionnelle ne sont pas la même chose. Une réponse peut être formulée avec assurance, être factuellement exacte, et néanmoins s'appuyer sur des sources que l'établissement n'a pas approuvées. L'origine de l'information compte autant que son exactitude.</strong>
+  </p>
+  <p style="font-size: 0.92rem; line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch;">
+    <strong class="soft-strong">COMPAiSS est conçu pour fournir des réponses à la fois exactes et faisant autorité sur le plan institutionnel. L'exactitude seule ne suffit pas. Son architecture est conçue pour améliorer l'exactitude des réponses tout en garantissant que l'autorisation institutionnelle est établie avant le début de leur génération.</strong>  </p>
+  <p class="pull">
+    Une vérité non autorisée est tout aussi dangereuse qu'un mensonge halluciné.
+  </p>
+</div>
+     
+  <div class="section-nav">
+    <strong>Navigation</strong>
+    <ul>
+      <li><a href="#what-compaiss-does">Ce que fait COMPAiSS</a></li>
+      <li><a href="#why-choose">Pourquoi les établissements choisissent COMPAiSS</a></li>
+      <li><a href="#architecture">Comment fonctionne l'architecture</a></li>
+      <li><a href="#structural-problem">Le problème structurel de l'IA aujourd'hui</a></li>
+      <li><a href="#copilot-evidence">Les données probantes sur Microsoft 365 Copilot</a></li>
+      <li><a href="#accuracy">Là où la précision n'est pas facultative</a></li>
+      <li><a href="#structural-solution">COMPAiSS : la solution structurelle</a></li>
+      <li><a href="#not-rag-gp-faq">Ni RAG, ni IA généraliste, ni FAQ</a></li>
+      <li><a href="#cost-savings">Économies par conception</a></li>
+      <li><a href="#enterprise-contrast">Le contraste avec les assistants IA d'entreprise</a></li>
+      <li><a href="#translations">Gouvernance multilingue</a></li>
+      <li><a href="#consulting-firms">Pour les cabinets-conseils et intégrateurs</a></li>
+      <li><a href="#procurement">Conçu pour l'approvisionnement institutionnel</a></li>
+      <li><a href="#accountability">Responsabilité et contrôle institutionnels</a></li>
+      <li><a href="#explore">Explorer cette architecture</a></li>
+      <li><a href="#technical-docs">Documentation technique</a></li>
+      <li><a href="/a-propos.html">À propos de COMPAiSS</a></li>
+    </ul>
+  </div>
+
 
   <hr>
 
@@ -847,7 +939,7 @@ var failState = {
 
 
   <div class="content-section" id="structural-solution">
-    <h2>COMPAiSS : la solution structurelle à l'echec systemique de l'IA</h2>
+    <h2>COMPAiSS : la solution structurelle à l'échec systemique de l'IA</h2>
     <p class="section-intro">Autorisation avant inférence - pas filtrage après.</p>
 
     <div style="margin:1.8rem 0 2.2rem;max-width:800px;border-radius:var(--radius);overflow:hidden;">
@@ -1160,16 +1252,16 @@ var failState = {
 
   <hr>
 
-       <div style="font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:#f0c44c;margin-bottom:0.7rem;font-weight:600;">Demander une évaluation</div>
+       <div class="closing-cta">
+<div style="font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:#f0c44c;margin-bottom:0.7rem;font-weight:600;">Demander une évaluation</div>
       <p style="margin:0 0 1rem;font-size:0.95rem;color:#c6cfdd;max-width:60ch;">
-        COMPAiSS est disponible pour une évaluation institutionnelle. Pour planifier une demonstration, discuter d'un déploiement pilote ou demander la documentation de gouvernance aux fins d'examen d'approvisionnement :
+        COMPAiSS est disponible pour une évaluation institutionnelle. Pour planifier une démonstration, discuter d'un déploiement pilote ou demander la documentation de gouvernance aux fins d'examen d'approvisionnement :
       </p>
       <a href="mailto:frank.harvey@compaiss.ca?subject=Demande%20d%27evaluation%20COMPAiSS"
          style="display:inline-block;padding:0.7rem 1.6rem;background:#f0c44c;color:#000;font-weight:600;font-size:0.92rem;border-radius:6px;text-decoration:none;letter-spacing:0.04em;">
         Demander une démonstration &rarr;
       </a>
     </div>
-  </div>
      
 </main>
 
@@ -1196,6 +1288,21 @@ var failState = {
   });
 </script>
 
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('navMenu');
+  navToggle.addEventListener('click', function () {
+    const isOpen = navMenu.classList.toggle('nav-open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+    navToggle.textContent = isOpen ? '✕' : '☰';
+  });
+  navMenu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      navMenu.classList.remove('nav-open');
+      navToggle.textContent = '☰';
+    });
+  });
+</script>
 </body>
 </html>
 
