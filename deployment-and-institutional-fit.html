@@ -686,6 +686,13 @@ hr {
   .nav li{text-align:left;}
 }
 </style>
+<style id="phone-fit">
+@media (max-width:760px){
+  main table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  main a,main p,main li{overflow-wrap:anywhere;}
+  main .benchmark-grid{grid-template-columns:minmax(0,1fr) !important;}
+}
+</style>
 </head>
 
 <body>
