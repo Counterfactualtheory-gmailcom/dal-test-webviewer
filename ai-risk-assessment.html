@@ -906,7 +906,7 @@ header {
       <div class="card">
         <div class="card-icon">🍁</div>
         <h3>Canadian Data Residency</h3>
-        <p>Hosting can be configured on Canadian-region infrastructure at signing, designed to support PIPEDA and provincial privacy requirements for Canadian institutions. In the Dalhousie deployment, application hosting (Fly.io Toronto, YYZ), AI inference (Azure OpenAI Canada East) and operational logging are all in Canada. These residency commitments apply to deployments for Canadian clients; demonstration environments for prospective clients may be hosted on servers outside Canada.</p>
+        <p>Hosting can be configured on Canadian-region infrastructure at signing, designed to support PIPEDA and provincial privacy requirements for Canadian institutions. For every licensed Canadian client, application hosting (Fly.io Toronto, YYZ), AI inference (such as Azure OpenAI Canada East) and operational logging are all in Canada. Deployments for U.S. clients are hosted on Railway. These residency commitments apply to deployments for Canadian clients; demonstration environments for prospective clients may be hosted on servers outside Canada.</p>
       </div>
       <div class="card">
         <div class="card-icon">🌐</div>
@@ -1100,7 +1100,7 @@ header {
     <h2>Privacy Policy</h2>
     <p class="section-intro">COMPAiSS Inc. | Last updated: December 2026</p>
 
-    <p>COMPAiSS is designed so that privacy protection is not a policy commitment layered on top of the platform - it is a structural property of how the system works. This policy describes what data COMPAiSS collects, processes, and retains in connection with institutional deployments, including the Dalhousie University COMPAiSS deployment.</p>
+    <p>COMPAiSS is designed so that privacy protection is not a policy commitment layered on top of the platform - it is a structural property of how the system works. This policy describes what data COMPAiSS collects, processes, and retains in connection with institutional deployments.</p>
 
     <div class="test-result">
       <div class="test-label">Summary</div>
@@ -1127,19 +1127,19 @@ header {
     <div class="privacy-grid">
       <div class="privacy-card">
         <div class="pc-label">AI Inference</div>
-        <p>For the Dalhousie University deployment, AI inference is processed exclusively through Microsoft Azure OpenAI Service in the Canada East region. Queries do not leave Canadian jurisdiction. Microsoft's enterprise terms confirm that institutional data is not used to train or improve AI models.</p>
+        <p>For licensed Canadian clients, AI inference is processed in Canada, through services such as Microsoft Azure OpenAI Service in the Canada East region. Queries do not leave Canadian jurisdiction. Microsoft's enterprise terms confirm that institutional data is not used to train or improve AI models.</p>
       </div>
       <div class="privacy-card">
         <div class="pc-label">Application Hosting</div>
-        <p>The COMPAiSS application is hosted on Fly.io infrastructure in the Toronto (YYZ) region. Operational logs are maintained on Canadian-hosted infrastructure. No data is processed outside of Canada.</p>
+        <p>Once a licence agreement is signed, deployments for Canadian clients are hosted on Fly.io infrastructure in the Toronto (YYZ) region, with operational logs maintained on Canadian-hosted infrastructure. No query data is processed outside of Canada. Deployments for U.S. clients are hosted on Railway infrastructure.</p>
       </div>
       <div class="privacy-card">
         <div class="pc-label">Canadian Data Residency</div>
-        <p>All components of the Dalhousie COMPAiSS deployment - application hosting, AI inference, and operational logging - are restricted to Canadian infrastructure, supporting PIPEDA and Nova Scotia privacy law requirements.</p>
+        <p>For every licensed Canadian client, application hosting, AI inference, and operational logging are on Canadian infrastructure, supporting PIPEDA and provincial privacy law requirements.</p>
       </div>
       <div class="privacy-card">
         <div class="pc-label">No Model Training</div>
-        <p>No institutional data, student queries, or interaction history enters any AI model training pipeline at any stage. The AI model used by COMPAiSS is updated only by Microsoft, entirely independently of institutional data.</p>
+        <p>No institutional data, student queries, or interaction history enters any AI model training pipeline at any stage. The AI model used by COMPAiSS is updated only by the model provider, entirely independently of institutional data.</p>
       </div>
     </div>
 
@@ -1150,10 +1150,11 @@ header {
     <p>Anonymized, aggregated usage patterns - such as topic areas generating high query volume - may be made available to the institution for service planning purposes. This data cannot be traced back to any individual user and does not constitute personal information under PIPEDA or applicable provincial privacy law.</p>
 
     <h3>Third-Party Infrastructure</h3>
-    <p>COMPAiSS relies on the following infrastructure providers for the Dalhousie deployment:</p>
+    <p>COMPAiSS relies on the following infrastructure providers for licensed deployments:</p>
     <ul>
-      <li><strong style="color: var(--text-heading);">Microsoft Azure OpenAI Service (Canada East)</strong> - AI inference processing, governed by Microsoft's enterprise data protection terms, which confirm no use of customer data for model training</li>
-      <li><strong style="color: var(--text-heading);">Fly.io (Toronto, YYZ)</strong> - Application hosting and platform infrastructure</li>
+      <li><strong style="color: var(--text-heading);">Microsoft Azure OpenAI Service (Canada East)</strong> - AI inference processing for Canadian clients, governed by Microsoft's enterprise data protection terms, which confirm no use of customer data for model training</li>
+      <li><strong style="color: var(--text-heading);">Fly.io (Toronto, YYZ)</strong> - Application hosting and platform infrastructure for Canadian clients</li>
+      <li><strong style="color: var(--text-heading);">Railway</strong> - Application hosting and platform infrastructure for U.S. clients</li>
       <li><strong style="color: var(--text-heading);">Cloudflare</strong> - Network protection, DDoS mitigation, and traffic filtering</li>
     </ul>
     <p>Cloudflare processes IP addresses in order to provide network protection. No names, account details or other personal identifiers are shared with any third party. All third-party services operate under contractual data protection obligations consistent with Canadian privacy requirements.</p>
