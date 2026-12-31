@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<link rel="canonical" href="https://compaiss.ca/la-voie-moins-empruntee.html">
+<link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/the-road-less-travelled.html">
+<link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/la-voie-moins-empruntee.html">
+<link rel="alternate" hreflang="x-default" href="https://compaiss.ca/the-road-less-travelled.html">
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<title>La voie moins empruntée : repenser les coûts, la sécurité et la confiance liés à l'IA | COMPAiSS</title>
+<meta name="description" content="Pourquoi les institutions réglementées pourraient avoir besoin d'un autre type de système d'IA plutôt que de garde-fous supplémentaires, et ce qui change lorsque l'autorisation vient en premier.">
+<style>
+:root {
+  --wrap: 980px;
+  --pad: 32px;
+  --bg-page: #0c2d5a;
+  --bg-panel: #10386e;
+  --bg-panel-soft: rgba(16,56,110,0.55);
+  --bg-card: rgba(255,255,255,0.05);
+  --text-main: #c6cfdd;
+  --text-muted: #aeb9cc;
+  --text-heading: #ffffff;
+  --accent: #f0c44c;
+  --accent-soft: rgba(240,196,76,0.12);
+  --border-soft: rgba(255,255,255,0.08);
+  --border-accent: rgba(240,196,76,0.3);
+  --link: #9cc9ff;
+  --link-visited: #c8e0ff;
+  --radius: 10px;
+  --green: #4caf82;
+  --green-soft: rgba(76,175,130,0.12);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font: 18px/1.65 'Georgia', 'Times New Roman', serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+a:visited { color: var(--link-visited); }
+a:hover { opacity: .9; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+.skip-link:focus {
+  left: 16px; top: 16px; width: auto; height: auto;
+  background: #000; color: #fff; padding: 8px 12px; z-index: 1000;
+}
+
+header { border-bottom: 1px solid var(--border-soft); }
+
+.nav {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 18px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nav .brand-text {
+  flex: 0 0 auto;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-heading);
+  font-family: system-ui, -apple-system, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.nav li { text-align: center; }
+.nav li a { display: block; text-decoration: none; color: var(--text-muted); }
+.nav a:hover { color: var(--text-heading); }
+.nav a.active { color: var(--accent); }
+
+main {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: var(--pad);
+}
+
+footer { border-top: 1px solid var(--border-soft); margin-top: 5rem; }
+footer .footer-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 2.5rem var(--pad);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.page-header {
+  text-align: center;
+  padding: 3.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 3rem;
+}
+
+.page-header .eyebrow {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-header .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+  margin: 0 auto;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav {
+  margin-bottom: 3rem;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.section-nav strong {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2rem;
+}
+
+@media (max-width: 600px) { .section-nav ul { grid-template-columns: 1fr; } }
+
+.section-nav li { margin: 0; }
+.section-nav a { text-decoration: none; color: var(--link); font-size: 0.92rem; }
+.section-nav a:hover { color: var(--text-heading); }
+
+.content-section {
+  margin-bottom: 4rem;
+  padding-top: 1rem;
+}
+
+.content-section h2 {
+  font-size: 1.7rem;
+  color: var(--text-heading);
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-accent);
+  letter-spacing: 0.01em;
+}
+
+.content-section h3 {
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin: 2rem 0 0.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.content-section .section-intro {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 1.8rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-style: italic;
+}
+
+.content-section p {
+  max-width: 70ch;
+  margin: 1em 0;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.content-section p.wide { max-width: none; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-soft);
+  margin: 3rem 0;
+}
+
+.highlight-block {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.highlight-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.highlight-block p:last-child { margin-bottom: 0; }
+
+.quote-block {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--link);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.2rem 1.6rem;
+  margin: 1.4rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.quote-block p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--text-heading);
+  max-width: none;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+.quote-block p:last-child { margin-bottom: 0; }
+
+.methodology-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  margin: 1.8rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.methodology-box .method-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.methodology-box p {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.methodology-box p:last-child { margin-bottom: 0; }
+
+.stage-block {
+  margin: 2rem 0;
+  padding: 1.6rem 1.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+}
+
+.stage-label {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.stage-block h3 {
+  font-size: 1.1rem;
+  color: var(--text-heading);
+  margin: 0 0 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.stage-block p {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  max-width: none;
+  margin: 0.6rem 0;
+  line-height: 1.7;
+}
+
+.stage-block .quote-block { margin: 1rem 0; }
+
+.finding-block {
+  margin: 1.4rem 0;
+  padding: 1.4rem 1.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.finding-block .finding-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.finding-block p {
+  margin: 0 0 0.5rem;
+  font-size: 0.93rem;
+  color: var(--text-main);
+  max-width: none;
+  line-height: 1.65;
+}
+
+.finding-block p:last-child { margin-bottom: 0; }
+
+.finding-block .finding-note {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.key-statement {
+  text-align: center;
+  padding: 2.5rem;
+  margin: 3rem 0;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+}
+
+.key-statement p {
+  font-size: 1.25rem;
+  color: var(--text-heading);
+  font-style: italic;
+  margin: 0;
+  max-width: none;
+  line-height: 1.5;
+}
+
+.verdict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 2rem 0;
+}
+
+@media (max-width: 700px) { .verdict-grid { grid-template-columns: 1fr; } }
+
+.verdict-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.verdict-card .vc-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.verdict-card h4 {
+  font-size: 1rem;
+  color: var(--text-heading);
+  margin: 0 0 0.6rem;
+}
+
+.verdict-card p {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.exchange-header {
+  padding: 1.2rem 1.8rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.exchange-header-copilot {
+  background: rgba(0, 120, 212, 0.1);
+  border: 1px solid rgba(0, 120, 212, 0.3);
+}
+
+.exchange-header-gemini {
+  background: rgba(66, 133, 244, 0.1);
+  border: 1px solid rgba(66, 133, 244, 0.3);
+}
+
+.exchange-header .eh-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.exchange-header-copilot .eh-label { color: #60a8e0; }
+.exchange-header-gemini .eh-label { color: #7baaf7; }
+
+.exchange-header p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: none;
+  line-height: 1.6;
+}
+
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.88rem;
+  margin: 1.6rem 0;
+}
+
+.comp-table thead tr { border-bottom: 1px solid var(--border-accent); }
+
+.comp-table th {
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.comp-table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 0.5px solid var(--border-soft);
+  color: var(--text-main);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.comp-table tr:last-child td { border-bottom: none; }
+
+.comp-table td:first-child {
+  font-weight: 600;
+  color: var(--text-heading);
+  width: 22%;
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #000;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+#backToTop:hover { opacity: 0.9; }
+
+@media (max-width: 700px) {
+  .page-header h1 { font-size: 1.7rem; }
+  .nav ul { gap: 1rem; font-size: 0.75rem; }
+}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg-panel-soft);border-left:3px solid var(--accent);padding:0.75rem 1rem;margin:0.9rem 0;overflow-x:auto;font-size:0.95rem;line-height:1.55;color:var(--text-heading);}
+.formula .lbl{display:block;font-family:system-ui,-apple-system,sans-serif;color:var(--text-muted);font-size:0.82rem;margin-top:0.45rem;line-height:1.4;}
+#appendix h3{margin-top:1.6rem;}
+</style>
+
+<style>
+.figure { margin: 2rem 0; }
+.figure svg { width: 100%; height: auto; display: block; }
+.figure figcaption {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.82rem; color: var(--text-muted); margin-top: 0.7rem; text-align: center;
+}
+.fam-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 1.6rem 0; }
+@media (max-width: 720px) { .fam-grid { grid-template-columns: 1fr; } }
+.fam-card {
+  background: var(--bg-card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius); padding: 1rem 1.1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.fam-card h4 { margin: 0 0 .5rem; color: var(--text-heading); font-size: .98rem; }
+.fam-card ul { margin: .5rem 0 .8rem; padding-left: 1.1rem; }
+.fam-card li { font-size: .82rem; color: var(--text-muted); line-height: 1.5; margin: .15rem 0; }
+.fam-card .mech { font-size: .76rem; color: var(--text-muted); font-style: italic; }
+.chip {
+  display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding: .22rem .5rem; border-radius: 999px; margin-bottom: .6rem;
+}
+.chip-preclude { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-accent); }
+.chip-reduce  { background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid var(--border-soft); }
+.chip-foreclose { background: var(--green-soft); color: var(--green); border: 1px solid rgba(76,175,130,0.3); }
+.consequence-row {
+  display: flex; justify-content: space-between; font-family: system-ui, sans-serif;
+  font-size: .74rem; color: var(--text-muted); margin-top: .4rem; letter-spacing: .04em;
+}
+.defn-table td:first-child { width: 26%; }
+</style>
+<style id="nav-mobile-wrap">
+@media (max-width:760px){
+  .nav{flex-wrap:wrap;gap:.6rem 1rem;}
+  .nav ul{flex-wrap:wrap;justify-content:flex-start;gap:.45rem 1.1rem;}
+  .nav li{text-align:left;}
+}
+</style>
+<style id="report-page">
+.page-header .lead-sub{font-style:italic;color:var(--text-muted);margin:.4rem 0 0;font-size:1.1rem}
+.pdf-box{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;margin:1.2rem 0 0;padding:.8rem 1rem;border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);font-family:system-ui,-apple-system,sans-serif;font-size:.92rem}
+.pdf-box a{font-weight:600}
+.report-body{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad) 3rem;box-sizing:border-box}
+.report-body h2{color:var(--text-heading);font-size:1.45rem;margin:2.4rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--border-soft);line-height:1.3}
+.report-body h3{color:var(--accent);font-size:1.08rem;margin:1.6rem 0 .5rem;font-family:system-ui,-apple-system,sans-serif}
+.report-body p{margin:0 0 1rem}
+.report-body p.lead{font-style:italic;color:var(--text-muted)}
+.report-body p.small{font-size:.86rem;color:var(--text-muted);line-height:1.55}
+.report-body ul{margin:0 0 1.1rem 1.2rem;padding:0}
+.report-body li{margin:0 0 .5rem}
+.report-body strong{color:var(--text-heading)}
+.report-body code{font-size:.85em;background:rgba(0,0,0,.25);padding:.05em .3em;border-radius:4px}
+.table-wrap{overflow-x:auto;margin:1rem 0 1.6rem}
+.report-body table{border-collapse:collapse;width:100%;font:14px/1.45 system-ui,-apple-system,sans-serif}
+.report-body th,.report-body td{border:1px solid var(--border-soft);padding:.5rem .6rem;vertical-align:top;text-align:left}
+.report-body th{background:var(--bg-panel);color:var(--text-heading)}
+.report-body tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.callout{border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);padding:1rem 1.2rem;margin:1.2rem 0 1.6rem}
+.callout h3{margin-top:0}
+.callout p:last-child{margin-bottom:0}
+.report-foot{max-width:var(--wrap);margin:0 auto;padding:1.5rem var(--pad) 3rem;box-sizing:border-box;font-size:.88rem;color:var(--text-muted);border-top:1px solid var(--border-soft)}
+</style>
+<style>.report-body ol{margin:0 0 1.1rem 1.4rem;padding:0}.report-body ol.refs li{font-size:.88rem;overflow-wrap:anywhere;scroll-margin-top:1rem}.report-body h2{scroll-margin-top:1rem}</style>
+<style>.report-body blockquote{margin:1.2rem 0}.report-body blockquote.quote-block p{font-style:normal;color:var(--text-main)}.report-body h4{color:var(--text-heading);font-size:1rem;margin:1rem 0 .3rem;font-family:system-ui,-apple-system,sans-serif}.callout ul,.callout ol{margin-bottom:.6rem}.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr auto 1.15fr;gap:.6rem;align-items:center;margin:0 0 .4rem;font:15px/1.4 system-ui,-apple-system,sans-serif;text-align:center}.flow .st{border:1px solid var(--border-soft);background:var(--bg-panel);border-radius:var(--radius);padding:.9rem .7rem;color:var(--text-main)}.flow .gate{border:2px solid var(--accent)}.flow .ans{background:var(--green-soft);border-color:var(--green)}.flow .ar{color:var(--accent);font-size:.9rem;font-weight:600}.flow .no{grid-column:5;color:var(--accent);font-weight:600;font-size:.9rem}.flow .red{grid-column:4/8}@media (max-width:720px){.flow{grid-template-columns:1fr}.flow .no,.flow .red{grid-column:1}.flow .ar .h{display:inline-block;transform:rotate(90deg)}.flow .ans{margin-bottom:.4rem}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Report", "headline": "La voie moins empruntée", "name": "La voie moins empruntée", "description": "Pourquoi les institutions réglementées pourraient avoir besoin d'un autre type de système d'IA plutôt que de garde-fous supplémentaires, et ce qui change lorsque l'autorisation vient en premier.", "url": "https://compaiss.ca/la-voie-moins-empruntee.html", "inLanguage": "fr-CA", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "Frank P. Harvey", "honorificSuffix": "PhD", "jobTitle": "Founder, CEO and Chief Architect, COMPAiSS Inc."}, "publisher": {"@type": "Organization", "name": "COMPAiSS Inc."}}</script>
+<style>.report-body p.term{margin-left:1.2rem}.report-body p.term strong{color:var(--accent)}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header>
+  <nav class="nav" aria-label="Principale">
+    <a href="/" class="brand-text">COMPAiSS</a>
+    <ul>
+<li><a href="/pourquoi-lia-a-evolue-ainsi.html">Pourquoi l'IA a évolué ainsi</a></li>
+<li><a href="/governance-fr.html">Gouvernance IA</a></li>
+<li><a href="/evaluation-des-risques-ia.html">Évaluation des risques IA</a></li>
+<li><a href="/gouvernance-en-action.html">Démonstrations et évaluations</a></li>
+<li><a href="/deploiement-et-adequation-institutionnelle.html">Déploiement et adéquation</a></li>
+<li><a href="/the-road-less-travelled.html" hreflang="en-CA">EN</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="page-header">
+    <div class="eyebrow">Base de données probantes COMPAiSS</div>
+    <h1>La voie moins empruntée</h1>
+    <p class="lead-sub">Repenser les coûts, la sécurité et la confiance liés à l'IA générative dans les institutions réglementées. Sources révisées en décembre 2026.</p>
+    <div class="pdf-box">
+      <a href="/assets/la_voie_moins_empruntee.pdf" type="application/pdf">Télécharger le PDF</a>
+      <span>5 pages &middot; 14 Ko</span>
+      <a href="/the-road-less-travelled.html" hreflang="en-CA" lang="en">English version</a>
+      <a href="/recherche-et-publications.html">Toutes les recherches et publications</a>
+    </div>
+  </div>
+
+  <div class="section-nav">
+    <strong>Sur cette page</strong>
+    <ul>
+      <li><a href="#s1">Pourquoi cette conversation est importante</a></li>
+      <li><a href="#s2">La matrice de l'IA : des hypothèses que tout le monde accepte (souvent sans le remarquer)</a></li>
+      <li><a href="#s3">La route principale : comment l'IA d'entreprise est construite (et pourquoi)</a></li>
+      <li><a href="#s4">Pourquoi le RAG semble juste dans la matrice - et pourquoi il laisse encore passer des risques</a></li>
+      <li><a href="#s5">Le problème des coûts cachés : pourquoi gérer les risques est si coûteux</a></li>
+      <li><a href="#s6">La voie moins empruntée : un monde de vérité plus petit et plus sûr</a></li>
+      <li><a href="#s7">Pourquoi cette architecture gère les hallucinations à un niveau structurel</a></li>
+      <li><a href="#s8">Pourquoi cette architecture est importante pour les industries réglementées</a></li>
+      <li><a href="#s9">Pourquoi cette voie n'est pas pour tout le monde - et c'est bien ainsi</a></li>
+      <li><a href="#s10">Références</a></li>
+    </ul>
+  </div>
+
+  <article class="report-body">
+<p>Par Frank P. Harvey, Ph. D., fondateur, chef de la direction et architecte en chef, COMPAiSS Inc.</p>
+<p class="small">Cette version Web met à jour les données de recherche d'un paragraphe du PDF, revérifiées auprès de leurs sources en décembre 2026. L'argument est inchangé. Brevet en instance : OPIC 3 299 174 (Canada) / USPTO 19/455 963 (États-Unis).</p>
+<h2 id="s1">Pourquoi cette conversation est importante</h2>
+<p>Les institutions se font dire que l'intelligence artificielle est inévitable. Pas seulement utile - inévitable. Le message est le même d'un fournisseur à l'autre : l'IA va transformer le fonctionnement des organisations, mais il vous faudra les bonnes protections.</p>
+<p>Ce qu'on remet rarement en question, c'est de savoir si les institutions sont invitées à s'adapter à un modèle industriel qui n'a jamais été conçu pour elles. L'objectif ici n'est pas de critiquer les outils et produits d'IA standard, ni de soutenir qu'une approche est universellement supérieure. L'objectif est d'expliquer pourquoi les organisations réglementées pourraient avoir besoin d'un type fondamentalement différent de système d'IA - et pourquoi cette différence compte davantage que les fonctionnalités, les modèles, les arguments commerciaux ou le prestige des fournisseurs.</p>
+<p>Pour mieux illustrer le problème, j'utiliserai deux métaphores simples que j'ai explorées tout au long du développement de COMPAiSS, un assistant IA conçu pour les environnements institutionnels :</p>
+<p class="term"><strong>La matrice de l'IA</strong><br>l'ensemble des hypothèses cachées qui façonnent la conception de la plupart des systèmes d'IA.</p>
+<p class="term"><strong>La route (et la voie moins empruntée)</strong><br>la manière dont ces hypothèses se traduisent en coûts, en risques, en correctifs recommandés, en arguments de vente et en adéquation institutionnelle.</p>
+<h2 id="s2">La matrice de l'IA : des hypothèses que tout le monde accepte (souvent sans le remarquer)</h2>
+<p>La plupart des systèmes d'IA modernes sont construits à l'intérieur de ce qu'on peut raisonnablement appeler un seul cadre de pensée dominant. Dans ce cadre, on suppose que l'IA réfléchit en permanence et est toujours « en marche ». Elle peut raisonner sur le monde entier - l'internet, les connaissances générales, les faits implicites, les analogies et les suppositions. La sécurité, c'est quelque chose que l'on gère après que la réflexion a commencé, pas avant, et tous les risques correspondants sont acceptables du moment qu'ils peuvent être filtrés, modérés ou refusés.</p>
+<p>Ce cadre de pensée n'est pas malveillant - c'est le principe fondateur accepté de l'IA grand public, de l'IA créative et de l'IA généraliste. Et cela est logique si votre objectif est de vendre, de fidéliser et de renforcer une intelligence ouverte. Une fois entièrement immergé dans cette matrice, certaines choses deviennent incontestables :</p>
+<ul>
+<li>bien sûr que l'IA doit réfléchir d'abord.</li>
+<li>bien sûr que des erreurs se produiront.</li>
+<li>bien sûr que les hallucinations sont inévitables.</li>
+<li>bien sûr que vous avez besoin de couches de contrôles pour gérer les risques.</li>
+<li>bien sûr que les coûts augmentent avec la complexité.</li>
+</ul>
+<div class="callout">
+<h3>La question qui n'est pas posée</h3>
+<p><strong>Et si l'ensemble de ce cadrage était inapproprié pour les organisations réglementées ayant l'obligation de fournir des informations précises et faisant autorité aux personnes qu'elles servent ?</strong></p>
+</div>
+<h2 id="s3">La route principale : comment l'IA d'entreprise est construite (et pourquoi)</h2>
+<p>La plupart des produits d'IA d'entreprise - y compris ceux commercialisés spécifiquement pour les environnements réglementés - empruntent la route principale, qui ressemble à ceci :</p>
+<p>Partir d'une IA généraliste pouvant répondre à presque tout ; la connecter aux documents internes grâce à des techniques comme la génération augmentée par récupération (« RAG ») ; ajouter des couches de modération, des filtres de politique, des invites de refus, des tableaux de bord de conformité, etc. ; puis espérer que la plupart du temps, le système se comportera correctement.</p>
+<p>Pour filer la métaphore de la route, c'est comme donner à tout le monde accès à un réseau autoroutier mondial, puis investir des ressources énormes dans la régulation de la circulation, les panneaux d'arrêt, les limitations de vitesse, les caméras, la police, les rapports d'accidents, les assurances et l'application continue des règles. La route est vaste, les destinations sont imprévisibles, et l'application des règles ne s'arrête donc jamais - c'est pourquoi ces systèmes sont souvent coûteux à déployer, coûteux à maintenir, et qu'il peut être difficile de leur faire pleinement confiance même avec une exploitation soigneuse.</p>
+<h2 id="s4">Pourquoi le RAG semble juste dans la matrice - et pourquoi il laisse encore passer des risques</h2>
+<p>La génération augmentée par récupération (RAG) semble rassurante. L'idée est simple : si l'IA ne consulte que des documents approuvés, les hallucinations peuvent être maîtrisées. Mais voici ce qu'on laisse facilement passer quand on est entièrement immergé dans le paradigme accepté : le RAG contrôle ce que l'IA consulte - pas si, ni comment, l'IA est autorisée à réfléchir en premier lieu.</p>
+<p>Même avec des documents parfaits, l'IA raisonne quand même, suppose les pièces manquantes, tire des conclusions qui n'ont jamais été explicitement énoncées, devine la façon dont les choses s'articulent et relie des points qui pourraient ne pas exister.</p>
+<blockquote class="quote-block"><p>Le RAG réduit les entrées, mais il ne modifie pas la nature du raisonnement. C'est pourquoi les hallucinations persistent, sous des formes plus subtiles et plus dangereuses - sonnant comme faisant autorité, mélangeant politique et inférence, remplissant avec assurance ce qui n'a jamais été écrit. Pour les organisations réglementées, ce sont les pires types d'erreurs : pas des inepties flagrantes, mais des réponses presque correctes qui semblent officielles.</p></blockquote>
+<p>Des recherches évaluées par les pairs confirment ce schéma. Des robots conversationnels d'information sur le cancer limités à une seule source fiable et vérifiée hallucinaient encore dans une proportion allant jusqu'à 6 % des réponses, selon le modèle (Nishisako, Higashi et Wakao, 2025), et des tests indépendants d'outils juridiques d'IA de premier plan fondés sur la récupération ont révélé des réponses inexactes ou mal étayées plus de 17 % du temps pour Lexis+ AI et plus de 34 % du temps pour Westlaw AI-Assisted Research, un produit de Thomson Reuters (Magesh et al., Journal of Empirical Legal Studies, 2025 ; produits testés en 2024). Thomson Reuters lui-même inclut une mise en garde écrite dans son produit conseillant aux utilisateurs de toujours lire les sources et de vérifier les résultats. La raison sous-jacente est architecturale : l'entraînement d'un modèle peut l'emporter sur le contenu récupéré au niveau de l'inférence, ce qui signifie qu'une meilleure récupération améliore ce que l'IA lit, mais ne contrôle pas ce que l'IA dit (Sun et al., ReDeEP, ICLR 2025).</p>
+<h2 id="s5">Le problème des coûts cachés : pourquoi gérer les risques est si coûteux</h2>
+<p>Cela explique pourquoi les solutions d'IA d'entreprise deviennent si coûteuses avec le temps. Elles nécessitent davantage de surveillance, davantage d'outils de conformité, davantage de révision humaine, davantage de mises à jour de politiques, davantage de gestion des exceptions.</p>
+<p>Ces coûts sont des conséquences structurelles de l'architecture d'inférence en premier lieu, plutôt que des choix d'implémentation fortuits. Parce que l'inférence est toujours autorisée à s'exécuter, le système doit gérer en permanence ce qu'il produit - par le biais de couches de modération, d'outils de validation, de flux de travail de révision humaine et de compléments de gouvernance. Ce sont de véritables exigences opérationnelles, et non des complexités artificielles. L'économie de la route principale reflète le coût réel de la gestion des risques dans un système où la réflexion se produit toujours en premier.</p>
+<p>De l'intérieur du paradigme généralement accepté de l'IA, cette architecture semble naturelle et bien étayée. La question qui mérite d'être posée est de savoir si elle convient aux organisations réglementées dont les obligations nécessitent un point de départ entièrement différent.</p>
+<h2 id="s6">La voie moins empruntée : un monde de vérité plus petit et plus sûr</h2>
+<p>En sortant de cette matrice, le chemin alternatif commence par une question très différente : et si la réflexion elle-même était conditionnelle ? Non pas : « Comment nettoyer les sorties ? » ou « Comment détecter les hallucinations ? » ou « Comment localiser et refuser les mauvaises réponses ? », mais plutôt : le système devrait-il être autorisé à réfléchir du tout - à moins qu'il ne se trouve déjà à l'intérieur d'un monde de confiance ?</p>
+<p>COMPAiSS est construit sur une idée simple mais radicale : établir le monde d'abord, puis libérer l'IA pour qu'elle fonctionne uniquement à l'intérieur de ce monde. Ce cadrage a émergé de la confrontation répétée aux mêmes contraintes institutionnelles - la confiance, la précision et la responsabilité.</p>
+<p>Plutôt que le monde de tout, le système opère à l'intérieur d'un monde de vérité préautorisé, défini par l'institution elle-même. Dans ce monde, seules les sources officielles existent, seuls les domaines approuvés sont accessibles et seules les connaissances institutionnelles sont présentes. L'IA n'a pas besoin d'être empêchée d'aller ailleurs - ailleurs n'existe pas.</p>
+<p>Pour filer la métaphore de la route, COMPAiSS est conçu comme un système de transport dédié où tout le monde conduit le même type de véhicule sur la même route. Imaginez maintenant une route unique, bien conçue, où chaque véhicule autopiloté roule exactement à la limite de vitesse, où les voies sont uniformes, où les intersections sont rares et où tout le monde se dirige vers la même ville - même s'ils font des achats différents une fois arrivés. Dans cet environnement, on n'a pas besoin d'agents de la circulation à chaque coin de rue, de systèmes d'application élaborés ou d'une surveillance constante des comportements imprudents. La structure de la route elle-même fait l'essentiel du travail. C'est ce que COMPAiSS fait pour le raisonnement de l'IA.</p>
+<p>En contraignant le monde dans lequel l'IA opère, on supprime le besoin de nombreux contrôles très coûteux sur lesquels s'appuient les systèmes d'IA d'entreprise. Il n'est pas nécessaire de « tirer continuellement sur le volant » pour éviter des directions dangereuses, car ces directions n'ont jamais été asphaltées.</p>
+<p>Tout le monde pose encore des questions différentes, et tout le monde cherche encore des réponses détaillées, précises et de haute qualité - mais ils le font dans le même environnement partagé et de confiance, régi par la propre compréhension de l'institution de ce qui est vrai et pertinent. C'est pourquoi COMPAiSS semble plus simple, et pourquoi il est beaucoup moins coûteux à exploiter.</p>
+<h2 id="s7">Pourquoi cette architecture gère les hallucinations à un niveau structurel</h2>
+<p>Les hallucinations ne viennent pas de la malveillance ; elles émergent naturellement lorsqu'un système a une grande liberté de raisonnement. Le modèle standard produit donc deux types d'erreurs : les faux positifs, où quelque chose d'incorrect ou d'inapproprié passe quand même, et les faux négatifs, où une réponse légitime est bloquée par excès de prudence. Les deux sont inévitables lorsque le système réfléchit toujours d'abord et est corrigé ensuite.</p>
+<blockquote class="quote-block"><p>Avec COMPAiSS, des catégories entières d'hallucinations disparaissent - non pas parce que l'IA se comporte mieux, mais parce qu'il n'y a rien sur quoi halluciner. Le raisonnement n'est autorisé qu'à l'intérieur d'un monde de vérité préautorisé, défini par l'institution. Si une réponse ne peut pas y être fondée, le système n'entre jamais dans un état où les suppositions sont autorisées, éliminant ainsi la classe la plus dangereuse de réponses confiantes mais presque correctes.</p></blockquote>
+<p>Bien sûr, COMPAiSS peut encore faire des erreurs en raison d'une ambiguïté dans les documents sources, de politiques peu claires ou de liens manquants. Mais ce sont des erreurs plus sûres. Elles sont bornées, explicables et ancrées institutionnellement. En contrôlant où la réflexion est autorisée à exister - plutôt que d'essayer de surveiller chaque résultat après coup - COMPAiSS réduit à la fois la fréquence et la gravité des erreurs.</p>
+<h2 id="s8">Pourquoi cette architecture est importante pour les industries réglementées</h2>
+<p>L'argument architectural décrit ici s'étend naturellement au-delà d'une seule organisation. Les universités, les hôpitaux et les systèmes de santé, ainsi que les unités gouvernementales en contact avec le public, fonctionnent toutes sous des pressions similaires : elles sont responsables de la précision des informations qu'elles fournissent, elles doivent préserver la confiance institutionnelle et sont de plus en plus exposées aux risques de traduction et d'interprétation à mesure que les services s'élargissent à différentes langues et plateformes.</p>
+<p>Dans ces environnements, les réponses « presque correctes » sont souvent plus dangereuses que les erreurs évidentes. Un léger décalage d'interprétation - introduit lors de la récupération, de la traduction ou de la génération - peut entraîner des conséquences juridiques, cliniques ou politiques qui ne peuvent pas facilement être annulées après coup.</p>
+<p>Par ailleurs, ces institutions font face à une pression croissante en matière de coûts et de gouvernance. Les systèmes nécessitant une surveillance, une correction et une supervision continues pour rester sûrs introduisent des charges opérationnelles à long terme qui s'accumulent dans le temps. Une architecture qui réduit les risques de façon structurelle, plutôt que de les gérer indéfiniment, s'aligne mieux sur la manière dont les institutions réglementées sont censées opérer et être tenues responsables.</p>
+<h2 id="s9">Pourquoi cette voie n'est pas pour tout le monde - et c'est bien ainsi</h2>
+<p>Le modèle COMPAiSS n'est pas conçu pour tout répondre. Il est conçu pour répondre aux bonnes choses. Les organisations réglementées n'ont pas besoin d'une IA pouvant expliquer l'univers ; elles ont besoin d'une IA pouvant expliquer leurs règles, leurs politiques, leurs services, leurs obligations et leurs décisions. COMPAiSS décide quelle réflexion est autorisée à exister avant même qu'elle commence. Cette différence change les coûts, la sécurité, la confiance et l'adéquation institutionnelle. La voie moins empruntée n'est pas clinquante, mais elle est plus silencieuse, moins coûteuse, plus sûre et plus honnête. Et pour les institutions fondées sur la confiance, c'est précisément ce qui compte.</p>
+<p>Mais le choix entre ces architectures n'est pas d'abord une décision technologique. C'est une décision de gouvernance. Les institutions réglementées sont responsables de l'exactitude de l'information qu'elles fournissent - aux étudiants, aux patients, aux citoyens, aux membres. Cette responsabilité ne s'interrompt pas lorsque l'IA intervient. Elle s'étend à chaque réponse que le système génère, pour le compte de l'institution et en son nom.</p>
+<p>Derrière chaque question posée à un système d'IA institutionnel, il y a une personne qui prend une décision. Un étudiant qui se demande s'il doit faire appel. Un citoyen qui vérifie son admissibilité. Une professionnelle qui cherche à comprendre ses obligations. Ces personnes ne mettent pas le système à l'essai. Elles lui font confiance. Et cette confiance n'est pas accessoire à la fonction de l'institution - elle est cette fonction.</p>
+<div class="callout">
+<h3>L'argument final</h3>
+<p><strong>Les systèmes à génération prioritaire demandent aux institutions d'accepter un écart structurel permanent entre ce que l'IA peut produire et ce que l'institution peut cautionner, puis de gérer cet écart indéfiniment par la surveillance, la correction et la supervision. L'inférence à exécution conditionnelle ferme cet écart par conception. L'institution définit le monde. L'IA opère à l'intérieur. Tout ce que le système dit est traçable, borné et autorisé par l'institution.</strong></p>
+</div>
+<p>La voie moins empruntée demande aux institutions de partir de leurs obligations plutôt que de s'adapter à un modèle industriel conçu à d'autres fins. C'est une conversation plus difficile à avoir avec un fournisseur. C'est une conversation beaucoup plus facile à avoir avec les personnes que l'institution sert.</p>
+<p class="small">Préparé par COMPAiSS Inc. aux fins d'évaluation institutionnelle.</p>
+<h2 id="s10">Références</h2>
+<ul class="refs">
+<li>Nishisako, S., Higashi, T., et Wakao, F. (2025). Reducing Hallucinations and Trade-Offs in Responses in Generative AI Chatbots for Cancer Information: Development and Evaluation Study. JMIR Cancer, 11, e70176. <a href="https://doi.org/10.2196/70176" rel="noopener">doi:10.2196/70176</a></li>
+<li>Magesh, V., Surani, F., Dahl, M., Suzgun, M., Manning, C. D., et Ho, D. E. (2025). Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools. Journal of Empirical Legal Studies. <a href="https://doi.org/10.1111/jels.12413" rel="noopener">doi:10.1111/jels.12413</a></li>
+<li>Sun, et al. (2025). ReDeEP: Detecting Hallucination in LLMs via Decoupled Representation of Retrieval and Encoding. ICLR 2025.</li>
+</ul>
+  </article>
+
+  <div class="report-foot">
+    <p><strong>À lire aussi :</strong> <a href="/pourquoi-lia-a-evolue-ainsi.html">Pourquoi l'IA a évolué ainsi</a> &middot; <a href="/sortir-de-la-matrice.html">Sortir de la matrice</a> &middot; <a href="/taux-hallucination-ia-2023-2026.html">Taux d’hallucination dans les systèmes d’IA contemporains (2023-2026)</a></p>
+    <p>Pour de plus amples renseignements : <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a></p>
+  </div>
+
+</main>
+</body>
+</html>

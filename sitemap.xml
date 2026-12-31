@@ -567,4 +567,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/muhc-healthcare-ai-governance-brief.html"/>
   </url>
 
+  <url>
+    <loc>https://compaiss.ca/the-road-less-travelled.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/the-road-less-travelled.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/la-voie-moins-empruntee.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/the-road-less-travelled.html"/>
+  </url>
+
+  <url>
+    <loc>https://compaiss.ca/la-voie-moins-empruntee.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://compaiss.ca/the-road-less-travelled.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://compaiss.ca/la-voie-moins-empruntee.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://compaiss.ca/the-road-less-travelled.html"/>
+  </url>
+
 </urlset>
