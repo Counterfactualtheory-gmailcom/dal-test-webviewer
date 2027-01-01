@@ -457,6 +457,14 @@ gtag('config', 'G-JR7LJGK5PK');
     }
     .hero-fr h1 { font-size: clamp(1.45rem, 2.9vw, 2.3rem); }
     .gate-row .hero-gate { max-width: none; }
+    /* ---- Condensed front page ---- */
+    .status-strip { margin: 0 0 3rem; padding: 1.1rem 1.5rem; border: 1px solid var(--border-accent); border-radius: var(--radius); background: var(--accent-soft); font-family: system-ui,-apple-system,sans-serif; font-size: 1rem; line-height: 1.6; color: #fff; }
+    details.more { margin: 1.6rem 0; border: 1px solid var(--border-soft); border-radius: var(--radius); background: var(--bg-card); padding: 0 1.4rem; }
+    details.more summary { cursor: pointer; padding: 1rem 0; font-family: system-ui,-apple-system,sans-serif; font-size: 0.98rem; font-weight: 600; color: var(--link); }
+    details.more[open] { padding-bottom: 1rem; }
+    .content-section h3.sub { color: var(--text-heading); font-size: 1.2rem; margin: 2.2rem 0 0.6rem; font-family: system-ui,-apple-system,sans-serif; }
+    .content-section li.ev { margin: 0.8em 0; }
+    @media (min-width: 1240px) { .status-strip { margin-left: -90px; margin-right: -90px; } }
   </style>
 
 <style id="phone-fit">
@@ -494,7 +502,7 @@ gtag('config', 'G-JR7LJGK5PK');
     <div class="hero-copy">
       <div class="eyebrow">Gouvernance de l'IA institutionnelle</div>
       <h1>COMPAiSS n'autorise pas l'IA à produire une réponse à moins que cette production ne soit préalablement autorisée à partir des sources approuvées par l'établissement.</h1>
-      <p class="hero-sub">Un système d'IA conçu pour les environnements réglementés où la précision, l'autorité et la gouvernance sont non négociables.</p>
+      <p class="hero-sub">Un assistant IA canadien conçu pour les universités, les hôpitaux, les gouvernements et les autres établissements réglementés où la précision, l'autorité et la gouvernance sont non négociables.</p>
       <div class="hero-actions">
         <a class="btn-gold" href="/gouvernance-en-action.html">Voir les démonstrations</a>
         <a class="btn-line" href="mailto:frank.harvey@compaiss.ca?subject=Demande%20d%27evaluation%20COMPAiSS">Demander une évaluation &rarr;</a>
@@ -505,6 +513,8 @@ gtag('config', 'G-JR7LJGK5PK');
       <p class="name-expansion">Contrôle de la permission du modèle pour la souveraineté des sources de l'IA<br><span style="font-size:0.88rem;color:var(--text-muted);" lang="en"><b>C</b>ontrol <b>O</b>ver <b>M</b>odel <b>P</b>ermission for <b>AI</b> <b>S</b>ource <b>S</b>overeignty</span></p>
     </div>
   </div>
+
+  <p class="status-strip"><strong>COMPAiSS est en cours de déploiement à l'Université Dalhousie, et des projets pilotes sont à l'étude à l'Université McGill, à l'Université de Calgary et à l'Université de Victoria.</strong> Des démonstrations sont également offertes pour Service Canada et le Centre universitaire de santé McGill. <a href="/gouvernance-en-action.html">Essayez-en une dans la langue de votre choix &rarr;</a></p>
 
   <div class="record-statement">
     <div class="rs-pair">
@@ -690,17 +700,17 @@ var failState = {
   <div class="content-section" id="what-compaiss-does">
     <h2>Ce que fait COMPAiSS</h2>
     <p class="section-intro">Transformer les écosystèmes Web institutionnels complexes en réponses IA précises, faisant autorité et multilingues.</p>
-    <p>Les sites Web des établissements réglementés contiennent des milliers de pages d'information - politiques, procédures, règles et ressources de soutien - généralement réparties entre plusieurs départements, bureaux administratifs et unités de service. Pour la plupart des utilisateurs, naviguer dans ces sites opaques pour trouver rapidement la bonne réponse est une tâche ardue.</p>
-    <p>Les universités, les ministères, les hôpitaux et les organismes de réglementation professionnelle font tous face au même défi : l'information existe, mais elle est dispersée sur des centaines ou des milliers de pages Web et de documents de politique, chacun régi par des bureaux différents et mis à jour selon des calendriers différents.</p>
+    <p>Les universités, les hôpitaux, les gouvernements et les organismes de réglementation professionnelle publient des milliers de pages de politiques, de procédures, de règles et de ressources de soutien, réparties entre de nombreux services et bureaux qui les mettent à jour chacun selon son propre calendrier. Pour la plupart des utilisateurs, trouver rapidement la bonne réponse est une tâche ardue.</p>
     <p>COMPAiSS résout ce problème pour les établissements qui ont l'obligation de fournir des informations claires, précises et faisant autorité - dans la langue préférée de l'utilisateur - sans générer de réponses qui vont au-delà de ce que l'établissement a effectivement autorisé.</p>
   </div>
 
 
   <div class="content-section" id="why-choose">
 <h2>Pourquoi les institutions choisissent COMPAiSS – Architecture à gouvernance d'abord</h2>
-<p class="section-intro">Huit résultats qu'aucun système d'IA fondé sur une architecture à génération d'abord ne peut atteindre.</p>
+<p class="section-intro">Neuf avantages pour les établissements qui doivent contrôler ce à quoi l'IA peut répondre.</p>
       <div class="benefits-grid">
       <div class="benefit-item">Bloque la génération de réponse lorsqu'aucune source autorisée n'appuie la question</div>
+      <div class="benefit-item">Signale lorsque l'information ne peut être vérifiée à partir des sources autorisées</div>
       <div class="benefit-item">Place la décision de gouvernance avant la génération de la réponse</div>
       <div class="benefit-item">Évite l'appel de génération de réponse lorsque l'autorisation échoue</div>
       <div class="benefit-item">Applique les mêmes exigences de preuve dans toutes les langues</div>
@@ -709,119 +719,51 @@ var failState = {
       <div class="benefit-item">L'établissement contrôle quelles sources font autorité</div>
       <div class="benefit-item">L'établissement contrôle la portée - les questions hors portée sont redirigées, sans réponse générée</div>
     </div>
-    <p style="margin-top:1.4rem; font-size:0.9rem; color:var(--text-muted); font-family:system-ui,-apple-system,sans-serif; font-style:italic;">Chacune de ces propriétés est architecturale - ce n'est pas un paramètre de politique, ni une option de configuration, ni un contrôle de tableau de bord. Ce sont des propriétés structurelles du modèle d'inférence à exécution contrôlée, et non des paramètres qu'un utilisateur peut modifier.</p>
+    <p style="margin-top:1.4rem; font-size:0.9rem; color:var(--text-muted); font-family:system-ui,-apple-system,sans-serif; font-style:italic;">Ces protections de gouvernance font partie de l'architecture; elles ne sont pas ajoutées au moyen de paramètres ou de tableaux de bord.</p>
   </div>
 
-<div style="margin: 0 0 2.8rem; padding: 1.6rem 2rem; background: rgba(240,196,76,0.07); border: 1px solid rgba(240,196,76,0.3); border-radius: var(--radius); font-family: system-ui, -apple-system, sans-serif;">
-
-  <div style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:0.9rem;">
-    Le Paradoxe de gouvernance de l'IA
-  </div>
-
-<p style="font-size:1.05rem;color:var(--text-heading);line-height:1.65;margin:0 0 1rem;max-width:72ch;font-weight:400;">
-    À mesure que les systèmes d'IA accèdent à davantage de connaissances et deviennent plus performants, ils deviennent en réalité <em>moins</em> adaptés aux établissements réglementés, et non davantage.
-  </p>
-  <p style="font-size:0.92rem;color:var(--text-muted);line-height:1.65;margin:0 0 1rem;max-width:72ch;">
-    La raison est précise. Lorsqu'un étudiant pose une question sur une politique de classement académique, qu'un patient s'interroge sur les procédures d'admission d'un hôpital, ou qu'un citoyen cherche à connaître une prestation à laquelle il pourrait avoir droit, un système d'IA généraliste ne consulte pas uniquement les politiques de cet établissement ni ses pages autorisées. Il puise dans des milliards de données d'entraînement -- politiques d'autres universités, règlements d'autres juridictions, procédures d'autres hôpitaux et gouvernements -- et amalgame ces informations dans une réponse qui semble autoritaire, mais qui peut n'avoir aucun lien avec ce que votre établissement dit réellement.
-  </p>
-<p style="font-size:0.92rem;color:var(--text-muted);line-height:1.65;margin:0 0 1rem;max-width:72ch;">
-  Ce n'est pas un défaut. C'est ainsi que ces systèmes sont conçus pour fonctionner. Plus les données d'entraînement sont vastes, plus l'IA est performante, et plus les risques sont élevés que des informations provenant du mauvais établissement, de la mauvaise juridiction ou de la mauvaise année se retrouvent dans la réponse. Pour les universités, les hôpitaux, les gouvernements et les organismes de réglementation professionnelle, ce bruit n'est pas un inconvénient. C'est une défaillance de gouvernance.
-</p>
-     <p style="font-size:0.92rem;line-height:1.65;margin:0;max-width:72ch;">
-    <strong class="soft-strong">COMPAiSS ne s'appuie pas sur l'IA pour puiser dans des milliards de données d'entraînement afin de répondre à votre question. Il vérifie d'abord si la question peut être répondue exclusivement à partir des sources autorisées de votre établissement, avant que l'IA soit autorisée à générer une réponse. Si la réponse ne peut pas être appuyée par des sources institutionnelles approuvées, l'IA ne tente pas de répondre et redirige l'utilisateur directement vers l'établissement.</strong>
-    <br><br>
-    <strong class="pull">L'univers du savoir est vaste. COMPAiSS opère uniquement dans le vôtre.</strong>
-  </p>
-</div>
-
-<div style="margin: 0 0 2.8rem; padding: 1.6rem 2rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); font-family: system-ui, -apple-system, sans-serif;">
-  <div style="font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.9rem;">Une priorité de gouvernance différente</div>
-  <p style="font-size: 1.0rem; color: var(--text-heading); line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch;">
-    Une grande partie de la recherche actuelle sur la sécurité de l'IA et les hallucinations vise à déterminer si une réponse générée est essentiellement correcte. Différentes approches tentent d'identifier l'incertitude, de détecter les hallucinations ou de reconnaître les questions hors portée.
-  </p>
-<p style="font-size: 0.92rem; line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch;">
-    <strong class="soft-strong">COMPAiSS aborde une priorité de gouvernance différente. Pour les établissements réglementés, l'exactitude et l'autorité institutionnelle ne sont pas la même chose. Une réponse peut être formulée avec assurance, être factuellement exacte, et néanmoins s'appuyer sur des sources que l'établissement n'a pas approuvées. L'origine de l'information compte autant que son exactitude.</strong>
-  </p>
-  <p style="font-size: 0.92rem; line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch;">
-    <strong class="soft-strong">COMPAiSS est conçu pour fournir des réponses à la fois exactes et faisant autorité sur le plan institutionnel. L'exactitude seule ne suffit pas. Son architecture est conçue pour améliorer l'exactitude des réponses tout en garantissant que l'autorisation institutionnelle est établie avant le début de leur génération.</strong>  </p>
-  <p class="pull">
-    Une vérité non autorisée est tout aussi dangereuse qu'un mensonge halluciné.
-  </p>
-</div>
-     
   <div class="section-nav">
     <strong>Navigation</strong>
     <ul>
       <li><a href="#what-compaiss-does">Ce que fait COMPAiSS</a></li>
       <li><a href="#why-choose">Pourquoi les établissements choisissent COMPAiSS</a></li>
+      <li><a href="#structural-problem">Le paradoxe de gouvernance de l'IA</a></li>
       <li><a href="#architecture">Comment fonctionne l'architecture</a></li>
-      <li><a href="#structural-problem">Le problème structurel de l'IA aujourd'hui</a></li>
-      <li><a href="#copilot-evidence">Les données probantes sur Microsoft 365 Copilot</a></li>
       <li><a href="#accuracy">Là où la précision n'est pas facultative</a></li>
-      <li><a href="#structural-solution">COMPAiSS : la solution structurelle</a></li>
-      <li><a href="#not-rag-gp-faq">Ni RAG, ni IA généraliste, ni FAQ</a></li>
-      <li><a href="#cost-savings">Économies par conception</a></li>
-      <li><a href="#enterprise-contrast">Le contraste avec les assistants IA d'entreprise</a></li>
-      <li><a href="#translations">Gouvernance multilingue</a></li>
-      <li><a href="#consulting-firms">Pour les cabinets-conseils et intégrateurs</a></li>
-      <li><a href="#procurement">Conçu pour l'approvisionnement institutionnel</a></li>
-      <li><a href="#accountability">Responsabilité et contrôle institutionnels</a></li>
-      <li><a href="#explore">Explorer cette architecture</a></li>
-      <li><a href="#technical-docs">Documentation technique</a></li>
+      <li><a href="#procurement">Approvisionnement, responsabilité et coûts</a></li>
+      <li><a href="#consulting-firms">Pour les cabinets-conseils et les intégrateurs</a></li>
+      <li><a href="#explore">Qui est derrière COMPAiSS</a></li>
+      <li><a href="#technical-docs">Recherche et documentation</a></li>
       <li><a href="/a-propos.html">À propos de COMPAiSS</a></li>
     </ul>
   </div>
 
-
   <hr>
-
-
-  <div class="content-section" id="architecture">
-    <h2>Comment fonctionne l'architecture</h2>
-    <p class="section-intro">Inférence à exécution contrôlée - l'IA ne répondra pas aux questions qu'elle n'est pas autorisée à traiter.</p>
-    <p>Au cœur de COMPAiSS se trouve une architecture d'inférence à exécution contrôlée. Si l'autorisation échoue, le modèle de raisonnement institutionnel principal ne s'exécute pas et n'alloue pas de ressources d'inférence primaires.</p>
-    <p>En contrôlant si le raisonnement de l'IA se produit du tout, COMPAiSS applique l'autorité institutionnelle de façon structurelle, plutôt que de s'appuyer sur le filtrage ou la correction après la génération.</p>
-    <p>COMPAiSS emploie des contrôles de défense en profondeur : le portail d'autorisation empêche l'exécution du modèle principal non autorisé, les contraintes basées sur les instructions guident le comportement lors de l'inférence autorisée, et la validation post-génération assure la conformité des URL avec les sources institutionnelles.</p>
-    <p>L'architecture de la liste verte et d'analyse ne fait pas que contrôler la portée - elle contrôle ce que le modèle reçoit comme environnement épistémique. Lorsque le modèle reçoit du contenu uniquement de pages et de documents institutionnels pré-analysés et autorisés, la surface d'erreur d'interprétation est considérablement plus petite que dans un système RAG raisonnant sur un corpus vaste et non structuré.</p>
-
-    <div class="highlight-block">
-      <p>L'affirmation précise : COMPAiSS est conçu pour exclure les hallucinations liées à la violation de portée, sous réserve de l'intégrité de la liste verte et de la configuration de la barrière, et réduit considérablement les risques de qualité de génération dans la portée autorisée, grâce à une analyse structurée et à des contextes d'inférence strictement délimités.</p>
-      <p style="margin-top: 0.8rem;"><a href="/assets/compaiss_vs_rag_tables_1_2-v2-fr.pdf">Comparaison architecturale - RAG vs COMPAiSS (PDF)</a></p>
-    </div>
-
-    <img src="/assets/compaiss_executive_comparison_fr.png" alt="Comparaison de l'architecture COMPAiSS : inférence à exécution contrôlée versus IA générative par défaut" role="img" style="max-width: 100%; height: auto; display: block; margin: 2.5rem auto; border-radius: 8px;">
-
-    <div class="card-grid" style="margin-top: 1.8rem;">
-      <div class="card">
-        <div class="card-icon">&#128196;</div>
-        <h3>Figure 1 - Architecture RAG standard</h3>
-        <p>Illustre comment les systèmes d'IA conventionnels et RAG fonctionnent avec l'inférence du modèle active dès le départ, en s'appuyant sur la récupération et les contrôles post-génération pour gérer le risque après qu'une réponse a été produite.</p>
-        <p style="margin-top: 0.8rem;"><a href="/assets/figure1_rag_standard_fr-v2.pdf">Voir la Figure 1 (PDF)</a></p>
-      </div>
-      <div class="card">
-        <div class="card-icon">&#128196;</div>
-        <h3>Figure 2 - Architecture COMPAiSS</h3>
-        <p>Montre la conception à exécution contrôlée de COMPAiSS, où l'autorisation et la validation de la portée se produisent avant la génération de la réponse institutionnelle principale, et où les questions non étayées empêchent le modèle de réponse principal de s'exécuter.</p>
-        <p style="margin-top: 0.8rem;"><a href="/assets/figure2_compass_controlee_fr-v2.pdf">Voir la Figure 2 (PDF)</a></p>
-      </div>
-    </div>
-  </div>
-
-  <hr>
-
 
   <div class="content-section" id="structural-problem">
-    <h2>Le problème structurel des systèmes d'IA aujourd'hui</h2>
+    <h2>Le paradoxe de gouvernance de l'IA</h2>
     <p class="section-intro">Pourquoi l'IA générative par défaut crée des risques que les clauses de non-responsabilité ne peuvent pas corriger.</p>
+    <p>À mesure que les systèmes d'IA accèdent à davantage de connaissances et deviennent plus performants, ils deviennent en réalité <em>moins</em> adaptés aux établissements réglementés, et non davantage.</p>
+    <p>La raison est précise. Lorsqu'un étudiant pose une question sur une politique de classement académique, qu'un patient s'interroge sur les procédures d'admission d'un hôpital, ou qu'un citoyen cherche à connaître une prestation à laquelle il pourrait avoir droit, un système d'IA généraliste ne consulte pas uniquement les politiques de cet établissement ni ses pages autorisées. Il puise dans les politiques d'autres universités, les règlements d'autres administrations et les procédures d'autres hôpitaux et gouvernements, puis amalgame le tout dans une réponse qui semble faire autorité, mais qui peut n'avoir aucun lien avec ce que votre établissement dit réellement.</p>
+    <p>Ce n'est pas un défaut. C'est ainsi que ces systèmes sont conçus pour fonctionner. Une IA plus performante commet des erreurs plus convaincantes, et donc beaucoup plus difficiles à détecter. Attendre que les futurs modèles d'IA règlent ce problème n'est pas une stratégie. Cela aggrave le risque.</p>
+    <p><strong class="pull">L'univers du savoir est vaste. COMPAiSS opère uniquement dans le vôtre.</strong></p>
 
-    <p>En conséquence directe des écosystèmes Web institutionnels complexes, de nombreux utilisateurs se tournent vers des systèmes d'IA grand public (ChatGPT, Copilot, Gemini et autres outils similaires) pour obtenir des réponses rapides et claires à des questions propres à leur établissement.</p>
-    <p>Mais les modèles d'IA grand public sont conçus pour générer des réponses par défaut. Ils optimisent leur utilité générale sur une vaste base d'entraînement. Lorsque ces systèmes sont appliqués à des questions spécifiques à un établissement, les erreurs, les hallucinations et les références à des sources non autorisées ou externes sont un sous-produit prévisible de cette conception.</p>
-    <p>L'industrie de l'IA reconnaît volontiers ces faits - les réponses incorrectes ou non étayées sont généralement traitées comme des résultats attendus à gérer plutôt que des échecs à prévenir. Dans les environnements institutionnels réglementés, cependant, cette approche introduit des risques difficiles - voire impossibles - à atténuer pleinement après qu'une réponse a déjà été fournie.</p>
-    <p>Il existe également de fortes incitations économiques à préserver ce modèle génératif par défaut. La gestion des risques après que les réponses sont produites permet des écosystèmes entiers de fonctionnalités d'entreprise - outils de surveillance, tableaux de bord de conformité, couches de modération, flux de travail de révision humaine et modules de gouvernance - qui sont coûteux à construire, coûteux à exploiter et très rentables à vendre. Ces mesures peuvent réduire l'exposition, mais elles ne changent pas l'architecture sous-jacente ni n'éliminent les causes profondes des hallucinations.</p>
+    <h3 class="sub">L'exactitude et l'autorité ne sont pas la même chose</h3>
+    <p>Une grande partie de la recherche actuelle sur la sécurité de l'IA vise à déterminer si une réponse générée est essentiellement correcte. Les établissements réglementés ont une deuxième exigence. Une réponse peut être formulée avec assurance, être factuellement exacte, et néanmoins s'appuyer sur des sources que l'établissement n'a pas approuvées. L'origine de l'information compte autant que son exactitude.</p>
+    <p><strong class="pull">Une vérité non autorisée est tout aussi dangereuse qu'un mensonge halluciné.</strong></p>
 
-<div class="highlight-block">
-  <h3>Données probantes de 2026 dans le secteur des services financiers réglementés</h3>
+    <h3 class="sub">Ce que montrent les données probantes</h3>
+    <ul>
+      <li class="ev"><strong>Services financiers :</strong> les hallucinations et les résultats non fiables figurent parmi les deux principaux risques liés à l'IA, relevés par 70 % des institutions financières, 70 % des organismes de réglementation et 67 % des fournisseurs d'IA (Cambridge Judge Business School, 2026).</li>
+      <li class="ev"><strong>Outils juridiques fondés sur la récupération :</strong> des produits présentés comme éliminant ou évitant l'hallucination ont affiché des taux d'erreur allant de plus de 17 % à plus de 34 % dans une évaluation préenregistrée et évaluée par les pairs.</li>
+      <li class="ev"><strong>Résumé d'un document fourni :</strong> même pour cette tâche, les modèles de pointe actuels ont produit du contenu non appuyé dans environ 6 à 14 % des résumés (classement Vectara, novembre 2026).</li>
+      <li class="ev" id="copilot-evidence"><strong>Microsoft 365 Copilot :</strong> 22 % des utilisateurs d'un projet pilote du gouvernement britannique ont remarqué de l'information inventée, et 66 % des 279 responsables de la sécurité sondés avaient mis leur déploiement en pause par crainte d'exposition de données. <a href="/microsoft-365-copilot-residual-concerns-fr.html">Ce que montrent les données probantes &rarr;</a></li>
+      <li class="ev"><strong>Confiance du public :</strong> 66 % des répondants utilisent l'IA régulièrement, mais seulement 46 % sont prêts à lui faire confiance (KPMG et l'Université de Melbourne, 48 000 personnes dans 47 pays, 2025).</li>
+    </ul>
+    <p>Le rapport <a href="/taux-hallucination-ia-2023-2026.html">Taux d'hallucination dans les systèmes d'IA contemporains (2023&ndash;2026)</a> donne toutes les sources. <a href="/echecs-ia-institutionnels.html">Quand les établissements se trompent avec l'IA</a> documente cinq cas.</p>
 
+    <details class="more">
+      <summary>En savoir plus : les constats de Cambridge et de KPMG</summary>
   <p>
     Le <em>Global AI in Financial Services Report 2026</em>, publié par le Cambridge Centre for Alternative Finance de la Cambridge Judge Business School, examine l'adoption, les risques et la gouvernance de l'IA à partir des réponses de 628 organisations réparties dans 151 juridictions, notamment des institutions financières, des fournisseurs de solutions d'IA ainsi que 130 banques centrales et organismes de réglementation financière.
   </p>
@@ -862,10 +804,7 @@ var failState = {
       Consulter le <em>Global AI in Financial Services Report 2026</em> — Cambridge Judge Business School (rapport en anglais)
     </a>
   </p>
-</div>
 
-    <div class="highlight-block">
-      <h3>Données probantes indépendantes</h3>
       <p>Une étude mondiale de 2025 menée par KPMG et l'Université de Melbourne auprès de plus de 48 000 personnes dans 47 pays a révélé que l'adoption de l'IA s'accélère tandis que les défis de confiance, de gouvernance et de surveillance restent importants. L'étude a rapporté que 66 % des répondants utilisent l'IA régulièrement, mais seulement 46 % sont prêts à faire confiance aux systèmes d'IA, tandis que 70 % estiment qu'une réglementation plus stricte de l'IA est nécessaire. Les chercheurs ont conclu que les organisations doivent renforcer la gouvernance, la confiance, la littératie et la surveillance à mesure que le déploiement de l'IA s'étend. COMPAiSS a été développé spécifiquement pour combler ce fossé de gouvernance grâce à l'autorisation pré-inférence et à la gouvernance à exécution contrôlée.</p>
       <p>
         <a href="https://kpmg.com/xx/en/our-insights/ai-and-technology/trust-attitudes-and-use-of-ai.html"
@@ -873,78 +812,16 @@ var failState = {
            Lire l'étude mondiale sur la confiance envers l'IA de KPMG et l'Université de Melbourne
         </a>
       </p>
-    </div>
-
-<div class="highlight-block">
-  <a href="/taux-hallucination-ia-2023-2026.html">
-    <strong>Taux d’hallucination dans les systèmes d’IA contemporains (2023–2026), révisé en décembre 2026</strong>
-  </a>
-  <p>Pourquoi la capacité d’un modèle, sa confiance et sa précision aux bancs d’essai ne peuvent fonder l’autorisation institutionnelle de répondre. Toutes les sources ont été revérifiées auprès de leur publication originale.</p>
-</div>
-       
-<div class="highlight-block">
-      <p><strong><a href="/echecs-ia-institutionnels.html">Quand les établissements se trompent avec l'IA - Cinq cas documentés dans l'enseignement supérieur et les environnements réglementés</a></strong></p>
-    </div>
-
-<div class="highlight-block" id="copilot-evidence">
-  <h3>Nouveau rapport de données probantes</h3>
-  <p>Microsoft 365 Copilot fait déjà partie des abonnements Microsoft 365 de nombreux établissements. Un projet pilote du gouvernement britannique a révélé que 22 % des utilisateurs avaient remarqué de l'information inventée; un sondage mené auprès de 279 responsables de la sécurité de Microsoft 365 a révélé que 66 % avaient mis en pause leur déploiement par crainte d'exposition de données; et trois attaques distinctes en l'espace d'environ un an, EchoLeak, une faille de Copilot Studio et SearchLeak, ont réussi à faire fuiter des données par Copilot. Chaque constat est présenté avec sa source et ses limites.</p>
-  <p><strong><a href="/microsoft-365-copilot-residual-concerns-fr.html">Lire Microsoft 365 Copilot : ce que montrent les données probantes &rarr;</a></strong></p>
-</div>
+    </details>
   </div>
 
   <hr>
 
-
-  <div class="content-section" id="accuracy">
-    <h2>Là où la précision n'est pas facultative</h2>
-    <p class="section-intro">Les conséquences d'une information incorrecte ne sont pas théoriques dans ces environnements.</p>
-    <div class="card-grid">
-      <div class="card">
-        <div class="card-icon">&#127979;</div>
-        <h3>Universités</h3>
-        <p>Les universités publient des politiques régissant les admissions, la situation académique, les accommodements, l'aide financière, les exigences de diplôme et les droits des étudiants. Une réponse incorrecte peut mal représenter la politique officielle, mener à des décisions ou appels inappropriés, et créer des problèmes d'équité et de conformité.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">&#127973;</div>
-        <h3>Hôpitaux et soins de santé</h3>
-        <p>Les hôpitaux fonctionnent sous des contraintes cliniques, administratives et réglementaires strictes. Des informations inexactes peuvent mal énoncer les droits ou les procédures des patients, créer une exposition à la conformité et miner la confiance dans la prestation des soins.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">&#127963;</div>
-        <h3>Services gouvernementaux</h3>
-        <p>Les agences publiques fournissent des informations qui affectent les prestations, l'admissibilité, les obligations et l'accès aux services. Des conseils incorrects peuvent retarder ou refuser des services, créer une exposition juridique et éroder la confiance du public.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">&#9878;</div>
-        <h3>Organismes de réglementation professionnelle</h3>
-        <p>Les organisations de réglementation publient les exigences de licence, les procédures disciplinaires et les normes professionnelles. Des conseils inexacts peuvent mal représenter les exigences légales et exposer l'organisation à des contestations juridiques.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">&#127979;</div>
-        <h3>Collèges et polytechniques</h3>
-        <p>Les collèges publient des exigences de programme structurées, des voies de qualification et des normes d'admission. Des informations incorrectes peuvent induire en erreur les futurs étudiants et déclencher des plaintes formelles ou des appels.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">&#127961;</div>
-        <h3>Administrations municipales</h3>
-        <p>Les municipalités publient les procédures de permis, les règlements de zonage et les règles de délivrance de licences. Des conseils incorrects peuvent créer une responsabilité juridique, retarder les services publics et générer des problèmes de responsabilité politique.</p>
-      </div>
-    </div>
-  </div>
-
-  <div style="margin:2rem 0; padding:1.4rem 1.6rem; background:var(--accent-soft); border:1px solid var(--border-accent); border-radius:var(--radius); font-family:system-ui,-apple-system,sans-serif;">
-    <div style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:0.7rem;">Analyse du paysage concurrentiel</div>
-    <p style="font-size:0.95rem;color:var(--text-main);line-height:1.65;margin:0 0 0.9rem;max-width:72ch;">Découvrez en quoi COMPAiSS se distingue de toutes les grandes plateformes d'IA, et pourquoi cette différence est déterminante pour les institutions réglementées.</p>
-    <a href="/le_defi_de_la_generation_en_premier_compaiss.html" style="display:inline-block;padding:0.55rem 1.2rem;background:var(--accent);color:#000;font-weight:700;font-size:0.85rem;border-radius:5px;text-decoration:none;letter-spacing:0.04em;">Lire l'analyse du paysage concurrentiel &rarr;</a>
-  </div>
-     
-  <hr>
-
-
-  <div class="content-section" id="structural-solution">
-    <h2>COMPAiSS : la solution structurelle à l'échec systemique de l'IA</h2>
-    <p class="section-intro">Autorisation avant inférence - pas filtrage après.</p>
+  <div class="content-section" id="architecture">
+    <h2>Comment fonctionne l'architecture</h2>
+    <p class="section-intro">L'autorisation avant l'inférence - et non le filtrage après.</p>
+    <p>COMPAiSS repose sur une architecture d'inférence à exécution contrôlée. Lorsqu'une question est posée, le système détermine d'abord si elle s'inscrit dans la portée définie par l'établissement et si des sources faisant autorité, approuvées par l'établissement, existent pour étayer une réponse. Le modèle d'IA n'est autorisé à fournir une réponse que lorsque ces conditions sont remplies. Si l'autorisation échoue, le modèle de raisonnement institutionnel principal ne s'exécute pas.</p>
+    <p>Lorsqu'une question ne peut pas être étayée, le système ne suppose pas, ne généralise pas, ne comble pas les lacunes et n'improvise pas simplement pour être « utile ». Il redirige l'utilisateur vers l'établissement.</p>
 
     <div style="margin:1.8rem 0 2.2rem;max-width:800px;border-radius:var(--radius);overflow:hidden;">
       <video controls width="100%" style="display:block;" poster="/assets/compaiss_logo-fr.png">
@@ -952,25 +829,55 @@ var failState = {
       </video>
     </div>
 
-    <p>Au lieu de générer une réponse par défaut et de tenter de gérer le risque par la suite, COMPAiSS évalue chaque question pour l'autorisation institutionnelle avant que l'inférence du modèle principal soit permise.</p>
-    <p>Lorsqu'une question est posée, le système détermine d'abord si la question s'inscrit dans la portée définie d'un établissement, si des sources autorisées et approuvées par l'établissement existent pour étayer une réponse, et si produire une réponse serait responsable et défendable. Le modèle d'IA n'est autorisé à fournir une réponse que lorsque ces conditions sont remplies.</p>
-    <p>Cela signifie que COMPAiSS ne s'appuie pas sur des clauses de non-responsabilité, des scores de confiance, le filtrage post-réponse ou la révision humaine pour adapter la conformité après qu'une réponse a déjà été produite. Les questions non étayées ou hors portée sont empêchées de déclencher l'exécution du modèle institutionnel principal dès le départ.</p>
-    <p>Lorsqu'une question est clairement spécifique à l'établissement et que des informations faisant autorité existent dans les sources approuvées, COMPAiSS produit une réponse claire fondée exclusivement sur les sources autorisées de cet établissement - non inférée à partir du vaste univers d'organisations ou de juridictions sans lien. Lorsqu'une question ne peut pas être étayée, le système ne suppose pas, ne généralise pas, ne comble pas les lacunes et n'improvise pas simplement pour être « utile ».</p>
-    <p>En déplaçant la prise de décision en amont de la production de réponses par l'IA, COMPAiSS élimine le besoin de nombreux contrôles correctifs coûteux requis par les systèmes d'IA génératifs par défaut et est conçu pour prévenir une catégorie majeure d'hallucinations institutionnelles non autorisées.</p>
+    <h3 class="sub">Pas un meilleur système RAG. Un type de système différent.</h3>
+    <p>Les systèmes RAG connectent un modèle d'IA aux documents d'un établissement afin qu'il puisse récupérer du contenu pertinent avant de générer une réponse. Il s'agit d'une véritable amélioration par rapport à l'IA généraliste, mais ces systèmes demeurent axés sur la génération d'abord. COMPAiSS pose une question que le RAG classique ne pose pas : l'IA devrait-elle être autorisée à répondre à cela?</p>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; margin:2rem 0;">
+
+  <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius); padding:1.4rem 1.6rem; font-family:system-ui,-apple-system,sans-serif;">
+    <div style="font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--text-muted); font-weight:700; margin-bottom:1rem;">RAG d'entreprise</div>
+    <div style="font-size:0.88rem; color:var(--text-main); line-height:2.2;">
+      Question<br>
+      <span style="color:var(--text-muted);">↓</span><br>
+      Récupérer des informations probables<br>
+      <span style="color:var(--text-muted);">↓</span><br>
+      Générer une réponse<br>
+      <span style="color:var(--text-muted);">↓</span><br>
+      Gérer les erreurs résiduelles après la livraison
+    </div>
   </div>
 
-  <hr>
+  <div style="background:var(--green-soft); border:1px solid rgba(76,175,130,0.3); border-radius:var(--radius); padding:1.4rem 1.6rem; font-family:system-ui,-apple-system,sans-serif;">
+    <div style="font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--green); font-weight:700; margin-bottom:1rem;">COMPAiSS</div>
+    <div style="font-size:0.88rem; color:var(--text-main); line-height:2.2;">
+      Question<br>
+      <span style="color:var(--text-muted);">↓</span><br>
+      Est-ce autorisé? <span style="color:#e05555; font-weight:600;">Si non, arrêt.</span><br>
+      <span style="color:var(--text-muted);">↓</span><br>
+      Découvrir les sources autorisées<br>
+      <span style="color:var(--text-muted);">↓</span><br>
+      Analyser et vérifier le contenu des sources<br>
+      <span style="color:var(--text-muted);">↓</span><br>
+      Données probantes disponibles? <span style="color:#e05555; font-weight:600;">Si non, arrêt.</span><br>
+      <span style="color:var(--text-muted);">↓</span><br>
+      Générer une réponse à partir de données probantes vérifiées
+    </div>
+  </div>
 
+</div>
 
+<p>COMPAiSS récupère efficacement à l'intérieur de sa frontière autorisée, mais là n'est pas la différence déterminante. La différence déterminante, c'est que COMPAiSS détermine si l'inférence devrait se produire du tout, et s'arrête avant la génération lorsqu'elle ne devrait pas. Les systèmes RAG cherchent à améliorer ce que le modèle reçoit. COMPAiSS contrôle si le modèle fonctionne.</p>
 
-  <div class="content-section" id="not-rag-gp-faq">
-    <h2>Ni RAG, ni IA généraliste, ni FAQ</h2>
-    <p class="section-intro">Trois idees recues courantes - et pourquoi l'architecture de COMPAiSS diffère des trois.</p>
+<p>COMPAiSS utilise une recherche moderne pour trouver les données probantes. La différence tient à sa position : elle n'opère qu'à l'intérieur de la liste approuvée. Des règles fixes déterminent ce qui est approuvé, et le modèle de réponse ne peut pas s'exécuter tant qu'un contenu approuvé n'a pas été lu et vérifié. Une erreur de récupération peut rendre une réponse moins complète. Elle ne peut pas introduire une source non approuvée.</p>
 
-<h3 style="color:var(--text-heading);font-size:1.1rem;margin:2rem 0 0.6rem;font-family:system-ui,-apple-system,sans-serif;">Pas de génération augmentée par récupération (RAG)</h3>
+    <div class="highlight-block" id="tested">
+      <p><strong class="soft-strong">Mis à l'épreuve, pas seulement décrit</strong></p>
+      <p>Sur 159 questions d'essai, dans des configurations conçues pour trois universités et un hôpital, 98,7 % des réponses ne contenaient aucune affirmation institutionnelle non autorisée, selon la notation de GPT et de Claude.</p>
+      <p><a href="/beyond-hallucination-fr.html">Lire l'évaluation : Gouvernance de l'IA à autorisation préalable &rarr;</a></p>
+    </div>
 
-<p>Les systèmes RAG connectent un modèle d'IA aux documents d'un établissement afin qu'il puisse récupérer du matériel pertinent avant de générer une réponse. Il s'agit d'une véritable amélioration par rapport à l'IA généraliste, mais ces systèmes demeurent des systèmes axés sur la génération en premier lieu. Et cette distinction est plus importante qu'il n'y paraît.</p>
-
+    <details class="more">
+      <summary>En savoir plus : sept étapes où un système RAG dépend de prédictions de l'IA</summary>
 <p>Entre le moment où un utilisateur soumet une question et le moment où une réponse apparaît, un système RAG moderne exécute une séquence de modèles d'IA. Chaque modèle effectue une inférence probabiliste — estimant le sens, la similarité, la pertinence ou l'importance — et chaque prédiction détermine quelles données probantes parviennent en fin de compte au modèle de langage. Au moment où le grand modèle de langage commence à générer du texte, plusieurs étapes d'inférence pilotées par l'IA ont déjà déterminé quelles informations il verra — et ne verra pas. Il n'y a pas qu'une seule décision d'IA dans ce processus. Il y en a plusieurs.</p>
 
 <table class="comp-table" style="margin:1.8rem 0;">
@@ -1013,128 +920,89 @@ var failState = {
 </table>
 
 <p>La récupération et le reclassement estiment généralement la pertinence, et la pertinence à elle seule n'établit ni l'autorisation institutionnelle ni l'appui à une affirmation précise. Les améliorations apportées aux incorporations, aux algorithmes de récupération ou aux modèles de classement peuvent améliorer des prédictions individuelles, mais elles n'éliminent pas la dépendance fondamentale à l'égard de l'estimation statistique apprise. Au moment où le modèle de langage commence à générer une réponse, plusieurs modèles d'IA ont déjà déterminé quelles données probantes il verra — et ne verra pas. L'architecture demeure donc fondamentalement axée sur la génération en premier lieu : la récupération identifie ce qui est probablement le plus pertinent, et le modèle de langage génère à partir de ces données probantes probabilistes.</p>
-<p>COMPAiSS utilise une recherche moderne pour trouver les données probantes. La différence tient à sa position : elle n'opère qu'à l'intérieur de la liste approuvée. Des règles fixes déterminent ce qui est approuvé, et le modèle de réponse ne peut pas s'exécuter tant qu'un contenu approuvé n'a pas été lu et vérifié. Une erreur de récupération peut rendre une réponse moins complète. Elle ne peut pas introduire une source non approuvée.</p>
-<p>Les évaluations indépendantes des principaux systèmes juridiques d'entreprise et de génération augmentée par récupération continuent de documenter des erreurs résiduelles d'hallucination et d'exactitude, malgré des architectures de récupération sophistiquées. Il ne s'agit pas de défaillances d'implémentation. Ce sont des conséquences prévisibles d'une architecture axée sur la génération en premier lieu, fonctionnant sous incertitude de récupération.</p>
+    </details>
 
-<div class="highlight-block">
-  <p style="font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:0.8rem;font-family:system-ui,-apple-system,sans-serif;">Données probantes à l'appui</p>
-  <p>Une évaluation préenregistrée et évaluée par les pairs d'outils de recherche juridique par IA de LexisNexis et de Thomson Reuters, fondés sur la récupération et présentés comme éliminant ou évitant l'hallucination, a révélé des taux d'erreur allant de plus de 17 pour cent à plus de 34 pour cent. Même lorsqu'ils résument un document qui leur est fourni, les modèles de pointe actuels ont produit du contenu non appuyé dans environ 6 à 14 pour cent des résumés selon le classement Vectara de novembre 2026. Les références complètes sont disponibles dans le <a href="/taux-hallucination-ia-2023-2026.html">rapport Taux d'hallucination dans les systèmes d'IA contemporains</a>.</p>
-</div>
-
-<p>COMPAiSS n'est pas un meilleur système RAG. C'est un type de système différent, qui pose une question que le RAG classique ne pose pas : l'IA devrait-elle être autorisée à répondre à cela?</p>
-
-<div style="display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; margin:2rem 0;">
-
-  <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:var(--radius); padding:1.4rem 1.6rem; font-family:system-ui,-apple-system,sans-serif;">
-    <div style="font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--text-muted); font-weight:700; margin-bottom:1rem;">RAG d'entreprise</div>
-    <div style="font-size:0.88rem; color:var(--text-main); line-height:2.2;">
-      Question<br>
-      <span style="color:var(--text-muted);">↓</span><br>
-      Récupérer des informations probables<br>
-      <span style="color:var(--text-muted);">↓</span><br>
-      Générer une réponse<br>
-      <span style="color:var(--text-muted);">↓</span><br>
-      Gérer les erreurs résiduelles après la livraison
-    </div>
-  </div>
-
-  <div style="background:var(--green-soft); border:1px solid rgba(76,175,130,0.3); border-radius:var(--radius); padding:1.4rem 1.6rem; font-family:system-ui,-apple-system,sans-serif;">
-    <div style="font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--green); font-weight:700; margin-bottom:1rem;">COMPAiSS</div>
-    <div style="font-size:0.88rem; color:var(--text-main); line-height:2.2;">
-      Question<br>
-      <span style="color:var(--text-muted);">↓</span><br>
-      Est-ce autorisé? <span style="color:#e05555; font-weight:600;">Si non, arrêt.</span><br>
-      <span style="color:var(--text-muted);">↓</span><br>
-      Découvrir les sources autorisées<br>
-      <span style="color:var(--text-muted);">↓</span><br>
-      Analyser et vérifier le contenu des sources<br>
-      <span style="color:var(--text-muted);">↓</span><br>
-      Données probantes disponibles? <span style="color:#e05555; font-weight:600;">Si non, arrêt.</span><br>
-      <span style="color:var(--text-muted);">↓</span><br>
-      Générer une réponse à partir de données probantes vérifiées
-    </div>
-  </div>
-
-</div>
-
-<p>COMPAiSS récupère efficacement à l'intérieur de sa frontière autorisée, mais là n'est pas la différence déterminante. La différence déterminante, c'est que COMPAiSS détermine si l'inférence devrait se produire du tout, et s'arrête avant la génération lorsqu'elle ne devrait pas. Les systèmes RAG cherchent à améliorer ce que le modèle reçoit. COMPAiSS contrôle si le modèle fonctionne.</p>
-
- <div class="highlight-block" style="margin-top:2rem;">
-  <p style="margin:0 0 0.45rem;font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);font-weight:700;font-family:system-ui,-apple-system,sans-serif;">
-    Nouveau document technique
-  </p>
-
-  <p style="margin:0 0 0.8rem;font-size:1rem;color:var(--text-heading);line-height:1.55;max-width:none;">
-    <strong>Gouvernance de l'IA à autorisation préalable : un cadre intersectoriel et une évaluation empirique des systèmes d'IA institutionnels</strong>
-  </p>
-
-  <p style="margin:0 0 0.9rem;font-size:0.93rem;color:var(--text-main);line-height:1.65;max-width:none;">
-    Ce document présente l'argument architectural complet qui sous-tend COMPAiSS. Il propose une taxonomie formelle des défaillances de connaissance, de gouvernance et d'exécution de l'IA; définit des invariants déterministes d'autorisation préalable à l'inférence; distingue les garanties architecturales des performances mesurées; et présente les résultats d'évaluations empiriques de gouvernance menées dans plusieurs déploiements réglementés en milieu universitaire et hospitalier.
-  </p>
-
-  <p style="margin:0;">
-    <a href="/beyond-hallucination-fr.html">
-      Lire <strong>Gouvernance de l'IA à autorisation préalable</strong> &rarr;
-    </a>
-  </p>
-</div>         
-       
-       <h3 style="color:var(--text-heading);font-size:1.1rem;margin:2rem 0 0.6rem;font-family:system-ui,-apple-system,sans-serif;">Pas un système d'IA généraliste</h3>
-    <p>Les systèmes d'IA généralistes sont conçus pour répondre à des questions sur n'importe quoi. Leur valeur réside dans la portée - la capacité de se déplacer librement entre domaines, établissements et juridictions sans frontières prédéfinies. COMPAiSS est intentionnellement construit pour la spécificité institutionnelle. Son but n'est pas d'approximer une réponse à partir de connaissances générales, mais de refléter uniquement ce qu'un établissement particulier a effectivement autorisé comme sa position officielle, sa politique ou ses directives - et seulement alors de permettre à l'IA de répondre à la question.</p>
-    <p>En bref : l'IA généraliste optimise le nombre de questions auxquelles elle peut répondre. COMPAiSS optimise le moment où il est approprié de répondre à des questions sur votre établissement - et quand ce ne l'est pas.</p>
-
-    <h3 style="color:var(--text-heading);font-size:1.1rem;margin:2rem 0 0.6rem;font-family:system-ui,-apple-system,sans-serif;">Pas un robot FAQ ou un chatbot scripté</h3>
-    <p>Les systèmes FAQ sont construits autour de questions prédéfinies et de réponses fixes, obligeant les utilisateurs à formuler leurs questions dans ces limites. Ils s'effondrent lorsque les questions dépassent ces limites ou nécessitent un contexte, un jugement ou une interprétation des règles institutionnelles. COMPAiSS ne s'appuie pas sur des scripts. Chaque question est évaluée selon ses propres termes, en s'appuyant sur les informations institutionnelles pertinentes pour fournir des réponses claires, détaillées et nuancées correspondant à ce que les utilisateurs recherchent réellement.</p>
-  </div>
-
-  <hr>
-
-
-  <div class="content-section" id="cost-savings">
-    <h2>Économies par conception</h2>
-    <p class="section-intro">D'où vient la différence de coût.</p>
-    <p>Comme la barrière tranche avant l'exécution du modèle de génération des réponses, les questions hors de la portée de l'établissement n'entraînent pas le coût de génération d'une réponse, et la gouvernance ne repose pas sur une vaste couche de filtrage après coup. Un scénario de coûts illustratif est présenté dans le document Économies par conception ci-dessous; ses chiffres sont en cours de rapprochement avec l'architecture déployée avant qu'un montant d'économies soit indiqué ici.</p>
-    <p>Les questions qui débordent de la portée de l'établissement ne reçoivent jamais de réponse comme s'il s'agissait de questions institutionnelles. Chaque établissement choisit comment elles sont traitées. Avec une redirection stricte, le modèle principal ne s'exécute pas du tout : l'utilisateur reçoit un court message indiquant que la question ne concerne pas l'établissement, sans frais de génération de réponse. Avec une redirection souple, le modèle s'exécute uniquement pour relier la question aux pages institutionnelles pertinentes. À la question « Pourquoi le ciel est-il bleu? », par exemple, il n'explique pas la physique; il dirige l'utilisateur vers les pages de la Faculté des sciences et des départements concernés.</p>
-<p>La fréquence de ces situations dépend du déploiement. Les services ciblés, comme un bureau du registraire universitaire, reçoivent généralement surtout des questions pertinentes, tandis que les services publics plus larges en reçoivent davantage qui débordent de leur portée.</p>    
-       <p>Un coût inférieur n'implique pas une précision inférieure. Une réponse qui n'est jamais générée ne peut contenir de fabrication : bloquer les questions non autorisées avant l'exécution du modèle de réponse supprime donc cette voie d'erreur - comme propriété architecturale plutôt que comme filtre en aval.</p>
     <div class="highlight-block">
-      <p><strong><a href="/assets/economies_de_couts_par_conception_styled.pdf">Economies par conception - Analyse comparative des coûts (PDF)</a></strong></p>
+      <p>L'affirmation précise : COMPAiSS est conçu pour exclure les hallucinations liées à la violation de portée, sous réserve de l'intégrité de la liste verte et de la configuration de la barrière, et réduit considérablement les risques de qualité de génération dans la portée autorisée, grâce à une analyse structurée et à des contextes d'inférence strictement délimités.</p>
+      <p style="margin-top: 0.8rem;"><a href="/assets/compaiss_vs_rag_tables_1_2-v2-fr.pdf">Tableau comparatif (PDF)</a> &middot; <a href="/assets/figure1_rag_standard_fr-v2.pdf">Figure 1 : RAG standard (PDF)</a> &middot; <a href="/assets/figure2_compass_controlee_fr-v2.pdf">Figure 2 : COMPAiSS (PDF)</a></p>
+    </div>
+
+    <img src="/assets/compaiss_executive_comparison_fr.png" alt="Comparaison de l'architecture COMPAiSS : inférence à exécution contrôlée versus IA générative par défaut" role="img" style="max-width: 100%; height: auto; display: block; margin: 2.5rem auto; border-radius: 8px;">
+
+    <h3 class="sub">Ni une IA généraliste, ni un robot FAQ</h3>
+    <p>L'IA généraliste cherche à répondre au plus grand nombre de questions possible. COMPAiSS détermine quand il est approprié de répondre au sujet de votre établissement - et quand ce ne l'est pas.</p>
+    <p>Les assistants d'entreprise comme Microsoft 365 Copilot effectuent leurs recherches dans tout l'environnement numérique d'une organisation, ce qui peut inclure des brouillons périmés, des messages informels ou des documents de services sans rapport. COMPAiSS travaille uniquement à partir des sources approuvées par l'établissement.</p>
+    <p>Les robots FAQ reposent sur des questions prédéfinies et des réponses fixes. COMPAiSS ne s'appuie pas sur des scripts. Chaque question est évaluée pour elle-même, à partir de l'information institutionnelle pertinente, afin de fournir des réponses claires, détaillées et nuancées.</p>
+    <p><a href="/le_defi_de_la_generation_en_premier_compaiss.html">Voir en quoi COMPAiSS se distingue des grandes plateformes d'IA &rarr;</a></p>
+  </div>
+
+  <hr>
+
+  <div class="content-section" id="accuracy">
+    <h2>Là où la précision n'est pas facultative</h2>
+    <p class="section-intro">Les conséquences d'une information incorrecte ne sont pas théoriques dans ces environnements.</p>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">&#127979;</div>
+        <h3>Universités</h3>
+        <p>Une réponse incorrecte sur les admissions, le classement académique, les accommodements, l'aide financière ou les exigences de diplôme peut déformer la politique officielle et mener à des décisions inappropriées ou à des appels.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#127973;</div>
+        <h3>Hôpitaux et soins de santé</h3>
+        <p>De l'information inexacte peut déformer les droits des patients ou les procédures, exposer l'établissement à des problèmes de conformité et miner la confiance dans la prestation des soins.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#127963;</div>
+        <h3>Services gouvernementaux</h3>
+        <p>Des renseignements incorrects sur les prestations, l'admissibilité ou les obligations peuvent retarder ou entraîner le refus de services, créer un risque juridique et éroder la confiance du public.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#9878;</div>
+        <h3>Organismes de réglementation professionnelle</h3>
+        <p>Des renseignements inexacts sur les permis d'exercice, la discipline ou les normes professionnelles peuvent déformer les exigences légales et exposer l'organisme à des contestations juridiques.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#127979;</div>
+        <h3>Collèges et polytechniques</h3>
+        <p>Des renseignements incorrects sur les programmes, les titres de compétences ou les admissions peuvent induire en erreur les futurs étudiants et entraîner des plaintes officielles ou des appels.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#127961;</div>
+        <h3>Administrations municipales</h3>
+        <p>Des renseignements incorrects sur les permis, le zonage ou les licences peuvent engager la responsabilité juridique, retarder les services publics et soulever des enjeux de responsabilité politique.</p>
+      </div>
     </div>
   </div>
 
+
   <hr>
 
+  <div class="content-section" id="procurement">
+    <h2>Conçu pour l'approvisionnement, la responsabilité et le contrôle</h2>
+    <p class="section-intro">Auditable, délimité et conforme aux obligations fiduciaires.</p>
 
-  <div class="content-section" id="enterprise-contrast">
-    <h2>Le contraste avec les assistants IA d'entreprise</h2>
-    <p class="section-intro">Une différence structurelle, pas superficielle.</p>
-    <p>Des systèmes comme Microsoft 365 Copilot sont conçus pour opérer dans l'ensemble de l'environnement numérique d'une organisation : courriels, documents, conversations Teams, référentiels SharePoint et données de calendrier. Lorsqu'un utilisateur multilingue soumet une question, le système traduit cette requête puis récupère dans tout le contenu indexé - ce qui peut inclure des brouillons de politique obsolètes, des communications informelles ou des documents de départements sans rapport qui contiennent des mots-clés correspondants. <a href="#copilot-evidence">Les données probantes résumées ci-dessus</a> documentent ce schéma spécifiquement pour Microsoft 365 Copilot; le constat architectural, lui, se généralise.</p>    <p>Ce n'est pas un échec de configuration. C'est une conséquence architecturale de la conception d'un système pour la portée dans l'ensemble du corpus organisationnel plutôt que pour l'autorité dans une portée institutionnelle définie.</p>
-    <p>COMPAiSS sépare entièrement ces fonctions. La traduction normalise la question dans une langue de travail. L'autorisation détermine si l'établissement dispose de matériaux approuvés pour soutenir une réponse. L'inférence ne se produit que si les deux conditions sont satisfaites, en s'appuyant exclusivement sur des sources approuvées par l'établissement.</p>
-    <p>Cela signifie qu'un étudiant posant une question sur sa situation académique en mandarin, en français ou en arabe reçoit la même réponse institutionnellement autorisée qu'un étudiant posant la question en anglais - pas une approximation faussée par des artefacts de traduction ou du bruit du corpus. Pour les établissements ayant l'obligation de servir équitablement des populations multilingues, cette distinction n'est pas accessoire. C'est la différence entre un système cohérent par architecture et un système cohérent seulement lorsque les conditions s'alignent par hasard.</p>
+    <h3 class="sub">Prêt pour un examen officiel</h3>
+    <p>Les établissements réglementés ont besoin de systèmes d'IA qu'ils peuvent documenter, défendre et soumettre à un examen officiel. Parce que les décisions d'autorisation sont déterministes et se produisent avant l'inférence, chaque interaction suit un parcours de gouvernance documenté et reproductible. Les responsables de l'approvisionnement, les comités d'audit, les conseillers juridiques et les comités d'éthique peuvent voir comment les réponses non autorisées ou hors portée sont prévenues, et pas seulement gérées.</p>
+
+    <h3 class="sub" id="accountability">Visibilité et contrôle sur chaque réponse</h3>
+    <p>L'établissement décide quelles sources font autorité. Des audits réguliers de la liste verte vérifient que chaque source approuvée est active, à jour et correctement indexée. Et parce que COMPAiSS met en évidence les questions que les utilisateurs posent réellement, les établissements peuvent voir où le contenu publié est manquant, ambigu ou à réviser.</p>
+    <p>Comme tout système d'information, COMPAiSS reflète les documents qu'il est autorisé à utiliser. Si une page officielle est périmée, cette limite vaut également pour tout système d'IA, tout outil de recherche ou tout processus humain qui s'y fie. COMPAiSS rend ces lacunes explicites et corrigeables. <a href="/deploiement-et-adequation-institutionnelle.html#greenlist-control">Comment fonctionne l'audit des sources &rarr;</a></p>
+
+    <h3 class="sub" id="translations">La même réponse autorisée dans toutes les langues</h3>
+    <p>COMPAiSS sépare la langue du sens. Une question posée dans une autre langue est d'abord traduite en anglais, une étape qui ne récupère pas de documents, n'interprète pas de politique et ne génère pas de réponse. La portée et l'autorisation sont ensuite vérifiées de la même façon pour tous, et la réponse est fournie dans la langue de l'utilisateur. Un étudiant qui pose une question sur son classement académique en mandarin, en français ou en arabe reçoit la même réponse institutionnellement autorisée qu'un étudiant qui la pose en anglais.</p>
+
+    <h3 class="sub" id="cost-savings">Des coûts réduits par conception</h3>
+    <p>Comme la barrière tranche avant l'exécution du modèle de génération des réponses, les questions hors de la portée de l'établissement n'entraînent pas le coût de génération d'une réponse institutionnelle, et la gouvernance ne repose pas sur une vaste couche de filtrage après coup. Chaque établissement choisit comment ces questions sont traitées : une redirection stricte, où le modèle principal ne s'exécute pas du tout, ou une redirection souple, où il s'exécute uniquement pour diriger l'utilisateur vers les pages institutionnelles pertinentes.</p>
+    <p>Un coût inférieur n'implique pas une précision inférieure. Une réponse qui n'est jamais générée ne peut contenir de fabrication. Les estimations de planification et leurs hypothèses sont présentées dans <a href="/assets/economies_de_couts_par_conception_styled.pdf">Économies par conception (PDF)</a>.</p>
   </div>
 
   <hr>
 
-
-  <div class="content-section" id="translations">
-    <h2>Maintenir la cohérence du sens entre les traductions</h2>
-    <p class="section-intro">Séparer la langue du sens au niveau architectural.</p>
-    <p>Les systèmes d'IA grand public traduisent souvent la question d'un utilisateur dans le cadre de leur recherche d'informations. Dans de nombreux systèmes basés sur le RAG, cette étape de traduction est entrelacée avec la récupération et le raisonnement. En conséquence, de petites différences de formulation peuvent influencer les documents récupérés, la façon dont les passages sont interprétés et ce que le système finit par mettre en valeur dans sa réponse.</p>
-    <p>COMPAiSS évite ce problème en séparant la langue du sens au niveau architectural. Lorsqu'une question est soumise dans une langue non anglaise, elle est d'abord traduite en anglais comme étape de prétraitement en dehors du cadre d'autorisation institutionnelle. La traduction ne récupère pas de documents, n'interprète pas de politique, n'applique pas de règles institutionnelles et ne génère pas de réponses.</p>
-    <p>Une fois traduite, la question est évaluée pour la portée institutionnelle et l'autorisation avant tout raisonnement institutionnel principal. La réponse est fournie dans la langue de l'utilisateur.</p>
-    <p>En fixant le sens, la portée et l'autorisation avant la génération, COMPAiSS empêche la dérive d'interprétation et l'incohérence interlinguistique courantes dans les systèmes basés sur le RAG - garantissant que les réponses institutionnelles restent précises, faisant autorité et cohérentes quelle que soit la langue.</p>
-  </div>
-
-  <hr>
-
-
-<div class="content-section" id="consulting-firms">
+  <div class="content-section" id="consulting-firms">
     <h2>Pour les cabinets-conseils et les intégrateurs de systèmes</h2>
-    <p class="section-intro">Une option architecturale différente pour une catégorie différente de problèmes.</p>
-    <p>Les cabinets-conseils accompagnent de plus en plus d'organisations évoluant dans des secteurs réglementés où l'architecture générative traditionnelle crée davantage de risques de gouvernance qu'elle n'en résout. COMPAiSS propose à ces organisations une approche architecturale fondamentalement différente.</p>
-    <p>Au lieu d'améliorer la recherche d'information ou de tenter de réduire les hallucinations une fois la production de la réponse amorcée, COMPAiSS détermine d'abord si l'IA doit être autorisée à produire des réponses institutionnelles. Pour les organisations dont la priorité est de produire des réponses faisant autorité et conformes aux sources approuvées par l'établissement, plutôt que d'explorer un vaste patrimoine informationnel, l'inférence à exécution contrôlée constitue une approche structurellement différente et plus facile à défendre sur le plan de la gouvernance.</p>
-    <p>Les architectures RAG demeurent bien adaptées lorsque l'objectif consiste à explorer un vaste ensemble de connaissances organisationnelles, par exemple les courriels, les documents ou les dépôts internes. Toutefois, de nombreuses organisations réglementées poursuivent un objectif différent. Il ne s'agit pas d'interroger le corpus le plus vaste possible, mais de garantir que les réponses proviennent exclusivement de sources approuvées par l'établissement et que les questions non autorisées ne déclenchent jamais la production de réponses institutionnelles par l'IA. Il s'agit d'une exigence de gouvernance. Le RAG améliore la recherche d'information afin d'alimenter la production de réponses. COMPAiSS détermine plutôt si cette production doit avoir lieu. Ces deux approches répondent à des problèmes fondamentalement différents.</p>
-    <p>COMPAiSS ne se distingue pas par sa capacité à récupérer davantage d'information. Il se distingue par sa capacité à réduire les situations dans lesquelles l'IA est autorisée à générer de l'information institutionnelle.</p>
+    <p class="section-intro">Une option architecturale différente pour les clients réglementés.</p>
+    <p>Les architectures RAG demeurent bien adaptées lorsque l'objectif consiste à explorer un vaste ensemble de connaissances : courriels, documents et dépôts internes. De nombreux clients réglementés ont une exigence différente. Les réponses doivent provenir exclusivement de sources approuvées par l'établissement, et les questions non autorisées ne doivent jamais déclencher de réponse institutionnelle.</p>
     <p>Pour les cabinets-conseils, cela représente une véritable occasion d'offrir à leurs clients une solution architecturale différente plutôt qu'une nouvelle optimisation d'un modèle génératif traditionnel. COMPAiSS permet de réduire la complexité de l'infrastructure, d'accélérer les déploiements et de renforcer la gouvernance institutionnelle, tout en offrant une approche vérifiable, clairement délimitée et défendable dans les processus d'approvisionnement et les examens réglementaires.</p>
     <p><em>L'architecture de COMPAiSS fait actuellement l'objet de demandes de brevet en cours d'examen au Canada et aux États-Unis.</em></p>
     <div class="highlight-block">
@@ -1144,119 +1012,35 @@ var failState = {
 
   <hr>
 
-
-  <div class="content-section" id="procurement">
-    <h2>Conçu pour l'approvisionnement institutionnel et l'examen de gouvernance</h2>
-    <p class="section-intro">Auditable, délimité et aligne sur les obligations fiduciaires.</p>
-    <p>Les établissements réglementés n'ont pas seulement besoin de systèmes d'IA qui fonctionnent bien - ils ont besoin de systèmes d'IA qu'ils peuvent documenter, défendre et soumettre à un examen formel. Les agents d'approvisionnement, les comités d'audit, les conseillers juridiques et les panels d'examen gouvernementaux exigent de plus en plus que les établissements démontrent non seulement qu'un système d'IA produit de bons résultats, mais que son architecture de gouvernance est auditable, délimitée et alignée sur les obligations fiduciaires.</p>
-    <p>COMPAiSS est conçu avec cette exigence en tête. Parce que les décisions d'autorisation sont déterministes et se produisent avant l'inférence, chaque interaction suit un chemin de gouvernance documenté et reproductible. L'établissement contrôle quelles sources font autorité. L'établissement définit la frontière de portée. Le système applique les deux de façon structurelle, et non probabiliste.</p>
-    <p>Cela rend COMPAiSS directement compatible avec les exigences de documentation des panels de gouvernance de l'IA, des processus d'examen éthique institutionnels et des cadres d'approvisionnement gouvernementaux - y compris ceux qui exigent que les établissements démontrent comment les réponses d'IA non autorisées ou hors portée sont prévenues, pas seulement gérées.</p>
-  </div>
-
-  <hr>
-
-
-  <div class="content-section" id="accountability">
-    <h2>Responsabilité et contrôle institutionnels</h2>
-    <p class="section-intro">Visibilité et contrôle sur chaque réponse médiée par l'IA.</p>
-    <p>Au-delà de la prévention des erreurs générées par l'IA, COMPAiSS a des implications directes pour la responsabilité institutionnelle et la gouvernance du contenu. Lorsque les établissements fournissent des informations, ils promettent implicitement qu'elles sont précises, faisant autorité et fiables. COMPAiSS étend cette même norme aux réponses médiées par l'IA en veillant à ce que les réponses institutionnelles principales soient fondées sur des sources approuvées par l'établissement.</p>
-    <p>COMPAiSS soutient également la qualité continue du contenu des sources institutionnelles de deux façons concrètes. Les audits réguliers de la liste verte vérifient que chaque source approuvée est active, actuelle et correctement indexée - identifiant les liens brisés, les pages obsolètes et les chaînes de redirection avant qu'elles n'affectent les réponses. Et parce que COMPAiSS met en évidence les questions que les utilisateurs posent réellement, les établissements obtiennent un signal continu sur l'endroit où le contenu publié est manquant, ambigu ou nécessite une révision. Le système ne reflète pas seulement le contenu institutionnel - il aide les établissements à garder ce contenu faisant autorité.</p>
-    <p>Il est important de noter que COMPAiSS, comme tout système d'information, reflète les matériaux faisant autorité qu'il est autorisé à utiliser. Si un lien institutionnel autorisé, une page Web, un document de politique ou des directives officielles sont obsolètes ou nécessitent une révision, cette limitation s'applique également à tout système d'IA, outil de recherche ou processus humain s'appuyant sur la même source. COMPAiSS ne réinterprète pas et ne complète pas le contenu institutionnel ; il reflète ce que l'établissement lui-même a autorisé.</p>
-    <p>La différence réside dans la visibilité et le contrôle. En limitant les réponses aux sources approuvées par l'établissement et en empêchant l'inférence non étayée, COMPAiSS rend les lacunes ou incohérences explicites et corrigeables plutôt que de les masquer par des réponses généralisées ou spéculatives.</p>
-    <div class="highlight-block">
-      <p><strong>Les établissements réglementés méritent des systèmes d'IA qui respectent leurs obligations - pas ceux qui les contournent pour être « utiles ». COMPAiSS est conçu pour les environnements institutionnels où la précision, l'autorité et la gouvernance sont non négociables.</strong></p>
-      <p>Lorsque les sources institutionnelles sont incomplètes ou obsolètes, COMPAiSS le reflète honnêtement plutôt que de fabriquer une réponse. Et parce que le système met en évidence ce que les utilisateurs demandent, les établissements peuvent identifier et corriger systématiquement les lacunes de contenu - fermant la boucle entre les performances de l'IA et la qualité de l'information institutionnelle. Des détails complets sur l'audit de la liste verte et la maintenance des sources sont disponibles dans la section <a href="/deploiement-et-adequation-institutionnelle.html#greenlist-control">Contrôle de la liste verte et audit des sources</a>.
-  </div>
-
-  <hr>
-
-
   <div class="content-section" id="explore">
-    <h2>Explorer cette architecture</h2>
-    <p class="section-intro">Démonstrations, projets pilotes à l'étude et un déploiement en cours dans des établissements canadiens.</p>
-    <p>Des démonstrations de COMPAiSS, construites à partir des pages Web publiques des établissements, sont offertes pour l'Université Dalhousie, l'Université McGill, l'Université de Calgary, l'Université de Victoria, l'Université de Toronto, University Canada West, l'Université métropolitaine de Toronto, le Centre universitaire de santé McGill et Service Canada. COMPAiSS est en cours de déploiement à l'Université Dalhousie, et des projets pilotes sont à l'étude à l'Université McGill, à l'Université de Calgary et à l'Université de Victoria. Service Canada, University Canada West et l'Université métropolitaine de Toronto ont testé leurs démonstrations.</p>
-    <p>Un environnement de démonstration de service public à l'échelle fédérale a également été développé pour démontrer l'inférence à exécution contrôlée dans des contextes de services aux citoyens à volume élevé, reflétant des environnements organisationnels qui gèrent des dizaines de millions d'interactions citoyennes annuellement par téléphone, en personne et par voie numérique.</p>
-    <p>Le système a été façonné par une expérience directe de gouvernance institutionnelle et est actuellement évalué dans les domaines des services aux étudiants et du registrariat ou la précision des politiques et l'autorité institutionnelle sont essentielles.</p>
-<p><strong>Pour une évaluation institutionnelle ou des demandes de partenariat technologique :</strong> <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a></p>
+    <h2>Qui est derrière COMPAiSS</h2>
+    <p class="section-intro">Façonné par une expérience directe de la gouvernance institutionnelle.</p>
+    <p>COMPAiSS a été fondé par <strong class="soft-strong">Frank P. Harvey, Ph. D.</strong>, professeur de relations internationales à l'Université Dalhousie. Il y a notamment occupé les fonctions de recteur et vice-chancelier par intérim, de vice-recteur aux études et de doyen de la Faculté des arts et des sciences sociales. <a href="/a-propos.html">À propos de COMPAiSS et de son fondateur &rarr;</a></p>
+    <p>Des démonstrations construites à partir des pages Web publiques des établissements sont offertes pour l'Université Dalhousie, l'Université McGill, l'Université de Calgary, l'Université de Victoria, l'Université de Toronto, University Canada West, l'Université métropolitaine de Toronto, le Centre universitaire de santé McGill et Service Canada. Service Canada, University Canada West et l'Université métropolitaine de Toronto ont testé leurs démonstrations.</p>
+    <p><strong>Pour une évaluation institutionnelle ou des demandes de partenariat technologique :</strong> <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a></p>
+  </div>
 
   <hr>
 
-
-<section class="section">
-  <div style="background:rgba(240,196,76,0.08); border:1px solid rgba(240,196,76,0.35); border-radius:12px; padding:1.8rem 2rem; margin:2.5rem 0;">
-
-    <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.14em; color:#f0c44c; font-family:system-ui,sans-serif; margin-bottom:0.7rem;">
-      Recherche en vedette
-    </div>
-
-    <h2 style="margin-top:0; margin-bottom:0.8rem;">
-      L’IA institutionnelle axée sur l’autorisation : alignement avec la gouvernance et cadre d’évaluation proposé
-    </h2>
-
-    <p>
-      Ce document propose que les systèmes d’IA déployés dans des environnements institutionnels réglementés requièrent une méthodologie d’évaluation élargie, consciente de la gouvernance, dans laquelle la fidélité à l’autorisation, la préservation de la gouvernance et la traçabilité des preuves sont traitées comme des critères de premier ordre aux côtés des métriques de performance traditionnelles.
-    </p>
-
-    <p>
-      Il présente un cadre d’évaluation proposé pour l’IA institutionnelle et compare une architecture axée sur l’autorisation aux architectures conventionnelles de génération en premier afin d’examiner leur alignement avec les principes émergents de gouvernance de l’IA au Canada et dans l’Union européenne.
-    </p>
-
-    <p style="margin-bottom:0;">
-      <a href="/compaiss-comparaison-reglementaire.html">
-        Lire <strong>L’IA institutionnelle axée sur l’autorisation : alignement avec la gouvernance et cadre d’évaluation proposé</strong> →
-      </a>
-    </p>
-
-  </div>
-</section>
-     
   <div class="content-section" id="technical-docs">
-    <h2>Documentation technique et lectures complémentaires</h2>
-    <p class="section-intro">Livres blancs, documents d'architecture, analyses de coûts, évaluations comparatives et matériaux de gouvernance pour l'évaluation institutionnelle.</p>
-<ul class="doc-list">
-         <li>
-  <a href="/microsoft-365-copilot-residual-concerns-fr.html">
-    Microsoft 365 Copilot : ce que montrent les données probantes à ce jour
-  </a>
-  — Résumé en langage clair destiné aux établissements d'enseignement supérieur, de gouvernement et de santé qui évaluent Microsoft 365 Copilot : taux d'hallucination documentés, risques de partage excessif d'information et incidents de sécurité divulgués, chacun rattaché à sa source et à ses limites.
-</li>
-
-         <li>
-  <a href="/beyond-hallucination-fr.html">
-    Gouvernance de l'IA à autorisation préalable : un cadre intersectoriel et une évaluation empirique des systèmes d'IA institutionnels
-  </a>
-  — Document de position architecturale complet présentant le modèle de génération à exécution contrôlée, une taxonomie formelle des défaillances de gouvernance, un cadre déterministe d'autorisation, les invariants architecturaux, le modèle d'exécution faisant l'objet de demandes de brevet et les résultats d'évaluations empiriques menées dans plusieurs déploiements institutionnels réglementés.
-</li>
-
-<li>
-  <a href="/le_defi_de_la_generation_en_premier_compaiss.html">
-    La question de la preuve institutionnelle dans l’IA d’entreprise — Analyse du paysage concurrentiel
-  </a>
-  — Compare COMPAiSS aux principales plateformes d’IA d’entreprise, aux systèmes RAG sensibles aux autorisations, à la gouvernance des agents, à la gouvernance des données, à l’admission des charges de travail, à la gestion de l’exécution, à l’IA souveraine et à la recherche de connaissances d’entreprise, en montrant comment différents systèmes gouvernent différents objets et où COMPAiSS se situe dans le paysage plus large de la gouvernance de l’IA.
-</li>
-
-      <li><a href="/la-voie-moins-empruntee.html">La voie moins empruntée - Repenser les coûts, la sécurité et la confiance liés à l'IA générative dans les environnements réglementés</a> - Approfondit les arguments structurels et les coûts associés aux mécanismes de contrôle post-générationnels.</li>
-      <li><a href="/sortir-de-la-matrice.html">Sortir de la matrice - Une nouvelle opportunité pour les cabinets-conseils en IA avec des clients d'industries réglementées</a> - Livre blanc destiné aux cabinets-conseils, présentant l'argument empirique en faveur de l'inférence à exécution contrôlée comme alternative architecturale aux systèmes d'IA génératifs par défaut, avec des démonstrations pour Service Canada, l'Université Dalhousie et l'Université McGill.</li>
-      <li><strong><a href="/assets/compaiss_livre_blanc_v5.pdf">Inférence à exécution conditionnelle : une solution architecturale aux hallucinations de l'IA en contexte institutionnel réglementé</a></strong> - Livre blanc de Frank P. Harvey, Ph. D. Décrit l'architecture, l'art antérieur, les performances empiriques et l'application aux environnements réglementés.</li>
-<li><a href="/assets/compaiss_positionnement_institutionnel_styled.pdf">IA institutionnelle à autorisation contrôlée dans les environnements réglementés</a> - Expose l'argument structurel sous-tendant COMPAiSS ainsi que les limites des systèmes d'IA génératifs par défaut.</li>
-
-<li><a href="/assets/rapport_final-hallucinations_par_conception-fr.pdf">Hallucinations par conception - Une évaluation intermodèles de la manière dont les grands cabinets de conseil en IA conseillent leurs clients pour gérer les erreurs de l'IA générative</a> - Analyse exploratoire compilée à partir de réponses de modèles d'IA à des questions rédigées par COMPAiSS; il ne s'agit pas d'un examen indépendant par des experts.</li>
-
-<li>
-  <strong>
-    <a href="/recherche-et-publications.html">
-      Bibliothèque complète de recherche et de publications COMPAiSS
-    </a>
-  </strong>
-  — Consultez l’ensemble des travaux de recherche, livres blancs, analyses architecturales, rapports d’évaluation, études sur la gouvernance et la réglementation, comparaisons avec les architectures RAG, figures techniques et publications de COMPAiSS en français et en anglais.
-</li>
-
-</ul>
+    <h2>Recherche et documentation</h2>
+    <p class="section-intro">Pour l'évaluation institutionnelle et l'examen technique.</p>
+    <ul class="doc-list">
+      <li><a href="/beyond-hallucination-fr.html">Gouvernance de l'IA à autorisation préalable : un cadre intersectoriel et une évaluation empirique</a> - L'argument architectural complet, avec les résultats d'évaluation.</li>
+      <li><a href="/compaiss-comparaison-reglementaire.html">L'IA institutionnelle axée sur l'autorisation : alignement avec la gouvernance et cadre d'évaluation proposé</a> - Alignement avec les cadres de gouvernance de l'IA au Canada et dans l'Union européenne.</li>
+      <li><a href="/microsoft-365-copilot-residual-concerns-fr.html">Microsoft 365 Copilot : ce que montrent les données probantes à ce jour</a> - Chaque constat avec sa source et ses limites.</li>
+      <li><a href="/le_defi_de_la_generation_en_premier_compaiss.html">Analyse du paysage concurrentiel</a> - Où COMPAiSS se situe parmi les grandes plateformes d'IA.</li>
+      <li><a href="/la-voie-moins-empruntee.html">La voie moins empruntée</a> - Repenser les coûts, la sécurité et la confiance liés à l'IA générative dans les environnements réglementés.</li>
+      <li><a href="/assets/compaiss_livre_blanc_v5.pdf">Livre blanc COMPAiSS : Inférence à exécution conditionnelle (PDF)</a> - L'architecture et son application aux environnements réglementés.</li>
+      <li><a href="/assets/compaiss_positionnement_institutionnel_styled.pdf">IA institutionnelle à autorisation contrôlée dans les environnements réglementés (PDF)</a> - L'argument structurel en bref.</li>
+      <li><a href="/assets/rapport_final-hallucinations_par_conception-fr.pdf">Hallucinations par conception (PDF)</a> - Analyse exploratoire compilée à partir de réponses de modèles d'IA à des questions rédigées par COMPAiSS; il ne s'agit pas d'un examen indépendant par des experts.</li>
+      <li><a href="/recherche-et-publications.html"><strong>Bibliothèque complète de recherche et de publications COMPAiSS</strong></a> - Tous les documents, en français et en anglais.</li>
+    </ul>
   </div>
 
   <hr>
 
-       <div class="closing-cta">
+<div class="closing-cta">
 <div style="font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:#f0c44c;margin-bottom:0.7rem;font-weight:600;">Demander une évaluation</div>
       <p style="margin:0 0 1rem;font-size:0.95rem;color:#c6cfdd;max-width:60ch;">
         COMPAiSS est disponible pour une évaluation institutionnelle. Pour planifier une démonstration, discuter d'un déploiement pilote ou demander la documentation de gouvernance aux fins d'examen d'approvisionnement :

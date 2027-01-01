@@ -462,6 +462,14 @@ gtag('config', 'G-JR7LJGK5PK');
       .rs-pair { grid-template-columns: 1fr; gap: 1.6rem; }
       .content-section h2 { font-size: 1.55rem; }
     }
+    /* ---- Condensed front page ---- */
+    .status-strip { margin: 0 0 3rem; padding: 1.1rem 1.5rem; border: 1px solid var(--border-accent); border-radius: var(--radius); background: var(--accent-soft); font-family: system-ui,-apple-system,sans-serif; font-size: 1rem; line-height: 1.6; color: #fff; }
+    details.more { margin: 1.6rem 0; border: 1px solid var(--border-soft); border-radius: var(--radius); background: var(--bg-card); padding: 0 1.4rem; }
+    details.more summary { cursor: pointer; padding: 1rem 0; font-family: system-ui,-apple-system,sans-serif; font-size: 0.98rem; font-weight: 600; color: var(--link); }
+    details.more[open] { padding-bottom: 1rem; }
+    .content-section h3.sub { color: var(--text-heading); font-size: 1.2rem; margin: 2.2rem 0 0.6rem; font-family: system-ui,-apple-system,sans-serif; }
+    .content-section li.ev { margin: 0.8em 0; }
+    @media (min-width: 1240px) { .status-strip { margin-left: -90px; margin-right: -90px; } }
   </style>
 
 </head>
@@ -492,7 +500,7 @@ gtag('config', 'G-JR7LJGK5PK');
     <div class="hero-copy">
       <div class="eyebrow">Institutional AI Governance</div>
       <h1>COMPAiSS does not allow AI to generate a response unless it is authorized in advance against institution-approved sources.</h1>
-      <p class="hero-sub">An AI system engineered for regulated environments where accuracy, authority, and governance are non-negotiable.</p>
+      <p class="hero-sub">A Canadian AI assistant built for universities, hospitals, governments and other regulated institutions where accuracy, authority, and governance are non-negotiable.</p>
       <div class="hero-actions">
         <a class="btn-gold" href="/compaiss_demos_and_pricing.html">See the Demos</a>
         <a class="btn-line" href="mailto:frank.harvey@compaiss.ca?subject=COMPAiSS%20Evaluation%20Request">Request an Evaluation &rarr;</a>
@@ -503,6 +511,9 @@ gtag('config', 'G-JR7LJGK5PK');
       <p class="name-expansion"><b>C</b>ontrol <b>O</b>ver <b>M</b>odel <b>P</b>ermission for <b>AI</b> <b>S</b>ource <b>S</b>overeignty</p>
     </div>
   </div>
+
+
+  <p class="status-strip"><strong>COMPAiSS is being deployed at Dalhousie University, and pilots are under review at McGill University, the University of Calgary and the University of Victoria.</strong> Demonstrations are also available for Service Canada and the McGill University Health Centre. <a href="/compaiss_demos_and_pricing.html">Try one in any language &rarr;</a></p>
 
   <div class="record-statement">
     <div class="rs-pair">
@@ -692,15 +703,14 @@ var failState = {
   <div class="content-section" id="what-compaiss-does">
     <h2>What COMPAiSS Does</h2>
     <p class="section-intro">Turning complex institutional web ecosystems into accurate, authoritative, multilingual AI responses.</p>
-    <p>Websites for regulated institutions contain thousands of pages of information - policies, procedures, rules, and support resources - typically distributed across multiple departments, administrative offices, and service units. For most users, navigating these opaque websites to find the right answer quickly is a daunting proposition.</p>
-    <p>Universities, government service departments, hospitals, and professional regulators all face the same challenge: the information exists, but it is spread across hundreds or thousands of webpages and policy documents, each governed by different offices and updated on different schedules.</p>
+    <p>Universities, hospitals, governments and professional regulators publish thousands of pages of policies, procedures, rules and support resources across many departments and offices, each updated on its own schedule. For most users, finding the right answer quickly is a daunting proposition.</p>
     <p>COMPAiSS solves this problem for institutions that have an obligation to provide clear, accurate, and authoritative information - delivered in any language the user prefers - without generating responses that go beyond what the institution has actually authorized.</p>
   </div>
 
 
   <div class="content-section" id="why-choose">
     <h2>Why Institutions Choose COMPAiSS - Governance-First</h2>
-    <p class="section-intro">Nine outcomes that no Generation-First AI system can match by architecture.</p>
+    <p class="section-intro">Nine benefits for institutions that need control over what AI may answer.</p>
     <div class="benefits-grid">
       <div class="benefit-item">Blocks answer generation when no authorized source supports the question</div>
       <div class="benefit-item">Identifies when information cannot be verified from authorized sources.</div>
@@ -712,116 +722,51 @@ var failState = {
       <div class="benefit-item">Institution controls which sources are authoritative</div>
       <div class="benefit-item">Institution controls scope - out-of-scope questions are redirected, not answered</div>
     </div>
-    <p style="margin-top:1.4rem; font-size:0.9rem; color:var(--text-muted); font-family:system-ui,-apple-system,sans-serif; font-style:italic;">Each of these properties is architectural - not a policy setting, not a configuration option, not a dashboard control. They are structural properties of the execution-gated generation model, not settings a user can change.</p>
+    <p style="margin-top:1.4rem; font-size:0.9rem; color:var(--text-muted); font-family:system-ui,-apple-system,sans-serif; font-style:italic;">These governance protections are built into the architecture, not added through policy settings or dashboard controls.</p>
   </div>
-
-  <div style="margin: 0 0 2.8rem; padding: 1.6rem 2rem; background: rgba(240,196,76,0.07); border: 1px solid rgba(240,196,76,0.3); border-radius: var(--radius); font-family: system-ui, -apple-system, sans-serif;">
-    <div style="font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.9rem;">The AI Governance Paradox</div>
-<p style="font-size: 1.05rem; color: var(--text-heading); line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch; font-weight: 400;">
-  As AI systems gain access to more knowledge and become more capable, they actually become <em>less</em> suitable for regulated institutions, not more.
-</p>
-
-<p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; margin: 0; max-width: 72ch;">
-  The reason is specific. When a student asks about an academic standing policy, a patient asks about a hospital's admission procedures, or a citizen asks about a benefit they may be entitled to, a general-purpose AI doesn't search only that institution's policies or only its authorized pages. It draws on billions of pieces of training data -- policies from other universities, regulations from other jurisdictions, procedures from other hospitals and governments -- and blends that information into an answer that sounds authoritative but may have nothing to do with what your institution actually says.
-  <br><br>
-  This is not a bug. It is how these systems are designed to work. The broader the training data, the more capable the AI, and the more opportunities there are for information from the wrong institution, the wrong jurisdiction, or the wrong year to find its way into the answer. For universities, hospitals, governments, and professional regulators, that noise is not an inconvenience. It is a governance failure.
-  <br><br>
-  A more capable AI doesn't make fewer mistakes of this kind. It makes mistakes that sound more convincing and are therefore much harder to detect. Waiting for future AI models to solve this problem is not a strategy. It compounds the risk.
-  <br><br>
-  <strong class="soft-strong">COMPAiSS does not rely on AI to draw on billions of pieces of training data to answer your question. Instead, it first checks whether the question can be answered exclusively from your institution's authorized sources before the AI is permitted to generate a response. If the answer cannot be supported by approved institutional sources, the AI does not attempt to answer, redirecting the user to the institution.</strong>
-  <br><br>
-  <strong class="pull">The universe of knowledge is vast. COMPAiSS operates only within yours.</strong></p>
-  </div>
-     
-<div style="margin: 0 0 2.8rem; padding: 1.6rem 2rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); font-family: system-ui, -apple-system, sans-serif;">
-  <div style="font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.9rem;">A Different Governance Priority</div>
-  <p style="font-size: 1.0rem; color: var(--text-heading); line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch;">
-    Much of today's AI safety and hallucination research focuses on determining whether a generated answer is essentially correct. Different approaches attempt to identify uncertainty, detect hallucinations, or recognize out-of-scope questions.
-  </p>
-<p style="font-size: 0.92rem; line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch;">
-    <strong class="soft-strong">COMPAiSS addresses a different governance priority. For regulated institutions, accuracy and institutional authority are not the same thing. An answer may be confident, factually accurate, and still draw on information outside the sources users assume are governing the response. Origin matters as much as accuracy.</strong>
-  </p>
-  <p style="font-size: 0.92rem; line-height: 1.65; margin: 0 0 0.8rem; max-width: 72ch;">
-    <strong class="soft-strong">COMPAiSS is designed to provide answers that are both accurate and institutionally authoritative. Accuracy alone is not sufficient. Its architecture is designed to improve answer accuracy while ensuring that institutional authorization is established before answer generation begins.</strong>  </p>
-  <p class="pull">
-    An unauthorized truth is just as dangerous as a hallucinated lie.
-  </p>
-</div>
 
   <div class="section-nav">
-       
     <strong>Navigate</strong>
     <ul>
       <li><a href="#what-compaiss-does">What COMPAiSS Does</a></li>
       <li><a href="#why-choose">Why Institutions Choose COMPAiSS</a></li>
+      <li><a href="#structural-problem">The AI Governance Paradox</a></li>
       <li><a href="#architecture">How the Architecture Works</a></li>
-      <li><a href="#structural-problem">The Structural Problem with AI Today</a></li>
-      <li><a href="#copilot-evidence">The Evidence on Microsoft 365 Copilot</a></li>
       <li><a href="#accuracy">Where Accuracy Is Not Optional</a></li>
-      <li><a href="#structural-solution">COMPAiSS: The Structural Solution</a></li>
-      <li><a href="#not-rag-gp-faq">Not RAG. Not General-Purpose. Not a FAQ Bot.</a></li>
-      <li><a href="#cost-savings">Cost Savings by Design</a></li>
-      <li><a href="#enterprise-contrast">The Contrast with Enterprise AI Assistants</a></li>
-      <li><a href="#translations">Multilingual Governance</a></li>
+      <li><a href="#procurement">Procurement, Accountability and Cost</a></li>
       <li><a href="#consulting-firms">For Consulting Firms and System Integrators</a></li>
-      <li><a href="#procurement">Built for Institutional Procurement</a></li>
-      <li><a href="#accountability">Institutional Accountability and Control</a></li>
-      <li><a href="#explore">Explore This Architecture</a></li>
-      <li><a href="#technical-docs">Technical Documentation</a></li>
+      <li><a href="#explore">Who Is Behind COMPAiSS</a></li>
+      <li><a href="#technical-docs">Research and Documentation</a></li>
       <li><a href="/about.html">About COMPAiSS</a></li>
     </ul>
   </div>
 
-
   <hr>
-
-
-  <div class="content-section" id="architecture">
-    <h2>How the Architecture Works</h2>
-    <p class="section-intro">Execution-gated generation - the AI will not answer questions it is not authorized to answer.</p>
-    <p>At its core, COMPAiSS is built on an execution-gated generation architecture. If authorization fails, the primary institutional reasoning model does not execute or allocate primary inference resources.</p>
-    <p>By controlling whether AI reasoning happens at all, COMPAiSS enforces institutional authority structurally, rather than relying on post-generation filtering or correction.</p>
-    <p>COMPAiSS employs defense-in-depth controls: authorization gating prevents unauthorized primary model execution, instruction-based constraints guide behavior during authorized inference, and post-generation validation ensures URL compliance with institutional sources.</p>
-    <p>The greenlist and parsing architecture do more than control scope - they control what the model receives as its epistemic environment. When the model receives content only from pre-parsed, institutionally authorized pages and documents, the surface area for misinterpretation is dramatically smaller than in a RAG system reasoning over a broad, unstructured corpus.</p>
-
-    <div class="highlight-block">
-      <p>The precise claim: COMPAiSS is designed to preclude scope-violation hallucinations, conditional on greenlist integrity and gate configuration, and materially reduces generation-quality risks within authorized scope through structured parsing and tightly bounded inference contexts.</p>
-      <p style="margin-top: 0.8rem;"><a href="/assets/compaiss_vs_rag_tables_1_2-v2.pdf">View Comparison Table (PDF)</a></p>
-    </div>
-
-    <img src="/assets/compaiss_executive_comparison.png" alt="COMPAiSS architecture comparison: execution-gated generation versus generation-first AI" role="img" style="max-width: 100%; height: auto; display: block; margin: 2.5rem auto; border-radius: 8px;">
-
-    <div class="card-grid" style="margin-top: 1.8rem;">
-      <div class="card">
-        <div class="card-icon">📄</div>
-        <h3>Figure 1 - Standard RAG Architecture</h3>
-        <p>Illustrates how conventional AI and RAG systems operate with model inference active from the start, relying on retrieval and post-generation controls to manage risk after an answer has been produced.</p>
-        <p style="margin-top: 0.8rem;"><a href="/assets/rag_figure_1.pdf">View Figure 1 (PDF)</a></p>
-      </div>
-      <div class="card">
-        <div class="card-icon">📄</div>
-        <h3>Figure 2 - COMPAiSS Architecture</h3>
-        <p>Shows COMPAiSS's execution-gated design, where authorization and scope validation occur before primary institutional answer generation, and unsupported questions prevent the primary answer model from running.</p>
-        <p style="margin-top: 0.8rem;"><a href="/assets/compaiss_figure_2.pdf">View Figure 2 (PDF)</a></p>
-      </div>
-    </div>
-  </div>
-
-  <hr>
-
 
   <div class="content-section" id="structural-problem">
-    <h2>The Structural Problem with AI Systems Today</h2>
+    <h2>The AI Governance Paradox</h2>
     <p class="section-intro">Why generation-first AI creates risks that disclaimers cannot fix.</p>
+    <p>As AI systems gain access to more knowledge and become more capable, they actually become <em>less</em> suitable for regulated institutions, not more.</p>
+    <p>The reason is specific. When a student asks about an academic standing policy, a patient asks about a hospital's admission procedures, or a citizen asks about a benefit they may be entitled to, a general-purpose AI doesn't search only that institution's policies or only its authorized pages. It draws on policies from other universities, regulations from other jurisdictions, and procedures from other hospitals and governments, and blends them into an answer that sounds authoritative but may have nothing to do with what your institution actually says.</p>
+    <p>This is not a bug. It is how these systems are designed to work. A more capable AI makes mistakes that sound more convincing and are therefore much harder to detect. Waiting for future AI models to solve this problem is not a strategy. It compounds the risk.</p>
+    <p><strong class="pull">The universe of knowledge is vast. COMPAiSS operates only within yours.</strong></p>
 
-    <p>As a direct consequence of complex institutional web ecosystems, many users turn to consumer-based AI systems (ChatGPT, Copilot, Gemini, and similar tools) to obtain fast, clear answers to institution-specific questions.</p>
-    <p>But consumer AI models are designed to generate responses by default. They optimize for broad usefulness across a vast training base. When these systems are applied to narrow, institution-specific questions, errors, hallucinations, and references to non-authoritative or external sources are a predictable byproduct of that design.</p>
-    <p>The AI industry readily acknowledges these facts - incorrect or unsupported answers are generally treated as expected outcomes to be managed rather than failures to be prevented. In regulated institutional environments, however, this approach introduces risks that are difficult - if not impossible - to fully mitigate after an answer has already been delivered.</p>
-    <p>There are also strong economic incentives to preserve this generation-first model. Managing risk after answers are produced enables entire ecosystems of enterprise features - monitoring tools, compliance dashboards, moderation layers, human review workflows, and governance add-ons - that are costly to build, costly to operate, and highly profitable to sell. These measures may reduce exposure, but they do not change the underlying architecture or eliminate the root causes of hallucinations.</p>
+    <h3 class="sub">Accuracy and authority are not the same thing</h3>
+    <p>Much of today's AI safety research asks whether a generated answer is essentially correct. Regulated institutions have a second requirement. An answer may be confident, factually accurate, and still draw on information outside the sources users assume are governing the response. Origin matters as much as accuracy.</p>
+    <p><strong class="pull">An unauthorized truth is just as dangerous as a hallucinated lie.</strong></p>
 
-<div class="highlight-block">
-  <h3>2026 Evidence from Regulated Financial Services</h3>
+    <h3 class="sub">What the evidence shows</h3>
+    <ul>
+      <li class="ev"><strong>Financial services:</strong> hallucinations and unreliable outputs are among the two leading AI risks, cited by 70% of financial institutions, 70% of regulators, and 67% of AI vendors (Cambridge Judge Business School, 2026).</li>
+      <li class="ev"><strong>Retrieval-based legal tools:</strong> products marketed as eliminating or avoiding hallucination had error rates from more than 17 percent to more than 34 percent in a peer-reviewed, preregistered evaluation.</li>
+      <li class="ev"><strong>Summarizing a supplied document:</strong> even on this task, current frontier models produced unsupported content in roughly 6 to 14 percent of summaries (Vectara leaderboard, November 2026).</li>
+      <li class="ev" id="copilot-evidence"><strong>Microsoft 365 Copilot:</strong> 22% of users in a UK government pilot noticed fabricated information, and 66% of 279 security leaders surveyed had paused rollout over data-exposure concerns. <a href="/microsoft-365-copilot-residual-concerns.html">What the evidence shows &rarr;</a></li>
+      <li class="ev"><strong>Public trust:</strong> 66% of respondents use AI regularly, yet only 46% are willing to trust it (KPMG and the University of Melbourne, 48,000 people in 47 countries, 2025).</li>
+    </ul>
+    <p><a href="/ai-hallucination-rates-2023-2026.html">Hallucination Rates in Contemporary AI Systems (2023&ndash;2026)</a> gives every source in full. <a href="/institutional-ai-failures.html">When Institutions Get AI Wrong</a> documents five cases.</p>
 
+    <details class="more">
+      <summary>Read more: the Cambridge and KPMG findings</summary>
   <p>
     The 2026 <em>Global AI in Financial Services Report</em> from the Cambridge Centre for Alternative Finance at Cambridge Judge Business School examines AI adoption, risk, and governance across 628 organizations in 151 jurisdictions, including financial institutions, AI vendors, and 130 central banks and financial regulators.
   </p>
@@ -862,10 +807,7 @@ var failState = {
       Read the 2026 Global AI in Financial Services Report — Cambridge Judge Business School
     </a>
   </p>
-</div>
 
-    <div class="highlight-block">
-      <h3>Independent Evidence</h3>
       <p>A 2025 global study conducted by KPMG and the University of Melbourne surveyed more than 48,000 people across 47 countries and found that AI adoption is accelerating while trust, governance, and oversight challenges remain significant. The study reported that 66% of respondents use AI regularly, yet only 46% are willing to trust AI systems, while 70% believe stronger AI regulation is needed. The researchers concluded that organizations must strengthen governance, trust, literacy, and oversight as AI deployment expands. COMPAiSS was developed specifically to address this governance gap through pre-inference authorization and execution-gated governance.</p>
       <p>
         <a href="https://kpmg.com/xx/en/our-insights/ai-and-technology/trust-attitudes-and-use-of-ai.html"
@@ -873,77 +815,16 @@ var failState = {
            Read the KPMG / University of Melbourne Global AI Trust Study
         </a>
       </p>
-    </div>
-
-    <div class="highlight-block">
-      <p><strong><a href="/ai-hallucination-rates-2023-2026.html">Hallucination Rates in Contemporary AI Systems (2023–2026), revised December 2026</a></strong></p>
-      <p>Why model capability, confidence and benchmark accuracy cannot ground institutional permission to answer. Every source re-verified against its primary publication.</p>
-    </div>
-  
-<div class="highlight-block">
-      <p><strong><a href="/institutional-ai-failures.html">When Institutions Get AI Wrong - Five Documented Cases from Higher Education and Regulated Environments</a></strong></p>
-    </div>
+    </details>
   </div>
 
-  <div class="highlight-block" id="copilot-evidence">
-  <h3>New Evidence Report</h3>
-  <p>Microsoft 365 Copilot is already inside many institutions' Microsoft 365 subscriptions. A UK government pilot found 22% of users noticed fabricated information; a survey of 279 Microsoft 365 security leaders found 66% had paused rollout over data-exposure concerns; and three separate attacks in about a year, EchoLeak, a Copilot Studio flaw, and SearchLeak, tricked Copilot into leaking data. Each finding is presented with its source and its limits.</p>
-  <p><strong><a href="/microsoft-365-copilot-residual-concerns.html">Read Microsoft 365 Copilot: What the Evidence Shows &rarr;</a></strong></p>
-</div>
-  </div>
-     
   <hr>
 
-
-  <div class="content-section" id="accuracy">
-    <h2>Where Accuracy Is Not Optional</h2>
-    <p class="section-intro">The consequences of incorrect information are not theoretical in these environments.</p>
-    <div class="card-grid">
-      <div class="card">
-        <div class="card-icon">🎓</div>
-        <h3>Universities</h3>
-        <p>Universities publish policies governing admissions, academic standing, accommodations, financial aid, degree requirements, and student rights. An incorrect answer can misrepresent official policy, lead to improper decisions or appeals, and create equity and compliance issues.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🏥</div>
-        <h3>Hospitals and Health Care</h3>
-        <p>Hospitals operate under strict clinical, administrative, and regulatory constraints. Inaccurate information can misstate patient rights or procedures, create compliance exposure, and undermine trust in care delivery.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🏛</div>
-        <h3>Government Services</h3>
-        <p>Public agencies provide information that affects benefits, eligibility, obligations, and access to services. Incorrect guidance can delay or deny services, create legal exposure, and erode public trust.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">⚖</div>
-        <h3>Professional Regulatory Bodies</h3>
-        <p>Regulatory organizations publish licensing requirements, disciplinary procedures, and professional standards. Inaccurate guidance can misrepresent statutory requirements and expose the organization to legal challenge.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🏫</div>
-        <h3>Colleges and Polytechnics</h3>
-        <p>Colleges publish structured program requirements, credential pathways, and admissions standards. Incorrect information can mislead prospective students and trigger formal complaints or appeals.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">🏙</div>
-        <h3>Municipal Governments</h3>
-        <p>Municipalities publish permit procedures, zoning regulations, and licensing rules. Incorrect guidance can create legal liability, delay public services, and generate political accountability issues.</p>
-      </div>
-    </div>
-  </div>
-
-<div style="margin:2rem 0; padding:1.4rem 1.6rem; background:var(--accent-soft); border:1px solid var(--border-accent); border-radius:var(--radius); font-family:system-ui,-apple-system,sans-serif;">
-  <div style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:0.7rem;">Competitive Landscape Analysis</div>
-  <p style="font-size:0.95rem;color:var(--text-main);line-height:1.65;margin:0 0 0.9rem;max-width:72ch;">See how COMPAiSS differs from every major AI platform — and why that difference matters for regulated institutions.</p>
-  <a href="/the_generation_first_challenge-competitive-landscape.html" style="display:inline-block;padding:0.55rem 1.2rem;background:var(--accent);color:#000;font-weight:700;font-size:0.85rem;border-radius:5px;text-decoration:none;letter-spacing:0.04em;">Read the competitive landscape analysis &rarr;</a>
-</div>
-     
-  <hr>
-
-
-  <div class="content-section" id="structural-solution">
-    <h2>COMPAiSS: The Structural Solution to Systemic AI Failure</h2>
+  <div class="content-section" id="architecture">
+    <h2>How the Architecture Works</h2>
     <p class="section-intro">Authorization before inference - not filtering after it.</p>
+    <p>COMPAiSS is built on an execution-gated generation architecture. When a question is asked, the system first determines whether it falls within the institution's defined scope and whether authoritative, institution-approved material exists to support an answer. The AI model is only allowed to provide an answer when those conditions are met. If authorization fails, the primary institutional reasoning model does not execute.</p>
+    <p>When a question cannot be supported, the system does not guess, generalize, fill gaps, or improvise simply to be "helpful". It redirects the user to the institution.</p>
 
     <div style="margin:1.8rem 0 2.2rem;max-width:800px;border-radius:var(--radius);overflow:hidden;">
       <video controls width="100%" style="display:block;" poster="/assets/compaiss_logo-en.png">
@@ -951,76 +832,8 @@ var failState = {
       </video>
     </div>
 
-    <p>Instead of generating an answer by default and attempting to manage risk afterward, COMPAiSS evaluates each question for institutional authorization before primary model inference is permitted to occur.</p>
-    <p>When a question is asked, the system first determines whether the question falls within an institution's defined scope, whether authoritative, institution-approved material exists to support an answer, and whether producing an answer would be responsible and defensible. The AI model is only allowed to provide an answer when those conditions are met.</p>
-    <p>This means COMPAiSS does not rely on disclaimers, confidence scores, post-answer filtering, or human review to retrofit compliance after an answer has already been produced. Unsupported or out-of-scope questions are prevented from triggering primary institutional model execution in the first place.</p>
-    <p>When a question is clearly institution-specific and authoritative information exists within approved sources, COMPAiSS produces a clear answer grounded exclusively in that institution's authorized materials - not inferred from the broader universe of unrelated organizations or jurisdictions. When a question cannot be supported, the system does not guess, generalize, fill gaps, or improvise simply to be "helpful".</p>
-    <p>By shifting decision-making ahead of AI generation, COMPAiSS removes the need for many of the costly corrective controls required by generation-first AI systems and is designed to prevent a major class of unauthorized institutional hallucinations.</p>
-  </div>
-
-  <hr>
-
-
-
-  <div class="content-section" id="not-rag-gp-faq">
-    <h2>Not RAG. Not General-Purpose. Not a FAQ Bot.</h2>
-    <p class="section-intro">Three common misconceptions - and why the architecture of COMPAiSS is different from all three.</p>
-
-<h3 style="color:var(--text-heading);font-size:1.1rem;margin:2rem 0 0.6rem;font-family:system-ui,-apple-system,sans-serif;">Not Retrieval-Augmented Generation (RAG)</h3>
-
-<p>RAG systems connect an AI model to an institution's documents so it can retrieve relevant material before generating an answer. They are a genuine improvement over general-purpose AI, but they remain generation-first systems. And that distinction matters more than it first appears.</p>
-
-<p>Between the moment a user submits a question and the moment an answer appears, a modern RAG system executes a sequence of AI models. Each model performs probabilistic inference — estimating meaning, similarity, relevance, or importance — and each prediction shapes what evidence ultimately reaches the language model. By the time the LLM begins generating text, multiple AI-driven inference steps have already determined what information it will, and will not, see. There is not one AI decision in that process. There are many.</p>
-
-<table class="comp-table" style="margin:1.8rem 0;">
-  <thead>
-    <tr>
-      <th style="width:45%">Stage</th>
-      <th>Where error enters</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Query interpretation - <em style="font-size:0.8rem;color:var(--text-muted);font-weight:400;">AI predicts what the user intended</em></td>
-      <td>Ambiguous phrasing, jargon, or multilingual input can shift meaning before retrieval begins</td>
-    </tr>
-    <tr>
-      <td>Embedding generation - <em style="font-size:0.8rem;color:var(--text-muted);font-weight:400;">AI predicts the mathematical representation of meaning</em></td>
-      <td>Conceptually related but institutionally distinct topics can occupy similar positions in vector space</td>
-    </tr>
-    <tr>
-      <td>Vector search - <em style="font-size:0.8rem;color:var(--text-muted);font-weight:400;">AI predicts which stored content is semantically similar</em></td>
-      <td>Relevant material that was never indexed, chunked inconsistently, or embedded poorly will not be retrieved</td>
-    </tr>
-    <tr>
-      <td>Candidate retrieval - <em style="font-size:0.8rem;color:var(--text-muted);font-weight:400;">AI predicts which documents are most relevant</em></td>
-      <td>The correct document may rank below an incorrect one that happens to share surface vocabulary</td>
-    </tr>
-    <tr>
-      <td>Chunk scoring and re-ranking - <em style="font-size:0.8rem;color:var(--text-muted);font-weight:400;">AI predicts which evidence is most important</em></td>
-      <td>Chunk scores are relevance scores, not truth scores. The highest-scoring passage is the one that matches the query best, not necessarily the one that is authoritative</td>
-    </tr>
-    <tr>
-      <td>Context assembly - <em style="font-size:0.8rem;color:var(--text-muted);font-weight:400;">AI predicts which evidence should be presented to the LLM</em></td>
-      <td>Critical qualifications, exceptions, or policy nuances may be omitted if they appear in a lower-ranked chunk</td>
-    </tr>
-    <tr>
-      <td>Generation - <em style="font-size:0.8rem;color:var(--text-muted);font-weight:400;">AI predicts the next tokens that form the final response</em></td>
-      <td>The model fills gaps, resolves contradictions, and makes inferences, often without signalling that it is doing so</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Retrieval and reranking commonly estimate relevance, and relevance alone does not establish institutional authorization or support for a particular claim. Improvements to embeddings, retrieval algorithms, or ranking models can improve individual predictions, but they do not eliminate the underlying dependence on learned statistical estimation. By the time the language model begins generating an answer, multiple AI models have already determined what evidence it will — and will not — see. The architecture therefore remains fundamentally generation-first: retrieval identifies what is probably most relevant, and the language model generates from that probabilistic evidence.</p>
-<p>COMPAiSS uses modern search to find evidence. The difference is where it sits: it works only inside the approved list. Fixed rules decide what is approved, and the answer model cannot run until approved content has been read and verified. A retrieval error can make an answer less complete. It cannot bring in an unapproved source.</p>
-<p>Independent evaluations of leading enterprise legal and retrieval-augmented AI systems continue to document residual hallucination and accuracy errors despite sophisticated retrieval architectures. These are not implementation failures. They are predictable consequences of generation-first architecture operating under retrieval uncertainty.</p>
-
-<div class="highlight-block">
-  <p style="font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:0.8rem;font-family:system-ui,-apple-system,sans-serif;">Supporting Evidence</p>
-  <p>A peer-reviewed, preregistered evaluation of retrieval-based AI legal research tools from LexisNexis and Thomson Reuters, marketed as eliminating or avoiding hallucination, found error rates from more than 17 percent to more than 34 percent. Even when summarizing a document they are given, current frontier models produced unsupported content in roughly 6 to 14 percent of summaries on Vectara's November 2026 leaderboard. Full citations are available in the <a href="/ai-hallucination-rates-2023-2026.html">Hallucination Rates in Contemporary AI Systems report</a>.</p>
-</div>
-
-<p>COMPAiSS is not a better RAG system. It is a different kind of system, one that asks a question conventional RAG does not ask: should the AI be permitted to answer this at all?</p>
+    <h3 class="sub">Not a better RAG system. A different kind of system.</h3>
+    <p>RAG systems connect an AI model to an institution's documents so it can retrieve relevant material before generating an answer. They are a genuine improvement over general-purpose AI, but they remain generation-first systems. COMPAiSS asks a question conventional RAG does not ask: should the AI be permitted to answer this at all?</p>
 
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; margin:2rem 0;">
 
@@ -1070,196 +883,173 @@ var failState = {
 
 <p>COMPAiSS retrieves well within its authorized boundary, but that is not the defining difference. The defining difference is that COMPAiSS determines whether inference should occur at all, and stops before generation when it should not. RAG systems try to improve what the model receives. COMPAiSS controls whether the model runs.</p>
 
-<div class="highlight-block" style="margin-top:2rem;">
-  <p style="margin:0 0 0.45rem;font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);font-weight:700;font-family:system-ui,-apple-system,sans-serif;">
-    New Technical Paper
-  </p>
+<p>COMPAiSS uses modern search to find evidence. The difference is where it sits: it works only inside the approved list. Fixed rules decide what is approved, and the answer model cannot run until approved content has been read and verified. A retrieval error can make an answer less complete. It cannot bring in an unapproved source.</p>
 
-  <p style="margin:0 0 0.8rem;font-size:1rem;color:var(--text-heading);line-height:1.55;max-width:none;">
-    <strong>Authorization-First AI Governance: A Cross-Sector Framework and Empirical Evaluation of Institutional AI Systems</strong>
-  </p>
+    <div class="highlight-block" id="tested">
+      <p><strong class="soft-strong">Tested, not just described</strong></p>
+      <p>Across 159 test questions in configurations built for three universities and a hospital, 98.7% of answers contained no unauthorized institutional claim, as scored by GPT and Claude.</p>
+      <p><a href="/beyond-hallucination-final-v7.html">Read the evaluation: Authorization-First AI Governance &rarr;</a></p>
+    </div>
 
-  <p style="margin:0 0 0.9rem;font-size:0.93rem;color:var(--text-main);line-height:1.65;max-width:none;">
-    This paper presents the complete architectural argument behind COMPAiSS, introducing a formal taxonomy of AI knowledge, governance, and execution failures; defining deterministic pre-inference authorization invariants; distinguishing architectural guarantees from measured performance; and reporting empirical governance evaluation results across regulated university and healthcare deployments.
-  </p>
+    <details class="more">
+      <summary>Read more: seven points where a RAG system depends on AI prediction</summary>
+<p>Between the moment a user submits a question and the moment an answer appears, a modern RAG system executes a sequence of AI models. Each model performs probabilistic inference — estimating meaning, similarity, relevance, or importance — and each prediction shapes what evidence ultimately reaches the language model. By the time the LLM begins generating text, multiple AI-driven inference steps have already determined what information it will, and will not, see. There is not one AI decision in that process. There are many.</p>
 
-  <p style="margin:0;">
-    <a href="/beyond-hallucination-final-v7.html">
-      Read <strong>Authorization-First AI Governance</strong> →
-    </a>
-  </p>
-</div>       
-       
-<h3 style="color:var(--text-heading);font-size:1.1rem;margin:2rem 0 0.6rem;font-family:system-ui,-apple-system,sans-serif;">Not a General-Purpose AI System</h3>
-    <p>General-purpose AI systems are designed to answer questions about anything. Their value lies in breadth - the ability to move freely across domains, institutions, and jurisdictions without predefined boundaries. COMPAiSS is intentionally built for institutional specificity. Its purpose is not to approximate an answer from general knowledge, but to reflect only what a particular institution has actually authorized as its official position, policy, or guidance - and only then release the AI to answer the question.</p>
-    <p>In short: general-purpose AI optimizes for how much it can answer. COMPAiSS optimizes for when it is appropriate to answer about your institution - and when it is not.</p>
+<table class="comp-table" style="margin:1.8rem 0;">
+  <thead>
+    <tr>
+      <th style="width:45%">Stage</th>
+      <th>Where error enters</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Query interpretation - <em style="font-size:0.8rem;color:var(--text-muted);font-weight:400;">AI predicts what the user intended</em></td>
+      <td>Ambiguous phrasing, jargon, or multilingual input can shift meaning before retrieval begins</td>
+    </tr>
+    <tr>
+      <td>Embedding generation - <em style="font-size:0.8rem;color:var(--text-muted);font-weight:400;">AI predicts the mathematical representation of meaning</em></td>
+      <td>Conceptually related but institutionally distinct topics can occupy similar positions in vector space</td>
+    </tr>
+    <tr>
+      <td>Vector search - <em style="font-size:0.8rem;color:var(--text-muted);font-weight:400;">AI predicts which stored content is semantically similar</em></td>
+      <td>Relevant material that was never indexed, chunked inconsistently, or embedded poorly will not be retrieved</td>
+    </tr>
+    <tr>
+      <td>Candidate retrieval - <em style="font-size:0.8rem;color:var(--text-muted);font-weight:400;">AI predicts which documents are most relevant</em></td>
+      <td>The correct document may rank below an incorrect one that happens to share surface vocabulary</td>
+    </tr>
+    <tr>
+      <td>Chunk scoring and re-ranking - <em style="font-size:0.8rem;color:var(--text-muted);font-weight:400;">AI predicts which evidence is most important</em></td>
+      <td>Chunk scores are relevance scores, not truth scores. The highest-scoring passage is the one that matches the query best, not necessarily the one that is authoritative</td>
+    </tr>
+    <tr>
+      <td>Context assembly - <em style="font-size:0.8rem;color:var(--text-muted);font-weight:400;">AI predicts which evidence should be presented to the LLM</em></td>
+      <td>Critical qualifications, exceptions, or policy nuances may be omitted if they appear in a lower-ranked chunk</td>
+    </tr>
+    <tr>
+      <td>Generation - <em style="font-size:0.8rem;color:var(--text-muted);font-weight:400;">AI predicts the next tokens that form the final response</em></td>
+      <td>The model fills gaps, resolves contradictions, and makes inferences, often without signalling that it is doing so</td>
+    </tr>
+  </tbody>
+</table>
 
-    <h3 style="color:var(--text-heading);font-size:1.1rem;margin:2rem 0 0.6rem;font-family:system-ui,-apple-system,sans-serif;">Not a FAQ Bot or Scripted Chatbot</h3>
-    <p>FAQ systems are built around predefined questions and fixed answers, requiring users to frame their questions within those limits. They break down when questions exceed those limits or require context, judgment, or interpretation of institutional rules. COMPAiSS does not rely on scripts. Each question is evaluated on its own terms, drawing from relevant institutional information to provide clear, detailed, and nuanced answers aligned with what users are actually seeking.</p>
+<p>Retrieval and reranking commonly estimate relevance, and relevance alone does not establish institutional authorization or support for a particular claim. Improvements to embeddings, retrieval algorithms, or ranking models can improve individual predictions, but they do not eliminate the underlying dependence on learned statistical estimation. By the time the language model begins generating an answer, multiple AI models have already determined what evidence it will — and will not — see. The architecture therefore remains fundamentally generation-first: retrieval identifies what is probably most relevant, and the language model generates from that probabilistic evidence.</p>
+    </details>
+
+    <div class="highlight-block">
+      <p>The precise claim: COMPAiSS is designed to preclude scope-violation hallucinations, conditional on greenlist integrity and gate configuration, and materially reduces generation-quality risks within authorized scope through structured parsing and tightly bounded inference contexts.</p>
+      <p style="margin-top: 0.8rem;"><a href="/assets/compaiss_vs_rag_tables_1_2-v2.pdf">Comparison table (PDF)</a> &middot; <a href="/assets/rag_figure_1.pdf">Figure 1: standard RAG (PDF)</a> &middot; <a href="/assets/compaiss_figure_2.pdf">Figure 2: COMPAiSS (PDF)</a></p>
+    </div>
+
+    <img src="/assets/compaiss_executive_comparison.png" alt="COMPAiSS architecture comparison: execution-gated generation versus generation-first AI" role="img" style="max-width: 100%; height: auto; display: block; margin: 2.5rem auto; border-radius: 8px;">
+
+    <h3 class="sub">Not a general-purpose AI, and not a FAQ bot</h3>
+    <p>General-purpose AI optimizes for how much it can answer. COMPAiSS optimizes for when it is appropriate to answer about your institution - and when it is not.</p>
+    <p>Enterprise assistants such as Microsoft 365 Copilot search an organization's entire digital environment, which may include outdated drafts, informal messages, or documents from unrelated departments. COMPAiSS works only from sources the institution has approved.</p>
+    <p>FAQ bots depend on predefined questions and fixed answers. COMPAiSS does not rely on scripts. Each question is evaluated on its own terms, drawing from relevant institutional information to provide clear, detailed, and nuanced answers.</p>
+    <p><a href="/the_generation_first_challenge-competitive-landscape.html">See how COMPAiSS differs from major AI platforms &rarr;</a></p>
   </div>
 
   <hr>
 
-
-  <div class="content-section" id="cost-savings">
-    <h2>Cost Savings by Design</h2>
-    <p class="section-intro">Where the cost difference comes from.</p>
-    <p>Because the gate decides before the answer-generation model runs, questions outside the institution's scope do not incur the cost of generating an answer, and governance does not depend on a large layer of after-the-fact filtering. An illustrative cost scenario is set out in the Cost Savings by Design paper below; its figures are being reconciled with the deployed architecture before a savings figure is stated here.</p>
-    <p>Questions that fall outside the institution's scope are never answered as if they were institutional questions. Each institution chooses how they are handled. With a hard redirect, the main model does not run at all: the user receives a short message explaining that the question does not relate to the institution, with no answer-generation charge. With a soft redirect, the model runs only to connect the question to relevant institutional pages. Asked "Why is the sky blue?", for example, it does not explain the physics; it points the user to the Faculty of Science and related department pages.</p>
-<p>How often this happens depends on the deployment. Focused services such as a university registrar typically receive mostly relevant questions, while broad public-facing services receive more that fall outside scope.</p>    
-       <p>Lower cost does not mean lower accuracy. An answer that is never generated cannot contain a fabrication, so blocking unauthorized questions before the answer model runs removes that failure path - as an architectural property rather than a downstream filter.</p>
-    <div class="highlight-block">
-      <p><strong><a href="/assets/cost_savings_by_design_styled.pdf">Cost Savings by Design - Comparative Cost Analysis (PDF)</a></strong></p>
+  <div class="content-section" id="accuracy">
+    <h2>Where Accuracy Is Not Optional</h2>
+    <p class="section-intro">The consequences of incorrect information are not theoretical in these environments.</p>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🎓</div>
+        <h3>Universities</h3>
+        <p>An incorrect answer on admissions, academic standing, accommodations, financial aid or degree requirements can misrepresent official policy and lead to improper decisions or appeals.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏥</div>
+        <h3>Hospitals and Health Care</h3>
+        <p>Inaccurate information can misstate patient rights or procedures, create compliance exposure, and undermine trust in care delivery.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏛</div>
+        <h3>Government Services</h3>
+        <p>Incorrect guidance on benefits, eligibility or obligations can delay or deny services, create legal exposure, and erode public trust.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚖</div>
+        <h3>Professional Regulatory Bodies</h3>
+        <p>Inaccurate guidance on licensing, discipline or professional standards can misrepresent statutory requirements and expose the organization to legal challenge.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏫</div>
+        <h3>Colleges and Polytechnics</h3>
+        <p>Incorrect information on programs, credentials or admissions can mislead prospective students and trigger formal complaints or appeals.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏙</div>
+        <h3>Municipal Governments</h3>
+        <p>Incorrect guidance on permits, zoning or licensing can create legal liability, delay public services, and generate political accountability issues.</p>
+      </div>
     </div>
   </div>
 
-  <hr>
-
-
-  <div class="content-section" id="enterprise-contrast">
-    <h2>The Contrast with Enterprise AI Assistants</h2>
-    <p class="section-intro">A structural difference, not a superficial one.</p>
-    <p>Systems like Microsoft 365 Copilot are designed to operate across an organization's entire digital environment: emails, documents, Teams conversations, SharePoint repositories, and calendar data. When a multilingual user submits a question, the system translates that query and then retrieves across whatever content happens to be indexed - which may include outdated policy drafts, informal communications, or documents from unrelated departments that happen to contain matching keywords. <a href="#copilot-evidence">The evidence summarized above</a> documents this pattern in Microsoft 365 Copilot specifically; the architectural point generalizes.</p>    <p>This is not a configuration failure. It is an architectural consequence of designing a system for breadth across an entire organizational corpus rather than for authority within a defined institutional scope.</p>
-    <p>COMPAiSS separates these functions entirely. Translation normalizes the question into a working language. Authorization determines whether the institution has approved materials to support an answer. Inference occurs only if both conditions are satisfied, drawing exclusively from institution-approved sources.</p>
-    <p>This means a student asking about academic standing in Mandarin, French, or Arabic receives the same institutionally authorized answer as a student asking in English - not an approximation shaped by translation artifacts or corpus noise. For institutions with obligations to serve multilingual populations equitably, this distinction is not incidental. It is the difference between a system that is consistent by architecture and one that is consistent only when conditions happen to align.</p>
-  </div>
 
   <hr>
-
-
-  <div class="content-section" id="translations">
-    <h2>Keeping Meaning Consistent Across Translations</h2>
-    <p class="section-intro">Separating language from meaning at the architectural level.</p>
-    <p>Consumer-based AI systems often translate a user's question as part of how they search for information. In many RAG-based systems, this translation step is intertwined with retrieval and reasoning. As a result, small differences in phrasing can influence which documents are retrieved, how passages are interpreted, and what the system ultimately emphasizes in its response.</p>
-    <p>COMPAiSS avoids this problem by separating language from meaning at the architectural level. When a question is submitted in a non-English language, it is first translated into English as a preprocessing step outside the institutional authorization framework. Translation does not retrieve documents, interpret policy, apply institutional rules, or generate answers.</p>
-    <p>Once translated, the question is evaluated for institutional scope and authorization before any primary institutional reasoning occurs. The answer is provided in the user's language.</p>
-    <p>By fixing meaning, scope, and authorization before generation occurs, COMPAiSS prevents the interpretive drift and cross-language inconsistency common in RAG-based systems - ensuring that institutional answers remain accurate, authoritative, and consistent regardless of language.</p>
-  </div>
-
-  <hr>
-
-
-<div class="content-section" id="consulting-firms">
-  <h2>For Consulting Firms and System Integrators</h2>
-  <p class="section-intro">A different architectural option for regulated clients.</p>
-  <p>Consulting firms increasingly encounter regulated clients where the standard generation-first architecture creates more governance risk than it solves. COMPAiSS offers a fundamentally different architectural option for those organizations.</p>
-  <p>Rather than improving retrieval quality or attempting to reduce hallucinations after AI generation has already begun, COMPAiSS determines whether institutional AI generation should occur at all. For organizations whose primary requirement is authoritative, institution-governed responses rather than broad enterprise knowledge discovery, execution-gated generation is a structurally different and more defensible design choice.</p>
-  <p>Enterprise RAG strategies remain appropriate where broad organizational knowledge discovery is the objective: searching across email, documents, and internal repositories. But many regulated institutional deployments have a different requirement. The objective is not to search the widest possible corpus. It is to ensure that responses are limited to institution-approved sources and that unauthorized questions never trigger institutional AI generation. Those are governance requirements. RAG improves retrieval to support generation. COMPAiSS governs whether generation occurs at all. They address fundamentally different problems.</p>
-  <p>COMPAiSS does not compete by retrieving more information. It competes by reducing the circumstances under which AI is permitted to generate institutional information in the first place.</p>
-  <p>For consulting firms, this creates a genuine opportunity: offering clients an architectural alternative rather than another optimization of the same generation-first model. COMPAiSS can reduce infrastructure complexity, shorten deployment timelines, and strengthen institutional accountability, while giving clients a governance story that is auditable, bounded, and defensible in procurement and regulatory review contexts.</p>
-  <p><em>COMPAiSS architecture is the subject of patent applications currently under examination in Canada and the United States.</em></p>
-  <div class="highlight-block">
-    <p><strong><a href="/breaking-out-of-the-matrix.html">Breaking Out of the Matrix - A New Opportunity for AI Consulting Firms with Regulated Industry Clients</a></strong></p>
-  </div>
-</div>
-
-  <hr>
-
 
   <div class="content-section" id="procurement">
-    <h2>Built for Institutional Procurement and Governance Review</h2>
+    <h2>Built for Procurement, Accountability and Control</h2>
     <p class="section-intro">Auditable, bounded, and aligned with fiduciary obligations.</p>
-    <p>Regulated institutions do not only need AI systems that perform well - they need AI systems they can document, defend, and submit for formal review. Procurement officers, audit committees, legal counsel, and government review panels increasingly require institutions to demonstrate not just that an AI system produces good outputs, but that its governance architecture is auditable, bounded, and aligned with fiduciary obligations.</p>
-    <p>COMPAiSS is designed with this requirement in mind. Because authorization decisions are deterministic and occur before inference, every interaction follows a documented, reproducible governance path. The institution controls which sources are authoritative. The institution defines the scope boundary. The system enforces both structurally, not probabilistically.</p>
-    <p>This makes COMPAiSS directly compatible with the documentation requirements of AI governance panels, institutional ethics review processes, and government procurement frameworks - including those that require institutions to demonstrate how unauthorized or out-of-scope AI responses are prevented, not merely managed.</p>
+
+    <h3 class="sub">Ready for formal review</h3>
+    <p>Regulated institutions need AI systems they can document, defend, and submit for formal review. Because authorization decisions are deterministic and occur before inference, every interaction follows a documented, reproducible governance path. Procurement officers, audit committees, legal counsel and ethics reviewers can see how unauthorized or out-of-scope responses are prevented, not merely managed.</p>
+
+    <h3 class="sub" id="accountability">Visibility and control over every answer</h3>
+    <p>The institution decides which sources are authoritative. Regular greenlist audits verify that every approved source is live, current, and correctly indexed. And because COMPAiSS surfaces the questions users are actually asking, institutions can see where published content is missing, ambiguous, or in need of revision.</p>
+    <p>Like any information system, COMPAiSS reflects the materials it is permitted to use. If an official page is outdated, that limitation applies equally to any AI system, search tool, or human process relying on it. COMPAiSS makes those gaps explicit and correctable. <a href="/deployment-and-institutional-fit.html#greenlist-control">How source auditing works &rarr;</a></p>
+
+    <h3 class="sub" id="translations">The same authorized answer in every language</h3>
+    <p>COMPAiSS separates language from meaning. A question asked in another language is first translated into English, a step that does not retrieve documents, interpret policy, or generate answers. Scope and authorization are then checked in the same way for everyone, and the answer is provided in the user's language. A student asking about academic standing in Mandarin, French, or Arabic receives the same institutionally authorized answer as a student asking in English.</p>
+
+    <h3 class="sub" id="cost-savings">Lower cost by design</h3>
+    <p>Because the gate decides before the answer-generation model runs, questions outside the institution's scope do not incur the cost of generating an institutional answer, and governance does not depend on a large layer of after-the-fact filtering. Each institution chooses how those questions are handled: a hard redirect, where the main model does not run at all, or a soft redirect, where it runs only to point the user to relevant institutional pages.</p>
+    <p>Lower cost does not mean lower accuracy. An answer that is never generated cannot contain a fabrication. Planning estimates and their assumptions are set out in <a href="/assets/cost_savings_by_design_styled.pdf">Cost Savings by Design (PDF)</a>.</p>
   </div>
 
   <hr>
 
-
-  <div class="content-section" id="accountability">
-    <h2>Institutional Accountability and Control</h2>
-    <p class="section-intro">Visibility and control over every AI-mediated answer.</p>
-    <p>Beyond preventing AI-generated errors, COMPAiSS has direct implications for institutional accountability and content governance. When institutions provide information, they implicitly promise that it is accurate, authoritative, and reliable. COMPAiSS extends that same standard into AI-mediated answers by ensuring that primary institutional responses are grounded in institution-approved sources.</p>
-    <p>COMPAiSS also supports the ongoing quality of institutional source content in two concrete ways. Regular greenlist audits verify that every approved source is live, current, and correctly indexed - identifying broken links, outdated pages, and redirect chains before they affect responses. And because COMPAiSS surfaces the questions users are actually asking, institutions gain a continuous signal about where published content is missing, ambiguous, or in need of revision. The system does not just reflect institutional content - it helps institutions keep that content authoritative.</p>
-    <p>It is important to note that COMPAiSS, like any information system, reflects the authoritative materials it is permitted to use. If an authorized institutional link, webpage, policy document, or official guidance is outdated or requires revision, that limitation applies equally to any AI system, search tool, or human process relying on the same source. COMPAiSS does not reinterpret or supplement institutional content; it reflects what the institution itself has authorized.</p>
-    <p>The difference lies in visibility and control. By restricting answers to institution-approved sources and preventing unsupported inference, COMPAiSS makes gaps or inconsistencies explicit and correctable rather than obscuring them through generalized or speculative responses.</p>
+  <div class="content-section" id="consulting-firms">
+    <h2>For Consulting Firms and System Integrators</h2>
+    <p class="section-intro">A different architectural option for regulated clients.</p>
+    <p>Enterprise RAG remains appropriate where the objective is broad knowledge discovery: searching across email, documents, and internal repositories. Many regulated clients have a different requirement. Responses must be limited to institution-approved sources, and unauthorized questions must never trigger an institutional answer.</p>
+    <p>For consulting firms, this creates a genuine opportunity: offering clients an architectural alternative rather than another optimization of the same generation-first model. COMPAiSS can reduce infrastructure complexity, shorten deployment timelines, and strengthen institutional accountability, while giving clients a governance story that is auditable, bounded, and defensible in procurement and regulatory review.</p>
+    <p><em>COMPAiSS architecture is the subject of patent applications currently under examination in Canada and the United States.</em></p>
     <div class="highlight-block">
-      <p><strong>Regulated institutions deserve AI systems that respect their obligations - not ones that bypass them to be "helpful". COMPAiSS is designed for institutional environments where accuracy, authority, and governance are non-negotiable.</strong></p>
-      <p>When institutional sources are incomplete or outdated, COMPAiSS reflects that honestly rather than fabricating an answer. And because the system surfaces what users are asking, institutions can identify and correct content gaps systematically - closing the loop between AI performance and institutional information quality. Full details on greenlist auditing and source maintenance are available on the <a href="/deployment-and-institutional-fit.html#greenlist-control">Greenlist Control and Source Auditing section</a>.
+      <p><strong><a href="/breaking-out-of-the-matrix.html">Breaking Out of the Matrix - A New Opportunity for AI Consulting Firms with Regulated Industry Clients</a></strong></p>
     </div>
   </div>
 
   <hr>
-
 
   <div class="content-section" id="explore">
-    <h2>Explore This Architecture</h2>
-    <p class="section-intro">Demonstrations, pilots under review and a deployment in progress across Canadian institutions.</p>
-    <p>COMPAiSS demonstrations, built from public institutional web pages, are available for Dalhousie University, McGill University, the University of Calgary, the University of Victoria, the University of Toronto, University Canada West, Toronto Metropolitan University, the McGill University Health Centre and Service Canada. COMPAiSS is being deployed at Dalhousie University, and pilots are under review at McGill University, the University of Calgary and the University of Victoria. Service Canada, University Canada West and Toronto Metropolitan University have tested their demonstrations.</p>
-    <p>A federal-scale public service demonstration environment has also been developed to demonstrate execution-gated generation in high-volume constituent service contexts, reflecting organizational environments that manage tens of millions of citizen interactions annually across telephone, in-person, and digital channels.</p>
-    <p>The system has been shaped through direct institutional governance experience and is currently being evaluated in registrarial and student services domains where policy accuracy and institutional authority are critical.</p>
+    <h2>Who Is Behind COMPAiSS</h2>
+    <p class="section-intro">Shaped through direct institutional governance experience.</p>
+    <p>COMPAiSS was founded by <strong class="soft-strong">Dr. Frank P. Harvey</strong>, Professor of International Relations at Dalhousie University. His leadership roles at Dalhousie have included Acting President and Vice-Chancellor, Provost and Vice-President Academic, and Dean of the Faculty of Arts and Social Sciences. <a href="/about.html">About COMPAiSS and its founder &rarr;</a></p>
+    <p>Demonstrations built from public institutional web pages are available for Dalhousie University, McGill University, the University of Calgary, the University of Victoria, the University of Toronto, University Canada West, Toronto Metropolitan University, the McGill University Health Centre and Service Canada. Service Canada, University Canada West and Toronto Metropolitan University have tested their demonstrations.</p>
     <p><strong>For institutional evaluation or technology partnership inquiries:</strong> <a href="mailto:frank.harvey@compaiss.ca">frank.harvey@compaiss.ca</a></p>
+  </div>
 
-       
   <hr>
 
-
-<section class="section">
-  <div style="background:rgba(240,196,76,0.08); border:1px solid rgba(240,196,76,0.35); border-radius:12px; padding:1.8rem 2rem; margin:2.5rem 0;">
-
-    <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.14em; color:#f0c44c; font-family:system-ui,sans-serif; margin-bottom:0.7rem;">
-      Featured Research
-    </div>
-
-    <h2 style="margin-top:0; margin-bottom:0.8rem;">
-      Regulatory Compliance Comparison
-    </h2>
-
-    <p>
-      This comparative assessment evaluates how leading enterprise AI platforms align with emerging Canadian and European AI governance frameworks. It examines explainability, authorization, traceability, institutional accountability, and governance architecture in regulated environments.
-    </p>
-
-    <p>
-      Rather than comparing technical performance alone, the paper evaluates whether different AI architectures satisfy the governance obligations increasingly expected of universities, governments, hospitals, and other regulated institutions.
-    </p>
-
-    <p style="margin-bottom:0;">
-      <a href="/compaiss-regulatory-compliance-comparison.html">
-        Read <strong>Regulatory Compliance Comparison</strong> →
-      </a>
-    </p>
-
-  </div>
-</section>
-
-<section class="section">
-     
   <div class="content-section" id="technical-docs">
-    <h2>Technical Documentation and Further Reading</h2>
-    <p class="section-intro">White papers, architecture papers, cost analyses, comparative assessments, and governance materials for institutional evaluation.</p>
-<ul class="doc-list">
-      <li>
-  <a href="/microsoft-365-copilot-residual-concerns.html">
-    Microsoft 365 Copilot: What the Evidence Shows So Far
-  </a>
-  — A plain-language evidence summary for higher education, government, and health care institutions evaluating Microsoft 365 Copilot: documented hallucination rates, oversharing risk, and disclosed security incidents, each tied to its source and its limits.
-</li>
-      <li>
-  <a href="/beyond-hallucination-final-v7.html">
-    Authorization-First AI Governance: A Cross-Sector Framework and Empirical Evaluation of Institutional AI Systems
-  </a>
-  — Comprehensive architectural position paper presenting the execution-gated generation model, formal governance taxonomy, deterministic authorization framework, architectural invariants, patent-aligned execution model, and empirical evaluation across multiple regulated institutional deployments.
-</li>
-
-  <li>
-    <a href="/the_generation_first_challenge-competitive-landscape.html">
-      The Institutional-Evidence Question in Enterprise AI — Competitive Landscape Analysis
-    </a>
-    — Compares COMPAiSS with major enterprise AI platforms, permission-aware RAG, agent governance, data governance, workload admission, runtime management, sovereign AI, and enterprise knowledge retrieval, showing how different systems govern different objects and where COMPAiSS fits within the broader AI governance landscape.
-  </li>
-         
-      <li><a href="/the-road-less-travelled.html">The Road Less Travelled - Rethinking Generative AI Costs, Safety, and Trust in Regulated Institutions</a> - Expands on the structural arguments and associated costs of post-generation controls.</li>
-      <li><a href="/breaking-out-of-the-matrix.html">Breaking Out of the Matrix - A New Opportunity for AI Consulting Firms with Regulated Industry Clients</a> - White paper directed at major consulting firms, presenting the empirical case for execution-gated generation as an architectural alternative to generation-first AI governance, with demonstration evidence from Service Canada, Dalhousie University, and McGill University.</li>
-      <li><a href="/assets/compaiss-white-paper-2026-v2.pdf">COMPAiSS White Paper - Execution-Gated AI for Regulated Institutional Environments</a> - Foundational overview of the COMPAiSS architecture, execution-gated generation model, multilingual authorization framework, governance controls, institutional deployment strategy, and structural contrast with generation-first AI systems.</li>
-      <li><a href="/assets/compaiss_institutional_positioning_styled.pdf">Authorization-Controlled Institutional AI in Regulated Environments</a> - Outlines the structural argument behind COMPAiSS and the limitations of generation-first systems.</li>
-      <li><a href="/assets/final_report-hallucinations_by_design-v2.pdf">Hallucinations by Design - A Cross-Model Assessment of How Major AI Consulting Firms Advise Clients to Manage Generative AI Errors</a> - Exploratory analysis compiled from AI model responses to prompts written by COMPAiSS; not independent expert review.</li>
-<li>
-  <a href="/research-and-publications.html">
-    Complete COMPAiSS Research &amp; Publications Library
-  </a>
-  - Complete collection of COMPAiSS research, architecture papers, empirical evaluations, governance studies, regulatory analyses, comparative assessments, technical figures, and supporting publications in English and French.
-</li>
+    <h2>Research and Documentation</h2>
+    <p class="section-intro">For institutional evaluation and technical review.</p>
+    <ul class="doc-list">
+      <li><a href="/beyond-hallucination-final-v7.html">Authorization-First AI Governance: A Cross-Sector Framework and Empirical Evaluation</a> - The complete architectural argument, with evaluation results.</li>
+      <li><a href="/compaiss-regulatory-compliance-comparison.html">Regulatory Compliance Comparison</a> - How leading enterprise AI platforms align with Canadian and European AI governance frameworks.</li>
+      <li><a href="/microsoft-365-copilot-residual-concerns.html">Microsoft 365 Copilot: What the Evidence Shows So Far</a> - Each finding with its source and its limits.</li>
+      <li><a href="/the_generation_first_challenge-competitive-landscape.html">Competitive Landscape Analysis</a> - Where COMPAiSS fits among major AI platforms.</li>
+      <li><a href="/the-road-less-travelled.html">The Road Less Travelled</a> - Rethinking generative AI costs, safety, and trust in regulated institutions.</li>
+      <li><a href="/assets/compaiss-white-paper-2026-v2.pdf">COMPAiSS White Paper (PDF)</a> - Overview of the architecture and deployment strategy.</li>
+      <li><a href="/assets/compaiss_institutional_positioning_styled.pdf">Authorization-Controlled Institutional AI in Regulated Environments (PDF)</a> - The structural argument in brief.</li>
+      <li><a href="/assets/final_report-hallucinations_by_design-v2.pdf">Hallucinations by Design (PDF)</a> - Exploratory analysis compiled from AI model responses to prompts written by COMPAiSS; not independent expert review.</li>
+      <li><a href="/research-and-publications.html"><strong>Complete COMPAiSS Research &amp; Publications Library</strong></a> - All papers, in English and French.</li>
     </ul>
   </div>
 
