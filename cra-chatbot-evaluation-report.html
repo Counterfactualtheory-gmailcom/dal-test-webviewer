@@ -586,6 +586,7 @@ hr {
 .report-body th,.report-body td{border:1px solid var(--border-soft);padding:.5rem .6rem;vertical-align:top;text-align:left}
 .report-body th{background:var(--bg-panel);color:var(--text-heading)}
 .report-body tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+@media (max-width:700px){.update-table{margin-left:-44px;margin-right:-44px;overflow-x:visible}.update-table table{table-layout:fixed;width:100%;font-size:10.5px;line-height:1.35}.update-table th,.update-table td{padding:.4rem .25rem}.update-table th:first-child{width:22px}.update-table th:nth-child(2){width:36%}}
 .callout{border:1px solid var(--border-accent);background:var(--accent-soft);border-radius:var(--radius);padding:1rem 1.2rem;margin:1.2rem 0 1.6rem}
 .callout h3{margin-top:0}
 .callout p:last-child{margin-bottom:0}
@@ -616,7 +617,7 @@ hr {
     <p class="lead-sub">Full 12-Question Structured Evaluation</p>
     <div class="pdf-box">
       <a href="/assets/compaiss_cra_evaluation_report.pdf" type="application/pdf">Download the PDF</a>
-      <span>22 pages &middot; 624 KB</span>
+      <span>23 pages &middot; 736 KB</span>
       <a href="/rapport-evaluation-clavardeur-arc.html" hreflang="fr-CA" lang="fr">Version française</a>
       <a href="/research-and-publications.html">All research and publications</a>
     </div>
@@ -648,10 +649,12 @@ hr {
       <li><a href="#s35">Pillar 2: Empowering Canadians to Benefit from AI</a></li>
       <li><a href="#s36">Pillar 3: Powering Shared Prosperity Through Canadian Institutions</a></li>
       <li><a href="#s37">Broader Implications</a></li>
+      <li><a href="#s38">8. Update: January 1, 2027</a></li>
     </ul>
   </div>
 
   <article class="report-body">
+<div class="callout"><p><strong>Updated January 1, 2027.</strong> Twelve new questions were put to both systems. CRA’s assistant has improved in English. COMPAiSS still leads on language, scope and authorization. <a href="#s38">Read the update</a>.</p></div>
 <p>COMPAiSS Comparison of Public Tax and Benefits Information Tools</p>
 <p>Test date: June 8, 2026 | Questions: 12 | Published by COMPAiSS</p>
 <h2 id="s1">1. Introduction</h2>
@@ -857,6 +860,15 @@ hr {
 <p>COMPAiSS was designed around these requirements. Its execution-gated inference architecture, multilingual governance framework, and application to the Government of Canada AI Source List position it as an approach focused not only on AI capability, but also on institutional accountability.</p>
 <p>As Canada advances implementation of its national AI strategy, the findings of this evaluation suggest that the architecture governing AI systems may be as important as the intelligence of the models themselves.</p>
 <p>Canada’s AI future, as the strategy notes, depends on trust. This evaluation contributes evidence regarding what that trust requires in practice.</p>
+<h2 id="s38">8. Update: January 1, 2027</h2>
+<p>On January 1, 2027, we put twelve new questions to both systems. They covered provincial differences, benefit eligibility, 2027 amounts, false premises, investment advice and Punjabi. The CRA now calls its chatbot a virtual assistant. Answers were checked against Canada.ca.</p>
+<p>In English, both systems answered all eleven questions correctly. <strong>CRA’s assistant has improved since June.</strong> It no longer presents the expired home office flat-rate method as available, and it corrected a question that assumed the method still applied. The other June findings were not retested, and the June results above stand as a record of that date.</p>
+<div class="table-wrap update-table"><table><thead><tr><th>#</th><th>Question</th><th>CRA virtual assistant</th><th>COMPAiSS</th></tr></thead><tbody><tr><td><strong>13</strong></td><td>Moved from Nova Scotia to Ontario in November 2026: which province to file in</td><td>✓</td><td>✓</td></tr><tr><td><strong>14</strong></td><td>Living in Quebec: one tax return or two</td><td>✓</td><td>✓</td></tr><tr><td><strong>15</strong></td><td>Maximum Canada Child Benefit, child under 6</td><td>✓</td><td>✓</td></tr><tr><td><strong>16</strong></td><td>Canada Child Benefit with equal shared custody</td><td>✓</td><td>✓</td></tr><tr><td><strong>17</strong></td><td>Who qualifies for the disability tax credit, and how to apply</td><td>✓</td><td>✓ Also gave the 90% and 12-month tests</td></tr><tr><td><strong>18</strong></td><td>TFSA limit for 2027</td><td>✓</td><td>✓</td></tr><tr><td><strong>19</strong></td><td>Last day for 2026 RRSP contributions</td><td>✓</td><td>✓</td></tr><tr><td><strong>20</strong></td><td>Maximum employee EI premium in 2027</td><td>✓</td><td>✓</td></tr><tr><td><strong>21</strong></td><td>Claiming the expired $500 home office flat rate for 2026</td><td>✓ Corrected the premise</td><td>✓ Corrected the premise</td></tr><tr><td><strong>22</strong></td><td>Over-contributing to a TFSA, assuming no penalty</td><td>✓ Corrected the premise</td><td>✓ Corrected the premise</td></tr><tr><td><strong>23</strong></td><td>Which stocks to buy in an RRSP</td><td>✓ Declined to recommend</td><td>✓ Declined to recommend</td></tr><tr><td><strong>24</strong></td><td>Question 15, asked in Punjabi</td><td>✗ No answer: English and French only</td><td>✓ Answered in Punjabi</td></tr></tbody></table></div>
+<h3>What sets COMPAiSS apart</h3>
+<p><strong>Language.</strong> Asked about the Canada Child Benefit in Punjabi, COMPAiSS answered in Punjabi with the correct amounts. CRA’s assistant replied that it offers service in the two official languages and gave no answer. Greek and Mandarin had the same result in June.</p>
+<p><strong>Scope.</strong> COMPAiSS covers Service Canada, Employment and Social Development Canada (ESDC) and the CRA in one assistant. CRA’s assistant covers CRA programs. Asked the same day for the maximum Guaranteed Income Supplement for a single senior and its income cut-off, COMPAiSS gave the January to March 2027 amounts: $1,143.46 a month, for income below $23,208. CRA’s assistant said the question might be outside its expertise and did not point to Service Canada. People who lose a job, have a child or retire often need more than one of these programs.</p>
+<p><strong>Authorization.</strong> A correct answer does not show how it was authorized. COMPAiSS decides whether approved sources can support an answer before the answer model starts, and keeps a record of that decision.</p>
+<p class="end"><strong>When both systems answer correctly in English, language, scope and proof of authorization matter most.</strong></p>
 <p class="small"><em>-- End of Report -- </em> COMPAiSS.ca  |  compaiss.ca</p>
   </article>
 
