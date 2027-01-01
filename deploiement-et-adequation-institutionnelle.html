@@ -673,6 +673,11 @@ hr {
 .eval-actions .eval-secondary { font-size: 0.9rem; }
 .eval-hero p.eval-next { font-size: 0.88rem; color: var(--text-muted); margin: 0.9rem 0 0; }
 @media (max-width: 600px) { .eval-hero { padding: 1.6rem 1.3rem; } .eval-hero h2 { font-size: 1.4rem; } }
+    /* ---- Condensed layout, January 2027 ---- */
+    details.more { margin: 1.6rem 0; border: 1px solid var(--border-soft); border-radius: var(--radius); background: var(--bg-card); padding: 0 1.4rem; }
+    details.more > summary { cursor: pointer; padding: 1rem 0; font-family: system-ui,-apple-system,sans-serif; font-size: 0.98rem; font-weight: 600; color: var(--link); }
+    details.more[open] { padding-bottom: 1.2rem; }
+    h3.sub { color: var(--text-heading); font-size: 1.2rem; margin: 2.2rem 0 0.6rem; font-family: system-ui,-apple-system,sans-serif; }
 </style>
 <style id="nav-mobile-wrap">
 @media (max-width:760px){
@@ -730,11 +735,7 @@ hr {
       <li>Aucune obligation de poursuivre</li>
     </ul>
 
-    <p>COMPAiSS met en place un déploiement d'évaluation fonctionnel à partir de l'information que votre établissement a déjà publiée : politiques, procédures, calendriers universitaires, conditions d'admission et pages des services aux étudiants. Nous repérons, recueillons, organisons et validons ces sources, constituons la liste verte initiale, configurons le déploiement et vous donnons accès à un système fonctionnel, le tout sans frais pour votre établissement. Votre établissement n'a pas à préparer de liste verte, à rassembler des documents, à mobiliser des ressources TI, à donner accès à ses dossiers internes ni à modifier ses systèmes existants avant le début des tests. L'information utilisée est la même information publique que les étudiants doivent actuellement trouver et interpréter en naviguant sur votre site Web.</p>
-
-    <p>Nous préparons le périmètre initial des sources à partir de l'information publiée par votre établissement. Votre équipe peut l'examiner et recommander des ajouts ou des exclusions pendant les tests.</p>
-
-    <p>L'accès à l'évaluation est offert sans frais pendant une période convenue avec chaque établissement, ce qui laisse suffisamment de temps pour des tests indépendants et une consultation interne.</p>
+    <p>COMPAiSS met en place un déploiement d'évaluation fonctionnel à partir de l'information que votre établissement a déjà publiée : politiques, procédures, calendriers universitaires, conditions d'admission et pages des services aux étudiants. Nous recueillons et validons ces sources, constituons la liste initiale des sources approuvées (la liste verte) et vous donnons accès à un système fonctionnel, sans frais, pendant une période convenue avec votre établissement.</p>
 
     <div class="eval-steps">
       <div class="eval-step">
@@ -754,13 +755,7 @@ hr {
       </div>
     </div>
 
-    <p>C'est vous qui choisissez les questions et fixez les critères d'évaluation. Comparez COMPAiSS à votre site Web institutionnel, à des plateformes d'IA à usage général comme ChatGPT et Copilot, à votre assistant d'IA institutionnel actuel et à toute autre solution d'IA que vous envisagez. Jugez ensuite par vous-même de la qualité, de l'exactitude, de l'utilité et de l'autorité institutionnelle des réponses. Nous ne vous demandons pas de croire nos affirmations sur COMPAiSS. Nous vous invitons à les vérifier de façon indépendante.</p>
-
-    <p>L'information dont vos étudiants ont besoin se trouve déjà sur les sites Web publics de votre établissement, dans ses calendriers universitaires, ses politiques et ses pages de services. Pourtant, trouver et interpréter cette information peut prendre du temps, surtout lorsqu'une réponse exige de consulter plusieurs sources.</p>
-
-    <p>À mesure que les étudiants délaissent les sites Web institutionnels complexes au profit de l'IA à usage général, les établissements risquent de perdre le contrôle de l'exactitude et de l'autorité des réponses que reçoivent leurs étudiants. COMPAiSS offre une solution de rechange gouvernée, conçue pour fournir des réponses plus exactes, plus complètes et propres à votre établissement, tout en préservant votre autorité sur l'information utilisée.</p>
-
-    <p>Notre évaluation institutionnelle gratuite vous permet de vérifier directement cet avantage, à partir de l'information de votre propre établissement, sans engager de ressources financières, techniques ou humaines dans la préparation du déploiement.</p>
+    <p>C'est vous qui choisissez les questions et fixez les critères d'évaluation. Nous ne vous demandons pas de croire nos affirmations sur COMPAiSS. Nous vous invitons à les vérifier de façon indépendante.</p>
 
     <p class="eval-tagline">Votre information. Notre préparation. Votre évaluation.</p>
 
@@ -775,48 +770,80 @@ hr {
     <strong>Navigation</strong>
     <ul>
       <li><a href="#free-evaluation">Évaluation institutionnelle gratuite</a></li>
-      <li><a href="#no-integration">Aucune intégration requise pour commencer</a></li>
-      <li><a href="#crm-workflows">Compatible avec les flux de travail CRM existants</a></li>
-      <li><a href="#no-burden">Aucun fardeau d'intégration en entreprise</a></li>
+      <li><a href="#pricing">Tarification pour l'enseignement supérieur</a></li>
+      <li><a href="#no-integration">Fonctionne avec vos systèmes existants</a></li>
       <li><a href="#greenlist-control">Contrôle de la liste verte et audit des sources</a></li>
-      <li><a href="#web-shift">En phase avec l'évolution du Web institutionnel</a></li>
-      <li><a href="#hybrid">COMPAiSS et vos systèmes existants</a></li>
-      <li><a href="#approval">Évaluation et approbation à faible risque</a></li>
-      <li><a href="#pricing">Tarification institutionnelle pour l'enseignement supérieur</a></li>
       <li><a href="#procurement-readiness">Approvisionnement et préparation en matière de sécurité</a></li>
       <li><a href="#competitor-comparison">Comparaison des modèles de déploiement</a></li>
       <li><a href="#roi">Accroître la capacité de conseil aux étudiants</a></li>
-      <li><a href="#healthcare">Santé et systèmes hospitaliers</a></li>   
-      
+      <li><a href="#healthcare">Santé et systèmes hospitaliers</a></li>
+      <li><a href="#roi-callcentre">Centres d'appel et secteur public</a></li>
     </ul>
   </div>
 
-<div class="content-section" id="no-integration">
-    <h2>Aucune intégration requise pour commencer</h2>
-    <p class="section-intro">Déploiement en quelques jours, et non en quelques mois - sans toucher aux systèmes existants.</p>
+<div class="content-section" id="pricing">
+  <h2>Tarification des déploiements ciblés pour l’enseignement supérieur</h2>
+  <p class="section-intro">Tarifs publiés et tout compris pour un déploiement ciblé des Affaires étudiantes et des services. Tous les prix sont en dollars canadiens (CAD).</p>
 
-    <p>COMPAiSS ne nécessite aucune intégration avec les systèmes internes, les bases de données ou les CRM pour fonctionner. Il utilise des sources institutionnelles accessibles au public, combinées à une couche d'autorisation gouvernée, pour fournir des réponses exactes et conformes aux politiques dès le premier jour.</p>
-
-    <p>Il n'y a aucun projet d'intégration à réaliser et aucune collecte de sources à effectuer par le personnel de l'établissement. COMPAiSS repère et recueille l'information institutionnelle pertinente accessible au public, constitue la liste verte initiale et construit automatiquement son index des sources approuvées à partir de celle-ci. Pour une évaluation institutionnelle gratuite, tout ce travail préparatoire est effectué par COMPAiSS, sans frais pour l'établissement. Aucun accès aux dossiers internes, aucune ressource TI et aucun changement de système ne sont nécessaires avant qu'une évaluation puisse commencer.</p>
-
-    <p>Le déploiement peut être complété en quelques jours. Une institution peut évaluer COMPAiSS sur ses propres questions courantes, en utilisant son propre contenu accessible au public, sans aucune dépendance envers les systèmes internes ni projet technologique.</p>
-
-    <p>Cette distinction couvre deux phases du déploiement. L'évaluation initiale et l'accès pilote, où une institution commence à tester COMPAiSS sur ses propres questions, peuvent être complétés en quelques jours. Le déploiement complet en production, incluant la définition de la portée de la liste verte, la révision par le personnel pilote et l'approbation institutionnelle, est généralement complété en 2 à 3 semaines suivant la signature du contrat (voir la Tarification institutionnelle pour l'enseignement supérieur ci-dessous).</p>
-
-    <div class="key-line">« Le système est prêt à fonctionner dès que les sources institutionnelles sont autorisées. Rien d'autre n'a besoin d'être connecté au préalable. »</div>
+<div class="cost-summary-grid">
+    <div class="cost-item"><div class="ci-label">Projet pilote institutionnel</div><div class="ci-value">2 000 $</div><div class="ci-sub">Configuré en 2 semaines; entièrement crédité sur l’année 1 si l’établissement poursuit le déploiement</div></div>
+    <div class="cost-item"><div class="ci-label">Licence annuelle (A1)</div><div class="ci-value">20 000 $</div><div class="ci-sub">Coût total de l’année 1, projet pilote et mise en œuvre compris</div></div>
+    <div class="cost-item"><div class="ci-label">Licence annuelle (A2)</div><div class="ci-value">16 000 $</div><div class="ci-sub">Renouvellement annuel tout compris</div></div>
+    <div class="cost-item"><div class="ci-label">Licence annuelle (A3)</div><div class="ci-value">18 000 $</div><div class="ci-sub">Renouvellement et capacité accrue pour la croissance projetée de la demande</div></div>
+    <div class="cost-item"><div class="ci-label">Déploiement en production</div><div class="ci-value">2–3 sem.</div><div class="ci-sub">À compter de la signature du contrat</div></div>
   </div>
 
-  <hr>
+  <p>Cette tarification illustre un déploiement ciblé des Affaires étudiantes et des services dans une université de taille moyenne comptant environ 5 000 à 8 000 étudiants, avec un volume projeté d’environ 12 000 sessions annuelles. Il ne s’agit pas d’un déploiement à l’échelle de l’université. La tarification applicable aux autres établissements repose sur les unités de service participantes, les sources autorisées, l’utilisation projetée et les exigences de gouvernance, plutôt que sur le seul effectif total de l’établissement.</p>
 
-  <div class="content-section" id="crm-workflows">
-    <h2>Compatible avec les flux de travail CRM existants</h2>
-    <p class="section-intro">Intégration à la couche d'interaction - et non à la couche de données.</p>
+  <p>La plupart des fournisseurs de ce marché établissent leurs prix sur devis, et plusieurs facturent par siège ou par résolution automatisée, de sorte que les coûts augmentent avec l'utilisation d'une manière difficile à prévoir. COMPAiSS publie son prix. Il n'y a ni licence par siège ni frais par résolution, et l'utilisation dans la plage projetée est entièrement incluse. Au-delà de 150 % de l'utilisation projetée, une révision de la mise à l'échelle et une discussion tarifaire s'appliquent.</p>
 
-    <p>Pour les institutions qui souhaitent étendre l'utilisation aux flux de travail opérationnels, COMPAiSS peut fonctionner en parallèle avec les plateformes CRM existantes - y compris les systèmes d'information étudiante et d'admission - sans accéder aux données internes ni les modifier.</p>
+<div class="highlight-block">
+  <p><strong>Ce que la licence inclut :</strong> Capacité de traitement IA, infrastructure d'hébergement sécurisée (disponibilité 24/7, chiffrement, protection du trafic), surveillance de la gouvernance et validation des politiques (maintenance continue de la liste verte, mises à jour des limites de portée, révisions trimestrielles des risques), surveillance et analytique (analytique d'engagement, tableaux de bord administratifs, diagnostics de performance), et une période pilote pour le personnel pouvant aller jusqu'à 30 jours avant le déploiement complet auprès des étudiants. Les frais de projet pilote de 2 000 $ sont entièrement crédités sur la licence de 20 000 $ de l’année 1 si l’établissement poursuit le déploiement.</p>
+</div>
 
-    <p>Cette distinction est importante. La plupart des fournisseurs d'IA abordent l'intégration CRM à la couche de données - en se connectant aux dossiers, en ingérant du contenu structuré et en intégrant l'inférence directement dans l'architecture du système. Cette approche introduit de la dépendance, du risque et des obligations de maintenance continue.</p>
+  <h3 class="sub" id="evaluation-vs-pilot">Évaluation institutionnelle gratuite et projet pilote officiel</h3>
+  <p>L'évaluation institutionnelle gratuite vient en premier; le projet pilote officiel de 2 000 $ constitue l'étape vers l'adoption.</p>
+  <table class="pricing-table" style="margin-top:1rem;">
+    <thead><tr><th></th><th>Évaluation institutionnelle gratuite</th><th>Projet pilote institutionnel officiel</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Coût</strong></td><td><strong>0 $</strong></td><td>2 000 $, entièrement crédités sur l'année 1</td></tr>
+      <tr><td><strong>Liste verte initiale</strong></td><td>Préparée par COMPAiSS</td><td>Reprise de l'évaluation et peaufinée avec votre personnel</td></tr>
+      <tr><td><strong>Intégration technique</strong></td><td>Aucune</td><td>Aucune requise</td></tr>
+      <tr><td><strong>Préparation par l'établissement</strong></td><td>Aucune requise</td><td>Portée et mécanismes de gouvernance convenus</td></tr>
+      <tr><td><strong>Objectif</strong></td><td>Établir la valeur</td><td>Préparer l'adoption institutionnelle</td></tr>
+      <tr><td><strong>Engagement</strong></td><td>Aucun</td><td>Aucun engagement de licence annuelle requis</td></tr>
+    </tbody>
+  </table>
 
-    <p>COMPAiSS s'intègre à la couche d'interaction. Le personnel continue de travailler dans ses systèmes existants. Lorsque des questions complexes ou liées aux politiques se posent, COMPAiSS génère des réponses exactes, conformes aux politiques et prêtes à l'emploi, qui peuvent être retournées directement dans les flux de travail du personnel.</p>
+  <details class="more">
+    <summary>En savoir plus : Cadre d'utilisation et de croissance, si l'utilisation est supérieure ou inférieure à la projection</summary>
+<table class="pricing-table">
+    <thead><tr><th>Niveau d'utilisation</th><th>Plage d'interactions</th><th>Impact sur les coûts</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Dans la plage projetée</strong></td><td>~12 000/an</td><td>Entièrement inclus</td><td>Aucune action requise</td></tr>
+      <tr><td>Surutilisation modérée</td><td>120-150 % de la projection</td><td>Coût IA incrémentiel seulement</td><td>Suivi ; absorbé dans la mesure du raisonnable</td></tr>
+      <tr><td>Surutilisation importante</td><td>&gt;150 % de la projection</td><td>Révision de la mise à l'échelle</td><td>Discussion d'ajustement tarifaire</td></tr>
+      <tr><td>Sous-utilisation importante</td><td>&lt;50 % de la projection</td><td>Coût variable réduit</td><td>Révision de l'année 1 possible</td></tr>
+    </tbody>
+  </table>
+  </details>
+
+  <h3 class="sub">Pourquoi les coûts d'exploitation sont moindres</h3>
+  <p>COMPAiSS ne réduit pas les coûts en réduisant la gouvernance, la sécurité ou la surveillance institutionnelle. Son architecture fondée sur l'autorisation préalable évite plusieurs composantes couramment requises par les déploiements RAG d'entreprise, notamment les services de bases de données vectorielles hébergés séparément, les connecteurs vers les systèmes internes et la curation manuelle des index. Les requêtes qui échouent à l'autorisation n'atteignent jamais le modèle de réponse.</p>
+</div>
+
+<hr>
+
+<div class="content-section" id="no-integration">
+  <h2>Fonctionne avec vos systèmes existants</h2>
+  <p class="section-intro">Déploiement en quelques jours, et non en quelques mois - sans toucher aux systèmes existants.</p>
+
+  <p>COMPAiSS ne nécessite aucune intégration avec les systèmes internes, les bases de données ou les CRM. Il utilise l'information que vous publiez et une liste de sources approuvées : aucun projet TI à lancer, aucun connecteur à construire, aucune infrastructure à acquérir. Il s'intègre directement à votre site Web existant. L'authentification unique optionnelle nécessite une seule inscription d'application dans Azure AD.</p>
+
+  <p>Une évaluation ou un projet pilote peut commencer en quelques jours. Le déploiement complet en production, incluant la définition de la portée de la liste verte, la révision par le personnel pilote et l'approbation institutionnelle, prend généralement de 2 à 3 semaines à compter de la signature du contrat.</p>
+
+  <h3 class="sub" id="crm-workflows">À côté de votre CRM, et non à l'intérieur</h3>
+  <p>La plupart des fournisseurs d'IA se connectent à la couche de données, ce qui crée de la dépendance, du risque et une maintenance continue. COMPAiSS fonctionne à la couche d'interaction. Le personnel continue de travailler dans ses systèmes existants, et COMPAiSS lui fournit des réponses exactes, conformes aux politiques et prêtes à l'emploi aux questions complexes, y compris les cas limites et les règles conditionnelles. Les réponses varient aussi moins d'un conseiller à l'autre.</p>
 
     <div class="compare-grid">
       <div class="compare-col">
@@ -841,58 +868,58 @@ hr {
       </div>
     </div>
 
-    <div class="key-line">« COMPAiSS gouverne la façon dont l'information est utilisée - et non la façon dont les données sont stockées. Il améliore les systèmes existants sans faire partie de l'architecture du système. »</div>
+  <div class="key-line">Votre CRM gère les interactions. COMPAiSS gouverne l'intelligence derrière ces interactions.</div>
 
-    <p>Cela signifie également que des outils comme Copilot ou d'autres IA de productivité demeurent utiles pour la rédaction et les communications. COMPAiSS répond à un problème différent : s'assurer que le contenu de ces communications est exact sur le plan des politiques et autorisé par l'institution.</p>
+  <p>Des outils comme Copilot demeurent utiles pour la rédaction et les communications. Copilot vous aide à rédiger plus vite. COMPAiSS vous aide à vous assurer que ce que vous rédigez est exact.</p>
 
-    <div class="key-line">« Copilot vous aide à rédiger plus vite. COMPAiSS vous aide à vous assurer que ce que vous rédigez est exact. »</div>
-  </div>
+  <h3 class="sub" id="hybrid">Si vous utilisez déjà la RAG</h3>
+  <p>La RAG et COMPAiSS répondent à des problèmes différents. La RAG relie un modèle à des documents pertinents avant qu'il réponde, ce qui constitue une amélioration significative par rapport à l'IA non ancrée. Là où ses erreurs résiduelles sont acceptables, c'est une architecture raisonnable. Là où elles ne le sont pas, COMPAiSS répond à une question préalable : le système est-il autorisé à générer une réponse?</p>
+  <p id="no-burden">COMPAiSS utilise sa propre récupération moderne et trouve les éléments probants selon ce que dit une page, et non seulement selon son titre. Une question sur « abandonner un cours en retard » mène donc quand même à la politique d'abandon tardif. Sa recherche n'élargit jamais ce qu'il est autorisé à utiliser. Une erreur de récupération peut rendre une réponse moins complète. Elle ne peut pas introduire une source non approuvée.</p>
 
-  <hr>
+    <div class="key-line">L'autorisation pré-inférence consiste à appliquer les exigences institutionnelles d'autorisation des sources et de suffisance des éléments probants avant qu'un LLM ne soit autorisé à générer une réponse substantielle. Les fonctions de traduction, de recherche, de récupération et de reclassement assistées par l'IA soutiennent la découverte des éléments probants au sein de cette architecture. Elles ne remplacent ni ne contournent les contrôles d'autorisation qui régissent l'inférence de réponse.</div>
 
-  <div class="content-section" id="no-burden">
-    <h2>Aucun fardeau d'intégration en entreprise</h2>
-    <p class="section-intro">Les coûts et la complexité qui accompagnent généralement l'adoption de l'IA en entreprise sont considérablement réduits par l’architecture.</p>
+  <h3 class="sub">Une version pour le personnel et les connaissances internes</h3>
+  <p>Une grande partie de ce sur quoi s'appuie le personnel n'existe que dans des documents internes : conseils en matière d'admission, interprétations des politiques, documents destinés au personnel. COMPAiSS peut intégrer ce contenu dans une version réservée au personnel, sous le contrôle total de l'institution et sans l'exposer publiquement. Rien n'entre dans le système à moins que l'institution ne l'autorise explicitement.</p>
 
-    <p>Les déploiements RAG à grande échelle et les systèmes d'IA d'entreprise de type Copilot comportent un ensemble commun d'exigences d'infrastructure qui entraînent des coûts et des délais de mise en oeuvre : connecteurs vers les systèmes internes, pipelines de synchronisation, services de bases de données vectorielles acquis séparément et nettoyage continu du contenu. COMPAiSS les évite. Il utilise ses propres techniques de récupération modernes, mais son index ne couvre que les sources approuvées et est construit automatiquement dans le cadre de chaque déploiement.</p>
+  <h3 class="sub" id="web-shift">Stable pendant que votre site Web change</h3>
+  <p>De nombreuses institutions restructurent leurs sites Web, tandis que les étudiants se tournent de plus en plus vers l'IA pour obtenir des réponses directes. Lors d'une migration, les adresses changent et des pages disparaissent, ce qui déstabilise les systèmes d'IA liés à la structure du site. COMPAiSS s'appuie sur une liste auditée de sources faisant autorité : les réponses demeurent exactes et sous le contrôle de l'institution pendant que le site Web change autour d'elles.</p>
 
+  <h3 class="sub" id="approval">Peu de risque à l'essayer, facile à quitter</h3>
+  <p>Comme il fonctionne sans intégration de système et que sa licence est modeste par rapport aux plateformes d'IA d'entreprise, COMPAiSS peut souvent être évalué dans le cadre des processus d'achat institutionnels courants.</p>
     <div class="card-grid">
       <div class="card">
-        <div class="card-icon">&#10006;</div>
-        <h3>Non requis</h3>
-        <p>Connecteurs ou pipelines de synchronisation vers les systèmes internes. Services de bases de données vectorielles ou d'indexation acquis séparément. Accès aux systèmes internes ou aux API. Cycles continus de nettoyage ou de maintenance du contenu.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">&#10003;</div>
-        <h3>Ce que cela signifie</h3>
-        <p>Aucun projet TI à lancer. Aucun verrouillage fournisseur. Aucun investissement en infrastructure avant l'évaluation. Aucune dépendance envers de grandes équipes d'ingénierie des données ou la restructuration du CRM.</p>
+        <div class="card-icon">&#9651;</div>
+        <h3>Commencer modestement</h3>
+        <p>Débuter avec un ensemble défini de contenu politique et de questions à fort volume. Aucun engagement en infrastructure requis pour évaluer la performance réelle sur des questions institutionnelles réelles.</p>
       </div>
       <div class="card">
         <div class="card-icon">&#8594;</div>
-        <h3>Le résultat</h3>
-        <p>Risque de mise en oeuvre réduit. Chemin plus rapide vers l'évaluation. Structure de coûts qui s'adapte sans nécessiter d'investissement majeur en infrastructure. Un système qui peut être abandonné sans conséquence technique.</p>
+        <h3>Progresser à votre rythme</h3>
+        <p>Ajouter des documents internes, des domaines de politique supplémentaires ou une intégration de flux de travail au fil du temps. Chaque expansion est contrôlée par l'institution et ne nécessite pas de changements de système.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#9632;</div>
+        <h3>Se retirer sans conséquence</h3>
+        <p>COMPAiSS fonctionne indépendamment des systèmes existants. L'abandonner ne laisse rien derrière - aucune dépendance aux données, aucune intégration à défaire, aucune infrastructure à désactiver.</p>
       </div>
     </div>
 
-    <p>Il ne s'agit pas d'un compromis sur les capacités. C'est la conséquence d'une approche architecturale différente - une approche dans laquelle la couche d'autorisation, plutôt que la couche de données, assure l'exactitude et la conformité à la portée.</p>
+  <div class="key-line">Le risque de l'évaluer est faible. Le risque de ne pas l'évaluer - pendant que les problèmes d'exactitude et de gouvernance qu'il résout continuent de s'aggraver - ne l'est pas.</div>
+</div>
 
-    <h4 style="color: var(--text-heading); font-size: 1rem; margin: 1.6rem 0 0.5rem;">Récupération intégrée sur les sources approuvées</h4>
-    <p>COMPAiSS trouve les données probantes selon ce que dit une page, et non seulement selon son titre ou son adresse. Une question sur « abandonner un cours en retard » mène donc quand même à la politique d'abandon tardif. Sa recherche n'élargit jamais ce qu'il est autorisé à utiliser : chaque résultat est revérifié par rapport à la liste verte, lu et vérifié avant qu'une réponse ne soit générée. Une erreur de récupération peut rendre une réponse moins complète. Elle ne peut pas introduire une source non approuvée.</p>
-  </div>
-
-  <hr>
+<hr>
 
   <div class="content-section" id="greenlist-control">
     <h2>Contrôle de la liste verte, tableau de bord et audit continu des sources</h2>
-    <p class="section-intro">Les institutions conservent un contrôle total sur chaque source que COMPAiSS est autorisé à utiliser - avec des outils transparents et une maintenance continue intégrée.</p>
+    <p class="section-intro">Les institutions conservent un contrôle total sur chaque source que COMPAiSS est autorisé à utiliser.</p>
 
-    <p>La liste verte constitue le fondement de gouvernance de chaque déploiement COMPAiSS. Elle définit précisément quelles sources institutionnelles le système est autorisé à utiliser - et rien d'autre. Les institutions conservent une visibilité et un contrôle complets sur cette liste tout au long du déploiement.</p>
+    <p>La liste verte constitue le fondement de gouvernance de chaque déploiement COMPAiSS. Elle définit précisément quelles sources institutionnelles le système est autorisé à utiliser - et rien d'autre.</p>
 
     <div class="card-grid">
 <div class="card">
         <div class="card-icon">&#128203;</div>
         <h3>Tableau de bord de la liste verte</h3>
-        <p>Le personnel institutionnel autorisé accède à un tableau de bord sécurisé, accessible par navigateur, pour consulter, ajouter et gérer les sources approuvées directement. Aucune expertise technique requise. Les modifications prennent effet en quelques minutes après leur validation. Pour les mécanismes techniques, notamment la classification des redirections, la normalisation des URL canoniques et le pipeline de déploiement automatisé, voir <a href="/governance-fr.html#greenlist-maintenance">Intégrité et maintenance de la liste verte</a> sur la page Gouvernance de l'IA.</p>
+        <p>Le personnel institutionnel autorisé accède à un tableau de bord sécurisé, accessible par navigateur, pour consulter, ajouter et gérer les sources approuvées directement. Aucune expertise technique requise. Les modifications prennent effet en quelques minutes après leur validation. L'historique complet des versions de chaque modification est disponible pour audit. Pour les mécanismes techniques, notamment la classification des redirections, la normalisation des URL canoniques et le pipeline de déploiement automatisé, voir <a href="/governance-fr.html#greenlist-maintenance">Intégrité et maintenance de la liste verte</a> sur la page Gouvernance de l'IA.</p>
       </div>
       <div class="card">
         <div class="card-icon">&#128269;</div>
@@ -906,24 +933,19 @@ hr {
       </div>
     </div>
 
-<div class="highlight-block">
-      <p><strong>Ce que cela signifie en pratique :</strong> COMPAiSS prépare et tient à jour la liste verte initiale pour l'évaluation institutionnelle gratuite; le personnel de l'établissement n'a donc pas à repérer, recueillir ou organiser des sources avant le début des tests. Pendant l'évaluation, le personnel peut recommander des ajouts, des exclusions ou des corrections selon ce qu'il observe. Si l'établissement passe à un projet pilote officiel ou à l'adoption, il prend pleinement autorité sur le périmètre des sources approuvées, et la gestion de la liste verte suit ses mécanismes de gouvernance existants.</p>
-      <p>Il ne s'agit pas d'un processus technique en arrière-plan - c'est un contrôle de gouvernance visible et vérifiable que les responsables des achats, les réviseurs informatiques et les administrateurs peuvent inspecter, vérifier et sur lequel ils peuvent s'appuyer.</p>
-    </div>
+  <div style="max-width:900px;">
+    <img
+      src="/assets/mcgill-greenlist-dashboard-en.png"
+      alt="Tableau de bord COMPAiSS de gestion de la liste verte de l’Université McGill"
+      style="display:block;width:100%;height:auto;border-radius:var(--radius);"
+    >
+  </div>
+    <p style="font-size:0.85rem;color:var(--text-muted);font-style:italic;font-family:system-ui,-apple-system,sans-serif;">Le tableau de bord de gestion de la liste verte de l’Université McGill. Le personnel désigné peut ajouter ou retirer des pages Web, des PDF, des politiques, des guides et d'autres documents approuvés sans l'aide d'un développeur.</p>
 
-    <h3 style="color:var(--text-heading);font-size:1.3rem;margin:2.5rem 0 0.8rem;">Pourquoi la liste verte est plus évolutive qu'il n'y paraît</h3>
+    <p>COMPAiSS prépare et tient à jour la liste verte pendant l'évaluation institutionnelle gratuite, et votre personnel peut recommander des changements. Si vous passez à un projet pilote officiel ou à l'adoption, votre établissement prend pleinement autorité sur les sources approuvées.</p>
 
-    <p>L'objection la plus fréquente à la gouvernance par liste verte est qu'elle ne tiendrait pas à grande échelle. Cette objection inverse le véritable problème d'évolutivité.</p>
-
-    <p>La question n'est pas combien d'URL un système peut stocker. Les logiciels modernes gèrent des millions d'enregistrements sans difficulté. La vraie question est de savoir si la propriété institutionnelle est évolutive, et elle l'est déjà, parce que chaque grande institution a déjà résolu ce problème pour tout, sauf pour l'IA.</p>
-
-    <p>Les universités répartissent la responsabilité du contenu d'admission au Bureau du registraire, des politiques financières à l'aide financière, et des exigences académiques à chaque faculté. Les hôpitaux répartissent le contenu d'éducation aux patients à la gouvernance clinique, l'information sur les médicaments à la pharmacie, et les directives de prévention des infections au service de prévention des infections. Rien de cette structure de propriété n'a été créé pour COMPAiSS. Elle existe déjà, département par département, depuis des années.</p>
-
-    <p>La liste verte ne construit pas une nouvelle structure de gouvernance. Elle reflète celle qui dirige déjà l'institution. Chaque institution sait déjà qui est responsable de chaque politique. COMPAiSS demande simplement à l'IA de respecter ces décisions de propriété existantes. À mesure qu'un déploiement s'étend, d'une faculté à une université entière, d'un hôpital à un réseau régional de santé, la gouvernance s'étend de la même façon qu'elle l'a toujours fait : en ajoutant le prochain responsable de contenu déjà existant à une liste, et non en réingénierant le système en dessous.</p>
-
-    <p>Cela met en évidence l'échange fondamental que fait COMPAiSS, et il vaut la peine de l'énoncer clairement. Les systèmes de récupération conventionnels sont conçus pour la commodité de l'ingestion : diriger un robot d'indexation ou un connecteur vers un ensemble de documents et le laisser indexer tout ce qui est accessible. Cette commodité a un coût : personne ne peut affirmer avec certitude quels documents ont réellement été révisés et approuvés pour un usage par IA, seulement qu'ils étaient techniquement accessibles. COMPAiSS fait le choix inverse. Il renonce à la commodité de l'ingestion en échange du contrôle de la provenance : son index ne contient que des sources inscrites à la liste verte et, pour chaque source que l'IA peut citer, l'institution sait exactement qui l'a autorisée et quand. La liste verte ne crée pas de nouveau travail de gouvernance. Elle rend explicite, attribuable et vérifiable un travail de gouvernance qui existait déjà.</p>
-
-    <p>Cette distinction change aussi à quoi ressemble un échec de gouvernance lorsqu'il se produit. Dans un système de récupération conventionnel, un document que personne n'a approuvé, une page hors périmètre ou un lien périmé se manifeste généralement comme une réponse incorrecte livrée à un utilisateur, découverte seulement après coup. Dans un déploiement COMPAiSS, les sources non approuvées sont exclues par les contrôles d'autorisation pré-inférence. Lorsque les éléments probants autorisés sont insuffisants, COMPAiSS retient les réponses non étayées ou limite sa réponse à la portée appuyée par les éléments probants autorisés, et des mesures de protection supplémentaires à la sortie renforcent ces contrôles de gouvernance en amont. Le même échec sous-jacent se manifeste alors comme une réponse manquante signalée pour correction, et non comme une réponse non autorisée livrée à un utilisateur.</p>
+    <h3 class="sub">Pourquoi la liste verte est évolutive</h3>
+    <p>L'objection la plus fréquente à la gouvernance par liste verte est qu'elle ne tiendrait pas à grande échelle. Cette objection inverse le véritable problème d'évolutivité. Chaque grande institution sait déjà qui est responsable de chaque politique : le Bureau du registraire, l'aide financière, chaque faculté, la pharmacie, la prévention des infections. La liste verte ne construit pas une nouvelle structure de gouvernance. Elle reflète celle qui dirige déjà l'institution, et elle s'étend en ajoutant le prochain responsable de contenu existant.</p>
 
     <table class="pricing-table" style="margin:1.8rem 0;">
       <thead>
@@ -952,9 +974,20 @@ hr {
       </tbody>
     </table>
 
-    <p>Il s'agit du même échec, traité à deux moments différents. Une architecture le découvre en aval, après le préjudice. L'autre le découvre en amont, avant la génération.</p>
-
     <div class="key-line">La liste verte n'est pas simplement un fichier de configuration. C'est la frontière d'autorisation documentée de l'institution pour l'IA.</div>
+
+    <details class="more">
+      <summary>En savoir plus : l'argument complet sur l'évolutivité et la provenance</summary>
+    <p>La question n'est pas combien d'URL un système peut stocker. Les logiciels modernes gèrent des millions d'enregistrements sans difficulté. La vraie question est de savoir si la propriété institutionnelle est évolutive, et elle l'est déjà, parce que chaque grande institution a déjà résolu ce problème pour tout, sauf pour l'IA.</p>
+
+    <p>Les universités répartissent la responsabilité du contenu d'admission au Bureau du registraire, des politiques financières à l'aide financière, et des exigences académiques à chaque faculté. Les hôpitaux répartissent le contenu d'éducation aux patients à la gouvernance clinique, l'information sur les médicaments à la pharmacie, et les directives de prévention des infections au service de prévention des infections. Rien de cette structure de propriété n'a été créé pour COMPAiSS. Elle existe déjà, département par département, depuis des années.</p>
+
+    <p>La liste verte ne construit pas une nouvelle structure de gouvernance. Elle reflète celle qui dirige déjà l'institution. Chaque institution sait déjà qui est responsable de chaque politique. COMPAiSS demande simplement à l'IA de respecter ces décisions de propriété existantes. À mesure qu'un déploiement s'étend, d'une faculté à une université entière, d'un hôpital à un réseau régional de santé, la gouvernance s'étend de la même façon qu'elle l'a toujours fait : en ajoutant le prochain responsable de contenu déjà existant à une liste, et non en réingénierant le système en dessous.</p>
+
+    <p>Cela met en évidence l'échange fondamental que fait COMPAiSS, et il vaut la peine de l'énoncer clairement. Les systèmes de récupération conventionnels sont conçus pour la commodité de l'ingestion : diriger un robot d'indexation ou un connecteur vers un ensemble de documents et le laisser indexer tout ce qui est accessible. Cette commodité a un coût : personne ne peut affirmer avec certitude quels documents ont réellement été révisés et approuvés pour un usage par IA, seulement qu'ils étaient techniquement accessibles. COMPAiSS fait le choix inverse. Il renonce à la commodité de l'ingestion en échange du contrôle de la provenance : son index ne contient que des sources inscrites à la liste verte et, pour chaque source que l'IA peut citer, l'institution sait exactement qui l'a autorisée et quand. La liste verte ne crée pas de nouveau travail de gouvernance. Elle rend explicite, attribuable et vérifiable un travail de gouvernance qui existait déjà.</p>
+
+    <p>Cette distinction change aussi à quoi ressemble un échec de gouvernance lorsqu'il se produit. Dans un système de récupération conventionnel, un document que personne n'a approuvé, une page hors périmètre ou un lien périmé se manifeste généralement comme une réponse incorrecte livrée à un utilisateur, découverte seulement après coup. Dans un déploiement COMPAiSS, les sources non approuvées sont exclues par les contrôles d'autorisation pré-inférence. Lorsque les éléments probants autorisés sont insuffisants, COMPAiSS retient les réponses non étayées ou limite sa réponse à la portée appuyée par les éléments probants autorisés, et des mesures de protection supplémentaires à la sortie renforcent ces contrôles de gouvernance en amont. Le même échec sous-jacent se manifeste alors comme une réponse manquante signalée pour correction, et non comme une réponse non autorisée livrée à un utilisateur.</p>
+    </details>
 
     <details style="margin: 2rem 0; font-family: system-ui, -apple-system, sans-serif;">
     <summary style="cursor: pointer; padding: 1.1rem 1.3rem; background: rgba(240,196,76,0.08); border: 1px solid var(--border-accent); border-radius: var(--radius); font-size: 1.05rem; color: var(--accent); font-weight: 600; list-style: none;">Questions difficiles sur la gouvernance de la liste verte</summary>
@@ -984,191 +1017,9 @@ hr {
 
     </div>
     </details>
-
   </div>
 
   <hr>
-
-  <div class="content-section" id="web-shift">
-    <h2>En phase avec l'évolution du Web institutionnel</h2>
-    <p class="section-intro">Le passage de la navigation aux réponses directes par IA est déjà en cours.</p>
-
-    <p>De nombreuses universités et institutions publiques entreprennent actuellement une restructuration importante de leur présence Web - s'éloignant des grands écosystèmes de sites décentralisés vers des ensembles plus restreints de contenu de grande valeur et faisant autorité. Parallèlement, le comportement des utilisateurs s'éloigne de la navigation traditionnelle sur les sites Web pour adopter des réponses directes par l'intermédiaire de l'IA.</p>
-
-    <p>L'information dont les étudiants ont besoin se trouve souvent déjà sur les sites Web institutionnels. La difficulté consiste à la trouver, à déterminer quelles politiques s'appliquent à leur situation et à rassembler une information répartie sur de nombreuses pages, de nombreux documents et plusieurs services.</p>
-
-    <p>Lorsque les étudiants se tournent plutôt vers l'IA à usage général, les établissements perdent le contrôle des sources qui façonnent les réponses qu'ils reçoivent. COMPAiSS offre la même commodité d'une réponse directe tout en laissant à l'établissement le contrôle de l'information sur laquelle elle repose. Il rend l'information existante plus facile d'accès sans obliger l'établissement à restructurer son site Web ni à reproduire son contenu.</p>
-
-    <p>Cela crée un défi particulier. Lors des périodes de migration Web, les URL changent, le contenu se fragmente et certaines pages se dégradent ou disparaissent. Les institutions qui ont investi dans des systèmes d'IA basés sur la récupération, liés à leur structure Web existante, font face à un problème qui se cumule : la couche de contenu dont dépend leur IA devient instable précisément au moment où les réponses exactes importent le plus.</p>
-
-    <p>COMPAiSS est conçu pour cet environnement. Plutôt que de s'appuyer sur la structure du site ou la navigation, il identifie et priorise algorithmiquement le contenu institutionnel faisant autorité - les mêmes politiques de grande valeur, informations du registrariat, conseils des services aux étudiants et règles académiques que les institutions tentent elles-mêmes de mettre en avant. Il filtre les pages de faible valeur ou non gouvernées et fournit des réponses directes et vérifiées sans que les utilisateurs aient besoin de naviguer dans des systèmes Web complexes ou en transition.</p>
-
-    <div class="highlight-block">
-      <p>À mesure que les institutions restructurent leur présence Web et que les utilisateurs s'attendent de plus en plus à des réponses directes par IA, COMPAiSS fournit une couche de stabilité sur un environnement d'information en évolution - une couche qui maintient l'exactitude et le contrôle institutionnel quelle que soit la façon dont l'infrastructure Web sous-jacente change.</p>
-      <p>Les institutions peuvent maintenir la qualité des réponses générées par IA même lorsque leur infrastructure Web est en transition, sans avoir à reconstruire la couche IA chaque fois que le contenu est déplacé.</p>
-    </div>
-
-    <div class="key-line">« COMPAiSS fait abstraction de la complexité Web. Il fournit des réponses gouvernées à partir de contenu faisant autorité - quelle que soit la façon dont ce contenu est structuré, hébergé ou réorganisé. »</div>
-  </div>
-
-  <hr>
-
-<div class="content-section" id="hybrid">
-    <h2>COMPAiSS et vos systèmes existants</h2>
-    <p class="section-intro">COMPAiSS ne remplace pas vos systèmes de flux de travail existants. Il y ajoute une couche d'intelligence gouvernée qu'ils n'ont jamais été conçus pour fournir.</p>
-
-    <p>La RAG et COMPAiSS répondent à des problèmes différents dans des contextes différents. La RAG améliore la qualité de génération en connectant le modèle à des documents pertinents avant de produire une réponse. Il s'agit d'une amélioration significative par rapport à l'IA non ancrée, mais les taux d'hallucination résiduels demeurent un défi documenté même dans des conditions optimales. Pour les institutions où ces risques résiduels sont acceptables, la RAG constitue une architecture raisonnable. Pour les institutions où ils ne le sont pas, une approche différente est nécessaire.</p>
-    <p>COMPAiSS traite d'abord le problème de l'autorisation, et résout la récupération à l'intérieur de celui-ci. Lorsqu'une institution connaît déjà les sources faisant autorité et que la portée des réponses permises doit être délimitée, la question pertinente n'est pas seulement de savoir quel contenu est le plus pertinent à récupérer. Elle porte sur la question de savoir si le système est autorisé à générer une réponse. COMPAiSS utilise lui-même une récupération moderne, soit un index des sources approuvées interrogé par mots-clés et par le sens, mais la récupération ne fait que proposer des données probantes : l'autorisation, appliquée avant l'inférence, décide si elles peuvent être utilisées. Pour les institutions qui évaluent l'IA pour la première fois, cela fournit une architecture de gouvernance complète sans la surcharge d'infrastructure d'entreprise typique des déploiements RAG. Pour les institutions qui ont déjà investi dans la RAG à d'autres fins, COMPAiSS répond à une exigence différente et complémentaire.</p>
-    <div class="key-line">L'autorisation pré-inférence consiste à appliquer les exigences institutionnelles d'autorisation des sources et de suffisance des éléments probants avant qu'un LLM ne soit autorisé à générer une réponse substantielle. La traduction, la recherche, la récupération et le reclassement assistés par l'IA soutiennent la découverte des éléments probants au sein de cette architecture. Ils ne remplacent ni ne contournent les contrôles d'autorisation qui régissent l'inférence de réponse.</div>
-    <p>Dans les deux cas, COMPAiSS fonctionne aux côtés des systèmes CRM et de flux de travail existants plutôt que de les remplacer. Les systèmes existants gèrent les processus, les communications et la gestion des dossiers. COMPAiSS gère l'intelligence gouvernée : des réponses exactes, conformes aux politiques et autorisées par l'institution.</p>
-    <div class="hybrid-grid">
-      <div class="hybrid-col">
-        <div class="hybrid-label">Votre CRM / système de flux de travail existant</div>
-        <div class="hybrid-name">Système de référence</div>
-        <ul>
-          <li>Gère les candidatures et les données étudiantes</li>
-          <li>Traite les communications à grande échelle</li>
-          <li>Suit les flux de travail et les processus</li>
-          <li>Soutient le recrutement et les événements</li>
-          <li>Guide les étudiants à travers les étapes d'admission</li>
-        </ul>
-      </div>
-      <div class="hybrid-divider">+</div>
-      <div class="hybrid-col right">
-        <div class="hybrid-label">COMPAiSS</div>
-        <div class="hybrid-name">Couche d'intelligence gouvernée</div>
-        <ul>
-          <li>Répond avec exactitude aux questions complexes de politique</li>
-          <li>Réduit la variation d'un conseiller à l'autre</li>
-          <li>Gère les cas limites et les règles conditionnelles</li>
-          <li>Active les connaissances institutionnelles internes</li>
-          <li>Génère des réponses prêtes à l'emploi, conformes aux politiques</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="key-line">« Votre CRM gère les interactions. COMPAiSS gouverne l'intelligence derrière ces interactions. »</div>
-
-    <p>Ce modèle ouvre également l'accès aux connaissances institutionnelles qui n'existent actuellement que dans des documents internes - conseils en matière d'admission, interprétations internes des politiques, documents destinés au personnel - qui ne sont pas accessibles au public mais qui informent directement la façon dont le personnel utilise ses systèmes. COMPAiSS peut intégrer ce contenu sous le contrôle total de l'institution, créant une couche en mode personnel qui active les connaissances institutionnelles sans les exposer publiquement.</p>
-
-    <div class="key-line">« Il s'agit de libérer les connaissances institutionnelles - pas les données CRM. Rien n'entre dans le système à moins que l'institution ne l'autorise explicitement. »</div>
-  </div>
-
-  <hr>
-
-  <div class="content-section" id="approval">
-    <h2>Évaluation et approbation à faible risque</h2>
-    <p class="section-intro">Un système conçu pour être essayé avant d'être adopté.</p>
-
-    <p>COMPAiSS peut être déployé de manière indépendante, évalué en toute sécurité et abandonné sans affecter les systèmes existants. Aucun flux de travail existant n'est perturbé. Aucune donnée n'est touchée. Aucune architecture n'est modifiée.</p>
-
-    <p>Comme il fonctionne sans intégration de système et que sa licence est modeste par rapport aux plateformes d'IA d'entreprise, il peut souvent être évalué dans le cadre des processus d'achat institutionnels courants - sans cycles de mise en oeuvre prolongés, approbations de projets TI ou risque opérationnel.</p>
-
-    <p>Une évaluation peut commencer avec un ensemble ciblé de contenu politique et d'admission à fort impact, puis s'étendre au fil du temps à mesure que la confiance grandit - en ajoutant des documents internes, des domaines de politique supplémentaires ou une intégration de flux de travail au rythme de l'institution et sous son contrôle.</p>
-
-    <div class="card-grid">
-      <div class="card">
-        <div class="card-icon">&#9651;</div>
-        <h3>Commencer modestement</h3>
-        <p>Débuter avec un ensemble défini de contenu politique et de questions à fort volume. Aucun engagement en infrastructure requis pour évaluer la performance réelle sur des questions institutionnelles réelles.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">&#8594;</div>
-        <h3>Progresser à votre rythme</h3>
-        <p>Ajouter des documents internes, des domaines de politique supplémentaires ou une intégration de flux de travail au fil du temps. Chaque expansion est contrôlée par l'institution et ne nécessite pas de changements de système.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">&#9632;</div>
-        <h3>Se retirer sans conséquence</h3>
-        <p>COMPAiSS fonctionne indépendamment des systèmes existants. L'abandonner ne laisse rien derrière - aucune dépendance aux données, aucune intégration à défaire, aucune infrastructure à désactiver.</p>
-      </div>
-    </div>
-
-    <div class="highlight-block">
-      <p><strong>L'argument central pour l'approvisionnement :</strong> COMPAiSS ne demande pas aux institutions de s'engager dans un changement architectural avant d'avoir vu le système fonctionner. Il leur demande de l'évaluer sur leurs propres questions, en utilisant leur propre contenu, sans perturber quoi que ce soit sur quoi elles s'appuient actuellement.</p>
-      <p>Le risque de l'évaluer est faible. Le risque de ne pas l'évaluer - pendant que les problèmes d'exactitude et de gouvernance qu'il résout continuent de s'aggraver - ne l'est pas.</p>
-    </div>
-
-    <div class="key-line">« Nous n'avons pas besoin de reconstruire ou de nous intégrer aux systèmes existants pour apporter de la valeur. COMPAiSS fonctionne en parallèle, réduisant les coûts, la complexité et le risque tout en améliorant immédiatement la qualité de l'information. »</div>
-
-    <h3 style="color:var(--text-heading);font-size:1.3rem;margin:2.5rem 0 0.8rem;">Établir la valeur institutionnelle avant l’approvisionnement</h3>
-    <p>Les évaluations institutionnelles gratuites permettent aux responsables opérationnels, aux gestionnaires de l’information, aux équipes TI et aux décideurs institutionnels d’évaluer un déploiement COMPAiSS fonctionnel avant de prendre un engagement financier. COMPAiSS se charge de la préparation; votre équipe n’a qu’à évaluer les résultats (voir <a href="#free-evaluation">Évaluation institutionnelle gratuite</a>).</p>
-    <p>Évaluez la performance en fonction de vos propres exigences institutionnelles et de vos solutions d’IA existantes, avec un cheminement clair vers un projet pilote officiel ou un déploiement institutionnel.</p>
-    <p><a href="/gouvernance-en-action.html#institutional-evaluation">Découvrir l’évaluation institutionnelle gratuite &rarr;</a></p>
- <hr>
-
-</div>
-
-<div class="content-section" id="pricing">
-
-  <div class="highlight-block" style="margin-bottom: 2rem;">
-    <p style="font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.8rem; font-family: system-ui, -apple-system, sans-serif;">Pourquoi COMPAiSS peut être déployé à des coûts d'exploitation moindres</p>
-    <p>COMPAiSS ne réduit pas les coûts en réduisant la gouvernance, la sécurité ou la surveillance institutionnelle.</p>
-    <p>Son architecture fondée sur l'autorisation préalable évite plutôt plusieurs composantes d'infrastructure couramment requises par les déploiements RAG axés sur l'inférence, notamment les services de bases de données vectorielles hébergés séparément, les connecteurs et services de synchronisation vers les systèmes internes et la curation manuelle des index. Son index des sources approuvées est compact, construit automatiquement et limité au contenu autorisé, et les requêtes qui échouent à l'autorisation n'atteignent jamais le modèle de réponse.</p>
-    <p style="margin-bottom: 0;">La réduction des coûts d'exploitation est donc une conséquence de la simplification architecturale, et non d'une capacité institutionnelle réduite.</p>
-  </div>
-
-  <h2>Tarification des déploiements ciblés pour l’enseignement supérieur</h2>
-  <p class="section-intro">Licences transparentes et tout compris pour un déploiement ciblé des Affaires étudiantes et des services. Tous les prix sont en dollars canadiens (CAD).</p>
-  <p>COMPAiSS est offert sous forme de licence de plateforme institutionnelle. L'infrastructure, le traitement IA, la surveillance de la gouvernance, le suivi et les rapports sont tous inclus dans les frais de licence annuels. Les institutions ne gèrent pas et ne paient pas séparément les composantes sous-jacentes.</p>
-  <p>La tarification ci-dessous illustre un déploiement ciblé des Affaires étudiantes et des services dans une université de taille moyenne comptant environ 5 000 à 8 000 étudiants, avec un volume projeté d’environ 12 000 sessions annuelles. Il ne s’agit pas d’un déploiement à l’échelle de l’université. La tarification applicable aux autres établissements repose sur les unités de service participantes, la portée des sources autorisées, l’utilisation projetée et les exigences de gouvernance, plutôt que sur le seul effectif total de l’établissement.</p>
-
-  <h3 id="evaluation-vs-pilot" style="color:var(--text-heading);font-size:1.15rem;margin:2.2rem 0 0.6rem;font-family:system-ui,-apple-system,sans-serif;">Évaluation institutionnelle gratuite et projet pilote officiel</h3>
-  <p>Les établissements peuvent mettre COMPAiSS à l'essai avant de dépenser quoi que ce soit, de lancer un projet TI ou de demander à leur personnel de recueillir et d'organiser des sources. L'évaluation institutionnelle gratuite vient en premier; le projet pilote officiel de 2 000 $ constitue l'étape vers l'adoption.</p>
-  <table class="pricing-table" style="margin-top:1rem;">
-    <thead><tr><th></th><th>Évaluation institutionnelle gratuite</th><th>Projet pilote institutionnel officiel</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Coût</strong></td><td><strong>0 $</strong></td><td>2 000 $, entièrement crédités sur l'année 1</td></tr>
-      <tr><td><strong>Liste verte initiale</strong></td><td>Préparée par COMPAiSS</td><td>Reprise de l'évaluation et peaufinée avec votre personnel</td></tr>
-      <tr><td><strong>Intégration technique</strong></td><td>Aucune</td><td>Aucune requise</td></tr>
-      <tr><td><strong>Préparation par l'établissement</strong></td><td>Aucune requise</td><td>Portée et mécanismes de gouvernance convenus</td></tr>
-      <tr><td><strong>Objectif</strong></td><td>Établir la valeur</td><td>Préparer l'adoption institutionnelle</td></tr>
-      <tr><td><strong>Engagement</strong></td><td>Aucun</td><td>Aucun engagement de licence annuelle requis</td></tr>
-    </tbody>
-  </table>
-<div class="cost-summary-grid">
-    <div class="cost-item"><div class="ci-label">Projet pilote institutionnel</div><div class="ci-value">2 000 $</div><div class="ci-sub">Configuré en 2 semaines; entièrement crédité sur l’année 1 si l’établissement poursuit le déploiement</div></div>
-    <div class="cost-item"><div class="ci-label">Licence annuelle (A1)</div><div class="ci-value">20 000 $</div><div class="ci-sub">Coût total de l’année 1, projet pilote et mise en œuvre compris</div></div>
-    <div class="cost-item"><div class="ci-label">Licence annuelle (A2)</div><div class="ci-value">16 000 $</div><div class="ci-sub">Renouvellement annuel tout compris</div></div>
-    <div class="cost-item"><div class="ci-label">Licence annuelle (A3)</div><div class="ci-value">18 000 $</div><div class="ci-sub">Renouvellement et capacité accrue pour la croissance projetée de la demande</div></div>
-    <div class="cost-item"><div class="ci-label">Déploiement en production</div><div class="ci-value">2–3 sem.</div><div class="ci-sub">À compter de la signature du contrat</div></div>
-  </div>
-<div class="highlight-block">
-  <p><strong>Ce que la licence inclut :</strong> Capacité de traitement IA, infrastructure d'hébergement sécurisée (disponibilité 24/7, chiffrement, protection du trafic), surveillance de la gouvernance et validation des politiques (maintenance continue de la liste verte, mises à jour des limites de portée, révisions trimestrielles des risques), surveillance et analytique (analytique d'engagement, tableaux de bord administratifs, diagnostics de performance), et une période pilote pour le personnel pouvant aller jusqu'à 30 jours avant le déploiement complet auprès des étudiants. Les frais de projet pilote de 2 000 $ sont entièrement crédités sur la licence de 20 000 $ de l’année 1 si l’établissement poursuit le déploiement.</p>
-</div>
-
-<div style="margin:2.5rem 0 2rem;">
-  <h3 style="color:var(--text-heading);font-size:1rem;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 0.6rem;font-family:system-ui,-apple-system,sans-serif;">Tableau de bord de gestion de la liste verte</h3>
-
-  <p style="max-width:70ch;font-size:0.95rem;line-height:1.7;margin:0 0 1.4rem;color:var(--text-main);">
-    Chaque déploiement COMPAiSS comprend un tableau de bord administratif conçu sur mesure qui permet au personnel institutionnel désigné d’exercer un contrôle direct et authentifié sur le périmètre des sources autorisées. <a href="/deploiement-et-adequation-institutionnelle.html#greenlist-control">Les détails complets de la gouvernance, y compris la façon dont les grandes listes vertes s’adaptent par département et servent de preuve d’audit, sont présentés ici.</a> Les administrateurs peuvent ajouter ou retirer des URL, des documents, des politiques, des procédures, des formulaires, des ressources PDF, des pages HTML et d’autres sources institutionnelles autorisées, consulter l’historique complet des modifications et appliquer les changements en quelques minutes. Aucune intervention d’un développeur n’est requise pour les mises à jour courantes de la portée du système. L’exemple ci-dessous présente le tableau de bord de gestion de la liste verte de l’Université McGill.
-  </p>
-
-  <div style="max-width:900px;">
-    <img
-      src="/assets/mcgill-greenlist-dashboard-en.png"
-      alt="Tableau de bord COMPAiSS de gestion de la liste verte de l’Université McGill"
-      style="display:block;width:100%;height:auto;border-radius:var(--radius);"
-    >
-  </div>
-
-  <p style="margin-top:1rem;font-size:0.9rem;color:var(--text-muted);font-style:italic;">
-    Les changements prennent effet quelques minutes après leur enregistrement. Chaque modification est consignée dans un historique complet des versions. Aucune intervention d’un développeur n’est requise pour les mises à jour courantes de la portée du système.
-  </p>
-</div>
-
-<h3 style="color:var(--text-heading);font-size:1rem;letter-spacing:0.08em;text-transform:uppercase;margin:2rem 0 0.8rem;font-family:system-ui,-apple-system,sans-serif;">Cadre d'utilisation et de croissance</h3>  <table class="pricing-table">
-    <thead><tr><th>Niveau d'utilisation</th><th>Plage d'interactions</th><th>Impact sur les coûts</th><th>Action</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Dans la plage projetée</strong></td><td>~12 000/an</td><td>Entièrement inclus</td><td>Aucune action requise</td></tr>
-      <tr><td>Surutilisation modérée</td><td>120-150 % de la projection</td><td>Coût IA incrémentiel seulement</td><td>Suivi ; absorbé dans la mesure du raisonnable</td></tr>
-      <tr><td>Surutilisation importante</td><td>&gt;150 % de la projection</td><td>Révision de la mise à l'échelle</td><td>Discussion d'ajustement tarifaire</td></tr>
-      <tr><td>Sous-utilisation importante</td><td>&lt;50 % de la projection</td><td>Coût variable réduit</td><td>Révision de l'année 1 possible</td></tr>
-    </tbody>
-  </table>
-</div>
-
-<hr>
 
 <div class="content-section" id="procurement-readiness">
   <h2>Approvisionnement et préparation en matière de sécurité</h2>
@@ -1231,7 +1082,7 @@ hr {
   <div class="highlight-block" style="margin-top: 2.2rem;">
     <p style="font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.8rem; font-family: system-ui, -apple-system, sans-serif;">Auditabilité au niveau de l'exécution</p>
     <p>COMPAiSS conserve des registres de diagnostic au niveau de l'exécution qui documentent l'autorisation des sources, la récupération, l'évaluation des éléments probants, les décisions d'inférence de réponse et l'application de la gouvernance. Ces registres soutiennent l'évaluation indépendante, l'analyse comparative reproductible, la surveillance opérationnelle et l'assurance institutionnelle.</p>
-    <p style="margin-bottom: 0;">Les institutions peuvent examiner comment chaque décision de gouvernance a été prise, et non seulement la réponse finale.</p>
+    <p style="margin-bottom: 0;">Les institutions peuvent examiner comment chaque décision de gouvernance a été prise, et non seulement la réponse finale. Chaque interaction suit un chemin de gouvernance documenté et reproductible, conçu pour soutenir les examens des comités de gouvernance de l'IA, les évaluations de l'incidence algorithmique et les exigences d'approvisionnement du secteur public.</p>
   </div>
 
   <h3 style="color:var(--text-heading);font-size:1.1rem;margin:2.2rem 0 0.8rem;font-family:system-ui,-apple-system,sans-serif;">Conformité aux cadres de référence</h3>
@@ -1289,7 +1140,7 @@ hr {
   <h2>Comparaison des modèles de déploiement - enseignement supérieur</h2>
   <p class="section-intro">Ce que chaque approche de l'IA institutionnelle exige avant de pouvoir répondre à la question d'un étudiant.</p>
 
-  <p>Les institutions qui évaluent des assistants d'IA choisissent entre des modèles de déploiement autant qu'entre des fournisseurs. Chaque modèle comporte des exigences différentes en matière d'infrastructure, d'intégration et de gouvernance, et ces exigences influent sur le coût total de possession et le délai de mise en production autant que les frais de licence. Le tableau ci-dessous décrit les exigences typiques de chaque modèle; les produits individuels varient.</p>
+  <p>Les institutions qui évaluent des assistants d'IA choisissent entre des modèles de déploiement autant qu'entre des fournisseurs. Le tableau ci-dessous décrit les exigences typiques de chaque modèle; les produits individuels varient.</p>
 
   <table class="pricing-table">
     <thead><tr><th>Exigence</th><th>Solution RAG d'entreprise</th><th>IA intégrée au CRM</th><th>Agent conversationnel SaaS</th><th>COMPAiSS (déploiement ciblé)</th></tr></thead>
@@ -1307,10 +1158,6 @@ hr {
 
   <div class="key-line">La récupération repère les éléments probants potentiellement pertinents. COMPAiSS détermine si ces éléments sont autorisés et suffisants pour permettre une réponse, avant toute inférence de réponse substantielle.</div>
 
-  <div class="highlight-block">
-    <p><strong>Une tarification publiée et prévisible.</strong> La plupart des fournisseurs de ce marché établissent leurs prix sur devis, et plusieurs facturent par siège ou par résolution automatisée, de sorte que les coûts augmentent avec l'utilisation d'une manière difficile à prévoir. COMPAiSS publie son prix : 20 000 $ CA pour l'année 1 d'un déploiement ciblé, comprenant la mise en œuvre, l'infrastructure, le traitement IA, la maintenance de la liste verte et les révisions de gouvernance. Il n'y a ni licence par siège ni frais par résolution, et l'utilisation dans la plage projetée est entièrement incluse (voir le Cadre d'utilisation et de croissance ci-dessus).</p>
-  </div>
-
   <h3 style="color:var(--text-heading);font-size:1.1rem;margin:2.2rem 0 0.8rem;font-family:system-ui,-apple-system,sans-serif;">Questions à poser à tout fournisseur</h3>
   <ul>
     <li>L'autorisation des sources est-elle appliquée avant qu'une réponse soit générée, ou comme un filtre après coup?</li>
@@ -1323,22 +1170,16 @@ hr {
     <li>Quels coûts ne sont pas inclus dans la licence : mise en œuvre, sièges, frais par résolution, hébergement ou dépassements?</li>
   </ul>
 
-  <div class="card-grid" style="margin-top:2rem;">
-    <div class="card"><div class="card-icon">&#127959;</div><h3>Autorisation pré-inférence</h3><p>L'autorisation des sources et la suffisance des éléments probants sont appliquées avant que le modèle soit autorisé à générer une réponse substantielle. Si les éléments probants autorisés ne permettent pas d'appuyer une réponse, aucune réponse n'est générée à partir d'autres sources.</p></div>
-    <div class="card"><div class="card-icon">&#128268;</div><h3>Intégration TI minimale</h3><p>S'intègre directement au site Web existant de l'institution. L'authentification unique optionnelle nécessite une seule inscription d'application dans Azure AD; aucune installation de serveur, migration de base de données ou modification d'infrastructure requise.</p></div>
-    <div class="card"><div class="card-icon">&#128203;</div><h3>Prêt pour l'approvisionnement</h3><p>Chaque interaction suit un chemin de gouvernance documenté et reproductible, conçu pour soutenir les examens des comités de gouvernance de l'IA, les évaluations de l'incidence algorithmique et les exigences d'approvisionnement du secteur public.</p></div>
-  </div>
 </div>
+
 <hr>
 
 <div class="content-section" id="roi">
   <h2>Accroître la capacité de conseil aux étudiants</h2>
   <p class="section-intro">Plus de temps pour les étudiants qui en ont le plus besoin.</p>
 
-  <p>Dans l’enseignement supérieur, la valeur de COMPAiSS ne se mesure pas d’abord en réductions de personnel, mais en capacité supplémentaire pour soutenir les étudiants.</p>
-  <p>En répondant aux questions récurrentes sur les politiques, les procédures et les services de l’établissement, COMPAiSS donne aux conseillers pédagogiques, aux agents d’admission, aux registraires et aux professionnels des services aux étudiants plus de temps pour les cas complexes, les étudiants qui font face à d’importantes difficultés scolaires ou personnelles, et les situations qui exigent un jugement professionnel et un accompagnement soutenu.</p>
-  <p>COMPAiSS soutient aussi directement les conseillers. Un déploiement destiné au personnel leur donne un accès immédiat aux politiques, aux procédures et aux directives internes autorisées de l’établissement, ce qui réduit le temps nécessaire pour rechercher les réponses aux questions complexes et améliore la cohérence de l’information transmise aux étudiants.</p>
-  <p>Le calculateur ci-dessous estime le temps de conseil qu’un établissement pourrait libérer avec son effectif actuel. L’objectif n’est pas de remplacer l’expertise professionnelle, mais de la rendre davantage accessible aux étudiants.</p>
+  <p>Dans l’enseignement supérieur, la valeur de COMPAiSS ne se mesure pas d’abord en réductions de personnel, mais en capacité supplémentaire. En répondant aux questions récurrentes sur les politiques, les procédures et les services, il donne aux conseillers, aux agents d’admission et aux registraires plus de temps pour les cas complexes et pour les étudiants qui font face à d’importantes difficultés scolaires ou personnelles.</p>
+  <p>Une version destinée au personnel donne aussi aux conseillers un accès immédiat aux politiques, aux procédures et aux directives internes autorisées. Le calculateur ci-dessous estime le temps de conseil qu’un établissement pourrait libérer avec son effectif actuel.</p>
 
   <style>
     .roi-calc { margin: 1.5rem 0; }
@@ -1566,6 +1407,7 @@ details[open] > .fin-summary .fin-arrow{transform:rotate(90deg);}
       </div>
     </details>
 
+<details class="more"><summary>En savoir plus : données de référence pour les universités canadiennes</summary>
 <div class="roi-benchmark">
   <h3>Données de référence : universités canadiennes</h3>
 
@@ -1589,6 +1431,7 @@ details[open] > .fin-summary .fin-arrow{transform:rotate(90deg);}
     </div>
   </div>
 </div>
+</details>
 </div>
 
 <script>
@@ -1645,20 +1488,24 @@ function roiCalcFr() {
 }
 roiCalcFr();
 </script>
+</div>
 
 <hr>
 
 <div class="content-section" id="healthcare">
   <h2>Santé et systèmes hospitaliers</h2>
   <p class="section-intro">Combler l’écart entre les robots FAQ limités et l’IA générale non gouvernée.</p>
- 
-  <p>Les hôpitaux font aujourd’hui face à deux problèmes concurrents. D’une part, les patients, les familles et les visiteurs se tournent de plus en plus vers des systèmes d’IA à usage général, ChatGPT, Gemini, Copilot, Claude, Perplexity, pour obtenir des réponses sur les services hospitaliers, la préparation à la chirurgie, l’éducation des patients, les références et les politiques de visite. Ces systèmes n’ont pas été conçus pour répondre exclusivement à partir de l’information autorisée d’un hôpital, et peuvent produire des réponses tirées de connaissances générales d’entraînement ou de sources que l’établissement n’a jamais approuvées.</p>
- 
-  <p>D’autre part, les robots FAQ traditionnels sont sécuritaires précisément parce qu’ils ne répondent qu’à une liste limitée et préétablie de questions, mais cette même limitation laisse de nombreux utilisateurs incapables de trouver ce dont ils ont besoin, les repoussant tout de même vers l’IA à usage général.</p>
- 
-  <div class="key-line">« COMPAiSS a été conçu pour l’espace entre les deux : plus large et plus capable qu’un outil FAQ scénarisé, mais toujours limité aux seules sources autorisées de l’hôpital, jamais aux connaissances générales d’entraînement. »</div>
- 
-<p>Plutôt que de générer une réponse puis de tenter de la contraindre après coup, COMPAiSS autorise le contenu institutionnel avant que l’inférence ne commence. Si une réponse ne peut être appuyée par des sources hospitalières autorisées, COMPAiSS ne répond pas à partir de sources externes.</p>
+
+  <p>Les patients, les familles et les visiteurs se tournent de plus en plus vers l’IA à usage général pour obtenir des réponses sur les services hospitaliers, la préparation à la chirurgie, les références et les politiques de visite. Ces systèmes peuvent s’appuyer sur des sources que l’hôpital n’a jamais approuvées. Les robots FAQ traditionnels sont sécuritaires parce qu’ils ne répondent qu’à une liste limitée et préétablie de questions, mais cette même limite repousse de nombreux utilisateurs vers l’IA à usage général.</p>
+
+  <div class="key-line">COMPAiSS a été conçu pour l’espace entre les deux : plus large et plus capable qu’un outil FAQ scénarisé, mais toujours limité aux seules sources autorisées de l’hôpital, jamais aux connaissances générales d’entraînement.</div>
+
+  <ul>
+    <li><strong>Pour les patients et les familles :</strong> une solution institutionnelle fiable, autre que l’IA à usage général, dans les langues dont votre population de patients a réellement besoin.</li>
+    <li><strong>Pour les agents des centres d’appel :</strong> un premier arrêt fiable et gouverné. La réponse d’un agent est livrée comme la voix institutionnelle de l’hôpital; il importe donc encore plus qu’elle provienne de sources approuvées.</li>
+    <li><strong>Pour l’établissement :</strong> chaque réponse peut être retracée jusqu’au contenu approuvé par l’hôpital, et des réponses immédiates aux demandes répétitives contribuent à réduire la demande sur les standards téléphoniques et les lignes d’information.</li>
+    <li><strong>Pour les TI et la protection de la vie privée :</strong> aucune intégration au dossier de santé électronique n’est requise, et aucun dossier de patient n’est consulté.</li>
+  </ul>
 
 <div class="highlight-block" style="margin-top:2rem;">
   <h3>Étude de cas : le CUSM et la nouvelle lacune de gouvernance de l’IA en santé</h3>
@@ -1668,7 +1515,7 @@ roiCalcFr();
   </p>
 
   <p>
-    L’étude de cas prend le Centre universitaire de santé McGill (CUSM) comme exemple concret, avec un déploiement de COMPAiSS configuré à partir de documents du CUSM accessibles au public. Interrogés sur l’arrêt d’un anticoagulant avant une chirurgie, quatre systèmes d’IA à usage général largement utilisés ont nommé des médicaments précis, et trois ont fourni des doses ou des délais, sans qu’aucun ne s’appuie sur des sources du CUSM. COMPAiSS a indiqué ce que la documentation du CUSM ne couvrait pas et a dirigé le patient vers son équipe soignante.
+    L’étude de cas prend le Centre universitaire de santé McGill (CUSM) comme exemple concret, avec une démonstration de COMPAiSS construite à partir de documents du CUSM accessibles au public. Interrogés sur l’arrêt d’un anticoagulant avant une chirurgie, quatre systèmes d’IA à usage général largement utilisés ont nommé des médicaments précis, et trois ont fourni des doses ou des délais, sans qu’aucun ne s’appuie sur des sources du CUSM. COMPAiSS a indiqué ce que la documentation du CUSM ne couvrait pas et a dirigé le patient vers son équipe soignante.
   </p>
 
   <p>
@@ -1684,7 +1531,8 @@ roiCalcFr();
   </p>
 </div>
 
-<h3 style="color:var(--text-heading);font-size:1rem;letter-spacing:0.08em;text-transform:uppercase;margin:2.2rem 0 0.8rem;font-family:system-ui,-apple-system,sans-serif;">Applications typiques en santé</h3> 
+  <details class="more">
+    <summary>En savoir plus : applications, avantages et profils de déploiement pour les hôpitaux</summary>
   <p>Les organisations de santé peuvent utiliser COMPAiSS pour soutenir un large éventail de services d’information publique, notamment :</p>
  
   <ul>
@@ -1698,13 +1546,6 @@ roiCalcFr();
     <li>Politiques institutionnelles et avis publics</li>
     <li>Information sur la fondation et la communauté</li>
   </ul>
- 
-  <div class="highlight-block">
-    <p>Aucune intégration au dossier de santé électronique n’est requise. Aucun dossier de patient n’est consulté. Les sites Web existants de l’hôpital demeurent la source faisant autorité de l’information institutionnelle.</p>
-  </div>
- 
-  <h3 style="color:var(--text-heading);font-size:1rem;letter-spacing:0.08em;text-transform:uppercase;margin:2.5rem 0 0.8rem;font-family:system-ui,-apple-system,sans-serif;">Avantages institutionnels</h3>
- 
   <div class="card-grid">
     <div class="card">
       <div class="card-icon">&#128737;</div>
@@ -1752,9 +1593,7 @@ roiCalcFr();
       <p>La même base de connaissances gouvernée dessert les patients, les familles, les visiteurs, les fournisseurs référents et le personnel, de sorte que la réponse ne change pas selon qui pose la question ou quel canal a été utilisé.</p>
     </div>
   </div>
- 
-  <h3 style="color:var(--text-heading);font-size:1rem;letter-spacing:0.08em;text-transform:uppercase;margin:2.5rem 0 0.8rem;font-family:system-ui,-apple-system,sans-serif;">Profils de déploiement typiques</h3>
- 
+    <h3 class="sub">Profils de déploiement typiques</h3>
   <p>Les déploiements en santé sont établis individuellement selon la complexité organisationnelle et les besoins en information publique.</p>
  
   <table class="pricing-table">
@@ -1766,25 +1605,16 @@ roiCalcFr();
       <tr><td>Autorité de santé provinciale / régionale</td><td>Déploiement d’entreprise dans plusieurs réseaux hospitaliers et services de santé</td></tr>
     </tbody>
   </table>
-  
-  <hr style="margin:2.5rem 0;">
- 
-  <h3 style="color:var(--text-heading);font-size:1rem;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 0.8rem;font-family:system-ui,-apple-system,sans-serif;">Impact sur la gouvernance</h3>
- 
+    <h3 class="sub">Évaluation d’impact sur la gouvernance</h3>
   <p>Les organisations de santé sont de plus en plus en concurrence avec l’IA à usage général comme première source d’information du public. Une évaluation d’impact sur la gouvernance examine le trafic du site Web public, la complexité de l’information institutionnelle et la probabilité que les utilisateurs cherchent des réponses auprès de l’IA générale plutôt que des sources hospitalières autorisées.</p>
  
   <div class="highlight-block">
-    <p><strong>Cette évaluation vise à quantifier l’exposition en matière de gouvernance, et non le rendement financier.</strong> Elle répond à « dans quelle mesure cet établissement est-il exposé », et non « combien cela permet-il d’économiser ». Voir Impact opérationnel ci-dessous pour l’estimation en dollars.</p>
+    <p><strong>Cette évaluation vise à quantifier l’exposition en matière de gouvernance, et non le rendement financier.</strong> Elle répond à « dans quelle mesure cet établissement est-il exposé », et non « combien cela permet-il d’économiser ». Voir le calculateur de volume d’appels pour l’estimation en dollars.</p>
   </div>
- 
-  <div class="cta-block">
-    <div class="cta-label">Exposition en matière de gouvernance</div>
-    <p>Demandez une évaluation d’impact sur la gouvernance adaptée au trafic public et à l’empreinte de contenu de votre établissement.</p>
-    <a href="mailto:frank.harvey@compaiss.ca?subject=Demande%20d%27%C3%A9valuation%20d%27impact%20sur%20la%20gouvernance" class="cta-btn">Demander une évaluation d’impact sur la gouvernance &rarr;</a>
-  </div>
- 
-  <h3 style="color:var(--text-heading);font-size:1rem;letter-spacing:0.08em;text-transform:uppercase;margin:2.8rem 0 0.8rem;font-family:system-ui,-apple-system,sans-serif;">Impact opérationnel et RCI</h3>
- 
+  </details>
+
+  <details class="more">
+    <summary>Ouvrir le calculateur de volume d’appels hospitalier</summary>
   <p class="section-intro" style="margin-bottom:1.4rem;">Ajustez les curseurs pour correspondre au volume d’appels de votre hôpital et voir votre rendement annuel estimé. Ce calculateur est basé sur l’activité du centre d’appel, et non sur le trafic du site Web, voir la note ci-dessous.</p>
  
   <div class="roi-calc">
@@ -1849,6 +1679,13 @@ roiCalcFr();
 
     <p class="roi-note">Ce calculateur estime l’impact opérationnel en fonction de l’activité du centre d’appel, et non du trafic du site Web. Un appel dévié est un appel qui aurait autrement été placé et qui est résolu par une réponse gouvernée; les visites du site Web qui ne seraient jamais devenues des appels ne sont pas comptées. Le traitement IA compris dans la plage d’utilisation contractuelle est inclus dans la licence, et l’utilisation au-delà de cette plage est révisée selon le Cadre d’utilisation et de croissance. Le montant de licence par défaut est illustratif, car les licences en santé sont établies par évaluation. Le trafic du site Web est un signal d’exposition en matière de gouvernance (voir Impact sur la gouvernance ci-dessus), et non un intrant direct de cette estimation en dollars. Ne comptez comme économies que les dépenses qui peuvent réellement être évitées, comme le traitement d’appels confié à l’externe, les heures supplémentaires ou les services contractuels; lorsque le personnel demeure en poste et prend d’autres appels, l’avantage est une capacité accrue et des files d’attente plus courtes plutôt qu’une économie directe. Tous les chiffres sont des estimations à des fins de planification; les chiffres finaux sont établis par une évaluation ciblée.</p>
   </div>
+  </details>
+
+  <div class="cta-block">
+    <div class="cta-label">Exposition en matière de gouvernance</div>
+    <p>Demandez une évaluation d’impact sur la gouvernance adaptée au trafic public et à l’empreinte de contenu de votre établissement.</p>
+    <a href="mailto:frank.harvey@compaiss.ca?subject=Demande%20d%27%C3%A9valuation%20d%27impact%20sur%20la%20gouvernance" class="cta-btn">Demander une évaluation d’impact sur la gouvernance &rarr;</a>
+  </div>
 </div>
 
 <script>
@@ -1880,16 +1717,13 @@ function hcCalc() {
 }
 hcCalc();
 </script>
- 
-<hr>
-
-<hr>
 
 <hr>
 
 <div class="content-section" id="roi-callcentre">
-<h2>Retour sur investissement : centres d’appel et secteur public</h2>
-<p class="section-intro">Modélisé sur la démonstration en direct de Service Canada. Ajustez les curseurs selon votre centre d’appel pour estimer vos économies annuelles.</p>
+  <h2>Centres d’appel et secteur public</h2>
+  <p class="section-intro">Modélisé sur la démonstration en direct de Service Canada.</p>
+
 <style>
     .cc-deployment-badge {
       display: inline-block;
@@ -2026,9 +1860,13 @@ hcCalc();
     .cc-benchmark-desc { font-size: 0.82rem; line-height: 1.6; color: var(--text-muted); }
   </style>
 
-  <div class="cc-deployment-badge">&#9679; Démonstration en direct : compaiss.ca/service-canada</div>
+  <div class="cc-deployment-badge">&#9679; Démonstration en direct : <a href="/service-canada" style="color:inherit;">compaiss.ca/service-canada</a></div>
   <p class="cc-adopt-note" style="margin:-0.6rem 0 1.4rem;">Démonstration indépendante fondée sur l'information publique de Service Canada. COMPAiSS n'est ni affilié à Service Canada ou au gouvernement du Canada, ni approuvé par eux.</p>
-     
+
+  <p>Les demandes d'information sur l'admissibilité, les horaires, les lieux et les programmes représentent typiquement de 50 à 65 % des appels reçus par les centres publics. À un coût de traitement IA estimé à 0,02 $ par interaction, contre environ 8,33 $ par appel traité par un agent à Service Canada (2023-2024), répondre à une partie seulement de ce volume libère le personnel pour les cas complexes, les recours et les interactions sensibles.</p>
+
+  <details class="more">
+    <summary>Ouvrir le calculateur d'économies pour centres d'appel</summary>
 <div class="cc-preset-row">
     <span class="cc-preset-label">Charger un profil :</span>
     <button class="cc-preset-btn active" onclick="ccPreset('sc',this)">Service Canada</button>
@@ -2127,59 +1965,15 @@ hcCalc();
   </div>
 
 <p class="cc-roi-note">Données Service Canada : environ 8 M d'appels annuels (AE, RPC, SV et autres programmes) à environ 8,33 $ par interaction traitée par un agent (chiffres 2023–24). Coût de traitement IA de COMPAiSS estimé à 0,02 $ par interaction. Les chiffres excluent la licence COMPAiSS, établie par évaluation pour les déploiements du secteur public; les économies nettes correspondent à ces chiffres moins la licence. Les projections d'économies supposent que COMPAiSS traite les appels qui auraient autrement été pris en charge par des agents; les cas complexes, les appels et les interactions sensibles demeurent avec le personnel qualifié. Les coûts des appels traités par des agents ne sont évités en argent que si les dépenses liées au volume diminuent, par exemple le traitement d’appels contractuel ou confié à l’externe, ou les heures supplémentaires; lorsque le personnel est réaffecté, l’avantage est une capacité accrue et des délais d’attente plus courts. Tous les chiffres sont des estimations à des fins de planification.</p>
+  </details>
 
-</div>
+  <h3 class="sub">Comparaison avec l’agent conversationnel de l’ARC</h3>
+  <p>En juin 2026, COMPAiSS a été évalué par rapport à l’agent conversationnel GenAI de l’Agence du revenu du Canada à l’aide de douze scénarios portant sur l’impôt et les prestations. L’évaluation a relevé, dans les réponses de l’agent de l’ARC, des renseignements périmés, des protections des contribuables omises, des références manquantes à des programmes et un service multilingue limité. <a href="/assets/compaiss_cra_evaluation_report-fr.pdf" target="_blank" rel="noopener">Lire le rapport complet d'évaluation de l'ARC &rarr;</a></p>
 
-<div class="highlight-block" style="margin-top:2rem;">
-  <h3>Évaluation de l’IA gouvernementale : agent conversationnel GenAI de l’ARC c. COMPAiSS</h3>
-
-  <p>
-    En juin 2026, COMPAiSS a été évalué par rapport à l’agent conversationnel GenAI de l’Agence du revenu du Canada (ARC) à l’aide de douze scénarios portant sur l’impôt et les prestations. Ces scénarios couvraient les échéances fiscales, les droits des contribuables, les programmes gouvernementaux, l’accès multilingue, l’exactitude temporelle, la gouvernance des sources et la responsabilité dans les services publics.
-  </p>
-
-  <p>
-    L’évaluation a relevé des renseignements périmés, des protections offertes aux contribuables qui n’étaient pas mentionnées, des références manquantes à certains programmes fédéraux, des limites importantes en matière d’accès multilingue, ainsi que des différences en matière de transparence des sources et d’exactitude temporelle.
-  </p>
-
-  <p>
-    Ces constats sont directement liés à la Stratégie nationale en intelligence artificielle du Canada, notamment à ses objectifs de protection des Canadiens, de sauvegarde de la confiance du public, d’accès équitable aux avantages de l’IA et de renforcement des institutions publiques grâce à une adoption responsable de l’intelligence artificielle.
-  </p>
-
-<p>
-    <a href="/assets/compaiss_cra_evaluation_report-fr.pdf" target="_blank" rel="noopener">
-      Lire le rapport complet d'évaluation de l'ARC →
-    </a>
-  </p>
-  <p>
-    <a href="/evaluation-des-risques-ia.html#strategie-ia-canada">
-      Voir la discussion sur la Stratégie nationale en IA dans le Cadre d'évaluation des risques liés à l'IA →
-    </a>
-  </p>
-</div>
-
-<div class="highlight-block" style="margin-top:2rem;">
-  <h3>Activité d'approvisionnement gouvernemental</h3>
-
-  <p>
-    COMPAiSS figure sur la plateforme CanadaBuys du gouvernement du Canada en tant qu'entreprise intéressée par l'occasion d'approvisionnement de la Liste des sources en intelligence artificielle.
-  </p>
-
-<p>
-    Le profil CanadaBuys présente COMPAiSS ainsi qu'une description de son architecture à exécution contrôlée destinée aux environnements institutionnels réglementés.
-  </p>
-  <p>
-    <a href="https://achatscanada.canada.ca/fr/node/Apercu/1457893" target="_blank" rel="noopener">
-      Consulter le profil CanadaBuys →
-    </a>
-  </p>
-</div>
-
-<div class="highlight-block" style="margin-top:2rem;">
-  <p style="font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;
-  color:var(--accent);font-weight:600;margin-bottom:0.8rem;
-  font-family:system-ui,-apple-system,sans-serif;">
-  Réponses IA du gouvernement du Canada : résultats des essais publiés
-  </p>
+  <h3 class="sub">Ce que montrent les essais du gouvernement du Canada</h3>
+  <p>Les essais fédéraux de Réponses IA, portant sur 7 851 questions, ont fait passer l'exactitude mesurée sur des échantillons évalués par des experts de 94 à 96,7 %, une réalisation significative. Cela signifie aussi que de 3,3 à 6 % des réponses n'ont pas été jugées exactes, sur des questions concernant l'AE, le RPC, les comptes fiscaux et le statut d'immigration. À l'échelle des services publics, l'erreur résiduelle est une question de gouvernance autant que d'exactitude. COMPAiSS y répond par son architecture : sa barrière d'autorisation empêche une réponse lorsque des éléments probants vérifiés provenant de sources autorisées ne sont pas disponibles, plutôt que de divulguer après coup qu'une réponse pourrait être incorrecte.</p>
+  <details class="more">
+    <summary>En savoir plus : les résultats publiés des essais</summary>
   <p>Le Bureau de l'expérience Canada.ca a publié les résultats d'essais
   d'IA à l'échelle de l'entreprise menés auprès de l'EDSC, de l'ARC, d'IRCC
   et de sept autres institutions fédérales (publication initiale en décembre
@@ -2188,22 +1982,20 @@ hcCalc();
   est passée de 94 à 96,7 pour cent, les réponses provenant exclusivement des
   sites Web du gouvernement du Canada. Chaque réponse portait la mention :
   « L'IA peut faire des erreurs, vérifiez toujours votre réponse. »</p>
-  <p>Cette progression représente une réalisation significative pour un
-  essai à l'échelle de l'entreprise. Elle signifie également que, dans les
-  échantillons évalués, de 3,3 à 6 pour cent des réponses n'ont pas été
-  jugées exactes, sur des questions concernant l'AE, le RPC, les comptes
-  fiscaux et le statut d'immigration. Aux volumes du service public,
-  l'erreur résiduelle est une question de gouvernance autant que d'exactitude.
-  COMPAiSS y répond sur le plan architectural : sa porte d'autorisation
-  pré-inférence empêche l'inférence de réponse lorsque des éléments probants
-  vérifiés provenant de sources autorisées ne sont pas disponibles, plutôt que
-  de divulguer après coup qu'une réponse générée pourrait être incorrecte.</p>
   <p><a href="https://blogue.canada.ca/2025/12/17/reponses-ia.html"
   target="_blank" rel="noopener">Lire les résultats des essais Réponses IA
   du gouvernement du Canada</a></p>
-</div>
-</div>
+  </details>
 
+  <h3 class="sub">Approvisionnement fédéral</h3>
+  <p>COMPAiSS figure sur AchatsCanada en tant qu'entreprise intéressée par la Liste des sources en intelligence artificielle du gouvernement du Canada. <a href="https://achatscanada.canada.ca/fr/node/Apercu/1465070" target="_blank" rel="noopener">Consulter le profil AchatsCanada &rarr;</a> Voir aussi <a href="/evaluation-des-risques-ia.html#strategie-ia-canada">les liens entre COMPAiSS et la Stratégie nationale en IA du Canada &rarr;</a></p>
+
+    <div class="cta-block">
+      <div class="cta-label">Commencer par une évaluation institutionnelle gratuite</div>
+      <p>Nous préparons un déploiement fonctionnel à partir de l'information publiée par votre établissement, sans frais et sans obligation. Vous le testez à l'aide de vos propres questions. Indiquez-nous le nom de votre établissement, son site Web et le secteur de services que vous souhaitez explorer. Pour demander une évaluation, planifier une démonstration ou obtenir la documentation de gouvernance aux fins d'examen de l'approvisionnement :</p>
+      <a href="mailto:frank.harvey@compaiss.ca?subject=%C3%89valuation%20institutionnelle%20gratuite%20COMPAiSS" class="cta-btn">Demander votre évaluation institutionnelle gratuite &rarr;</a>
+    </div>
+</div>
 <script>
 (function(){
 var ccPresets = {
@@ -2301,14 +2093,6 @@ var ccNames = {
 ccCalc();
 })();
 </script>
-       
-    <div class="cta-block">
-      <div class="cta-label">Commencer par une évaluation institutionnelle gratuite</div>
-      <p>Nous préparons un déploiement fonctionnel à partir de l'information publiée par votre établissement, sans frais et sans obligation. Vous le testez à l'aide de vos propres questions. Indiquez-nous le nom de votre établissement, son site Web et le secteur de services que vous souhaitez explorer. Pour demander une évaluation, planifier une démonstration ou obtenir la documentation de gouvernance aux fins d'examen de l'approvisionnement :</p>
-      <a href="mailto:frank.harvey@compaiss.ca?subject=%C3%89valuation%20institutionnelle%20gratuite%20COMPAiSS" class="cta-btn">Demander votre évaluation institutionnelle gratuite &rarr;</a>
-    </div>
-
-  </div>
 
 </main>
 
