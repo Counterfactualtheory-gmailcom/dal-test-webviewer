@@ -682,6 +682,7 @@ hr {
     details.more { margin: 1.6rem 0; border: 1px solid var(--border-soft); border-radius: var(--radius); background: var(--bg-card); padding: 0 1.4rem; }
     details.more > summary { cursor: pointer; padding: 1rem 0; font-family: system-ui,-apple-system,sans-serif; font-size: 0.98rem; font-weight: 600; color: var(--link); }
     details.more[open] { padding-bottom: 1.2rem; }
+    @media (max-width: 700px) { .pricing-table.sector-table { display: table; table-layout: fixed; width: 100%; } .pricing-table.sector-table th, .pricing-table.sector-table td { padding: 0.55rem 0.3rem; font-size: 0.68rem; line-height: 1.35; white-space: normal; min-width: 0; overflow-wrap: break-word; } .pricing-table.sector-table th:first-child { width: 28%; } .pricing-table.sector-table th { font-size: 0.6rem; letter-spacing: 0; padding-left: 0.1rem; padding-right: 0.1rem; } .pricing-table.sector-table th:first-child { padding-left: 0.3rem; } }
     @media (max-width: 1000px) { details.more table { display: block; max-width: 100%; overflow-x: auto; } }
     h3.sub { color: var(--text-heading); font-size: 1.2rem; margin: 2.2rem 0 0.6rem; font-family: system-ui,-apple-system,sans-serif; }
 </style>
@@ -1239,6 +1240,24 @@ hr {
 
   <h3 class="sub">Why it costs less to run</h3>
   <p>COMPAiSS does not reduce costs by reducing governance, security, or institutional oversight. Its authorization-first architecture avoids several components commonly required by enterprise RAG deployments, including separately hosted vector-database services, connectors into internal systems, and manual index curation. Queries that fail authorization never reach the answer model.</p>
+
+  <h3 class="sub" id="all-sectors">Does this apply to hospitals and call centres?</h3>
+  <p>Yes. The prices above are for higher education, but the same underlying cost advantages apply across all three sectors. A general platform has to be built, tested and kept current in a hospital or a call centre too, and where it charges per answer, costs rise with volume. COMPAiSS includes that work in one annual licence.</p>
+  <table class="pricing-table sector-table">
+    <thead><tr><th>What COMPAiSS offers</th><th style="text-align:center;">Higher education</th><th style="text-align:center;">Healthcare</th><th style="text-align:center;">Call centres and public sector</th></tr></thead>
+    <tbody>
+      <tr><td><strong>No integration with internal systems required</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td></tr>
+      <tr><td><strong>Setup included</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td></tr>
+      <tr><td><strong>Hosting and AI processing included</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td></tr>
+      <tr><td><strong>Source upkeep included</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td></tr>
+      <tr><td><strong>No seat licences</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td></tr>
+      <tr><td><strong>No charge per resolved question</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td></tr>
+      <tr><td><strong>Authorization before any answer is written</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td></tr>
+      <tr><td><strong>Every decision recorded for audit</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Included">&#10003;</span></td></tr>
+      <tr class="compaiss-row"><td><strong>Annual licence</strong></td><td style="text-align:center;">$20,000, then $16,000 and $18,000</td><td style="text-align:center;">Scoped to the hospital or network</td><td style="text-align:center;">Scoped to the service</td></tr>
+    </tbody>
+  </table>
+  <p>Estimate the return: <a href="#healthcare">hospitals</a> &middot; <a href="#roi-callcentre">call centres and public sector</a></p>
 </div>
 
 <hr>
@@ -1674,6 +1693,7 @@ roiCalc();
   </div>
   </details>
 
+  <p>The cost advantages shown for higher education apply here too: setup, hosting, AI processing and source upkeep are included, with no seat licences and no charge per resolved question. <a href="#all-sectors">See the comparison across sectors &uarr;</a></p>
     <details style="margin:1.8rem 0 0;font-family:system-ui,-apple-system,sans-serif;">
       <summary class="fin-summary" style="cursor:pointer;padding:1rem 1.3rem;background:rgba(76,175,130,0.16);border:2px solid #4caf82;border-radius:var(--radius);font-size:1rem;color:#6fe0a8;font-weight:700;"><span class="fin-icon">$</span><span>Financial planning view: value of the capacity freed</span><span class="fin-hint">Click to see the dollar value <span class="fin-arrow">&#9656;</span></span></summary>
       <div style="padding:1.4rem 0.2rem 0;">
@@ -1928,6 +1948,7 @@ hcCalc();
 
   <p>Informational questions about eligibility, hours, locations and programs typically represent 50-65% of calls to public sector centres. At an estimated AI processing cost of $0.02 per interaction, versus about $8.33 per staffed call at Service Canada (2023-24), answering even part of that volume frees staff for complex cases, appeals, and sensitive interactions.</p>
 
+  <p>The cost advantages shown for higher education apply here too: setup, hosting, AI processing and source upkeep are included, with no seat licences and no charge per resolved question. <a href="#all-sectors">See the comparison across sectors &uarr;</a></p>
     <details style="margin:1.8rem 0 0;font-family:system-ui,-apple-system,sans-serif;">
       <summary class="fin-summary" style="cursor:pointer;padding:1rem 1.3rem;background:rgba(76,175,130,0.16);border:2px solid #4caf82;border-radius:var(--radius);font-size:1rem;color:#6fe0a8;font-weight:700;"><span class="fin-icon">$</span><span>Financial planning view: value of the capacity freed</span><span class="fin-hint">Click to see the dollar value <span class="fin-arrow">&#9656;</span></span></summary>
       <div style="padding:1.4rem 0.2rem 0;">

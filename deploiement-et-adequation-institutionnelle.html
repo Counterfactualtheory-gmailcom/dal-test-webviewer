@@ -677,6 +677,7 @@ hr {
     details.more { margin: 1.6rem 0; border: 1px solid var(--border-soft); border-radius: var(--radius); background: var(--bg-card); padding: 0 1.4rem; }
     details.more > summary { cursor: pointer; padding: 1rem 0; font-family: system-ui,-apple-system,sans-serif; font-size: 0.98rem; font-weight: 600; color: var(--link); }
     details.more[open] { padding-bottom: 1.2rem; }
+    @media (max-width: 700px) { .pricing-table.sector-table { display: table; table-layout: fixed; width: 100%; } .pricing-table.sector-table th, .pricing-table.sector-table td { padding: 0.55rem 0.3rem; font-size: 0.68rem; line-height: 1.35; white-space: normal; min-width: 0; overflow-wrap: break-word; } .pricing-table.sector-table th:first-child { width: 28%; } .pricing-table.sector-table th { font-size: 0.6rem; letter-spacing: 0; padding-left: 0.1rem; padding-right: 0.1rem; } .pricing-table.sector-table th:first-child { padding-left: 0.3rem; } }
     @media (max-width: 1000px) { details.more table { display: block; max-width: 100%; overflow-x: auto; } }
     h3.sub { color: var(--text-heading); font-size: 1.2rem; margin: 2.2rem 0 0.6rem; font-family: system-ui,-apple-system,sans-serif; }
 </style>
@@ -1233,6 +1234,24 @@ hr {
 
   <h3 class="sub">Pourquoi les coûts d'exploitation sont moindres</h3>
   <p>COMPAiSS ne réduit pas les coûts en réduisant la gouvernance, la sécurité ou la surveillance institutionnelle. Son architecture fondée sur l'autorisation préalable évite plusieurs composantes couramment requises par les déploiements RAG d'entreprise, notamment les services de bases de données vectorielles hébergés séparément, les connecteurs vers les systèmes internes et la curation manuelle des index. Les requêtes qui échouent à l'autorisation n'atteignent jamais le modèle de réponse.</p>
+
+  <h3 class="sub" id="all-sectors">Est-ce que cela vaut pour les hôpitaux et les centres d’appel?</h3>
+  <p>Oui. Les prix ci-dessus concernent l’enseignement supérieur, mais les mêmes avantages de coût fondamentaux s’appliquent aux trois secteurs. Une plateforme générale doit aussi être construite, testée et tenue à jour dans un hôpital ou un centre d’appel et, lorsqu’elle facture à la réponse, les coûts augmentent avec le volume. COMPAiSS comprend ce travail dans une seule licence annuelle.</p>
+  <table class="pricing-table sector-table">
+    <thead><tr><th>Ce qu’offre COMPAiSS</th><th style="text-align:center;">Enseigne&shy;ment supérieur</th><th style="text-align:center;">Santé</th><th style="text-align:center;">Centres d’appel et secteur public</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Aucune intégration aux systèmes internes requise</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td></tr>
+      <tr><td><strong>Mise en œuvre comprise</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td></tr>
+      <tr><td><strong>Hébergement et traitement par IA compris</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td></tr>
+      <tr><td><strong>Mise à jour des sources comprise</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td></tr>
+      <tr><td><strong>Aucune licence par siège</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td></tr>
+      <tr><td><strong>Aucuns frais par question résolue</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td></tr>
+      <tr><td><strong>Autorisation avant la rédaction de toute réponse</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td></tr>
+      <tr><td><strong>Chaque décision consignée aux fins d’audit</strong></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td><td style="text-align:center;color:#6fe0a8;font-weight:700;font-size:1.15em;"><span role="img" aria-label="Compris">&#10003;</span></td></tr>
+      <tr class="compaiss-row"><td><strong>Licence annuelle</strong></td><td style="text-align:center;">20 000 $, puis 16 000 $ et 18 000 $</td><td style="text-align:center;">Selon la portée de l’hôpital ou du réseau</td><td style="text-align:center;">Selon la portée du service</td></tr>
+    </tbody>
+  </table>
+  <p>Estimer le rendement : <a href="#healthcare">hôpitaux</a> &middot; <a href="#roi-callcentre">centres d’appel et secteur public</a></p>
 </div>
 
 <hr>
@@ -1679,6 +1698,7 @@ roiCalcFr();
   </div>
   </details>
 
+  <p>Les avantages de coût présentés pour l’enseignement supérieur s’appliquent ici aussi : la mise en œuvre, l’hébergement, le traitement par IA et la mise à jour des sources sont compris, sans licence par siège ni frais par question résolue. <a href="#all-sectors">Voir la comparaison entre les secteurs &uarr;</a></p>
     <details style="margin:1.8rem 0 0;font-family:system-ui,-apple-system,sans-serif;">
       <summary class="fin-summary" style="cursor:pointer;padding:1rem 1.3rem;background:rgba(76,175,130,0.16);border:2px solid #4caf82;border-radius:var(--radius);font-size:1rem;color:#6fe0a8;font-weight:700;"><span class="fin-icon">$</span><span>Vue de planification financière : valeur de la capacité libérée</span><span class="fin-hint">Cliquez pour voir la valeur en dollars <span class="fin-arrow">&#9656;</span></span></summary>
       <div style="padding:1.4rem 0.2rem 0;">
@@ -1933,6 +1953,7 @@ hcCalc();
 
   <p>Les demandes d'information sur l'admissibilité, les horaires, les lieux et les programmes représentent typiquement de 50 à 65 % des appels reçus par les centres publics. À un coût de traitement IA estimé à 0,02 $ par interaction, contre environ 8,33 $ par appel traité par un agent à Service Canada (2023-2024), répondre à une partie seulement de ce volume libère le personnel pour les cas complexes, les recours et les interactions sensibles.</p>
 
+  <p>Les avantages de coût présentés pour l’enseignement supérieur s’appliquent ici aussi : la mise en œuvre, l’hébergement, le traitement par IA et la mise à jour des sources sont compris, sans licence par siège ni frais par question résolue. <a href="#all-sectors">Voir la comparaison entre les secteurs &uarr;</a></p>
     <details style="margin:1.8rem 0 0;font-family:system-ui,-apple-system,sans-serif;">
       <summary class="fin-summary" style="cursor:pointer;padding:1rem 1.3rem;background:rgba(76,175,130,0.16);border:2px solid #4caf82;border-radius:var(--radius);font-size:1rem;color:#6fe0a8;font-weight:700;"><span class="fin-icon">$</span><span>Vue de planification financière : valeur de la capacité libérée</span><span class="fin-hint">Cliquez pour voir la valeur en dollars <span class="fin-arrow">&#9656;</span></span></summary>
       <div style="padding:1.4rem 0.2rem 0;">
