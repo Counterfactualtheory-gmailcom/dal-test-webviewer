@@ -682,6 +682,7 @@ hr {
     details.more { margin: 1.6rem 0; border: 1px solid var(--border-soft); border-radius: var(--radius); background: var(--bg-card); padding: 0 1.4rem; }
     details.more > summary { cursor: pointer; padding: 1rem 0; font-family: system-ui,-apple-system,sans-serif; font-size: 0.98rem; font-weight: 600; color: var(--link); }
     details.more[open] { padding-bottom: 1.2rem; }
+    @media (max-width: 1000px) { details.more table { display: block; max-width: 100%; overflow-x: auto; } }
     h3.sub { color: var(--text-heading); font-size: 1.2rem; margin: 2.2rem 0 0.6rem; font-family: system-ui,-apple-system,sans-serif; }
 </style>
 <style id="nav-mobile-wrap">
@@ -1172,6 +1173,62 @@ hr {
       <tr><td>Significant Underuse</td><td>&lt;50% of projection</td><td>Lower variable cost</td><td>Year 1 review may be conducted</td></tr>
     </tbody>
 </table>
+  </details>
+
+  <h3 class="sub" id="price-comparison">Estimated three-year cost of adoption</h3>
+  <p>A licence is only part of the cost. General platforms also need someone to build the assistant, connect the sources, test the answers and keep it current. This table adds those costs in.</p>
+  <table class="pricing-table">
+    <thead><tr><th>Option</th><th>Three-year total</th><th>Licence or contract</th><th>Setup and tuning</th><th>Added staff time</th><th>When answer support is decided</th></tr></thead>
+    <tbody>
+      <tr class="compaiss-row"><td><strong>COMPAiSS</strong></td><td style="color:var(--accent);"><strong>$54,000</strong></td><td>$54,000</td><td>Included</td><td>Included</td><td><strong>Before</strong> an answer is generated</td></tr>
+      <tr><td colspan="6" style="color:var(--accent);font-weight:700;font-size:0.85em;letter-spacing:0.06em;text-transform:uppercase;">General AI platforms</td></tr>
+      <tr><td><strong>Microsoft Copilot Studio</strong></td><td style="color:var(--accent);"><strong>$56,900 to $79,400</strong></td><td>$12,200</td><td>$13,500 to $36,000</td><td>$31,200</td><td>After: unsourced answers can be blocked</td></tr>
+      <tr><td><strong>CustomGPT.ai Premium</strong></td><td style="color:var(--accent);"><strong>$58,500 to $62,500</strong></td><td>$23,300</td><td>$4,000 to $8,000</td><td>$31,200</td><td>After: sources are verified first, then the answer is checked</td></tr>
+      <tr><td><strong>Intercom Fin</strong></td><td style="color:var(--accent);"><strong>$60,900 to $90,600</strong></td><td>$25,700 to $51,400</td><td>$4,000 to $8,000</td><td>$31,200</td><td>After: the answer is validated before sending</td></tr>
+      <tr><td><strong>Custom build</strong></td><td style="color:var(--accent);"><strong>$87,500 to $204,400</strong></td><td>None</td><td>$56,300 to $173,200</td><td>$31,200</td><td>Depends on what is built</td></tr>
+      <tr><td colspan="6" style="color:var(--accent);font-weight:700;font-size:0.85em;letter-spacing:0.06em;text-transform:uppercase;">College and university products</td></tr>
+      <tr><td><strong>Element451</strong></td><td style="color:var(--accent);"><strong>Projected $86,600</strong></td><td>From $86,600</td><td>Onboarding included</td><td>Not published</td><td>Not stated in source</td></tr>
+      <tr><td><strong>Ivy.ai (Rowan College)</strong></td><td style="color:var(--accent);"><strong>Projected $95,300</strong></td><td>$95,300</td><td>Not published</td><td>Not published</td><td>Not stated in source</td></tr>
+      <tr><td><strong>Teleperformance (Toronto Metropolitan University)</strong></td><td style="color:var(--accent);"><strong>Projected $105,000</strong></td><td>$105,000</td><td>Not published</td><td>Not published</td><td>Not stated in source</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.85rem;color:var(--text-muted);font-family:system-ui,-apple-system,sans-serif;">Canadian dollars, January 1, 2027. Usage-priced options assume about 12,000 sessions a year. Added staff time is our estimate of four hours a week, beyond what COMPAiSS requires, for source upkeep, answer testing and reviews, at $50 an hour, <a href="https://www.jobbank.gc.ca/marketreport/wages-occupation/22548/ca" target="_blank" rel="noopener">the national median wage for software developers</a>. Copilot Studio setup and tuning come from a <a href="https://evolvous.com/copilot-studio-costs/" target="_blank" rel="noopener">Canadian partner’s published estimate</a>; setup for CustomGPT.ai and Intercom Fin is our estimate. Intercom Fin assumes 50 to 100 percent of sessions are billed, before helpdesk seats. Custom build includes two years of technical maintenance but not hosting. Projected figures carry one year’s price over three years; Element451 is assumed to bill in US dollars.</p>
+  <div class="key-line">Copilot Studio, CustomGPT.ai and Intercom Fin search your content first, but their documented check on whether an answer is supported comes after the model has written it. COMPAiSS decides before: if approved sources cannot support an answer, none is generated.</div>
+
+  <details class="more">
+    <summary>Read more: annual prices and sources</summary>
+  <p>Prices below come from vendor pricing pages and public institutional records, checked January 1, 2027.</p>
+  <table class="pricing-table">
+    <thead><tr><th>Product</th><th>Price on record</th><th>CAD a year</th><th>What the price covers</th></tr></thead>
+    <tbody>
+      <tr class="compaiss-row"><td><strong>COMPAiSS</strong></td><td>$20,000 in Year 1, then $16,000 and $18,000</td><td><strong>$20,000</strong> (Year 1)</td><td>Setup, hosting, AI processing, greenlist maintenance and quarterly reviews for one service area</td></tr>
+      <tr><td colspan="4" style="color:var(--accent);font-weight:700;font-size:0.85em;letter-spacing:0.06em;text-transform:uppercase;">Products and contracts for colleges and universities</td></tr>
+      <tr><td><strong>Teleperformance Canada, Toronto Metropolitan University</strong><br><a href="https://canadabuys.canada.ca/en/tender-opportunities/award-notice/mx-443253889030" target="_blank" rel="noopener" style="font-size:0.85em;">Source</a></td><td>$175,000 over five years</td><td>$35,000</td><td>Conversational AI chatbot contract, awarded 2024; yearly average shown</td></tr>
+      <tr><td><strong>Ivy.ai (now Gravyty), Rowan College at Burlington County</strong><br><a href="https://rcbc.edu/sites/default/files/2025-09/June172025Minutes.pdf" target="_blank" rel="noopener" style="font-size:0.85em;">Source</a></td><td>US$22,000</td><td>$31,755</td><td>Chatbot software and support, year two of a two-year term, 2025-26</td></tr>
+      <tr><td><strong>EdSights, State Fair Community College</strong><br><a href="https://www.sfccmo.edu/about/board-of-trustees/documents/agendas/2026/BOT-Gen-Session-Mtg-Agenda03.26.26-FINAL.pdf" target="_blank" rel="noopener" style="font-size:0.85em;">Source</a></td><td>US$37,250</td><td>$53,767</td><td>Student retention chatbot and platform, one-year pilot proposed in 2026</td></tr>
+      <tr><td><strong>Element451</strong><br><a href="https://element451.com/pricing" target="_blank" rel="noopener" style="font-size:0.85em;">Source</a></td><td>From $20,000 a year, depending on size and support tier</td><td>From $28,868 if billed in US dollars</td><td>AI agents and student CRM; onboarding and support included</td></tr>
+      <tr><td colspan="4" style="color:var(--accent);font-weight:700;font-size:0.85em;letter-spacing:0.06em;text-transform:uppercase;">General AI platforms</td></tr>
+      <tr><td><strong>Intercom Fin</strong><br><a href="https://fin.ai/pricing" target="_blank" rel="noopener" style="font-size:0.85em;">Source</a></td><td>US$0.99 per outcome</td><td>$17,148 for 12,000 outcomes</td><td>AI answers, before any helpdesk seats</td></tr>
+      <tr><td><strong>CustomGPT.ai Premium</strong><br><a href="https://customgpt.ai/pricing/" target="_blank" rel="noopener" style="font-size:0.85em;">Source</a></td><td>US$449 a month, billed annually</td><td>$7,777</td><td>Self-service software, 5,000 queries a month</td></tr>
+      <tr><td><strong>Microsoft Copilot Studio</strong><br><a href="https://www.microsoft.com/en-ca/copilot/pricing/copilot-studio" target="_blank" rel="noopener" style="font-size:0.85em;">Source</a></td><td>$339.20 a month</td><td>$4,070</td><td>Self-service software, one pack of 25,000 credits a month</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.85rem;color:var(--text-muted);font-family:system-ui,-apple-system,sans-serif;">US prices converted at US$1 = CAD $1.4434 (Bank of Canada, December 31, 2026). Products differ in scope and features.</p>
+  </details>
+
+  <details class="more" id="adoption-costs">
+    <summary>Read more: what adopting each option involves</summary>
+  <table class="pricing-table">
+    <thead><tr><th>Option</th><th>Who builds it</th><th>Setup cost</th><th>Ongoing work and charges</th><th>When approved sources cannot support an answer</th></tr></thead>
+    <tbody>
+      <tr class="compaiss-row"><td><strong>COMPAiSS</strong></td><td>COMPAiSS</td><td>Included</td><td>Included: greenlist maintenance, hosting, AI processing and quarterly reviews</td><td>The gate decides first. The answer model does not run, and the decision is recorded.</td></tr>
+      <tr><td><strong>Microsoft Copilot Studio</strong></td><td>Your staff or a Microsoft partner</td><td>$10,500 to $24,000 or more (<a href="https://evolvous.com/copilot-studio-costs/" target="_blank" rel="noopener">Canadian partner estimate</a>)</td><td>Credits, tuning, testing and source upkeep</td><td>A setting can block answers that used no source. Microsoft says it <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-source-settings#allow-ungrounded-responses" target="_blank" rel="noopener">does not guarantee</a> that general knowledge is never used.</td></tr>
+      <tr><td><strong>CustomGPT.ai</strong></td><td>Your staff</td><td>Staff time; <a href="https://customgpt.ai/pricing/" target="_blank" rel="noopener">guided onboarding and custom single sign-on</a> are in the custom-priced Enterprise plan</td><td>Extra queries and seats, testing and content review</td><td>Sources are verified first. The answer is then <a href="https://customgpt.ai/cite-sources-ai-generated-answers-compliance-team/" target="_blank" rel="noopener">generated and checked</a> for support.</td></tr>
+      <tr><td><strong>Intercom Fin</strong></td><td>Your staff</td><td>Staff time to prepare and connect content</td><td><a href="https://fin.ai/pricing" target="_blank" rel="noopener">Per-outcome charges</a>, helpdesk seats and content upkeep</td><td>The response is <a href="https://fin.ai/help/en/articles/13975771-the-fin-ai-engine" target="_blank" rel="noopener">generated, then validated</a> before it is sent.</td></tr>
+      <tr><td><strong>Custom build</strong></td><td>Your developers or a contractor</td><td>$43,000 to $115,000 (<a href="https://upbusinessco.com/blogs/rag-chatbot-cost/" target="_blank" rel="noopener">published 2026 range</a>)</td><td><a href="https://gmware.com/blog/ai-chatbot-development-cost/" target="_blank" rel="noopener">15 to 25 percent</a> of the build cost each year, plus hosting</td><td>Depends on what is built</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.85rem;color:var(--text-muted);font-family:system-ui,-apple-system,sans-serif;">Setup ranges are estimates published by firms that build these systems. Sources checked January 1, 2027.</p>
   </details>
 
   <h3 class="sub">Why it costs less to run</h3>

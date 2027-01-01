@@ -677,6 +677,7 @@ hr {
     details.more { margin: 1.6rem 0; border: 1px solid var(--border-soft); border-radius: var(--radius); background: var(--bg-card); padding: 0 1.4rem; }
     details.more > summary { cursor: pointer; padding: 1rem 0; font-family: system-ui,-apple-system,sans-serif; font-size: 0.98rem; font-weight: 600; color: var(--link); }
     details.more[open] { padding-bottom: 1.2rem; }
+    @media (max-width: 1000px) { details.more table { display: block; max-width: 100%; overflow-x: auto; } }
     h3.sub { color: var(--text-heading); font-size: 1.2rem; margin: 2.2rem 0 0.6rem; font-family: system-ui,-apple-system,sans-serif; }
 </style>
 <style id="nav-mobile-wrap">
@@ -1166,6 +1167,62 @@ hr {
       <tr><td>Sous-utilisation importante</td><td>&lt;50 % de la projection</td><td>Coût variable réduit</td><td>Révision de l'année 1 possible</td></tr>
     </tbody>
   </table>
+  </details>
+
+  <h3 class="sub" id="price-comparison">Coût d’adoption estimé sur trois ans</h3>
+  <p>La licence n’est qu’une partie du coût. Avec une plateforme générale, quelqu’un doit aussi construire l’assistant, relier les sources, tester les réponses et tenir le tout à jour. Ce tableau ajoute ces coûts.</p>
+  <table class="pricing-table">
+    <thead><tr><th>Option</th><th>Total sur trois ans</th><th>Licence ou contrat</th><th>Mise en œuvre et ajustements</th><th>Temps additionnel du personnel</th><th>Moment où l’appui de la réponse est décidé</th></tr></thead>
+    <tbody>
+      <tr class="compaiss-row"><td><strong>COMPAiSS</strong></td><td style="color:var(--accent);"><strong>54 000 $</strong></td><td>54 000 $</td><td>Compris</td><td>Compris</td><td><strong>Avant</strong> la génération de la réponse</td></tr>
+      <tr><td colspan="6" style="color:var(--accent);font-weight:700;font-size:0.85em;letter-spacing:0.06em;text-transform:uppercase;">Plateformes d’IA générales</td></tr>
+      <tr><td><strong>Microsoft Copilot Studio</strong></td><td style="color:var(--accent);"><strong>56 900 $ à 79 400 $</strong></td><td>12 200 $</td><td>13 500 $ à 36 000 $</td><td>31 200 $</td><td>Après : les réponses sans source peuvent être bloquées</td></tr>
+      <tr><td><strong>CustomGPT.ai Premium</strong></td><td style="color:var(--accent);"><strong>58 500 $ à 62 500 $</strong></td><td>23 300 $</td><td>4 000 $ à 8 000 $</td><td>31 200 $</td><td>Après : les sources sont vérifiées d’abord, puis la réponse</td></tr>
+      <tr><td><strong>Intercom Fin</strong></td><td style="color:var(--accent);"><strong>60 900 $ à 90 600 $</strong></td><td>25 700 $ à 51 400 $</td><td>4 000 $ à 8 000 $</td><td>31 200 $</td><td>Après : la réponse est validée avant l’envoi</td></tr>
+      <tr><td><strong>Développement sur mesure</strong></td><td style="color:var(--accent);"><strong>87 500 $ à 204 400 $</strong></td><td>Aucune</td><td>56 300 $ à 173 200 $</td><td>31 200 $</td><td>Selon ce qui est construit</td></tr>
+      <tr><td colspan="6" style="color:var(--accent);font-weight:700;font-size:0.85em;letter-spacing:0.06em;text-transform:uppercase;">Produits pour collèges et universités</td></tr>
+      <tr><td><strong>Element451</strong></td><td style="color:var(--accent);"><strong>Projection de 86 600 $</strong></td><td>À partir de 86 600 $</td><td>Intégration comprise</td><td>Non publié</td><td>Non précisé dans la source</td></tr>
+      <tr><td><strong>Ivy.ai (Rowan College)</strong></td><td style="color:var(--accent);"><strong>Projection de 95 300 $</strong></td><td>95 300 $</td><td>Non publié</td><td>Non publié</td><td>Non précisé dans la source</td></tr>
+      <tr><td><strong>Teleperformance (Université métropolitaine de Toronto)</strong></td><td style="color:var(--accent);"><strong>Projection de 105 000 $</strong></td><td>105 000 $</td><td>Non publié</td><td>Non publié</td><td>Non précisé dans la source</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.85rem;color:var(--text-muted);font-family:system-ui,-apple-system,sans-serif;">Dollars canadiens, 1<sup>er</sup> janvier 2027. Les options facturées à l’utilisation supposent environ 12 000 sessions par année. Le temps additionnel du personnel est notre estimation de quatre heures par semaine, au-delà de ce que COMPAiSS exige, pour la mise à jour des sources, les tests de réponses et les révisions, à 50 $ l’heure, <a href="https://www.jobbank.gc.ca/marketreport/wages-occupation/22548/ca" target="_blank" rel="noopener">le salaire médian national des développeurs de logiciels</a>. La mise en œuvre et les ajustements de Copilot Studio proviennent de <a href="https://evolvous.com/copilot-studio-costs/" target="_blank" rel="noopener">l’estimation publiée d’un partenaire canadien</a>; la mise en œuvre de CustomGPT.ai et d’Intercom Fin est notre estimation. Intercom Fin suppose que de 50 à 100 % des sessions sont facturées, avant les sièges du centre d’assistance. Le développement sur mesure comprend deux ans de maintenance technique, mais non l’hébergement. Les projections reportent le prix d’une année sur trois ans; on suppose qu’Element451 facture en dollars américains.</p>
+  <div class="key-line">Copilot Studio, CustomGPT.ai et Intercom Fin cherchent d’abord dans votre contenu, mais leur contrôle documenté de l’appui d’une réponse survient après que le modèle l’a rédigée. COMPAiSS décide avant : si les sources approuvées ne peuvent appuyer une réponse, aucune n’est générée.</div>
+
+  <details class="more">
+    <summary>En savoir plus : prix annuels et sources</summary>
+  <p>Les prix ci-dessous proviennent des pages de tarification des fournisseurs et de documents publics d’établissements, consultés le 1<sup>er</sup> janvier 2027.</p>
+  <table class="pricing-table">
+    <thead><tr><th>Produit</th><th>Prix publié ou consigné</th><th>CAD par année</th><th>Ce que le prix couvre</th></tr></thead>
+    <tbody>
+      <tr class="compaiss-row"><td><strong>COMPAiSS</strong></td><td>20 000 $ la première année, puis 16 000 $ et 18 000 $</td><td><strong>20 000 $</strong> (année 1)</td><td>Mise en œuvre, hébergement, traitement IA, maintenance de la liste verte et révisions trimestrielles pour une unité de service</td></tr>
+      <tr><td colspan="4" style="color:var(--accent);font-weight:700;font-size:0.85em;letter-spacing:0.06em;text-transform:uppercase;">Produits et contrats pour les collèges et universités</td></tr>
+      <tr><td><strong>Teleperformance Canada, Université métropolitaine de Toronto</strong><br><a href="https://achatscanada.canada.ca/fr/occasions-de-marche/avis-d-attribution/mx-443253889030" target="_blank" rel="noopener" style="font-size:0.85em;">Source</a></td><td>175 000 $ sur cinq ans</td><td>35 000 $</td><td>Contrat d’agent conversationnel IA attribué en 2024; moyenne annuelle indiquée</td></tr>
+      <tr><td><strong>Ivy.ai (maintenant Gravyty), Rowan College at Burlington County</strong><br><a href="https://rcbc.edu/sites/default/files/2025-09/June172025Minutes.pdf" target="_blank" rel="noopener" style="font-size:0.85em;">Source</a></td><td>22 000 $ US</td><td>31 755 $</td><td>Logiciel d’agent conversationnel et soutien, deuxième année d’une entente de deux ans, 2025-2026</td></tr>
+      <tr><td><strong>EdSights, State Fair Community College</strong><br><a href="https://www.sfccmo.edu/about/board-of-trustees/documents/agendas/2026/BOT-Gen-Session-Mtg-Agenda03.26.26-FINAL.pdf" target="_blank" rel="noopener" style="font-size:0.85em;">Source</a></td><td>37 250 $ US</td><td>53 767 $</td><td>Agent conversationnel et plateforme de rétention étudiante, projet pilote d’un an proposé en 2026</td></tr>
+      <tr><td><strong>Element451</strong><br><a href="https://element451.com/pricing" target="_blank" rel="noopener" style="font-size:0.85em;">Source</a></td><td>À partir de 20 000 $ par année, selon le niveau et la taille</td><td>À partir de 28 868 $ si facturé en dollars américains</td><td>Agents IA et CRM étudiant; intégration et soutien compris</td></tr>
+      <tr><td colspan="4" style="color:var(--accent);font-weight:700;font-size:0.85em;letter-spacing:0.06em;text-transform:uppercase;">Plateformes d’IA générales</td></tr>
+      <tr><td><strong>Intercom Fin</strong><br><a href="https://fin.ai/pricing" target="_blank" rel="noopener" style="font-size:0.85em;">Source</a></td><td>0,99 $ US par résultat</td><td>17 148 $ pour 12 000 résultats</td><td>Réponses IA, avant toute licence de centre d’assistance</td></tr>
+      <tr><td><strong>CustomGPT.ai Premium</strong><br><a href="https://customgpt.ai/pricing/" target="_blank" rel="noopener" style="font-size:0.85em;">Source</a></td><td>449 $ US par mois, facturé annuellement</td><td>7 777 $</td><td>Logiciel en libre-service, 5 000 requêtes par mois</td></tr>
+      <tr><td><strong>Microsoft Copilot Studio</strong><br><a href="https://www.microsoft.com/en-ca/copilot/pricing/copilot-studio" target="_blank" rel="noopener" style="font-size:0.85em;">Source</a></td><td>339,20 $ par mois</td><td>4 070 $</td><td>Logiciel en libre-service, un forfait de 25 000 crédits par mois</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.85rem;color:var(--text-muted);font-family:system-ui,-apple-system,sans-serif;">Prix américains convertis au taux de 1 $ US = 1,4434 $ CA (Banque du Canada, 31 décembre 2026). La portée et les fonctions varient d’un produit à l’autre.</p>
+  </details>
+
+  <details class="more" id="adoption-costs">
+    <summary>En savoir plus : ce que suppose l’adoption de chaque option</summary>
+  <table class="pricing-table">
+    <thead><tr><th>Option</th><th>Qui le construit</th><th>Coût de mise en œuvre</th><th>Travail et frais continus</th><th>Lorsque les sources approuvées ne peuvent appuyer une réponse</th></tr></thead>
+    <tbody>
+      <tr class="compaiss-row"><td><strong>COMPAiSS</strong></td><td>COMPAiSS</td><td>Compris</td><td>Compris : maintenance de la liste verte, hébergement, traitement IA et révisions trimestrielles</td><td>La barrière décide d’abord. Le modèle de réponse n’est pas exécuté, et la décision est consignée.</td></tr>
+      <tr><td><strong>Microsoft Copilot Studio</strong></td><td>Votre personnel ou un partenaire Microsoft</td><td>10 500 $ à 24 000 $ ou plus (<a href="https://evolvous.com/copilot-studio-costs/" target="_blank" rel="noopener">estimation d’un partenaire canadien</a>)</td><td>Crédits, ajustements, tests et mise à jour des sources</td><td>Un réglage peut bloquer les réponses qui n’ont utilisé aucune source. Selon Microsoft, il <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-source-settings#allow-ungrounded-responses" target="_blank" rel="noopener">ne garantit pas</a> que les connaissances générales ne soient jamais utilisées.</td></tr>
+      <tr><td><strong>CustomGPT.ai</strong></td><td>Votre personnel</td><td>Temps du personnel; <a href="https://customgpt.ai/pricing/" target="_blank" rel="noopener">l’accompagnement guidé et l’authentification unique personnalisée</a> font partie du forfait Enterprise, à prix sur mesure</td><td>Requêtes et sièges supplémentaires, tests et révision du contenu</td><td>Les sources sont vérifiées d’abord. La réponse est ensuite <a href="https://customgpt.ai/cite-sources-ai-generated-answers-compliance-team/" target="_blank" rel="noopener">générée, puis vérifiée</a>.</td></tr>
+      <tr><td><strong>Intercom Fin</strong></td><td>Votre personnel</td><td>Temps du personnel pour préparer et relier le contenu</td><td><a href="https://fin.ai/pricing" target="_blank" rel="noopener">Frais par résultat</a>, sièges du centre d’assistance et mise à jour du contenu</td><td>La réponse est <a href="https://fin.ai/help/en/articles/13975771-the-fin-ai-engine" target="_blank" rel="noopener">générée, puis validée</a> avant l’envoi.</td></tr>
+      <tr><td><strong>Développement sur mesure</strong></td><td>Vos développeurs ou un sous-traitant</td><td>43 000 $ à 115 000 $ (<a href="https://upbusinessco.com/blogs/rag-chatbot-cost/" target="_blank" rel="noopener">fourchette publiée en 2026</a>)</td><td><a href="https://gmware.com/blog/ai-chatbot-development-cost/" target="_blank" rel="noopener">De 15 à 25 %</a> du coût de développement chaque année, plus l’hébergement</td><td>Selon ce qui est construit</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.85rem;color:var(--text-muted);font-family:system-ui,-apple-system,sans-serif;">Les fourchettes de mise en œuvre sont des estimations publiées par des entreprises qui construisent ces systèmes. Sources consultées le 1<sup>er</sup> janvier 2027.</p>
   </details>
 
   <h3 class="sub">Pourquoi les coûts d'exploitation sont moindres</h3>
