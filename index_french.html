@@ -474,6 +474,21 @@ gtag('config', 'G-JR7LJGK5PK');
   main [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr) !important;}
 }
 </style>
+<style id="type-rules">
+/* Type rules: Georgia for headings and reading text; gold for labels, buttons and one line; blue for links only. */
+.content-section h3.sub{font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;line-height:1.35}
+.content-section .benefit-item{font-family:Georgia,'Times New Roman',serif;font-size:1rem;line-height:1.6}
+.hero-front .hero-sub,.hero-v2 p.hero-subline{color:var(--text-main)}
+.hero-v2 div.hero-gate-label{font-family:system-ui,-apple-system,sans-serif;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:1.1rem}
+</style>
+<style id="founder-note">
+.founder-note{max-width:820px;margin:0 auto 3.2rem;padding:.3rem 0 .3rem 1.6rem;border-left:3px solid var(--accent)}
+.founder-note blockquote{margin:0;padding:0;border:0;background:none;font-family:Georgia,'Times New Roman',serif;font-size:1.15rem;line-height:1.65;color:#fff}
+.founder-note figcaption{margin-top:.9rem;font-family:system-ui,-apple-system,sans-serif;font-size:.95rem;color:var(--text-muted)}
+.founder-note figcaption strong{color:var(--accent)}
+.founder-note a{white-space:nowrap}
+@media(max-width:600px){.founder-note{padding-left:1rem;margin-bottom:2.4rem}.founder-note blockquote{font-size:1.02rem;line-height:1.55}}
+</style>
 </head>
 
 <body>
@@ -514,14 +529,14 @@ gtag('config', 'G-JR7LJGK5PK');
     </div>
   </div>
 
-  <p class="status-strip"><strong>COMPAiSS est en cours de déploiement à l'Université Dalhousie, et des projets pilotes sont à l'étude à l'Université McGill, à l'Université de Calgary et à l'Université de Victoria.</strong> Des démonstrations sont également offertes pour Service Canada et le Centre universitaire de santé McGill. <a href="/gouvernance-en-action.html">Essayez-en une dans la langue de votre choix &rarr;</a></p>
+  <p class="status-strip">COMPAiSS est en cours de déploiement à l'Université Dalhousie, et des projets pilotes sont à l'étude à l'Université McGill, à l'Université de Calgary et à l'Université de Victoria. Des démonstrations sont également offertes pour Service Canada et le Centre universitaire de santé McGill. <a href="/gouvernance-en-action.html">Essayez-en une dans la langue de votre choix &rarr;</a></p>
 
   <div class="record-statement">
     <div class="rs-pair">
       <p class="rs-them">Pour l'IA généraliste, ce qui est plausible est juste.</p>
       <p class="rs-us">Pour COMPAiSS, ce qui est juste, c'est ce que disent les sources officielles de l'établissement.</p>
     </div>
-    <p class="rs-how">Il répond uniquement à partir de ces sources, en relève les incohérences afin que l'établissement puisse les corriger, <strong>et vérifie chaque réponse par rapport à la source dont elle provient.</strong></p>
+    <p class="rs-how">Il répond uniquement à partir de ces sources, en relève les incohérences afin que l'établissement puisse les corriger, et vérifie chaque réponse par rapport à la source dont elle provient.</p>
   </div>
 
 <style>
@@ -697,6 +712,11 @@ var failState = {
   })();
   </script>
      
+  <figure class="founder-note">
+    <blockquote>« Les étudiants, les patients et les citoyens comptent tous sur les institutions pour obtenir une information exacte et fiable, et ce sont eux qui en subissent les conséquences lorsque l’IA qu’ils utilisent de plus en plus se trompe. J’ai passé près de la moitié de ma vie dans les universités, notamment comme doyen, vice-recteur aux études et recteur par intérim de Dalhousie, et je comprends cette responsabilité. Dans les services gouvernementaux, une mauvaise réponse peut entraîner une échéance manquée et des mois de prestations perdues. En santé, les enjeux sont encore plus grands, car les patients se tournent vers l’IA générale pour obtenir des réponses que leur hôpital n’a jamais approuvées. J’ai créé COMPAiSS pour ces institutions et pour les personnes qu’elles servent. »</blockquote>
+    <figcaption><strong>Frank P. Harvey</strong>, fondateur &middot; <a href="/a-propos.html">À propos de Frank &rarr;</a></figcaption>
+  </figure>
+
   <div class="content-section" id="what-compaiss-does">
     <h2>Ce que fait COMPAiSS</h2>
     <p class="section-intro">Transformer les écosystèmes Web institutionnels complexes en réponses IA précises, faisant autorité et multilingues.</p>
@@ -746,7 +766,7 @@ var failState = {
     <p>À mesure que les systèmes d'IA accèdent à davantage de connaissances et deviennent plus performants, ils deviennent en réalité <em>moins</em> adaptés aux établissements réglementés, et non davantage.</p>
     <p>La raison est précise. Lorsqu'un étudiant pose une question sur une politique de classement académique, qu'un patient s'interroge sur les procédures d'admission d'un hôpital, ou qu'un citoyen cherche à connaître une prestation à laquelle il pourrait avoir droit, un système d'IA généraliste ne consulte pas uniquement les politiques de cet établissement ni ses pages autorisées. Il puise dans les politiques d'autres universités, les règlements d'autres administrations et les procédures d'autres hôpitaux et gouvernements, puis amalgame le tout dans une réponse qui semble faire autorité, mais qui peut n'avoir aucun lien avec ce que votre établissement dit réellement.</p>
     <p>Ce n'est pas un défaut. C'est ainsi que ces systèmes sont conçus pour fonctionner. Une IA plus performante commet des erreurs plus convaincantes, et donc beaucoup plus difficiles à détecter. Attendre que les futurs modèles d'IA règlent ce problème n'est pas une stratégie. Cela aggrave le risque.</p>
-    <p><strong class="pull">L'univers du savoir est vaste. COMPAiSS opère uniquement dans le vôtre.</strong></p>
+    <p>L'univers du savoir est vaste. COMPAiSS opère uniquement dans le vôtre.</p>
 
     <h3 class="sub">L'exactitude et l'autorité ne sont pas la même chose</h3>
     <p>Une grande partie de la recherche actuelle sur la sécurité de l'IA vise à déterminer si une réponse générée est essentiellement correcte. Les établissements réglementés ont une deuxième exigence. Une réponse peut être formulée avec assurance, être factuellement exacte, et néanmoins s'appuyer sur des sources que l'établissement n'a pas approuvées. L'origine de l'information compte autant que son exactitude.</p>
