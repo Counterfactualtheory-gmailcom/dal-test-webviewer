@@ -189,6 +189,14 @@ hr{border:none;border-top:1px solid var(--border-soft);margin:3rem 0;}
   main [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr) !important;}
 }
 </style>
+<style id="type-rules">
+/* Type rules: Georgia for headings, same sizes as the other pages. */
+.content-section h2{font-size:1.95rem;line-height:1.25}
+.deployment-name{font-family:Georgia,'Times New Roman',serif!important;font-size:1.35rem!important;font-weight:700!important;color:var(--text-heading)!important}
+.findings-table{table-layout:fixed;width:100%}
+.findings-table th,.findings-table td{width:33.33%!important;white-space:normal!important;text-align:left!important;vertical-align:top}
+@media(max-width:600px){.findings-table{min-width:560px}}
+</style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -231,7 +239,7 @@ hr{border:none;border-top:1px solid var(--border-soft);margin:3rem 0;}
 </div>
 <div class="content-section" id="institutional-evaluation">
   <h2>Complimentary Institutional Evaluation</h2>
-  <p style="max-width:70ch;font-size:1.05rem;line-height:1.7;font-weight:700;color:var(--accent);">Your information. Your questions. Your evaluation.</p>
+  <p>Your information. Your questions. Your evaluation.</p>
   <p style="max-width:70ch;font-size:1rem;line-height:1.7;">COMPAiSS offers qualified institutions a complimentary, time-limited evaluation of a working deployment configured around their own authorized information and operational requirements.</p>
   <p style="max-width:70ch;font-size:1rem;line-height:1.7;">Your teams can:</p>
   <ul class="method-list" style="max-width:70ch;">
@@ -2626,7 +2634,7 @@ hr{border:none;border-top:1px solid var(--border-soft);margin:3rem 0;}
     <li><strong>Governance deductions.</strong> None of the 12 COMPAiSS answers took a governance deduction. Four of the 12 comparison answers did: six unsupported claims, one use of sources outside the approved boundary, and one consequential wrong claim. All four were capped.</li>
     <li><strong>Where COMPAiSS lost points.</strong> By leaving something out, not by adding anything unsupported: the 50% fee-reduction window at UVic, the term dates at UCalgary, and how to apply for Old Age Security.</li>
   </ul>
-  <div class="sc-wrap"><table class="sc-table">
+  <div class="sc-wrap"><table class="sc-table findings-table">
     <thead><tr><th>Pattern in comparison answers</th><th>Where it occurred</th><th>Effect on the reader</th></tr></thead>
     <tbody>
       <tr><td>A non-institutional source used as the authority</td><td>Dalhousie Q1: Dal Copilot cited a commercial sick-note service for Dalhousie's documentation rules</td><td>Documentation requirements stated as Dalhousie's that Dalhousie's own pages do not set out</td></tr>
