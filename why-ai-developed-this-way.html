@@ -484,6 +484,14 @@ hr {
   .nav li{text-align:left;}
 }
 </style>
+<style id="type-rules">
+/* Type rules: Georgia for headings and reading text; gold for labels; blue for links and "read more"; green only for "authorized". */
+.content-section h2{font-size:1.95rem;line-height:1.25}
+@media(min-width:900px){.page-header h1{font-size:2.6rem}}
+.content-section h3{font-family:Georgia,'Times New Roman',serif!important;color:var(--text-heading)!important;font-size:1.35rem;line-height:1.35}
+.model-card .model-finding{color:var(--text-main)!important}
+.content-section details>summary{color:var(--link)!important}
+</style>
 </head>
 
 <body>
@@ -800,10 +808,8 @@ Read the full paper (PDF) →
 
     <p>COMPAiSS satisfies this requirement structurally. Because authorization precedes answer generation, every request passes through a recorded authorization decision before the answer model can be called. The institution controls which sources are authoritative. The institution defines the scope boundary. The system enforces both before any answer is generated. That is not a monitoring claim or a performance claim. It is an architectural claim - one that should be, and can be, verified: in each deployment, tests in which authorization fails should show in the logs that the answer model was not called. In the material reviewed to date, no other system has been verified as combining these properties in a materially equivalent architecture.</p>
 
-<div class="highlight-block">
-      <p>The field has spent a decade making AI better at answering questions. In many of the environments where it matters most, the critical requirement is something different: a system that is honest about when it should not answer at all - and that enforces that decision through deterministic application logic.</p>
-      <p>That is the problem the current path cannot fully solve. And it is why a different architectural approach is not merely an incremental improvement, but a structural departure from the assumption that has defined the field.</p>
-    </div>
+    <p>The field has spent a decade making AI better at answering questions. In many of the environments where it matters most, the critical requirement is something different: a system that is honest about when it should not answer at all - and that enforces that decision through deterministic application logic.</p>
+    <p>That is the problem the current path cannot fully solve. And it is why a different architectural approach is not merely an incremental improvement, but a structural departure from the assumption that has defined the field.</p>
 
 <div class="highlight-block" style="margin-top:1.5rem;">
       <h3>The Implication That Follows</h3>

@@ -446,6 +446,17 @@ header {
   .nav li{text-align:left;}
 }
 </style>
+<style id="type-rules">
+/* Type rules: Georgia for headings; gold for labels and figures; blue for anything clickable, except green for the money views; green also for "authorized" and checkmarks. */
+.gov-section h2,.content-section h2,.category h2{font-size:1.95rem;line-height:1.25}
+@media(min-width:900px){.page-header h1{font-size:2.6rem}}
+body h3:not(.card h3),body h4{font-family:Georgia,'Times New Roman',serif!important;color:var(--text-heading)!important;font-weight:700!important;text-transform:none!important;letter-spacing:normal!important}
+body h3:not(.card h3):not(.eval-step h3):not(.node h3):not(.gate h3):not(.evidence-card h3):not(.founder-block h3){font-size:1.35rem!important;line-height:1.35}
+details>summary:not(.fin-summary){color:var(--link)!important}
+.test-result{background:var(--accent-soft)!important;border:1px solid var(--border-accent)!important;border-left:3px solid var(--accent)!important}
+.test-result .test-label{color:var(--accent)!important}
+.roi-card.roi-highlight .roi-card-value:not(details *){color:var(--accent)!important}
+</style>
 </head>
 
 <body>

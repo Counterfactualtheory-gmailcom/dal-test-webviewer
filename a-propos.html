@@ -537,6 +537,17 @@ header {
   .nav li{text-align:left;}
 }
 </style>
+<style id="type-rules">
+/* Type rules: Georgia for headings; gold for labels and figures; blue for anything clickable, except green for the money views; green also for "authorized" and checkmarks. */
+.gov-section h2,.content-section h2,.category h2{font-size:1.95rem;line-height:1.25}
+@media(min-width:900px){.page-header h1{font-size:2.6rem}}
+body h3:not(.card h3),body h4{font-family:Georgia,'Times New Roman',serif!important;color:var(--text-heading)!important;font-weight:700!important;text-transform:none!important;letter-spacing:normal!important}
+body h3:not(.card h3):not(.eval-step h3):not(.node h3):not(.gate h3):not(.evidence-card h3):not(.founder-block h3){font-size:1.35rem!important;line-height:1.35}
+details>summary:not(.fin-summary){color:var(--link)!important}
+.test-result{background:var(--accent-soft)!important;border:1px solid var(--border-accent)!important;border-left:3px solid var(--accent)!important}
+.test-result .test-label{color:var(--accent)!important}
+.roi-card.roi-highlight .roi-card-value:not(details *){color:var(--accent)!important}
+</style>
 </head>
 
 <body>
@@ -588,7 +599,7 @@ header {
 
     <p>Les établissements subissent une pression croissante pour tirer parti de l'intelligence artificielle tout en préservant l'autorité, l'exactitude et la responsabilité de l'information qu'ils fournissent. Une orientation erronée concernant les exigences scolaires, les obligations financières, les services de santé ou les programmes publics peut avoir des conséquences importantes pour les personnes et pour l'établissement lui-même.</p>
 
-    <p>COMPAiSS répond à ce défi au moyen d'une architecture de gouvernance qui place l'autorisation en premier et conditionne l'exécution, fondée sur l'<strong>autorisation préalable à l'inférence</strong> (<a href="/pourquoi-lia-a-evolue-ainsi.html#what-changes">pourquoi le point de contrôle est déterminant</a>). Trouver de l'information pertinente n'équivaut pas à être autorisé à répondre. Avant que la génération d'une réponse substantielle ne commence, COMPAiSS détermine s'il existe suffisamment de preuves institutionnelles autorisées pour la permettre.</p>
+    <p>COMPAiSS répond à ce défi au moyen d'une architecture de gouvernance qui place l'autorisation en premier et conditionne l'exécution, fondée sur l'autorisation préalable à l'inférence (<a href="/pourquoi-lia-a-evolue-ainsi.html#what-changes">pourquoi le point de contrôle est déterminant</a>). Trouver de l'information pertinente n'équivaut pas à être autorisé à répondre. Avant que la génération d'une réponse substantielle ne commence, COMPAiSS détermine s'il existe suffisamment de preuves institutionnelles autorisées pour la permettre.</p>
     <p>Le nom évoque une boussole (<em lang="en">compass</em>) avec l'IA en son cœur. Il signifie <strong lang="en">Control Over Model Permission for AI Source Sovereignty</strong>, soit « contrôle de la permission du modèle pour la souveraineté des sources de l'IA ». La souveraineté des sources signifie que l'établissement, et lui seul, décide des sources à partir desquelles son IA peut répondre.</p>
 
     <p>Les systèmes d'IA avancés apportent des capacités. La direction humaine assure l'orientation, le jugement, l'autorisation et la responsabilité. Le même partage des responsabilités régit la technologie et l'entreprise.</p>

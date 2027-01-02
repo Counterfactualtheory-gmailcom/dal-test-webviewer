@@ -537,6 +537,17 @@ header {
   .nav li{text-align:left;}
 }
 </style>
+<style id="type-rules">
+/* Type rules: Georgia for headings; gold for labels and figures; blue for anything clickable, except green for the money views; green also for "authorized" and checkmarks. */
+.gov-section h2,.content-section h2,.category h2{font-size:1.95rem;line-height:1.25}
+@media(min-width:900px){.page-header h1{font-size:2.6rem}}
+body h3:not(.card h3),body h4{font-family:Georgia,'Times New Roman',serif!important;color:var(--text-heading)!important;font-weight:700!important;text-transform:none!important;letter-spacing:normal!important}
+body h3:not(.card h3):not(.eval-step h3):not(.node h3):not(.gate h3):not(.evidence-card h3):not(.founder-block h3){font-size:1.35rem!important;line-height:1.35}
+details>summary:not(.fin-summary){color:var(--link)!important}
+.test-result{background:var(--accent-soft)!important;border:1px solid var(--border-accent)!important;border-left:3px solid var(--accent)!important}
+.test-result .test-label{color:var(--accent)!important}
+.roi-card.roi-highlight .roi-card-value:not(details *){color:var(--accent)!important}
+</style>
 </head>
 
 <body>
@@ -588,8 +599,8 @@ header {
 
     <p>Institutions are under increasing pressure to benefit from artificial intelligence while preserving the authority, accuracy and accountability of the information they provide. Incorrect guidance on academic requirements, financial obligations, healthcare services or public programs can have significant consequences for individuals and for the institution itself.</p>
 
-    <p>COMPAiSS addresses this challenge through an authorization-first, execution-gated governance architecture built on <strong>pre-inference authorization</strong> (<a href="/why-ai-developed-this-way.html#what-changes">why the control point matters</a>). Retrieving relevant information is not the same as being authorized to answer. Before substantive answer generation begins, COMPAiSS determines whether sufficient authorized institutional evidence exists to permit it.</p>
-    <p>The name is a compass with AI inside it. It stands for <strong>Control Over Model Permission for AI Source Sovereignty</strong>. Source sovereignty means that the institution, and only the institution, decides which sources its AI may answer from.</p>
+    <p>COMPAiSS addresses this challenge through an authorization-first, execution-gated governance architecture built on pre-inference authorization (<a href="/why-ai-developed-this-way.html#what-changes">why the control point matters</a>). Retrieving relevant information is not the same as being authorized to answer. Before substantive answer generation begins, COMPAiSS determines whether sufficient authorized institutional evidence exists to permit it.</p>
+    <p>The name is a compass with AI inside it. It stands for Control Over Model Permission for AI Source Sovereignty. Source sovereignty means that the institution, and only the institution, decides which sources its AI may answer from.</p>
 
     <p>Advanced AI systems contribute capability. Human leadership provides direction, judgment, authorization and accountability. The same division of responsibility governs the technology and the company.</p>
   </div>

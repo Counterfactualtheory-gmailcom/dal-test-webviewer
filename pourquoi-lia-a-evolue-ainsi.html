@@ -484,6 +484,14 @@ hr {
   .nav li{text-align:left;}
 }
 </style>
+<style id="type-rules">
+/* Type rules: Georgia for headings and reading text; gold for labels; blue for links and "read more"; green only for "authorized". */
+.content-section h2{font-size:1.95rem;line-height:1.25}
+@media(min-width:900px){.page-header h1{font-size:2.6rem}}
+.content-section h3{font-family:Georgia,'Times New Roman',serif!important;color:var(--text-heading)!important;font-size:1.35rem;line-height:1.35}
+.model-card .model-finding{color:var(--text-main)!important}
+.content-section details>summary{color:var(--link)!important}
+</style>
 </head>
 
 <body>
@@ -800,10 +808,8 @@ Lire l'article complet (PDF) →
 
     <p>COMPAiSS satisfait cette exigence de manière structurelle. Parce que l'autorisation précède la génération de la réponse, chaque requête passe par une décision d'autorisation consignée avant que le modèle de réponse puisse être appelé. L'institution contrôle quelles sources font autorité. L'institution définit la limite de portée. Le système applique les deux avant qu'une réponse soit générée. Ce n'est pas une revendication de surveillance ni une revendication de performance. C'est une revendication architecturale - qui doit et peut être vérifiée : dans chaque déploiement, des tests où l'autorisation échoue doivent montrer dans les journaux que le modèle de réponse n'a pas été appelé. Dans le matériel examiné à ce jour, aucun autre système n'a été vérifié comme combinant ces propriétés dans une architecture matériellement équivalente.</p>
 
-<div class="highlight-block">
-      <p>Le domaine a passé une décennie à rendre l'IA meilleure pour répondre aux questions. Dans beaucoup des environnements où cela compte le plus, l'exigence critique est différente : un système qui est honnête sur le moment où il ne devrait pas répondre du tout - et qui applique cette décision par une logique d'application déterministe.</p>
-      <p>C'est le problème que la voie actuelle ne peut pas entièrement résoudre. Et c'est pourquoi une approche architecturale différente n'est pas simplement une amélioration incrémentale, mais un départ structurel de l'hypothèse qui a défini le domaine.</p>
-    </div>
+    <p>Le domaine a passé une décennie à rendre l'IA meilleure pour répondre aux questions. Dans beaucoup des environnements où cela compte le plus, l'exigence critique est différente : un système qui est honnête sur le moment où il ne devrait pas répondre du tout - et qui applique cette décision par une logique d'application déterministe.</p>
+    <p>C'est le problème que la voie actuelle ne peut pas entièrement résoudre. Et c'est pourquoi une approche architecturale différente n'est pas simplement une amélioration incrémentale, mais un départ structurel de l'hypothèse qui a défini le domaine.</p>
 
     <div class="highlight-block" style="margin-top:1.5rem;">
       <h3>L'implication qui en découle</h3>
