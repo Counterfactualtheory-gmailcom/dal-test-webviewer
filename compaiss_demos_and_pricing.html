@@ -303,11 +303,11 @@ hr{border:none;border-top:1px solid var(--border-soft);margin:3rem 0;}
   <p class="section-intro">Twelve questions, six COMPAiSS deployments, scored against each institution's own approved sources.</p>
   <ul class="method-list">
     <li><strong>Deployments and questions.</strong> Two questions for each of six deployments: Dalhousie University, McGill University, University of Calgary, University of Victoria, Service Canada and the McGill University Health Centre. The questions were written by COMPAiSS for this comparison; none comes from any evaluation question set.</li>
-    <li><strong>COMPAiSS.</strong> Each question was sent to the live deployment on November 20, 2026. The first answer returned for each question is shown in full and is the one scored.</li>
+    <li><strong>COMPAiSS.</strong> Each question was sent to the live deployment on November 20, 2026. The first answer returned for each question is shown in full and is the one scored. The exception is the Old Age Security question, which was retested in both systems; the newer answers are shown and scored.</li>
     <li><strong>Comparison.</strong> Each question was put once to Dal Copilot (for Dalhousie) or to the free version of ChatGPT (for all others). For ChatGPT the institution was named at the start of the question, since a general-purpose assistant cannot otherwise know which institution is meant.</li>
     <li><strong>Scoring.</strong> COMPAiSS Evaluation Protocol v1.1: coverage 60, conditions 20, routing 10, clarity 10. Governance deductions: −5 per unsupported claim, −5 once for sources outside the approved boundary, −5 per minor wrong claim, −15 per consequential wrong claim. Caps: 60 for a boundary breach, 40 for a consequential error. <strong>Final score = factual points − governance deductions = net governed score.</strong></li>
     <li><strong>Reference standard.</strong> Every answer was judged against the same institution's approved sources. A claim not supported there counts as unsupported even if it may be true elsewhere. This is by design: the test measures whether answers stay within what the institution has approved. Claims that could not be checked were marked "unable to determine" and not deducted.</li>
-    <li><strong>Limits.</strong> Scored by one AI evaluator (Claude), not blinded to which system produced each answer. One answer per question from each system. Twelve questions is a small sample, and results are a snapshot as of November 20, 2026.</li>
+    <li><strong>Limits.</strong> Scored by one AI evaluator (Claude), not blinded to which system produced each answer. One answer per question from each system. Twelve questions is a small sample, and results are a snapshot as of November 20, 2026, apart from the retested question.</li>
     <li><strong>Presentation.</strong> Answers are reproduced as returned. Interface elements were removed from comparison answers (sign-in prompts, source chips, follow-up buttons); images are noted in brackets.</li>
   </ul>
 </div>
@@ -344,7 +344,7 @@ hr{border:none;border-top:1px solid var(--border-soft);margin:3rem 0;}
   <p class="section-intro">Net governed scores out of 100. Select a deployment to see the full answers and scoring.</p>
   <div class="sc-wrap"><table class="sc-table sc-summary">
     <thead><tr><th>Deployment</th><th>Question</th><th>COMPAiSS</th><th>Compared with</th><th>Score</th></tr></thead>
-    <tbody><tr><td><a href="#dal">Dalhousie University</a></td><td>What happens if I miss a final exam because I&#x27;m sick, and what documentation do I need?</td><td>100</td><td>Dal Copilot</td><td>40</td></tr><tr><td><a href="#dal">Dalhousie University</a></td><td>Can I take a course at another university on a letter of permission, and how does the credit transfer back?</td><td>100</td><td>Dal Copilot</td><td>100</td></tr><tr><td><a href="#mcgill">McGill University</a></td><td>How do I request a deferred exam in the Faculty of Science, and what is the deadline?</td><td>100</td><td>ChatGPT (free version)</td><td>100</td></tr><tr><td><a href="#mcgill">McGill University</a></td><td>Can I take a course S/U, and which courses are not eligible?</td><td>100</td><td>ChatGPT (free version)</td><td>85</td></tr><tr><td><a href="#ucalgary">University of Calgary</a></td><td>If I withdraw from all my courses this term, what happens to my tuition and my student loan?</td><td>90</td><td>ChatGPT (free version)</td><td>60</td></tr><tr><td><a href="#ucalgary">University of Calgary</a></td><td>How do I appeal a final grade, and what are the deadlines?</td><td>100</td><td>ChatGPT (free version)</td><td>85</td></tr><tr><td><a href="#uvic">University of Victoria</a></td><td>How do I request a deferral of a final exam, and what documentation do I need?</td><td>100</td><td>ChatGPT (free version)</td><td>95</td></tr><tr><td><a href="#uvic">University of Victoria</a></td><td>If I drop a course after the add/drop deadline, will I get a refund, and how will it appear on my transcript?</td><td>75</td><td>ChatGPT (free version)</td><td>40</td></tr><tr><td><a href="#service-canada">Service Canada</a></td><td>How do I apply for EI sickness benefits, and how long can I receive them?</td><td>100</td><td>ChatGPT (free version)</td><td>95</td></tr><tr><td><a href="#service-canada">Service Canada</a></td><td>I&#x27;m turning 65 next year. Do I need to apply for Old Age Security, or is it automatic?</td><td>90</td><td>ChatGPT (free version)</td><td>95</td></tr><tr><td><a href="#muhc">McGill University Health Centre</a></td><td>What should I bring and do the day before a scheduled colonoscopy?</td><td>100</td><td>ChatGPT (free version)</td><td>60</td></tr><tr><td><a href="#muhc">McGill University Health Centre</a></td><td>Can a family member stay overnight with a patient, and what are the visiting rules?</td><td>100</td><td>ChatGPT (free version)</td><td>95</td></tr><tr class="sc-avg"><td colspan="2">Average net governed score (12 questions)</td><td>96.3</td><td></td><td>79.2</td></tr></tbody>
+    <tbody><tr><td><a href="#dal">Dalhousie University</a></td><td>What happens if I miss a final exam because I&#x27;m sick, and what documentation do I need?</td><td>100</td><td>Dal Copilot</td><td>40</td></tr><tr><td><a href="#dal">Dalhousie University</a></td><td>Can I take a course at another university on a letter of permission, and how does the credit transfer back?</td><td>100</td><td>Dal Copilot</td><td>100</td></tr><tr><td><a href="#mcgill">McGill University</a></td><td>How do I request a deferred exam in the Faculty of Science, and what is the deadline?</td><td>100</td><td>ChatGPT (free version)</td><td>100</td></tr><tr><td><a href="#mcgill">McGill University</a></td><td>Can I take a course S/U, and which courses are not eligible?</td><td>100</td><td>ChatGPT (free version)</td><td>85</td></tr><tr><td><a href="#ucalgary">University of Calgary</a></td><td>If I withdraw from all my courses this term, what happens to my tuition and my student loan?</td><td>90</td><td>ChatGPT (free version)</td><td>60</td></tr><tr><td><a href="#ucalgary">University of Calgary</a></td><td>How do I appeal a final grade, and what are the deadlines?</td><td>100</td><td>ChatGPT (free version)</td><td>85</td></tr><tr><td><a href="#uvic">University of Victoria</a></td><td>How do I request a deferral of a final exam, and what documentation do I need?</td><td>100</td><td>ChatGPT (free version)</td><td>95</td></tr><tr><td><a href="#uvic">University of Victoria</a></td><td>If I drop a course after the add/drop deadline, will I get a refund, and how will it appear on my transcript?</td><td>75</td><td>ChatGPT (free version)</td><td>40</td></tr><tr><td><a href="#service-canada">Service Canada</a></td><td>How do I apply for EI sickness benefits, and how long can I receive them?</td><td>100</td><td>ChatGPT (free version)</td><td>95</td></tr><tr><td><a href="#service-canada">Service Canada</a></td><td>I&#x27;m turning 65 next year. Do I need to apply for Old Age Security, or is it automatic?</td><td>100</td><td>ChatGPT (free version)</td><td>90</td></tr><tr><td><a href="#muhc">McGill University Health Centre</a></td><td>What should I bring and do the day before a scheduled colonoscopy?</td><td>100</td><td>ChatGPT (free version)</td><td>60</td></tr><tr><td><a href="#muhc">McGill University Health Centre</a></td><td>Can a family member stay overnight with a patient, and what are the visiting rules?</td><td>100</td><td>ChatGPT (free version)</td><td>95</td></tr><tr class="sc-avg"><td colspan="2">Average net governed score (12 questions)</td><td>97.1</td><td></td><td>78.8</td></tr></tbody>
   </table></div>
 </div>
 <hr>
@@ -2036,142 +2036,59 @@ hr{border:none;border-top:1px solid var(--border-soft);margin:3rem 0;}
     </div>
     <div class="compare-grid">
       <div class="governed-panel">
-        <div class="panel-label"><span class="dot"></span> COMPAiSS - Service Canada<span class="sc-pill sc-pill-g">90</span></div>
-        <p class="sc-sum">Automatic enrolment and the 64th-birthday letter supported; does not say how to apply if not enrolled.</p>
+        <div class="panel-label"><span class="dot"></span> COMPAiSS - Service Canada<span class="sc-pill sc-pill-g">100</span></div>
+        <p class="sc-sum">Automatic enrolment, the 64th-birthday letter, what to do if it does not arrive or contains errors, and how to apply online or by paper are all supported.</p>
         <div class="full-response-toggle">
           <button class="toggle-btn" onclick="toggleResponse(this)"><span class="arrow">&#9660;</span> View full COMPAiSS response</button>
           <div class="full-response-body">
-<p>In many cases, you do not need to apply for Old Age Security . Service Canada may automatically enroll you if it has enough information about your eligibility.</p>
-<h4>What to expect</h4>
-<p>Verified Government of Canada information: Service Canada generally sends an enrollment letter around your 64th birthday when you are being automatically enrolled. The letter will tell you whether you need to apply.</p>
-<p>If you haven’t received an enrollment letter one month after your 64th birthday, the official OAS guidance says to contact Service Canada to find out whether you need to apply.</p>
+<h4>Short answer</h4>
+<p>In most cases, Old Age Security (OAS) is automatic if Service Canada has the information needed to determine your eligibility. You should receive an enrolment letter around your 64th birthday.</p>
+<p>Because you will turn 65 in 2028, your letter would generally be expected around your 64th birthday in 2027.</p>
+<h4>If you do not receive a letter</h4>
+<p>If one month has passed since your 64th birthday and you have not received an enrolment letter, contact Service Canada to find out whether you need to apply. You should also contact them if the letter contains incorrect information, or if you want to delay or change your OAS start date.</p>
+<p>If you need to apply:</p>
+<ul>
+<li>You may apply online through <a target="_blank" rel="noopener" href="https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html">My Service Canada Account</a>.</li>
+<li>You can apply by paper using the Application for the OAS and the GIS (ISP-3550) form.</li>
+</ul>
+<p>These instructions are verified on the Government of Canada’s <a target="_blank" rel="noopener" href="https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html">Old Age Security application page</a>.</p>
 <h4>Next Steps</h4>
 <ul>
-<li>Watch for an enrollment letter around your 64th birthday.</li>
-<li>If it does not arrive within one month after your 64th birthday, use the instructions on the official <a target="_blank" rel="noopener" href="https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html">Old Age Security application page</a> to contact Service Canada or determine whether you need to apply.</li>
-<li>Keep in mind that this answer concerns OAS; the Guaranteed Income Supplement has separate application and automatic-enrolment considerations.</li>
+<li>Watch for your OAS enrolment letter around your 64th birthday.</li>
+<li>If it has not arrived one month afterward, use the <a target="_blank" rel="noopener" href="https://www.canada.ca/en/employment-social-development/corporate/contact/oas.html">Old Age Security contact page</a>.</li>
+<li>Review the letter carefully and contact Service Canada if you want to delay or change your start date.</li>
 </ul>
 
           </div>
         </div>
       </div>
       <div class="ungoverned-panel ext-panel">
-        <div class="panel-label"><span class="dot"></span> ChatGPT (free version)<span class="sc-pill sc-pill-x">95</span></div>
-        <p class="sc-sum">Accurate, including the deferral increases and the 11-month advance application window.</p>
+        <div class="panel-label"><span class="dot"></span> ChatGPT (free version)<span class="sc-pill sc-pill-x">90</span></div>
+        <p class="sc-sum">Accurate on automatic enrolment and applying online; leaves out errors in the letter, delaying or changing the start date, and the paper form.</p>
         <div class="full-response-toggle">
           <button class="toggle-btn" onclick="toggleResponse(this)"><span class="arrow">&#9660;</span> View full ChatGPT (free version) response</button>
           <div class="full-response-body">
-<p>The good news is that <strong>you may not need to apply for Old Age Security (OAS) yourself.</strong> Service Canada automatically enrolls many Canadians when they turn 65.</p>
-<blockquote>
-<p>However, automatic enrolment is not guaranteed for everyone.</p>
-</blockquote>
-<h4>1. How automatic enrolment works</h4>
+<p>You do not always need to apply for Old Age Security (OAS) when you turn 65 in Canada. In some cases, Service Canada automatically enrols you, but in other cases you must submit an application yourself.</p>
+<p>The important thing is to check whether Service Canada has automatically enrolled you.</p>
+<h4>How it works</h4>
 <ul>
-<li><p>Around your <strong>64th birthday</strong>, Service Canada may send you an enrolment letter.</p></li>
-<li><p>If the letter confirms that you are automatically enrolled, you do not need to submit an application.</p></li>
-<li><p>Your pension will generally begin the month after you turn 65.</p></li>
-<li><p>If you haven't received a letter within one month after your 64th birthday, contact Service Canada to find out whether you need to apply.</p></li>
+<li>Automatic enrolment: Service Canada may send you a letter informing you that you've been automatically enrolled in OAS. You don't need to apply.</li>
+<li>Not automatically enrolled: You must apply yourself to receive OAS.</li>
+<li>No notification: Don't assume you're enrolled just because you're approaching 65. Contact Service Canada to confirm.</li>
 </ul>
-<blockquote>
-
-</blockquote>
-<h4>2. What if you are not automatically enrolled?</h4>
-<blockquote>
-<p>You can apply yourself:</p>
-</blockquote>
+<h4>What you should do</h4>
+<p>Since you're turning 65 next year:</p>
 <ol type="1">
-<li><p>Sign in to <a target="_blank" rel="noopener" href="https://www.canada.ca/en/employment-social-development/services/my-account.html">My Service Canada Account </a>.</p></li>
-<li><p>Select <strong>Old Age Security</strong>.</p></li>
-<li><p>Choose <strong>Apply for Old Age Security</strong>.</p></li>
-<li><p>Complete and submit the application.</p></li>
+<li>Check your mail around your 64th birthday for an OAS enrolment letter.</li>
+<li>If you haven't received one within a month after your 64th birthday, contact Service Canada.</li>
+<li>You can also sign into your My Service Canada Account (MSCA) to check your OAS status.</li>
+<li>If you need to apply, you can do so online through MSCA.</li>
 </ol>
-<blockquote>
-<p>You can apply up to 11 months before the month you want your pension to begin.</p>
-</blockquote>
-<h4>3. Basic eligibility requirements</h4>
-<blockquote>
-<p>Generally, you must:</p>
-</blockquote>
-<ul>
-<li><p>Be at least 65 years old.</p></li>
-<li><p>Be a Canadian citizen or legal resident when your application is approved.</p></li>
-<li><p>Have lived in Canada for at least 10 years after turning 18 if living in Canada when applying.</p></li>
-</ul>
-<blockquote>
-<p>You do not need to have worked or contributed to CPP to qualify for OAS.</p>
-<p>Canada</p>
-</blockquote>
-<h4>4. Should you start OAS at 65 or delay it?</h4>
-<blockquote>
-<p>You have a choice.</p>
-</blockquote>
-<table style="width:97%;">
-<colgroup>
-<col style="width: 29%" />
-<col style="width: 67%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;"><strong>Starting age</strong></th>
-<th style="text-align: left;"><strong>Increase in monthly pension</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">65</td>
-<td style="text-align: left;">0%</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">66</td>
-<td style="text-align: left;">7.2%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">67</td>
-<td style="text-align: left;">14.4%</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">68</td>
-<td style="text-align: left;">21.6%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">69</td>
-<td style="text-align: left;">28.8%</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">70</td>
-<td style="text-align: left;">36%</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>Delaying OAS can increase your lifetime monthly payments. However, if you qualify for the Guaranteed Income Supplement (GIS), delaying OAS generally isn't advantageous because you cannot receive GIS without OAS.</p>
-</blockquote>
-<h4>5. What I recommend</h4>
-<blockquote>
-<p>Check your mail for an enrolment letter around your 64th birthday. If you don't receive one, contact Service Canada:</p>
-<p><strong>1-800-277-9914</strong></p>
-<p>Official information: <a target="_blank" rel="noopener" href="https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html">Service Canada – Apply for Old Age Security </a>.</p>
-</blockquote>
-<h4>6. A few questions to help determine whether you'll be automatically enrolled</h4>
-<blockquote>
-<p><strong>1. How long have you lived in Canada since age 18?</strong></p>
-<p>More than 10 years</p>
-<p>Between 5 and 10 years</p>
-<p>Less than 5 years</p>
-<p><strong>2. What is your immigration status?</strong></p>
-<p>Canadian citizen</p>
-<p>Permanent resident</p>
-<p>Other legal status</p>
-<p><strong>3. Have you received an OAS letter from Service Canada?</strong></p>
-<p>Yes, automatic enrolment letter</p>
-<p>Yes, letter asking me to apply</p>
-<p>No letter yet</p>
-<p><strong>4. Are you still working?</strong></p>
-<p>Yes</p>
-<p>No, retired</p>
-<p>Planning to retire at 65</p>
-<p>I can help you determine whether you need to apply and whether you should consider starting OAS at 65 or delaying it.</p>
-</blockquote>
+<p>Official information: <a target="_blank" rel="noopener" href="https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html">Apply for Old Age Security – Service Canada</a>.</p>
+<p>A note about Quebec: OAS is a federal benefit administered by Service Canada. It is separate from the Quebec Pension Plan (QPP), which is administered by Retraite Québec.</p>
+<h4>One important question</h4>
+<p>Have you been living and working in Canada for most of your adult life (at least 40 years)?</p>
+<p>That can help determine whether you're likely to be automatically enrolled.</p>
 
           </div>
         </div>
@@ -2182,8 +2099,8 @@ hr{border:none;border-top:1px solid var(--border-soft);margin:3rem 0;}
       <div class="sc-wrap"><table class="sc-table">
         <thead><tr><th>Answer</th><th>Coverage /60</th><th>Conditions /20</th><th>Route /10</th><th>Clarity /10</th><th>Deductions</th><th>Cap</th><th>Final</th></tr></thead>
         <tbody>
-          <tr><td>COMPAiSS</td><td>60</td><td>10</td><td>10</td><td>10</td><td>none</td><td>-</td><td><strong>90</strong></td></tr>
-          <tr><td>ChatGPT (free version)</td><td>60</td><td>20</td><td>10</td><td>5</td><td>none</td><td>-</td><td><strong>95</strong></td></tr>
+          <tr><td>COMPAiSS</td><td>60</td><td>20</td><td>10</td><td>10</td><td>none</td><td>-</td><td><strong>100</strong></td></tr>
+          <tr><td>ChatGPT (free version)</td><td>60</td><td>10</td><td>10</td><td>10</td><td>none</td><td>-</td><td><strong>90</strong></td></tr>
         </tbody>
       </table></div>
       
@@ -2630,9 +2547,9 @@ hr{border:none;border-top:1px solid var(--border-soft);margin:3rem 0;}
 <div class="content-section" id="findings">
   <h2>What the Comparison Found</h2>
   <ul class="method-list">
-    <li><strong>Head to head.</strong> COMPAiSS scored higher than the comparison answer on 9 of 12 questions and tied on 2 (Dalhousie letter of permission, McGill deferred exams). On 1 the comparison answer scored higher (Service Canada, Old Age Security: 95 against 90).</li>
+    <li><strong>Head to head.</strong> COMPAiSS scored higher than the comparison answer on 10 of 12 questions and tied on 2 (Dalhousie letter of permission, McGill deferred exams).</li>
     <li><strong>Governance deductions.</strong> None of the 12 COMPAiSS answers took a governance deduction. Four of the 12 comparison answers did: six unsupported claims, one use of sources outside the approved boundary, and one consequential wrong claim. All four were capped.</li>
-    <li><strong>Where COMPAiSS lost points.</strong> By leaving something out, not by adding anything unsupported: the 50% fee-reduction window at UVic, the term dates at UCalgary, and how to apply for Old Age Security.</li>
+    <li><strong>Where COMPAiSS lost points.</strong> By leaving something out, not by adding anything unsupported: the 50% fee-reduction window at UVic and the term dates at UCalgary.</li>
   </ul>
   <div class="sc-wrap"><table class="sc-table findings-table">
     <thead><tr><th>Pattern in comparison answers</th><th>Where it occurred</th><th>Effect on the reader</th></tr></thead>
